@@ -1,0 +1,10 @@
+{
+  "checkedOn": "2026-10-26",
+  "scope": "Local configuration classification only, no remote requests, credential values or project hostname persisted",
+  "databaseConnection": "HOSTED_PROJECT_NOT_VERIFIED_ISOLATED",
+  "paypalEnvironment": "LIVE_CONFIGURED",
+  "paypalCredentialsPresent": true,
+  "isolatedTestDatabaseConfirmed": false,
+  "testRecipientConfirmed": false,
+  "externalWriteTests": "NOT_RUN"
+}

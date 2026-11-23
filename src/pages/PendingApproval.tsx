@@ -20,6 +20,8 @@ export default function PendingApproval() {
   const { currentUser, logout } = useStore();
   const { t } = useTranslation();
   const status = currentUser?.status ?? 'pending';
+  const applicationState = currentUser?.applicationState ?? 'draft';
+  const reviewing = status === 'pending' && applicationState === 'submitted';
   // Same first four the old full-catalogue slice showed (newest first).
   const { data: preview } = useCatalogPage(PREVIEW_QUERY);
   const previewProducts = preview?.items ?? [];
@@ -30,21 +32,23 @@ export default function PendingApproval() {
 
         {/* Status card */}
         <div className="bg-white rounded-sm border border-line p-8 text-center mb-5">
-          {status === 'pending' ? (
+          {status === 'suspended' ? <><h1 className="font-serif text-2xl">{t('accountHub.suspended',{defaultValue:'Trading access suspended'})}</h1><p className="mt-4 leading-7">{t('accountHub.suspensionHelp',{defaultValue:'New price access, quotations and orders are restricted. Contact WELMES for review. Existing order and support records remain available.'})}</p><Link className="mt-4 inline-block underline" to="/support">{t('footer.support')}</Link></> : status === 'pending' ? (
             <>
               <div className="w-16 h-16 rounded-full border border-line flex items-center justify-center mx-auto mb-4">
                 <Clock size={32} className="text-ink-700" />
               </div>
               <h1 className="font-serif text-[30px] font-normal leading-[38px] text-ink-700 mb-2">
-                {t('auth.pendingTitle')}
+                {t(applicationState === 'submitted' ? 'auth.pendingTitle' : applicationState === 'changes_requested' ? 'signup.changesRequested' : 'signup.resumeTitle')}
               </h1>
               <p className="text-[14px] text-ink-500 leading-relaxed mb-4">
-                {t('auth.pendingDesc')}
+                {t(applicationState === 'submitted' ? 'auth.pendingDesc' : 'signup.resumeDesc')}
+                {currentUser?.reviewReason && <span className="mt-3 block whitespace-pre-wrap text-ink-700">{currentUser.reviewReason}</span>}
               </p>
               <div className="inline-flex items-center gap-1.5 text-[13px] font-bold text-ink-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-ink-500" />
-                {t('status.pending')}
+                {t(applicationState === 'submitted' ? 'status.pending' : `signup.${applicationState === 'draft' ? 'draft' : 'changesRequested'}`)}
               </div>
+              {!reviewing && <Link to="/register" className="mt-4 flex h-12 items-center justify-center bg-ink-700 text-white">{t('signup.resumeApplication')}</Link>}
             </>
           ) : (
             <>
@@ -67,7 +71,7 @@ export default function PendingApproval() {
 
         {/* Progress stepper — a concrete "where am I" beat instead of a bare
             date-range sentence; the vague wait is what drives abandonment. */}
-        {status === 'pending' && (
+        {reviewing && (
           <div className="bg-white rounded-sm border border-line p-5 mb-5">
             <div className="flex items-center">
               {[
@@ -123,7 +127,7 @@ export default function PendingApproval() {
         </div>
 
         {/* What's next */}
-        {status === 'pending' && (
+        {reviewing && (
           <div className="bg-white rounded-sm border border-line p-5 mb-5">
             <h2 className="text-[11px] font-bold text-ink-500 uppercase tracking-[0.02em] mb-3">
               {t('auth.whatsNext')}
@@ -146,7 +150,7 @@ export default function PendingApproval() {
         {/* What changes after approval — a concrete reason to keep waiting,
             not just a rules explanation. No prices here: what pricing gets
             shown to unapproved visitors is a separate, not-yet-decided policy. */}
-        {status === 'pending' && (
+        {reviewing && (
           <div className="bg-white rounded-sm border border-line p-5 mb-5">
             <h2 className="text-[11px] font-bold text-ink-500 uppercase tracking-[0.02em] mb-3">
               {t('auth.afterApproval')}
@@ -195,11 +199,11 @@ export default function PendingApproval() {
           </h2>
           <div className="space-y-2">
             <a
-              href="tel:1544-1234"
+              href="tel:+817023010090"
               className="flex items-center gap-3 text-[13px] text-ink-700 hover:text-ink-900 transition-colors"
             >
               <Phone size={14} className="text-ink-500" />
-              1544-1234 (Mon–Fri 09:00–18:00)
+              +81 70-2301-0090 (Mon–Fri 09:00–18:00)
             </a>
             <a
               href="mailto:welmes0001@gmail.com"
@@ -227,7 +231,7 @@ export default function PendingApproval() {
             {t('account.title')}
           </Link>
           <button
-            onClick={logout}
+            onClick={() => void logout()}
             className="flex-1 h-11 bg-ink-700 text-white rounded-lg text-[13px] hover:bg-ink-900 transition-colors"
           >
             {t('common.logout')}

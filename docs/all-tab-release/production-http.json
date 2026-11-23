@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-10-26T11:08:46.062Z",
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "allTab": true
+    },
+    {
+      "path": "/ko/",
+      "status": 200,
+      "allTab": true
+    },
+    {
+      "path": "/products?sort=recent",
+      "status": 200
+    },
+    {
+      "path": "/ko/products?sort=recent",
+      "status": 200
+    },
+    {
+      "path": "/products?sort=popular",
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "measuredAt": "2026-10-19T07:43:50.777Z",
+  "scope": "Existing built client before locale split; no network",
+  "initialFiles": [
+    "index-C5XNoDbM.js",
+    "vendor-react-V1xvxgrt.js",
+    "app-locales-CqmCL-9l.js",
+    "vendor-supabase-CPBQX_2L.js",
+    "vendor-icons-BVYpp_eZ.js",
+    "vendor-ui-DIbwXzYr.js"
+  ],
+  "initial": [
+    {
+      "name": "app-locales-CqmCL-9l.js",
+      "bytes": 566496,
+      "gzipBytes": 186716,
+      "sha256": "eecd8488e12cd99bc2dd9077f4ced055c90fca35af5240193b2f2d2c8f86cb47"
+    },
+    {
+      "name": "index-C5XNoDbM.js",
+      "bytes": 769796,
+      "gzipBytes": 240310,
+      "sha256": "9250c5697267c8ab2c55f031330d0b29c1040c9aa967481def262cd30a5ba71e"
+    },
+    {
+      "name": "vendor-icons-BVYpp_eZ.js",
+      "bytes": 15432,
+      "gzipBytes": 5722,
+      "sha256": "7e83038e4c4ab063c6641b09c14d2d9b46b4a458451a27c0a517196605a93adc"
+    },
+    {
+      "name": "vendor-react-V1xvxgrt.js",
+      "bytes": 232552,
+      "gzipBytes": 74477,
+      "sha256": "74b9da212ac4a0bb8da6f7ca07b9da73a381b297020228e042992c8df5718aaa"
+    },
+    {
+      "name": "vendor-supabase-CPBQX_2L.js",
+      "bytes": 209992,
+      "gzipBytes": 54715,
+      "sha256": "1e5640f43eb0465f4c1865e69508cdf28ac33b934a512054085bfebc03a3cc3b"
+    },
+    {
+      "name": "vendor-ui-DIbwXzYr.js",
+      "bytes": 32719,
+      "gzipBytes": 10990,
+      "sha256": "4cf4a29b279cc9c6b940e80082668199d18e1a6de700fc49a2355ed9d3a8b7b3"
+    }
+  ],
+  "totalBytes": 3895340,
+  "assets": [
+    {
+      "name": "AdminDashboard-DAdsM1PW.js",
+      "bytes": 579275,
+      "gzipBytes": 164518,
+      "sha256": "971e548519620de2ba777d9cca624eb9bfacad9b472a456dcba85d44d7737f12"
+    },
+    {
+      "name": "AdminLanguageProvider-Bke0H2vI.js",
+      "bytes": 734,
+      "gzipBytes": 455,
+      "sha256": "c4bd610abb26186d6f446cb31114c8706529bb4dba91cf30737d2c758ffaa71a"
+    },
+    {
+      "name": "AdminPager-l_qOrnE1.js",
+      "bytes": 8800,
+      "gzipBytes": 3765,
+      "sha256": "6867fb9696f559609af471bf96234171929d22ebfe87d4eb2bc53721db77056d"
+    },
+    {
+      "name": "AdminSupply-CFVMdyR7.js",
+      "bytes": 24454,
+      "gzipBytes": 7920,
+      "sha256": "b16293f4eade7508f92cad281d6e36a549c96f3a435881a7dd0ecd8a18a62483"
+    },
+    {
+      "name": "Checkout-a4-KfVPc.js",
+      "bytes": 45569,
+      "gzipBytes": 12538,
+      "sha256": "71711d0dda25de51d3c90fb305f3bff210e17451b5bc613c5ee3aae6b00cd1a5"
+    },
+    {
+      "name": "CustomerSupport-Dbjkh-OB.js",
+      "bytes": 281,
+      "gzipBytes": 203,
+      "sha256": "503870583eee094cccfa69d592af053e967e9943d3274cf60ddc228b0547f417"
+    },
+    {
+      "name": "Legal-Kk9hgDAi.js",
+      "bytes": 40291,
+      "gzipBytes": 13779,
+      "sha256": "7401e864822e213df7bde6a4bd970e2a817bb588fe6aac1dfb8551f9383efb17"
+    },
+    {
+      "name": "Login-BXd5xPug.js",
+      "bytes": 345,
+      "gzipBytes": 253,
+      "sha256": "066c521473a249d7d57d4f6bc7f367337b94729083b1e5b9b8e4b0b7e34201bb"
+    },
+    {
+      "name": "MyAccount-ENJNacSU.js",
+      "bytes": 26770,
+      "gzipBytes": 6636,
+      "sha256": "e5c64ff2ea710e166c398a2a0bb49321ff705cc0979d418e21083f0d79053189"
+    },
+    {
+      "name": "OrderPrint-DMGl1_Au.js",
+      "bytes": 11381,
+      "gzipBytes": 3338,
+      "sha256": "6cf1beb8acb4965c252bbfef1b5c47a3a1346bb0d6619c4aae6ff78747a23a0a"
+    },
+    {
+      "name": "PendingApproval-m-fTAASX.js",
+      "bytes": 7833,
+      "gzipBytes": 1976,
+      "sha256": "78d86b1b46c6d88737ddd6da823937ae90ea156307066bbf844355534ac6dfcf"
+    },
+    {
+      "name": "ProductList-BQydWp73.js",
+      "bytes": 12843,
+      "gzipBytes": 4122,
+      "sha256": "15686bdc256e210ec683616345b341e988caae280ca9c89b5578edddbe40cda6"
+    },
+    {
+      "name": "Register-BVJ9RYzE.js",
+      "bytes": 14867,
+      "gzipBytes": 4501,
+      "sha256": "097046bae16f00c150092587738448a62345ccb56478e1147c167bf99bc393c6"
+    },
+    {
+      "name": "ResetPassword-CZsg-N5Z.js",
+      "bytes": 5071,
+      "gzipBytes": 1932,
+      "sha256": "04180d4d3a4c6b7aa53d56004d33088a0acc9f99de32fd5b496416d22b0a5c37"
+    },
+    {
+      "name": "Wishlist-CyAzJ2fY.js",
+      "bytes": 2995,
+      "gzipBytes": 1095,
+      "sha256": "1217a9a1390a6663e00084959dd857151c4361577ac058f601639fdfcfd956a7"
+    },
+    {
+      "name": "accountOrders-D8dbEV5P.js",
+      "bytes": 677,
+      "gzipBytes": 435,
+      "sha256": "3584d54db629ca3af0984021122a7879565a7fad81240337fca6d2e7b47028ff"
+    },
+    {
+      "name": "admin-locales-BbafiCQw.js",
+      "bytes": 66171,
+      "gzipBytes": 23076,
+      "sha256": "7077dbd0579b09a178a56d8eb6483d38fb69172ac9d7d1f0ae741a9cf08a233d"
+    },
+    {
+      "name": "app-locales-CqmCL-9l.js",
+      "bytes": 566496,
+      "gzipBytes": 186716,
+      "sha256": "eecd8488e12cd99bc2dd9077f4ced055c90fca35af5240193b2f2d2c8f86cb47"
+    },
+    {
+      "name": "cn2t-DDyjQPTw.js",
+      "bytes": 1100388,
+      "gzipBytes": 451877,
+      "sha256": "29ffc9073d92b2a97104792167e2fe6d61e583728c0cff7eb7b5be1acb7df1ab"
+    },
+    {
+      "name": "index-C5XNoDbM.js",
+      "bytes": 769796,
+      "gzipBytes": 240310,
+      "sha256": "9250c5697267c8ab2c55f031330d0b29c1040c9aa967481def262cd30a5ba71e"
+    },
+    {
+      "name": "registrationPhone-1v20N_Ov.js",
+      "bytes": 119608,
+      "gzipBytes": 29694,
+      "sha256": "676b7345b4f3053190bef881f4f7d9e66db6f5213aaf95557a7ec5d7da24aa00"
+    },
+    {
+      "name": "vendor-icons-BVYpp_eZ.js",
+      "bytes": 15432,
+      "gzipBytes": 5722,
+      "sha256": "7e83038e4c4ab063c6641b09c14d2d9b46b4a458451a27c0a517196605a93adc"
+    },
+    {
+      "name": "vendor-react-V1xvxgrt.js",
+      "bytes": 232552,
+      "gzipBytes": 74477,
+      "sha256": "74b9da212ac4a0bb8da6f7ca07b9da73a381b297020228e042992c8df5718aaa"
+    },
+    {
+      "name": "vendor-supabase-CPBQX_2L.js",
+      "bytes": 209992,
+      "gzipBytes": 54715,
+      "sha256": "1e5640f43eb0465f4c1865e69508cdf28ac33b934a512054085bfebc03a3cc3b"
+    },
+    {
+      "name": "vendor-ui-DIbwXzYr.js",
+      "bytes": 32719,
+      "gzipBytes": 10990,
+      "sha256": "4cf4a29b279cc9c6b940e80082668199d18e1a6de700fc49a2355ed9d3a8b7b3"
+    }
+  ]
+}

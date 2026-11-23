@@ -1,0 +1,14 @@
+✔ first visit remains English; selecting suggested language changes URL, SSR and stored preference (1706.110625ms)
+✔ saved preference applies on return, explicit language wins, and dismissing suggestions sticks (1489.623ms)
+✔ all language landing pages hydrate consistently (4468.514583ms)
+✔ language changes on private login forms preserve entered values and URL (802.015709ms)
+✔ a country suggestion failure never blocks the page; the banner causes no document layout shift (295.878458ms)
+✔ country fallback suggests a supported language without automatically changing the page (510.474792ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9671.762167

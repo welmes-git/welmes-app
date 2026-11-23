@@ -1,0 +1,78 @@
+{
+  "sourcePage": "https://smilymethod.jp/",
+  "capturedOn": "2026-10-01",
+  "assets": [
+    {
+      "slide": 1,
+      "kind": "mobile",
+      "url": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/fv_sp1.webp?v=1784124521",
+      "path": "public/brands/smily-method/slide-1-mobile.webp",
+      "bytes": 21342,
+      "sha256": "ccf29ce5318c4b8289bbfa574169eb1cfd393e753e87c1b03b109a7403d809dd",
+      "servedUrl": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/fv_sp1.webp?v=1784124521&width=750&format=webp"
+    },
+    {
+      "slide": 1,
+      "kind": "desktop",
+      "url": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/top_pc_432a099d-4d8c-4773-9454-591aef5115aa.png?v=1755843577",
+      "path": "public/brands/smily-method/slide-1-desktop.webp",
+      "bytes": 37858,
+      "sha256": "bf3f08bf12c9830e77e156cf839186c911b1db5edd56a6eec6d776bf140852c2",
+      "servedUrl": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/top_pc_432a099d-4d8c-4773-9454-591aef5115aa.png?v=1755843577&width=1600&format=webp"
+    },
+    {
+      "slide": 2,
+      "kind": "mobile",
+      "url": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/fv_sp2.webp?v=1784124521",
+      "path": "public/brands/smily-method/slide-2-mobile.webp",
+      "bytes": 18450,
+      "sha256": "56fd6006f586d269564a88536d46e9461a58967ddb3be4a4a2fc03c5d2f62e76",
+      "servedUrl": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/fv_sp2.webp?v=1784124521&width=750&format=webp"
+    },
+    {
+      "slide": 2,
+      "kind": "desktop",
+      "url": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/top_pc2.png?v=1755847561",
+      "path": "public/brands/smily-method/slide-2-desktop.webp",
+      "bytes": 21648,
+      "sha256": "3954ede39dee5499e3c2bc831ad2f8b7dee35e2523eaec0953ce3847459f1095",
+      "servedUrl": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/top_pc2.png?v=1755847561&width=1600&format=webp"
+    },
+    {
+      "slide": 3,
+      "kind": "mobile",
+      "url": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/fv_sp3.webp?v=1784124521",
+      "path": "public/brands/smily-method/slide-3-mobile.webp",
+      "bytes": 51788,
+      "sha256": "b4a1a59bb304d660c1de00b425e573da234e4fb7e552cb5318eaf77665a43f28",
+      "servedUrl": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/fv_sp3.webp?v=1784124521&width=750&format=webp"
+    },
+    {
+      "slide": 3,
+      "kind": "desktop",
+      "url": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/b189e43afe97ea31cccbce68eac96d7f.png?v=1780044119",
+      "path": "public/brands/smily-method/slide-3-desktop.webp",
+      "bytes": 64388,
+      "sha256": "e28da12651d0db6e13df8a542d1b55a70f1300a6b058639c283b07ab0c762719",
+      "servedUrl": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/b189e43afe97ea31cccbce68eac96d7f.png?v=1780044119&width=1600&format=webp"
+    },
+    {
+      "slide": 4,
+      "kind": "mobile",
+      "url": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/fv_sp4.webp?v=1784124521",
+      "path": "public/brands/smily-method/slide-4-mobile.webp",
+      "bytes": 35380,
+      "sha256": "29e54ce82dfe8e946346e15e0c59de0a3e3c796223d84c382fafdcaf619ae810",
+      "servedUrl": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/fv_sp4.webp?v=1784124521&width=750&format=webp"
+    },
+    {
+      "slide": 4,
+      "kind": "desktop",
+      "url": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/NMN36000_top_pc_2.png?v=1771403959",
+      "path": "public/brands/smily-method/slide-4-desktop.webp",
+      "bytes": 75728,
+      "sha256": "a85b64f793b65dfd41dcb81c8225e46ad847f3fd9b18726d74308134479be1d6",
+      "servedUrl": "https://cdn.shopify.com/s/files/1/0620/5535/0505/files/NMN36000_top_pc_2.png?v=1771403959&width=1600&format=webp"
+    }
+  ]
+}

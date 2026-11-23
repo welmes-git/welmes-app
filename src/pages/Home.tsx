@@ -4,19 +4,21 @@ import { useStore } from '../store/useStore';
 import { useCatalogPage } from '../hooks/useCatalog';
 import ProductCard from '../components/ProductCard';
 import ProductGridSkeleton from '../components/ProductGridSkeleton';
+import CatalogSnapshotNotice from '../components/CatalogSnapshotNotice';
 import { ChevronLeft, ChevronRight as ChevronRightIcon } from 'lucide-react';
 import { homeHero } from '../config/banners';
 import { categoryMenuColumns } from '../config/categoryMenu';
 import { useTranslation } from 'react-i18next';
+import { wholesaleCategoryPath } from '../lib/wholesale';
 
 
-const WEEKLY_BEST_QUERY = { sort: 'popular', limit: 12 } as const;
+const WEEKLY_BEST_QUERY = { sort: 'recent', limit: 12 } as const;
 const NEW_ARRIVALS_QUERY = { sort: 'newest', limit: 12 } as const;
 
 export default function Home() {
   const { t } = useTranslation();
-  const { isAuthenticated } = useStore();
-  // Weekly best = most reviewed; New arrivals = highest id (newest first).
+  const { isAuthenticated, currentUser } = useStore();
+  // Featured products use recent registration; arrivals use the highest ID.
   // Each is one 12-item query instead of sorting the whole catalogue here.
   const best = useCatalogPage(WEEKLY_BEST_QUERY);
   const arrivals = useCatalogPage(NEW_ARRIVALS_QUERY);
@@ -42,7 +44,7 @@ export default function Home() {
     'left-[31px] top-0 h-[265px] w-[233px] lg:left-auto lg:right-0 lg:top-[88px] lg:h-[311px] lg:w-[273px] min-[1440px]:h-[330px] min-[1440px]:w-[290px]',
     'left-0 top-[232px] h-[168px] w-[150px] lg:bottom-[17px] lg:left-auto lg:right-[111px] lg:top-auto lg:h-[219px] lg:w-[195px] min-[1440px]:bottom-[32px] min-[1440px]:right-[167px] min-[1440px]:h-[232px] min-[1440px]:w-[207px]',
   ];
-  const groupLink = (key: string) => categoryGroups.find((g) => g.key === key)?.link ?? '/products';
+  const groupLink = (key: string) => wholesaleCategoryPath(key) ?? categoryGroups.find((g) => g.key === key)?.link ?? '/products';
   const explorePills = categoryGroups.flatMap((g) => g.subs.slice(0, 2)).slice(0, 25);
   // One page = 3 tiles + gap; wraps around at either end like Faire's looping carousel
   const pageCategories = (dir: 1 | -1) => {
@@ -85,8 +87,8 @@ export default function Home() {
               className="h-full w-full object-cover"
               style={{ objectPosition: homeHero.focus }}
             >
-              {homeHero.videoMobile && <source src={homeHero.videoMobile} type="video/mp4" media="(max-width: 767px)" />}
-              <source src={homeHero.video} type="video/mp4" />
+              {homeHero.videoMobile && <source src={homeHero.videoMobile} type="video/mp4" media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" />}
+              <source src={homeHero.video} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
             </video>
           ) : (
             <img src={homeHero.image} alt="" className="h-full w-full object-cover" style={{ objectPosition: homeHero.focus }} />
@@ -122,15 +124,17 @@ export default function Home() {
       {/* Weekly Best Sellers */}
       <section className="page-container py-16">
         <div className="flex items-center justify-between mb-5">
-          <h2 className="font-serif text-[22px] font-normal leading-8 text-ink-700">{t('home.weeklySellers')}</h2>
+          <h2 className="font-serif text-[22px] font-normal leading-8 text-ink-700">{t('home.featuredProducts')}</h2>
           <Link
-            to="/products?sort=popular"
+            to="/products?sort=recent"
             className="flex items-center gap-1 text-[13px] text-ink-500 hover:text-ink-900 transition-colors"
           >
             {t('common.viewAll')}
             <ChevronRightIcon size={14} />
           </Link>
         </div>
+        <CatalogSnapshotNotice generatedAt={best.data?.snapshotGeneratedAt} />
+        {best.error && !weeklyBest.length && <div role="status" className="rounded-sm border border-line bg-[#FAFAF8] p-5 text-sm"><p>{t('home.catalogUnavailable')}</p><button onClick={best.retry} className="mt-3 underline">{t('home.retryProducts')}</button></div>}
         {bestLoading ? (
           <ProductGridSkeleton className="product-grid product-grid-2rows" />
         ) : (
@@ -142,33 +146,37 @@ export default function Home() {
         )}
       </section>
 
-      {/* Brand statement — faire.com "We're Faire" banner, measured at 375/768/1024/1280/1440/1920px.
-          Faire breakpoints here are md 768, lg 1024, xl 1440, 2xl 1920. */}
-      <section className="flex flex-col items-stretch overflow-hidden bg-[#41252a] px-4 pb-4 pt-[26px] md:p-8 lg:p-12 min-[1920px]:px-20 min-[1920px]:py-12">
-        <div className="flex w-full flex-col justify-center gap-4 md:flex-row md:items-center md:gap-0">
-          <div className="flex w-full flex-col md:w-1/2">
-            <h2 className="font-serif text-[30px] font-normal leading-[38px] text-[#f1f29f] min-[1440px]:text-[38px] min-[1440px]:leading-[50px] min-[1920px]:text-[52px] min-[1920px]:leading-[64px]">
-              {t('brandStatement.title')}
-            </h2>
-            <p className="text-[22px] leading-8 tracking-[0.15px] text-white min-[1440px]:text-[30px] min-[1440px]:leading-[38px]">
-              {t('brandStatement.subtitle')}
+      {/* Keep the supplied portrait complete; desktop copy sits beside the photo. */}
+      <section className="overflow-hidden bg-[#41252a] px-4 pb-4 pt-[26px] md:p-8 lg:p-12 min-[1920px]:px-20 min-[1920px]:py-12" id="brand-statement" data-brand-statement>
+        <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-12">
+          <div className="flex flex-col items-start gap-6">
+            <div>
+              <h2 className="font-serif text-[30px] font-normal leading-[38px] text-[#f1f29f] min-[1440px]:text-[38px] min-[1440px]:leading-[50px] min-[1920px]:text-[52px] min-[1920px]:leading-[64px]">
+                {t('brandStatement.title')}
+              </h2>
+              <p className="mt-3 text-[22px] leading-8 tracking-[0.15px] text-white min-[1440px]:text-[30px] min-[1440px]:leading-[38px]">
+                {t('brandStatement.subtitle')}
+              </p>
+            </div>
+            <p className="max-w-lg text-[14px] font-medium leading-5 tracking-[0.15px] text-white lg:text-[18px] lg:leading-[26px] min-[1440px]:text-[22px] min-[1440px]:leading-8">
+              {t('brandStatement.body')}
             </p>
+            <Link to="/about" className="inline-flex min-h-11 items-center text-[14px] text-white underline underline-offset-4 hover:text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{t('about.learnMore')}</Link>
           </div>
-          <p className="w-full text-[14px] font-medium leading-5 tracking-[0.15px] text-white md:w-1/2 lg:text-[18px] lg:leading-[26px] min-[1440px]:text-[22px] min-[1440px]:leading-8 min-[1920px]:text-[30px] min-[1920px]:leading-[38px]">
-            {t('brandStatement.body')}
-          </p>
+          <img
+            src="/banners/brand-statement-basket.webp"
+            alt=""
+            width={1122}
+            height={1402}
+            loading="lazy"
+            decoding="async"
+            className="block h-auto w-full max-w-md justify-self-center rounded-sm md:justify-self-end"
+          />
         </div>
-        {/* 16:9 source: square crop shifted right (x 36%) to keep the product group; 3:1 stays centred */}
-        <img
-          src="/banners/brand-statement.jpg"
-          alt=""
-          loading="lazy"
-          className="mt-8 aspect-square w-full bg-[#6b4e8a] object-cover object-[36%_50%] md:aspect-[3/1] md:object-center"
-        />
       </section>
 
       {/* New Arrivals */}
-      {(arrivalsLoading || newArrivals.length > 0) && (
+      {(arrivalsLoading || arrivals.error || newArrivals.length > 0) && (
         <section className="bg-sunken py-16">
           <div className="page-container">
             <div className="flex items-center justify-between mb-5">
@@ -181,6 +189,8 @@ export default function Home() {
                 <ChevronRightIcon size={14} />
               </Link>
             </div>
+            <CatalogSnapshotNotice generatedAt={arrivals.data?.snapshotGeneratedAt} />
+            {arrivals.error && !newArrivals.length && <div role="status" className="rounded-sm border border-line bg-white p-5 text-sm"><p>{t('home.catalogUnavailable')}</p><button onClick={arrivals.retry} className="mt-3 underline">{t('home.retryProducts')}</button></div>}
             {arrivalsLoading ? <ProductGridSkeleton className="product-grid product-grid-2rows" /> : (
               <div className="product-grid product-grid-2rows">
                 {newArrivals.map((product) => (
@@ -247,7 +257,7 @@ export default function Home() {
             {categoryGroups.map((group) => (
               <Link
                 key={group.key}
-                to={group.link}
+                to={groupLink(group.key)}
                 className="group relative block w-[85%] shrink-0 snap-start overflow-hidden rounded-sm md:w-[calc((100%-32px)/3)]"
               >
                 <img
@@ -343,8 +353,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* B2B Info Section */}
-      <section className="bg-sunken border-t border-line py-16">
+      {/* Membership acquisition is unnecessary for approved businesses. */}
+      {currentUser?.status !== 'approved' && <section className="bg-sunken border-t border-line py-16">
         <div className="page-container text-center">
           <h2 className="font-serif text-[30px] font-normal leading-[38px] text-ink-700 mb-4">
             {t('home.businessExclusive')}
@@ -367,7 +377,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-      </section>
+      </section>}
     </div>
   );
 }

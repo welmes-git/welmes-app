@@ -1,0 +1,20 @@
+✔ desktop menu is clickable; directory groups aliases, filters, and loads all raw brands on its shop (3076.009792ms)
+✔ brand load errors can be retried and remain distinct from empty search results (561.16925ms)
+✔ mobile brand menu has search, counts and a brand page destination without horizontal overflow (946.147917ms)
+✔ SMILY METHOD exists before products arrive, with an honest upcoming state and no empty product filters (652.544333ms)
+✔ SMILY METHOD automatically uses its real catalog when products are available (506.759708ms)
+✔ SMILY METHOD slides support desktop images, manual controls, keyboard and dedicated mobile images (633.195833ms)
+✔ SMILY METHOD series buttons preserve selection and show honest availability on mobile (841.058375ms)
+✔ international brand directory searches English and Japanese while querying the original brand (955.218792ms)
+✔ email confirmation can be resumed without storing a password or submitting a business application (4138.027916ms)
+✔ saved draft resumes; failed certificate upload never submits; retry submits the stored certificate and consents (1844.570041ms)
+✔ signup stores the selected email language for all four supported email translations (4080.854541ms)
+✔ product options hidden by membership approval never appear as genuinely missing options (3635.4455ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22435.660291

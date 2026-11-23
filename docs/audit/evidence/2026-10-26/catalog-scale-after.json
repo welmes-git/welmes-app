@@ -1,0 +1,169 @@
+{
+  "checkedOn": "2026-10-26",
+  "scope": "Local Node execution of built catalogue fallback functions over public snapshot and synthetic repeated rows. Not production API/DB, country network, independent real SKU, concurrency, cache HIT, field CWV or capacity certification.",
+  "sourceRows": 5990,
+  "sourceGeneratedAt": "2026-10-12T09:57:30.254Z",
+  "repetitions": 3,
+  "results": [
+    {
+      "size": 5990,
+      "preparationMs": 0.0012500000000272848,
+      "heapDeltaBytes": 9373520,
+      "rssBytes": 370393088,
+      "measurements": {
+        "firstPage": {
+          "firstMs": 5.581457999999998,
+          "medianMs": 1.908457999999996,
+          "maxMs": 2.078125,
+          "total": 5990,
+          "responseBytes": 676804,
+          "returnedItems": 60
+        },
+        "lastPage": {
+          "firstMs": 2.52049999999997,
+          "medianMs": 2.151374999999973,
+          "maxMs": 2.637124999999969,
+          "total": 5990,
+          "responseBytes": 418475,
+          "returnedItems": 60
+        },
+        "search": {
+          "firstMs": 912.6982089999999,
+          "medianMs": 887.295541,
+          "maxMs": 954.0877909999999,
+          "total": 197,
+          "responseBytes": 662363,
+          "returnedItems": 60
+        },
+        "facets": {
+          "firstMs": 1.5266249999999673,
+          "medianMs": 0.271125000000211,
+          "maxMs": 0.37270900000021356,
+          "total": 5990,
+          "responseBytes": 3954,
+          "returnedItems": null
+        }
+      }
+    },
+    {
+      "size": 10000,
+      "preparationMs": 3.004457999999886,
+      "heapDeltaBytes": 9366464,
+      "rssBytes": 172998656,
+      "measurements": {
+        "firstPage": {
+          "firstMs": 6.298166999999921,
+          "medianMs": 5.785875000000033,
+          "maxMs": 5.850417000000107,
+          "total": 10000,
+          "responseBytes": 676805,
+          "returnedItems": 60
+        },
+        "lastPage": {
+          "firstMs": 5.585042000000158,
+          "medianMs": 5.938415999999961,
+          "maxMs": 6.627958000000035,
+          "total": 10000,
+          "responseBytes": 209098,
+          "returnedItems": 60
+        },
+        "search": {
+          "firstMs": 1465.9739170000003,
+          "medianMs": 1461.869834,
+          "maxMs": 1513.646417,
+          "total": 393,
+          "responseBytes": 604924,
+          "returnedItems": 60
+        },
+        "facets": {
+          "firstMs": 1.3393329999998969,
+          "medianMs": 0.45587500000146974,
+          "maxMs": 0.4862920000014128,
+          "total": 10000,
+          "responseBytes": 3974,
+          "returnedItems": null
+        }
+      }
+    },
+    {
+      "size": 30000,
+      "preparationMs": 7.422375000000102,
+      "heapDeltaBytes": 15809448,
+      "rssBytes": 206995456,
+      "measurements": {
+        "firstPage": {
+          "firstMs": 34.16424999999981,
+          "medianMs": 33.85608300000058,
+          "maxMs": 34.53662500000064,
+          "total": 30000,
+          "responseBytes": 829526,
+          "returnedItems": 60
+        },
+        "lastPage": {
+          "firstMs": 35.37804099999994,
+          "medianMs": 35.15179199999875,
+          "maxMs": 36.08970800000134,
+          "total": 30000,
+          "responseBytes": 349716,
+          "returnedItems": 60
+        },
+        "search": {
+          "firstMs": 4347.466791000001,
+          "medianMs": 4348.936958000002,
+          "maxMs": 4597.933000000001,
+          "total": 1001,
+          "responseBytes": 478084,
+          "returnedItems": 60
+        },
+        "facets": {
+          "firstMs": 2.68383299999914,
+          "medianMs": 1.825749999999971,
+          "maxMs": 1.8450830000001588,
+          "total": 30000,
+          "responseBytes": 4057,
+          "returnedItems": null
+        }
+      }
+    },
+    {
+      "size": 100000,
+      "preparationMs": 21.94154200000048,
+      "heapDeltaBytes": 31786832,
+      "rssBytes": 206798848,
+      "measurements": {
+        "firstPage": {
+          "firstMs": 173.23212500000227,
+          "medianMs": 161.5293329999986,
+          "maxMs": 175.78891699999804,
+          "total": 100000,
+          "responseBytes": 829527,
+          "returnedItems": 60
+        },
+        "lastPage": {
+          "firstMs": 168.6421249999985,
+          "medianMs": 166.663792000003,
+          "maxMs": 169.3539579999997,
+          "total": 100000,
+          "responseBytes": 477618,
+          "returnedItems": 60
+        },
+        "search": {
+          "firstMs": 14689.720417,
+          "medianMs": 14555.346749999997,
+          "maxMs": 14741.682166999992,
+          "total": 3348,
+          "responseBytes": 421649,
+          "returnedItems": 60
+        },
+        "facets": {
+          "firstMs": 12.043040999997174,
+          "medianMs": 10.941541000007419,
+          "maxMs": 11.775125000000116,
+          "total": 100000,
+          "responseBytes": 4139,
+          "returnedItems": null
+        }
+      }
+    }
+  ]
+}

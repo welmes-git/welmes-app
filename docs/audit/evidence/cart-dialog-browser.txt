@@ -1,0 +1,12 @@
+✔ cart dialog keyboard and focus lifecycle works at 390px with empty cart (3868.728ms)
+✔ cart dialog keyboard and focus lifecycle works at 390px with items (1243.424292ms)
+✔ cart dialog keyboard and focus lifecycle works at 1440px with empty cart (667.649875ms)
+✔ cart dialog keyboard and focus lifecycle works at 1440px with items (814.509833ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6978.015458

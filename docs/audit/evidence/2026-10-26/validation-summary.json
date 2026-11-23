@@ -1,0 +1,150 @@
+{
+  "checkedOn": "2026-10-26",
+  "scope": "Local fixture/PGlite/mock verification only. No production deployment/database business mutation/live payment/refund/customer notification. Config is hosted DB isolation unverified and LIVE payment; real Auth/Storage/provider/mail/logistics gates remain.",
+  "lint": "PASS",
+  "apiTypes": "PASS",
+  "clientSSRAndCatalogBuild": "PASS",
+  "nodeTests": {
+    "tests": 611,
+    "pass": 611,
+    "fail": 0,
+    "skipped": 0
+  },
+  "ssrHTTP": {
+    "tests": 13,
+    "pass": 13,
+    "fail": 0,
+    "skipped": 0
+  },
+  "browserTests": {
+    "tests": 87,
+    "pass": 87,
+    "fail": 0,
+    "skipped": 0
+  },
+  "allMigrationsInstalledLocally": 72,
+  "localFullDumpRestore": "PASS",
+  "publicRuntime": {
+    "pages": 28,
+    "httpStatuses": {
+      "200": 28
+    },
+    "browserErrors": 0,
+    "horizontalOverflow": 0,
+    "scope": "Synthetic local fixture; no country network or live backend measurement"
+  },
+  "requestCoverage": {
+    "nonemptyLines": 1427,
+    "blocks": 1135,
+    "unmapped": 0,
+    "meaning": "Traceability only, not feature or operational completion percentage"
+  },
+  "catalogueReadOnly": {
+    "checkedOn": "2026-10-25",
+    "status": "READ_ONLY_AUDIT_COMPLETED",
+    "metrics": {
+      "rowCount": 5990,
+      "uniqueIds": 5990,
+      "active": 5985,
+      "withSetOptions": 5990,
+      "withObservedSupplierCost": 5935,
+      "withCostCheckTimestamp": 5935,
+      "stock50": 5454,
+      "duplicateJanGroups": 17
+    },
+    "missingDescriptions": 23,
+    "requests": 15,
+    "decodedBytes": 6833426,
+    "transactionallyFrozen": false
+  },
+  "dependencyAdvisories": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "productionDependencyAdvisories": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "initialHTMLJSBytes": 1050063,
+  "externalGate": {
+    "checkedOn": "2026-10-26",
+    "scope": "Local configuration classification only, no remote requests, credential values or project hostname persisted",
+    "databaseConnection": "HOSTED_PROJECT_NOT_VERIFIED_ISOLATED",
+    "paypalEnvironment": "LIVE_CONFIGURED",
+    "paypalCredentialsPresent": true,
+    "isolatedTestDatabaseConfirmed": false,
+    "testRecipientConfirmed": false,
+    "externalWriteTests": "NOT_RUN"
+  },
+  "originalAttachmentVerified": true,
+  "requestSHA256": "10c73c6a5a1ed77af1d46a90901dd414729b0bd45cd1c10ed33952419760359d",
+  "issueTraceIds": 61,
+  "secretBoundaries": {
+    "checkedOn": "2026-10-26",
+    "scope": "Configured private values and recognizable private-key/GitHub/AWS/service-role-JWT patterns only; no values/snippets persisted. Reachable Git source/config/document text blobs <=1MiB, unignored current text <=1MiB all audit text/logs <=1MiB and all client JS/HTML/CSS/maps. Not an entropy scan, provider validation, deleted/unreachable object scan or guarantee about unknown historical keys.",
+    "commits": 163,
+    "candidateGitTextObjects": 1031,
+    "gitTextBlobsChecked": 1031,
+    "workingTextFilesChecked": 1644,
+    "clientBuildFilesChecked": 56,
+    "auditTextFilesChecked": 204,
+    "bytesChecked": 46857673,
+    "findings": []
+  },
+  "sourceHashes": {
+    "supabase/migrations/20261115_supply_evidence.sql": "d60cc743c2bd554c065ef19653b39e3ce02ba060c24b53c938168406d728f22b",
+    "supabase/migrations/20261118_product_review.sql": "7cbae347cbef044898fbe35505d5df1f33d6b28853890465c68453ca869d463f",
+    "supabase/migrations/20261116_fulfilment_ledger.sql": "798664a50283a83777b697e18f592bd1660d5c95cc86b5a42ea99ba8c1572c29",
+    "supabase/migrations/20261117_commerce_measurement.sql": "8bd294f05125eb753a2c375b6e0b40604f50e8d30d37256f4d3f693aa95691ac",
+    "src/lib/catalogQuery.ts": "d75a1d66bcd94d2eeb536a9a96a8525d45fba90827a8c4701ad0ff9c9901a5e3",
+    "src/pages/SupplyEvidence.tsx": "77b7640fc5a028f0571c0e2d7c5839963abb2b8691d14ab95b4ac0dba755d4c7",
+    "src/pages/ProductReview.tsx": "ed1754e390d4fd02c1a2714347e56e086309ad1e31f6be1e264916794be32d8a",
+    "src/pages/Fulfilments.tsx": "222f1ea42cce7de80ec0ebfafee438a1c6612a32d7e735b9cd036261e12e684c",
+    "src/pages/CommerceMetrics.tsx": "09a5aebb3443c4b5cc11df81de363093be902fdb63809953c18170c8c28bc8fc",
+    "src/lib/supplyEvidence.ts": "9c1d64665051093a21e3681b6cbd761db338257cbf76665a816a39589bb62d40",
+    "src/lib/productReviews.ts": "789e0b82f8f3120a6ba6e4a69987bdf9523d3ea5ac14b79b249f0abf29b5ea54",
+    "src/lib/fulfilment.ts": "d54e50be64c9a1e41dcc24546a3732ccf5b51790309c045646e6b1adc518997d"
+  },
+  "evidenceHashes": {
+    "verify-final.log": "1397f069de241acfda5a7f80d72ef0e42c775d3c3e5b260ab0588b8f951a254d",
+    "browser.log": "39ebaf7023ac40334a0d9752902f1f5fa0e72128d5c19def7e51886189ea56d0",
+    "browser-initial.log": "da783aec630a6abc6a5e58ac51df7404296440986b8209cf5127d728ed45a519",
+    "verify.log": "6143c305e387bff7e5d35d06ea1a621bd9498c68e6ffea753fcf99ca494e9afc",
+    "final-narrow-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "browser-complete.log": "b4eddd93e383016fc97fcdf227ea154eb10edcacee8ba240581ace10f4ce0230",
+    "catalog-search-tests.log": "15ea016a755860974cc804d7a548a36875a8bcf8c9fd7a746e4812e1e4691154",
+    "scale-script-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public-runtime.log": "a6c7da3f740aa838c3227177631c0bf4224b8b58196f0a7daca1b11f4a32499f",
+    "new-browser.log": "2839ca5afee501262f49e58002be6eb9fb2b0cfdf18461a699a22b9643668010",
+    "scope-guards-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verify-complete.log": "208dbd00fc2259cbf675674d2dba0e3777bc04b02c866c56ef87f6983959b1b1",
+    "public-runtime-script-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "secret-boundaries-local.log": "a9bd3d9c57fc19b6d09fee50cf81fc315cb9bd194dcf5b78028ad8342395c2c9",
+    "catalog-scale-local.log": "091a394b3ea1cb73dd4c5882ceb52b33bceadd23dd952b1b32c6a91596b6b1f3",
+    "catalog-relevance-equivalence.log": "c1a930b712fbfdcd67be3e2827b693b0a88d5b2508b4078f83a2a51b810a1497",
+    "final-build.log": "cda73c8af7d82e242313a2c822651615cf21c0ea434891a65f498d0df1f89c4d",
+    "requirement-coverage.log": "695dc4a724fb6597f558320f1c746acbbef7e9bb29e682ce6932b9a894a4d933",
+    "final-review-ssr.log": "68976394e9b1ef1f996981c6af329e6041ec1e5decf4a1719aa0c6d82fb70817",
+    "product-review-security-integration.log": "2a6d25af62569981da437bb479a5a13fd5dae5e17fcf27c8aaa78fb5e51c9b7d",
+    "fulfilment-browser-recheck.log": "aea1eaa0b7ffb271148addeb48feb8ec98cebef68fef79a7ecea9b08e84dc5de",
+    "current-final-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "catalog-scale-after.log": "f68d5fc09453396a0782a815cb64bc92677742199720ade160121b4f2fc57647"
+  },
+  "missingDocumentationLinks": 0,
+  "implementationNotes": [
+    "Supply evidence/multiple offers/MOQ are opt-in recorded conditions; no product stock or supplier assignment replacement",
+    "Partial shipment full-refund restores unshipped reserved units once; returns never automatically restore stock or money",
+    "Product/source/destination/carrier review records are not actual legal clearance",
+    "Stored-record commerce cohorts and currency groups are not accounting net revenue, true lead qualification or CAC",
+    "Related search score calculated once per row/request; exact result/order equal in 32 public-fixture scenarios; synthetic 100k fallback still slow"
+  ]
+}

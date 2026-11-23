@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 export default function Wishlist() {
   const navigate = useNavigate();
-  const { isAuthenticated, wishlist, toggleWishlist, showToast } = useStore();
+  const { isAuthenticated, wishlist, clearWishlist, wishlistLoading, wishlistError, syncWishlist, showToast } = useStore();
   const { t } = useTranslation();
 
   // Only the wishlisted products are fetched, in wishlist order. Keeping the
@@ -32,7 +32,9 @@ export default function Wishlist() {
     );
   }
 
-  if (productsLoading && wishlist.length > 0) {
+  if (wishlistError) return <div className="page-container py-16 text-center" role="alert"><p>{t('common.error')}</p><button onClick={() => void syncWishlist()} className="underline mt-4">{t('brands.retry')}</button></div>;
+
+  if (wishlistLoading || (productsLoading && wishlist.length > 0)) {
     return (
       <div className="min-h-[50vh] flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-line border-t-ink-900 rounded-full animate-spin" />
@@ -64,8 +66,8 @@ export default function Wishlist() {
           </div>
           {wishlistProducts.length > 0 && (
             <button
-              onClick={() => {
-                wishlist.forEach((id) => toggleWishlist(id));
+              onClick={async () => {
+                if (!(await clearWishlist())) return;
                 showToast(t('wishlist.removedFromWishlist'), 'info');
               }}
               className="text-[12px] text-ink-500 hover:text-ink-900 transition-colors flex items-center gap-1"

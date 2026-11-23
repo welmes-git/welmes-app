@@ -1,0 +1,43 @@
+✔ cart dialog keyboard and focus lifecycle works at 390px with empty cart (3756.758084ms)
+✔ cart dialog keyboard and focus lifecycle works at 390px with items (792.191ms)
+✔ cart dialog keyboard and focus lifecycle works at 1440px with empty cart (749.802042ms)
+✔ cart dialog keyboard and focus lifecycle works at 1440px with items (748.66575ms)
+✔ availability confirmation opens support with cart context without sending a message (569.4945ms)
+✔ email confirmation can be resumed without storing a password or submitting a business application (4889.22625ms)
+✔ saved draft resumes; failed certificate upload never submits; retry submits the stored certificate and consents (1893.494833ms)
+✔ signup stores the selected email language for all four supported email translations (4354.303625ms)
+✔ product options hidden by membership approval never appear as genuinely missing options (3432.886792ms)
+✔ public page cache deduplicates requests, strips prices, preserves createdAt and uses stale cards on outage (40.520333ms)
+[ssr-catalog] / partial catalogue unavailable
+[ssr-catalog] / partial catalogue unavailable
+[ssr-sitemap] en public catalogue unavailable; serving known public routes
+[ssr-sitemap] ko public catalogue unavailable; serving known public routes
+[ssr-sitemap] zh-TW public catalogue unavailable; serving known public routes
+✔ public SSR loads only the two 12-card queries and aggregated facets (597.715041ms)
+✔ DB outage keeps landing HTML usable and uncached, without declaring empty product pages successful (77.914791ms)
+✔ directory SSR does not request card pages (82.201791ms)
+✔ partial home failures retain successful cards and leave missing facets loading (23.398291ms)
+✔ database outages keep language sitemaps available with known public routes only (2.475167ms)
+✔ sitemaps use aggregate facets and omit malformed lastmod dates (1.217209ms)
+✔ encoded Japanese brand aliases redirect to canonical paths and page two keeps its own canonical (20.155042ms)
+✔ wholesale pages remain useful without a database and Traditional Chinese keeps its own canonical (112.441584ms)
+✔ canonical product URL returns complete server HTML without private price fields (853.693875ms)
+✔ legacy and incorrect slug routes return permanent canonical redirects (5.47475ms)
+✔ unknown product returns a real HTTP 404 with noindex (3.184917ms)
+✔ inactive review-required product is rendered noindex and excluded from sitemap (21.759667ms)
+✔ sitemap and robots expose only canonical crawl routes (5.128666ms)
+✔ home, brand directory, brand shop and buying guide expose useful content without JavaScript (167.699375ms)
+✔ static landing pages are in the sitemap and missing brands return real 404s (3.349166ms)
+✔ llms is a text resource, and account pages are explicitly excluded from indexing (1.506833ms)
+✔ localized pages are rendered in their URL language, preserve English aliases and cache by URL (48.404542ms)
+✔ language sitemap index and language-only files expose translated landings and omit incomplete products (2.035ms)
+✔ concurrent locale renders do not leak another request language into shared SSR state (210.945667ms)
+✔ unknown localized pages and products return real 404 with matching language and recovery destinations (56.742125ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15335.327291

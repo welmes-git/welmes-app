@@ -36,7 +36,7 @@ create table if not exists public.product_name_enrichment_runs (
   id                 uuid primary key default gen_random_uuid(),
   product_id         bigint references public.products (id) on delete cascade,
   sd_product_id      text,
-  provider           text not null check (provider in ('gemini', 'openai', 'anthropic', 'qwen', 'deepseek')),
+  provider           text not null check (provider in ('openai', 'anthropic', 'qwen', 'deepseek')),
   model              text not null,
   prompt_version     text not null,
   input_hash         text not null,

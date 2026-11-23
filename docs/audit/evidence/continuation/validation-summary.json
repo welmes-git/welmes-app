@@ -1,0 +1,68 @@
+{
+  "checkedAt": "2026-10-19T12:49:35.507448+00:00",
+  "scope": "Local, mock/fixture/PGlite only. No production deployment/business-data mutation/live payment/refund/customer notification. Owner catalogue read separately documented.",
+  "commands": {
+    "verify": "VITE_TRAFFIC_ANALYTICS_ENABLED=1 TRAFFIC_ANALYTICS_ENABLED=1 npm run verify",
+    "browser": "TEST_TRAFFIC_SSR_ENABLED=1 TRAFFIC_ANALYTICS_ENABLED=1 npm run test:browser:audit"
+  },
+  "nodeVersion": "26.7.0",
+  "lint": "PASS",
+  "apiTypecheck": "PASS",
+  "clientSSRAndCatalogBuild": "PASS",
+  "nodeTests": {
+    "tests": 576,
+    "pass": 576,
+    "fail": 0,
+    "skipped": 0
+  },
+  "ssrHTTPTests": {
+    "tests": 13,
+    "pass": 13,
+    "fail": 0,
+    "skipped": 0
+  },
+  "browserTests": {
+    "tests": 60,
+    "pass": 60,
+    "fail": 0,
+    "skipped": 0
+  },
+  "requiredKoreanReports": 13,
+  "issueIds": 59,
+  "originalRequest": {
+    "blocks": 1135,
+    "nonemptyLines": 1427,
+    "unmapped": 0,
+    "sha256": "10c73c6a5a1ed77af1d46a90901dd414729b0bd45cd1c10ed33952419760359d"
+  },
+  "externalValidation": "BLOCKED: actual Supabase Auth/Storage/Edge, provider Sandbox and webhook delivery, test email delivery, live grants/suspension/backup restoration, supplier/physical-stock/contract/regulatory facts",
+  "productionApplied": false,
+  "evidenceHashes": {
+    "verify.log": "80fbf88ded7049ad4dffa8e633ad89c779d5717dd65970d457aa194a1b7bd851",
+    "browser.log": "d461163fde9f2777b489cd5f03fddbc05bf2639a5af5e7d844fda633f8329fdd",
+    "payment-final.log": "aea06ce1db2e14c6f4fc6a151d5ade1fdfd4c20787c468e97fb401d1047bc2c4",
+    "live-product-readonly.json": "58b90e86110228d6d2bd892fe3202db3893d69d4d38697baf128124ed2a6eb1c",
+    "performance-final.log": "7ad61d8130b1e9d422b080f5f92695bb8f50355ead8d91064d0ec1f06cb0b383",
+    "public-runtime.log": "a6c7da3f740aa838c3227177631c0bf4224b8b58196f0a7daca1b11f4a32499f",
+    "artifact-secret-check.json": "cd4b9913d7b16464ce75d64f903717b4d3770c60093165b87da0aa6c129a4285"
+  },
+  "publicRuntime": {
+    "pages": 28,
+    "status": "PASS_LOCAL_FIXTURE",
+    "searchToDetail": [
+      "PASS (anonymous fixture navigation)",
+      "PASS (anonymous fixture navigation)"
+    ]
+  },
+  "localePerformance": {
+    "beforeInitialBytes": 1826987,
+    "afterInitialBytes": 1319240,
+    "reductionPercent": 27.79,
+    "beforeGzipEstimateBytes": 572930,
+    "afterGzipEstimateBytes": 408660,
+    "gzipReductionPercent": 28.67,
+    "fieldMetrics": "NOT_MEASURED"
+  },
+  "documentationLinks": "PASS_NO_MISSING_LOCAL_TARGETS",
+  "artifactSecretCheck": "91 text artifacts checked; no configured private secret values found; not a Git-history/all-secrets scan"
+}

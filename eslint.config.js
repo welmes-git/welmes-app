@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'output', 'tmp', 'gen']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -21,7 +21,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/components/ui/**/*.{ts,tsx}', 'src/context/CurrencyContext.tsx'],
+    files: ['src/components/ui/**/*.{ts,tsx}', 'src/context/CurrencyContext.tsx', 'src/entry-server.tsx'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
 ])

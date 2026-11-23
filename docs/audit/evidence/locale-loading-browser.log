@@ -1,0 +1,27 @@
+✔ only English fallback and requested en locale load; SSR hydrates (2407.818917ms)
+✔ only English fallback and requested ja locale load; SSR hydrates (762.356459ms)
+✔ only English fallback and requested zh locale load; SSR hydrates (941.029792ms)
+✔ only English fallback and requested zh-TW locale load; SSR hydrates (1309.48875ms)
+✔ only English fallback and requested ko locale load; SSR hydrates (811.761667ms)
+✔ only English fallback and requested es locale load; SSR hydrates (835.401042ms)
+✔ only English fallback and requested fr locale load; SSR hydrates (819.378041ms)
+✔ only English fallback and requested de locale load; SSR hydrates (688.571625ms)
+✔ only English fallback and requested vi locale load; SSR hydrates (724.059292ms)
+✔ only English fallback and requested th locale load; SSR hydrates (753.822292ms)
+✔ only English fallback and requested id locale load; SSR hydrates (693.21ms)
+✔ only English fallback and requested fil locale load; SSR hydrates (693.097167ms)
+✔ only English fallback and requested ru locale load; SSR hydrates (703.3395ms)
+✔ translated chunk failure renders English fallback without hydration errors or a blank page (727.707042ms)
+✔ footer links preserve locale and open their FAQ category at 390px (1722.711667ms)
+✔ footer links preserve locale and open their FAQ category at 1440px (1665.564166ms)
+✔ unknown SPA and HTTP routes provide localized recovery at 390px (816.688583ms)
+✔ unknown SPA and HTTP routes provide localized recovery at 1440px (780.237833ms)
+✔ product availability notice retains its product context without sending a message (789.79425ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19535.403334

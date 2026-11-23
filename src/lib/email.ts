@@ -1,5 +1,8 @@
 import { supabase } from './supabase';
 import type { Order, CartItem } from '../store/useStore';
+import i18n from '../i18n';
+
+const currentLanguage = () => i18n.language.split('-')[0];
 
 async function invoke(type: string, data: Record<string, unknown>) {
   try {
@@ -14,11 +17,12 @@ async function invoke(type: string, data: Record<string, unknown>) {
 
 export function emailOrderPlaced(order: Order, buyerEmail: string) {
   invoke('order_placed', {
+    language: currentLanguage(),
     buyerEmail,
     orderId: order.id,
     memberName: order.memberName,
     items: order.items.map((item: CartItem) => ({
-      name: item.product.nameEn ?? item.product.name,
+      name: item.product.nameI18n?.[currentLanguage()] ?? item.product.nameI18n?.en ?? item.product.nameEn ?? item.product.name,
       brand: item.product.brand,
       quantity: item.quantity,
       setDescription: item.setOption?.description ?? '',
@@ -45,11 +49,13 @@ export function emailMemberRegistered(data: {
 }) {
   invoke('member_registered', {
     ...data,
+    language: currentLanguage(),
     date: new Date().toISOString().split('T')[0],
   });
 }
 
 export function emailMemberApproved(email: string, companyName: string) {
+  // Legacy acknowledgment only: actual delivery is reserved by the database.
   invoke('member_approved', { email, companyName });
 }
 
@@ -66,6 +72,7 @@ export function emailOrderShipped(
   trackingShippedAt: string,
 ) {
   invoke('order_shipped', {
+    language: currentLanguage(),
     buyerEmail,
     orderId,
     memberName,
@@ -95,6 +102,7 @@ export function emailOrderStatusChanged(
   const type = STATUS_EMAIL_TYPE[order.status];
   if (!type) return;
   invoke(type, {
+    language: currentLanguage(),
     buyerEmail,
     orderId: order.id,
     memberName: order.memberName,

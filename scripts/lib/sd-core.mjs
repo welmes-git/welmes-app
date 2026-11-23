@@ -766,7 +766,7 @@ export async function uploadProductImages(supabase, images) {
       const buf = Buffer.from(await res.arrayBuffer());
       const ext = (src.match(/\.(jpe?g|png|gif|webp)/i)?.[1] || 'jpg').toLowerCase();
       const path = `products/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-      const { error } = await supabase.storage.from('product-images').upload(path, buf, { contentType: res.headers.get('content-type') || `image/${ext}` });
+      const { error } = await supabase.storage.from('product-images').upload(path, buf, { contentType: res.headers.get('content-type') || `image/${ext}`, cacheControl: '31536000', upsert: false });
       if (error) throw error;
       urls.push(supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl);
     } catch (e) {
@@ -931,7 +931,7 @@ export async function loadOfficialSources(supabase) {
  * 비활성화하면 enabled=false 가 되어 기존 등록 동작을 그대로 유지한다.
  */
 export function buildEnrichmentOptions({
-  enabled = true, officialSources = [], provider = 'gemini', model = '',
+  enabled = true, officialSources = [], provider = 'openai', model = '',
   env = process.env, grounding = true, priority = 0, maxAttempts = 3,
 } = {}) {
   return { enabled, officialSources, provider, model, env, grounding, priority, maxAttempts };
@@ -942,7 +942,7 @@ export function buildEnrichmentOptions({
  * 불필요하므로 enrichment보다 단순하다. enabled=false면 기존 동작 유지.
  */
 export function buildTranslationOptions({
-  enabled = true, provider = 'gemini', model = '', env = process.env,
+  enabled = true, provider = 'openai', model = '', env = process.env,
   targetLangs, priority = 0, maxAttempts = 3,
 } = {}) {
   return { enabled, provider, model, env, targetLangs, priority, maxAttempts };

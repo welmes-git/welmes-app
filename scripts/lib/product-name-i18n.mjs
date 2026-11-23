@@ -38,7 +38,7 @@ export function normalizeSourceName(name) {
 
 // ── Guards ───────────────────────────────────────────────────────────
 
-const NUMBER_TOKENS = /\d+(?:[.,]\d+)?/g;
+const NUMBER_TOKENS = /[0-9０-９]+(?:[.,．][0-9０-９]+)?/g;
 // Physical measurement units are notation, not language: "200ml" must survive
 // verbatim in every locale.
 //
@@ -48,13 +48,13 @@ const NUMBER_TOKENS = /\d+(?:[.,]\d+)?/g;
 // (measured: 45 of 229 names were held for review purely for this reason). The
 // numeral itself is still protected by the number check above, so "6枚" -> "8
 // sheets" is still caught.
-const UNIT_TOKENS = /(\d+(?:[.,]\d+)?\s*(?:kg|mg|ml|mL|L|cm|mm|g|%))/gi;
+const UNIT_TOKENS = /([0-9０-９]+(?:[.,．][0-9０-９]+)?\s*(?:kg|mg|ml|mL|L|cm|mm|g|%)(?!\p{Script=Latin}))/giu;
 
 function tokens(text, re) {
   const out = [];
   const rx = new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`);
   let m;
-  while ((m = rx.exec(String(text || ''))) !== null) out.push(m[0].replace(/\s+/g, '').toLowerCase());
+  while ((m = rx.exec(String(text || ''))) !== null) out.push(m[0].replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[．]/g, '.').replace(/\s+/g, '').toLowerCase());
   return out.sort();
 }
 

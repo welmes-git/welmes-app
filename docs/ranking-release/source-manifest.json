@@ -1,0 +1,28 @@
+{
+  "preparedAt": "2026-10-26T10:49:12.947Z",
+  "sourceDeploymentId": "dpl_9i4yDi4KqpcXKPJobeyhsJCphyTA",
+  "sourceFilesVerified": 539,
+  "releaseDirectory": "/private/tmp/welmes-ranking-release-4TuVMw",
+  "overlays": [
+    "src/components/MarketRanking.tsx",
+    "src/hooks/useMarketRanking.ts",
+    "src/lib/marketRanking.ts",
+    "src/pages/ProductList.tsx",
+    "vercel.json",
+    "package.json",
+    "src/locales/en/translation.json",
+    "src/locales/ja/translation.json",
+    "src/locales/zh/translation.json",
+    "src/locales/zh-TW/translation.json",
+    "src/locales/ko/translation.json",
+    "src/locales/es/translation.json",
+    "src/locales/fr/translation.json",
+    "src/locales/de/translation.json",
+    "src/locales/vi/translation.json",
+    "src/locales/th/translation.json",
+    "src/locales/id/translation.json",
+    "src/locales/fil/translation.json",
+    "src/locales/ru/translation.json"
+  ],
+  "baselineIntegrity": "All source bytes matched deployment SHA1 IDs before overlays"
+}

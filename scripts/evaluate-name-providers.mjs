@@ -34,11 +34,7 @@ function printCheck(providers, env) {
   for (const provider of providers) {
     const config = getProviderConfig(provider, env);
     const credential = env[config.envKey];
-    const keyState = !credential
-      ? `missing(${config.envKey})`
-      : provider === 'gemini' && !String(credential).startsWith('AIza')
-        ? 'invalid-type(expected AIza… Developer API key)'
-        : 'available';
+    const keyState = !credential ? `missing(${config.envKey})` : 'available';
     console.log(`  ${provider.padEnd(10)} model=${config.model.padEnd(22)} key=${keyState} json=yes grounding=${config.supportsGrounding ? 'yes' : 'no'} price=${config.inputRate}/${config.outputRate} ${config.currency} per 1M`);
   }
 }

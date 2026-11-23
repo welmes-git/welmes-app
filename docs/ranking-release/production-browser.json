@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-10-26T10:57:22.162Z",
+  "origin": "https://www.welmes.business",
+  "scope": "Live desktop in-app browser; real API; no ranking fixtures",
+  "checks": {
+    "countryJapanToTaiwan": true,
+    "koreanLanguageRetainedOnCountryChange": true,
+    "databaseCategorySelection": true,
+    "periodSevenDays": true,
+    "englishSwitchRetainsCountryCategoryPeriod": true,
+    "reloadRetainsCountryCategoryPeriod": true,
+    "koreanLanguageRestored": true,
+    "originalJapanThirtyDaysAllProductsRestored": true,
+    "insufficientDataNotice": true,
+    "rankingLoadErrorAbsent": true
+  },
+  "consoleErrors": [],
+  "syntheticRankingRowsAdded": 0,
+  "ordersPaymentsOrEmailsCreated": 0,
+  "mobileScope": "390px layout verified in local isolated browser suite, not a live mobile device test"
+}

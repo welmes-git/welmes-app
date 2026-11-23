@@ -61,12 +61,12 @@ const DRY_RUN = args.includes('--dry-run');
 // --no-enrich / --no-translate 는 하위 호환용으로 계속 허용(항상 OFF 우선).
 const NO_ENRICH = !args.includes('--enrich') || args.includes('--no-enrich');          // 영문명 enrichment 큐잉
 const NO_TRANSLATE = !args.includes('--translate') || args.includes('--no-translate'); // 설명 다국어 번역 큐잉
-const ENRICH_PROVIDER = opt('provider', 'gemini'); // 영문명 생성 AI 공급자 (--enrich/--translate 시에만 사용)
+const ENRICH_PROVIDER = opt('provider', 'openai'); // 영문명 생성 AI 공급자 (--enrich/--translate 시에만 사용)
 const REVERSE = args.includes('--reverse');
 const URL_FILE = opt('url-file', '');
 const RETRIES = Number(opt('retries', 2));
 if (!Number.isInteger(RETRIES) || RETRIES < 0 || RETRIES > 5) { console.error('--retries 는 0~5 정수'); process.exit(1); }
-if (!urlArg) { console.error('사용법: npm run import:sd -- <상품 또는 목록 URL> [--brand=名前] [--pages=N] [--limit=N] [--active] [--enrich] [--translate] [--provider=gemini] [--dry-run]'); process.exit(1); }
+if (!urlArg) { console.error('사용법: npm run import:sd -- <상품 또는 목록 URL> [--brand=名前] [--pages=N] [--limit=N] [--active] [--enrich] [--translate] [--provider=openai] [--dry-run]'); process.exit(1); }
 
 // Never navigate an authenticated scraper to an arbitrary host supplied on the
 // command line. It would not receive Superdelivery cookies (host-scoped), but it

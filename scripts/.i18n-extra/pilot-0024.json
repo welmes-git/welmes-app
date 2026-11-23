@@ -1,0 +1,25 @@
+{
+  "names": {
+    "230": {
+      "vi": "Dải làm mát Biore không hương liệu 3 miếng",
+      "th": "สายรัดทำความเย็น Biore ไม่มีน้ำหอม 3 ชิ้น",
+      "id": "Pita pendingin Biore tanpa pewangi 3 buah"
+    },
+    "231": {
+      "vi": "Xịt làm mát cầm tay Biore không hương liệu 120ml",
+      "th": "สเปรย์เย็นแบบพกพา Biore ไม่มีน้ำหอม 120ml",
+      "id": "Semprotan pendingin praktis Biore tanpa pewangi 120ml"
+    },
+    "232": {
+      "vi": "Xịt làm mát cầm tay Biore hương Refresh Savon 120ml",
+      "th": "สเปรย์เย็นแบบพกพา Biore กลิ่นรีเฟรชซาวอน 120ml",
+      "id": "Semprotan pendingin praktis Biore aroma Refresh Savon 120ml"
+    },
+    "233": {
+      "vi": "Sữa tắm Bioré u loại tiêu chuẩn 200ml",
+      "th": "ผลิตภัณฑ์อาบน้ำ Bioré u สูตรมาตรฐาน 200ml",
+      "id": "Sabun mandi Bioré u varian reguler 200ml"
+    }
+  },
+  "descriptions": {}
+}

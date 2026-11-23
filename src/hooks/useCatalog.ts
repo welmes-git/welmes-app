@@ -1,15 +1,17 @@
-import { useContext, useEffect, useMemo, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useStore } from '../store/useStore';
 import type { Product } from '../store/useStore';
 import * as db from '../lib/db';
-import { loadCached, peekCached } from '../lib/catalogCache';
+import { CatalogCacheInvalidatedError, catalogQueryKey, isPublicCatalogKey, loadCached, peekCached, peekStaleCached } from '../lib/catalogCache';
 import type { AdminProductQuery, CatalogFacets, CatalogPage, CatalogQuery } from '../lib/catalogQuery';
+import { SsrCatalogContext } from '../lib/ssrCatalogContext';
 import { SsrProductContext } from '../lib/ssrProductContext';
 
 export interface AsyncState<T> {
   data: T | undefined;
   loading: boolean;
   error: boolean;
+  retry?: () => void;
 }
 
 /**
@@ -29,45 +31,96 @@ function useViewerKey(): string {
  */
 export function useCachedQuery<T>(key: string | null, load: () => Promise<T>, { keepPrevious = false } = {}): AsyncState<T> {
   const [state, setState] = useState<{ key: string | null; data?: T; error?: boolean }>({ key: null });
-  const [previous, setPrevious] = useState<T | undefined>(undefined);
+  const [previousKey, setPreviousKey] = useState<string | null>(null);
 
+  const [retryVersion, setRetryVersion] = useState(0);
+  const fresh = key !== null && peekCached(key).hit;
+  const retry = useCallback(() => {
+    setState({ key: null });
+    setRetryVersion(value => value + 1);
+  }, []);
   useEffect(() => {
-    if (!key || peekCached(key).hit) return;
+    if (!key) return;
+    const cached = peekCached<T>(key);
+    if (cached.hit) {
+      setPreviousKey(key);
+      setState(current => current.key === key && current.data === cached.value && !current.error ? current : { key, data: cached.value });
+      return;
+    }
     let alive = true;
-    loadCached(key, load).then(
-      (data) => { if (alive) { setState({ key, data }); setPrevious(data); } },
-      (error) => { console.error('[catalog]', error); if (alive) setState({ key, error: true }); },
-    );
-    return () => { alive = false; };
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const attempt = (number: number) => {
+      loadCached(key, load).then(
+        (data) => { if (alive) { setState({ key, data }); setPreviousKey(key); } },
+        (error) => {
+          if (!alive) return;
+          if (error instanceof CatalogCacheInvalidatedError) { setRetryVersion(value => value + 1); return; }
+          const transient = /timeout|failed to fetch|networkerror|load failed|fetch failed|temporarily|statement timeout/i.test(String(error));
+          if (transient && number < 2) {
+            timer = setTimeout(() => attempt(number + 1), number === 0 ? 1000 : 2500);
+          } else { console.error('[catalog]', error); setState({ key, error: true }); }
+        },
+      );
+    };
+    attempt(0);
+    return () => { alive = false; clearTimeout(timer); };
     // `load` is derived from `key`; re-running on its identity would refetch every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, retryVersion, fresh]);
+
+  useEffect(() => {
+    // Check only when the user returns. No background catalogue polling.
+    const refreshExpired = () => {
+      if (key && document.visibilityState === 'visible' && !peekCached(key).hit) setRetryVersion(value => value + 1);
+    };
+    window.addEventListener('focus', refreshExpired);
+    document.addEventListener('visibilitychange', refreshExpired);
+    return () => {
+      window.removeEventListener('focus', refreshExpired);
+      document.removeEventListener('visibilitychange', refreshExpired);
+    };
   }, [key]);
 
-  if (!key) return { data: undefined, loading: false, error: false };
+  if (!key) return { data: undefined, loading: false, error: false, retry };
   const cached = peekCached<T>(key);
-  if (cached.hit) return { data: cached.value, loading: false, error: false };
-  if (state.key === key && state.error) return { data: keepPrevious ? previous : undefined, loading: false, error: true };
-  return { data: keepPrevious ? previous : undefined, loading: true, error: false };
+  if (cached.hit) return { data: cached.value, loading: false, error: false, retry };
+  const stale = peekStaleCached<T>(key);
+  // Previous pages are usable only in the same catalogue version and viewer scope.
+  const sameViewer = previousKey?.split('|').slice(1, 3).join('|') === key.split('|').slice(1, 3).join('|');
+  const previous = keepPrevious && sameViewer && previousKey ? peekStaleCached<T>(previousKey).value : undefined;
+  // Keep the current member's mounted screen during its refresh. This is not
+  // shared stale storage: a changed viewer/version or a failed request drops it.
+  const refreshingPrivate = !isPublicCatalogKey(key) && state.key === key && !state.error ? state.data : undefined;
+  const visible = stale.hit ? stale.value : refreshingPrivate ?? previous;
+  if (state.key === key && state.error) return { data: visible, loading: false, error: true, retry };
+  return { data: visible, loading: visible === undefined, error: false, retry };
 }
 
 /** One storefront page. */
 export function useCatalogPage(query: CatalogQuery | null, options?: { keepPrevious?: boolean }): AsyncState<CatalogPage> {
   const viewer = useViewerKey();
-  const key = query ? `list|${viewer}|${JSON.stringify(query)}` : null;
-  return useCachedQuery(key, () => db.fetchCatalogPage(query!), options);
+  const key = query ? `list|${viewer}|${catalogQueryKey(query)}` : null;
+  const result = useCachedQuery(key, () => db.fetchCatalogPage(query!), options);
+  const snapshot = useContext(SsrCatalogContext);
+  const fallback = !useStore(s => s.currentUser) && query ? snapshot?.pages.find(page => catalogQueryKey(page.query) === catalogQueryKey(query))?.data : undefined;
+  return result.data || !fallback ? result : { ...result, data: fallback, loading: false, error: result.error && !fallback.items.length };
 }
 
 export function useCatalogFacets(): AsyncState<CatalogFacets> {
   const viewer = useViewerKey();
-  return useCachedQuery(`facets|${viewer}`, db.fetchCatalogFacets);
+  const result = useCachedQuery(`facets|${viewer}`, db.fetchCatalogFacets);
+  const snapshot = useContext(SsrCatalogContext);
+  const anonymous = !useStore(s => s.currentUser);
+  return result.data || !snapshot || snapshot.facetsUnavailable || !anonymous ? result : { data: snapshot.facets, loading: false, error: false };
 }
 
 /** Specific products, in the order given. */
 export function useProductsByIds(ids: number[], options?: { keepPrevious?: boolean }): AsyncState<Product[]> {
   const viewer = useViewerKey();
-  const idKey = ids.join(',');
+  const uniqueIds = [...new Set(ids)];
+  const idKey = uniqueIds.join(',');
   const key = `ids|${viewer}|${idKey}`;
-  return useCachedQuery(key, () => (ids.length ? db.fetchProductsByIds(ids) : Promise.resolve([])), options);
+  return useCachedQuery(key, () => (uniqueIds.length ? db.fetchProductsByIds(uniqueIds) : Promise.resolve([])), options);
 }
 
 /**
@@ -91,7 +144,7 @@ export function useProduct(id: number): AsyncState<Product> & { placeholder: boo
 
 export function useAdminProductPage(query: AdminProductQuery | null, options?: { keepPrevious?: boolean }): AsyncState<CatalogPage> {
   const viewer = useViewerKey();
-  const key = query ? `admin|${viewer}|${JSON.stringify(query)}` : null;
+  const key = query ? `admin|${viewer}|${catalogQueryKey(query)}` : null;
   return useCachedQuery(key, () => db.fetchAdminProductPage(query!), options);
 }
 
@@ -108,4 +161,9 @@ export function useDebounced<T>(value: T, ms = 300): T {
     return () => clearTimeout(timer);
   }, [value, ms]);
   return debounced;
+}
+
+export function useSmilyCatalog(): AsyncState<Product[]> {
+ const viewer=useViewerKey();
+ return useCachedQuery(`smily|${viewer}`,db.fetchSmilyCatalog);
 }

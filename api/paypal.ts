@@ -15,17 +15,17 @@
 //        custom_id = our order id.
 //   POST /api/paypal?action=capture
 //     4. Capture, then verify amount + currency + custom_id against the row.
-//     5. Match  → mark_order_paid. Declined → cancel_unpaid_order (stock comes
-//        back, buyer was never charged). Mismatch → refund + flag for review.
+//     5. Verified completion → mark_order_paid. Uncertain results preserve the
+//        reservation; mismatches require review rather than an unrelated refund.
 //
-// Because the order (and its stock reservation) exists before the PayPal window
-// opens, a sell-out mid-payment is now impossible — the old code captured money
-// and only then discovered the stock was gone.
+// The order reserves recorded availability before provider approval. This does
+// not certify physical stock, supplier allocation or the shipment lead time.
 //
 // Env: PAYPAL_CLIENT_ID (or VITE_PAYPAL_CLIENT_ID), PAYPAL_CLIENT_SECRET,
 //      PAYPAL_ENV=sandbox|live, SUPABASE_URL (or VITE_SUPABASE_URL),
 //      SUPABASE_ANON_KEY (or VITE_SUPABASE_ANON_KEY), SUPABASE_SERVICE_ROLE_KEY.
 import { createClient } from '@supabase/supabase-js';
+import { createHash } from 'node:crypto';
 import {
   parseOrderRequest,
   syncFxRates,
@@ -135,6 +135,11 @@ function bearer(req: Request): string {
 async function createOrder(req: Request): Promise<Response> {
   const token = bearer(req);
   if (!token) return json({ code: 'NOT_AUTHENTICATED' }, 401);
+  const admin = adminClient();
+  const { data: version, error: versionError } = await admin.rpc('payment_integrity_version');
+  if (versionError || version !== 1) return json({ code: 'PAYMENT_SETUP_REQUIRED' }, 503);
+  const { data: recoveryVersion, error: recoverySetupError } = await admin.rpc('paypal_creation_recovery_version');
+  if (recoverySetupError || recoveryVersion !== 1) return json({ code: 'PAYMENT_SETUP_REQUIRED' }, 503);
 
   let payload;
   try {
@@ -143,6 +148,7 @@ async function createOrder(req: Request): Promise<Response> {
     const { status, code } = classifyError((error as Error).message);
     return json({ code }, status === 500 ? 400 : status);
   }
+  if(!payload.idempotencyKey)return json({code:'INVALID_CHECKOUT_KEY'},400);
 
   // The rate is no longer computed here or accepted from the client:
   // `place_order` reads it from `fx_rates` and refuses a stale one. We only make
@@ -179,6 +185,22 @@ async function createOrder(req: Request): Promise<Response> {
     reused: boolean;
   };
 
+  const requestHash = createHash('sha256').update(JSON.stringify(payload)).digest('hex');
+  return provisionPayPalOrder(order, requestHash, order.reused);
+}
+
+type FrozenPayPalOrder = { order_id:string; subtotal:number; vat:number; total:number; charge_currency:string; charge_amount:number; fx_rate?:number };
+const creationSummary = (order:FrozenPayPalOrder,paypalOrderId:string) => ({
+  orderId:order.order_id,paypalOrderId,subtotal:Number(order.subtotal),vat:Number(order.vat),total:Number(order.total),
+  chargeCurrency:order.charge_currency,chargeAmount:Number(order.charge_amount),fxRate:Number(order.fx_rate??1),
+});
+async function provisionPayPalOrder(order:FrozenPayPalOrder,requestHash:string,reused:boolean):Promise<Response> {
+  const admin=adminClient();
+  const {data:begun,error:beginError}=await admin.rpc('begin_paypal_order_creation',{p_order_id:order.order_id,p_request_hash:requestHash,p_reused:reused});
+  if(beginError) return json({code:beginError.message.includes('IDEMPOTENCY_CONFLICT')?'CHECKOUT_IDEMPOTENCY_CONFLICT':'CHECKOUT_CREATION_REVIEW_REQUIRED',orderId:order.order_id},409);
+  if(!begun||(!begun.already_paid&&!begun.paypal_order_id&&begun.retry_allowed!==true))return json({code:'PAYMENT_SETUP_REQUIRED',orderId:order.order_id},503);
+  if(begun?.already_paid) return json({code:'PAYMENT_ALREADY_COMPLETED',orderId:order.order_id},409);
+  if(begun?.paypal_order_id) return json(creationSummary(order,String(begun.paypal_order_id)));
   // Amount sent to PayPal comes from the DB row, not from the request body.
   const decimals = currencyDecimals(String(order.charge_currency));
   const value = Number(order.charge_amount).toFixed(decimals);
@@ -200,34 +222,52 @@ async function createOrder(req: Request): Promise<Response> {
       }),
     });
 
-    return json({
-      paypalOrderId: paypalOrder.id,
-      orderId: order.order_id,
-      subtotal: Number(order.subtotal),
-      vat: Number(order.vat),
-      total: Number(order.total),
-      chargeCurrency: order.charge_currency,
-      chargeAmount: Number(order.charge_amount),
-      fxRate: Number(order.fx_rate ?? 1),
+    const { error: bindingError } = await admin.rpc('bind_paypal_order', {
+      p_order_id: order.order_id, p_paypal_order_id: String(paypalOrder.id ?? ''),
     });
-  } catch (error) {
-    // PayPal never got the order: release the stock we just reserved instead of
-    // leaving a dead reservation behind.
-    try {
-      await adminClient().rpc('cancel_unpaid_order', {
-        p_order_id: order.order_id,
-        p_reason: `paypal create failed: ${(error as Error).message}`.slice(0, 480),
-      });
-    } catch { /* surfaced via the response below */ }
-    return json({ code: 'PAYPAL_UNAVAILABLE', detail: (error as Error).message }, 502);
+    if (bindingError) throw new Error('PAYPAL_ORDER_BINDING_FAILED');
+
+    return json(creationSummary(order,String(paypalOrder.id)));
+  } catch {
+    // A response loss cannot establish that the provider did not create an order.
+    // Keep the same key and reservation; never cancel on an uncertain create.
+    return json({ code:'PAYMENT_PENDING',orderId:order.order_id,retryable:true },202);
   }
+}
+
+async function recoveryOrder(req:Request,resumeCreation=false):Promise<Response> {
+  const token=bearer(req);if(!token)return json({code:'NOT_AUTHENTICATED'},401);
+  const caller=userClient(token);const {data:identity,error:identityError}=await caller.auth.getUser();
+  if(identityError||!identity.user)return json({code:'NOT_AUTHENTICATED'},401);
+  const body=await req.json().catch(()=>({}));
+  const key=typeof body.idempotencyKey==='string'?body.idempotencyKey.trim():'';
+  const id=typeof body.orderId==='string'?body.orderId.trim():'';
+  if((!key&&!id)||key.length>80||id.length>100)return json({code:'INVALID_REQUEST'},400);
+  const {data:member,error:memberError}=await caller.from('members').select('id').eq('auth_id',identity.user.id).maybeSingle();
+  if(memberError||!member)return json({code:'NOT_AUTHENTICATED'},401);
+  let query=caller.from('orders').select('id,member_id,status,payment_status,paypal_order_id,subtotal,vat,total,charge_currency,charge_amount,fx_rate,payment_provider,payment_review_required,dispute_status,paypal_creation_inflight,paypal_creation_started_at,paypal_create_request_hash').eq('member_id',member.id);
+  query=key?query.eq('idempotency_key',key):query.eq('id',id);
+  const {data:order,error}=await query.maybeSingle();
+  if(error)return json({code:'PAYMENT_SETUP_REQUIRED'},503);
+  if(!order)return json({found:false});
+  if(order.payment_provider!=='paypal')return json({code:'PAYPAL_PAYMENT_METHOD_REQUIRED'},409);
+  if(resumeCreation){
+    if(!order.paypal_create_request_hash)return json({code:'CHECKOUT_CREATION_REVIEW_REQUIRED',orderId:order.id},409);
+    return provisionPayPalOrder({order_id:order.id,...order},String(order.paypal_create_request_hash),true);
+  }
+  const review=order.payment_review_required||['open','lost','resolved'].includes(order.dispute_status)||['cancelled'].includes(order.status)||order.payment_status==='refunded';
+  let providerStatus='UNKNOWN';
+  if(order.paypal_order_id&&!review){try{const provider=await paypalCall(await paypalToken(),`/v2/checkout/orders/${encodeURIComponent(order.paypal_order_id)}`);providerStatus=String(provider.status||'UNKNOWN');}catch{/* Unknown stays retryable; no create/capture/cancel. */}}
+  const started=Date.parse(order.paypal_creation_started_at||'');
+  const retryAllowed=!!order.paypal_create_request_hash&&Number.isFinite(started)&&started<=Date.now()&&Date.now()-started<6*60*60*1000&&!review&&order.payment_status!=='paid';
+  return json({found:true,orderId:order.id,paypalOrderId:order.paypal_order_id||undefined,paymentStatus:order.payment_status,reviewRequired:!!review,providerStatus,retryAllowed});
 }
 
 async function captureOrder(req: Request): Promise<Response> {
   const token = bearer(req);
   if (!token) return json({ code: 'NOT_AUTHENTICATED' }, 401);
 
-  const body = (await req.json().catch(() => ({}))) as { paypalOrderId?: string; orderId?: string };
+  const body = (await req.json().catch(() => ({}))) as { paypalOrderId?: string; orderId?: string; verifyOnly?:boolean };
   const paypalOrderId = String(body.paypalOrderId || '').trim();
   const orderId = String(body.orderId || '').trim();
   if (!paypalOrderId || !orderId) return json({ code: 'INVALID_REQUEST' }, 400);
@@ -237,27 +277,53 @@ async function captureOrder(req: Request): Promise<Response> {
   const supabase = userClient(token);
   const { data: order, error: readErr } = await supabase
     .from('orders')
-    .select('id, charge_amount, charge_currency, payment_status, total, subtotal, vat')
+    .select('id, status, charge_amount, charge_currency, payment_status, total, subtotal, vat')
     .eq('id', orderId)
     .maybeSingle();
   if (readErr || !order) return json({ code: 'ORDER_NOT_FOUND' }, 404);
+  const frozenSummary = {
+    orderId: order.id, subtotal: Number(order.subtotal), vat: Number(order.vat), total: Number(order.total),
+    chargeCurrency: order.charge_currency, chargeAmount: Number(order.charge_amount),
+  };
+  if (order.status === 'cancelled' || order.payment_status === 'refunded') {
+    return json({ code: 'PAYMENT_RECONCILIATION_REQUIRED' }, 409);
+  }
   if (order.payment_status === 'paid') {
-    return json({ orderId: order.id, alreadyPaid: true, total: Number(order.total) });
+    return json({ ...frozenSummary, alreadyPaid: true });
   }
 
   const admin = adminClient();
+  const { data: begun, error: beginError } = await admin.rpc('begin_paypal_capture', {
+    p_order_id: orderId, p_paypal_order_id: paypalOrderId,
+  });
+  if (beginError) return json({ code: 'PAYMENT_RECONCILIATION_REQUIRED' }, 503);
+  if (begun?.already_paid) return json({ ...frozenSummary, alreadyPaid: true });
   let capture: Json;
   try {
-    capture = await paypalCall(await paypalToken(), `/v2/checkout/orders/${encodeURIComponent(paypalOrderId)}/capture`, {
-      method: 'POST',
-      headers: { 'PayPal-Request-Id': `cap-${orderId}` },
-      body: '{}',
-    });
-  } catch (error) {
-    // Declined / abandoned: no money moved, so give the stock back.
-    await admin.rpc('fail_order_payment', { p_order_id: orderId, p_reason: (error as Error).message.slice(0, 480) });
-    await admin.rpc('cancel_unpaid_order', { p_order_id: orderId, p_reason: 'paypal capture failed' });
-    return json({ code: 'CAPTURE_FAILED', detail: (error as Error).message }, 402);
+    const providerToken = await paypalToken();
+    const path = `/v2/checkout/orders/${encodeURIComponent(paypalOrderId)}`;
+    if (body.verifyOnly === true) {
+      capture = await paypalCall(providerToken,path);
+    } else if (begun?.requery_first) {
+      capture = await paypalCall(providerToken, path);
+      if (capture.status === 'APPROVED' && begun?.retry_capture_allowed === true) {
+        capture = await paypalCall(providerToken, `${path}/capture`, {
+          method: 'POST', headers: { 'PayPal-Request-Id': `cap-${orderId}` }, body: '{}',
+        });
+      }
+    } else {
+      try {
+        capture = await paypalCall(providerToken, `${path}/capture`, {
+          method: 'POST', headers: { 'PayPal-Request-Id': `cap-${orderId}` }, body: '{}',
+        });
+      } catch {
+        // Timeout/5xx/duplicate responses cannot prove no money moved. Read the
+        // provider order and keep the durable reservation if still inconclusive.
+        capture = await paypalCall(providerToken, path);
+      }
+    }
+  } catch {
+    return json({ code: 'PAYMENT_PENDING', orderId, retryable: true }, 202);
   }
 
   const result = verifyCapture(capture, {
@@ -267,27 +333,15 @@ async function captureOrder(req: Request): Promise<Response> {
   });
 
   if (!result.ok) {
-    // Money may have moved for the wrong amount. Never fulfil, never silently
-    // keep it: attempt a refund and leave a flagged row for manual review.
-    let refunded = false;
-    if (result.captureId) {
-      try {
-        await paypalCall(await paypalToken(), `/v2/payments/captures/${encodeURIComponent(result.captureId)}/refund`, {
-          method: 'POST',
-          body: JSON.stringify({ note_to_payer: `WELMES order ${orderId} could not be verified` }),
-        });
-        refunded = true;
-      } catch { /* reported below; the flagged row is the durable record */ }
+    if (result.reason === 'NO_CAPTURE_IN_RESPONSE' || String(result.reason).startsWith('CAPTURE_NOT_COMPLETED:')) {
+      return json({ code: 'PAYMENT_PENDING', orderId, retryable: true }, 202);
     }
-    await admin.rpc('fail_order_payment', {
-      p_order_id: orderId,
-      p_reason: `${result.reason}${refunded ? ' (refunded)' : ' (REFUND FAILED — manual review)'}`,
-      p_reference: result.captureId ?? null,
+    // A mismatch cannot authorize refunding an unrelated capture. Persist a hold
+    // and require provider reconciliation; do not release or re-sell its stock.
+    const { error: reviewError } = await admin.rpc('review_paypal_payment', {
+      p_order_id: orderId, p_reason: result.reason, p_reference: null,
     });
-    if (refunded) {
-      await admin.rpc('cancel_unpaid_order', { p_order_id: orderId, p_reason: result.reason });
-    }
-    return json({ code: 'PAYMENT_VERIFICATION_FAILED', reason: result.reason, refunded }, 409);
+    return json({ code: reviewError ? 'PAYMENT_PENDING' : 'PAYMENT_VERIFICATION_FAILED', orderId, reason: result.reason, reviewRequired: true }, reviewError ? 503 : 409);
   }
 
   const { error: payErr } = await admin.rpc('mark_order_paid', {
@@ -297,20 +351,55 @@ async function captureOrder(req: Request): Promise<Response> {
     p_currency: result.paidCurrency,
   });
   if (payErr) {
-    const { status, code } = classifyError(payErr.message);
-    return json({ code, detail: payErr.message }, status);
+    await admin.rpc('review_paypal_payment', { p_order_id: orderId, p_reason: payErr.message, p_reference: result.captureId });
+    return json({ code: 'PAYMENT_RECONCILIATION_REQUIRED', orderId }, 503);
   }
 
   return json({
-    orderId: order.id,
+    ...frozenSummary,
     captureId: result.captureId,
-    subtotal: Number(order.subtotal),
-    vat: Number(order.vat),
-    total: Number(order.total),
-    chargeCurrency: order.charge_currency,
-    chargeAmount: Number(order.charge_amount),
     alreadyPaid: false,
   });
+}
+
+async function reconcileOrder(req: Request): Promise<Response> {
+  const token = bearer(req);
+  if (!token) return json({ code: 'NOT_AUTHENTICATED' }, 401);
+  const caller = userClient(token);
+  const { data: authorized, error: authError } = await caller.rpc('is_admin');
+  if (authError || authorized !== true) return json({ code: 'ADMIN_REQUIRED' }, 403);
+  const { data: identity, error: identityError } = await caller.auth.getUser();
+  if (identityError || !identity.user) return json({ code: 'NOT_AUTHENTICATED' }, 401);
+  const body = await req.json().catch(() => ({})) as { orderId?: string; reason?: string };
+  const orderId = String(body.orderId ?? '').trim();
+  const reason = String(body.reason ?? '').trim();
+  if (!orderId || !reason || reason.length > 1000) return json({ code: 'RECONCILIATION_EVIDENCE_REQUIRED' }, 400);
+  const { data: order, error } = await caller.from('orders')
+    .select('id,paypal_order_id,status,payment_status,refunded_amount,dispute_status,charge_amount,charge_currency')
+    .eq('id', orderId).maybeSingle();
+  if (error || !order) return json({ code: 'ORDER_NOT_FOUND' }, 404);
+  if (!order.paypal_order_id || order.status === 'cancelled' || order.payment_status === 'refunded'
+      || Number(order.refunded_amount) > 0 || ['open', 'lost', 'resolved'].includes(order.dispute_status)) {
+    return json({ code: 'MANUAL_FULFILMENT_REVIEW_REQUIRED' }, 409);
+  }
+  let providerOrder: Json;
+  try {
+    providerOrder = await paypalCall(await paypalToken(), `/v2/checkout/orders/${encodeURIComponent(order.paypal_order_id)}`);
+  } catch {
+    return json({ code: 'PAYMENT_PENDING', orderId, retryable: true }, 503);
+  }
+  const capture = verifyCapture(providerOrder, { amount: Number(order.charge_amount), currency: order.charge_currency, orderId });
+  if (!capture.ok || providerOrder.id !== order.paypal_order_id) {
+    return json({ code: 'PAYMENT_VERIFICATION_FAILED', orderId, reason: capture.reason }, 409);
+  }
+  const { error: reconcileError } = await adminClient().rpc('reconcile_paypal_capture', {
+    p_order_id: orderId, p_reference: capture.captureId, p_amount: capture.paidAmount, p_currency: capture.paidCurrency,
+    p_actor_id: identity.user.id, p_reason: reason,
+    p_evidence: { paypal_order_id: order.paypal_order_id, capture_id: capture.captureId, custom_id: orderId,
+      capture_status: 'COMPLETED', amount: capture.paidAmount, currency: capture.paidCurrency, checked_at: new Date().toISOString() },
+  });
+  if (reconcileError) return json({ code: 'PAYMENT_RECONCILIATION_REQUIRED', orderId }, 409);
+  return json({ orderId, captureId: capture.captureId, reconciled: true });
 }
 
 // ── Entry point ────────────────────────────────────────────────────────────
@@ -325,6 +414,9 @@ async function route(request: Request): Promise<Response> {
   try {
     if (action === 'create') return await createOrder(request);
     if (action === 'capture') return await captureOrder(request);
+    if (action === 'reconcile') return await reconcileOrder(request);
+    if (action === 'recover') return await recoveryOrder(request);
+    if (action === 'resume_create') return await recoveryOrder(request,true);
     return json({ code: 'UNKNOWN_ACTION' }, 404);
   } catch (error) {
     const message = (error as Error)?.message || String(error);

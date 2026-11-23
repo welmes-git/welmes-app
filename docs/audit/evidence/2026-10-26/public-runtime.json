@@ -1,0 +1,950 @@
+{
+  "checkedAt": "2026-10-25T18:29:55.611Z",
+  "mode": "local SSR fixtures; no live backend/payment/mail; synthetic observations, not field CWV",
+  "slowProfile": "390px, 150ms latency, 1.6Mbps down / 0.75Mbps up, CPU 4x; no country emulation",
+  "http": [
+    {
+      "route": "/",
+      "samples": [
+        {
+          "status": 200,
+          "headersMs": 347.68,
+          "totalMs": 349.27,
+          "bytes": 60798
+        },
+        {
+          "status": 200,
+          "headersMs": 30.91,
+          "totalMs": 31.07,
+          "bytes": 60798
+        },
+        {
+          "status": 200,
+          "headersMs": 27.84,
+          "totalMs": 28.08,
+          "bytes": 60798
+        },
+        {
+          "status": 200,
+          "headersMs": 28.21,
+          "totalMs": 28.4,
+          "bytes": 60798
+        },
+        {
+          "status": 200,
+          "headersMs": 23.8,
+          "totalMs": 23.97,
+          "bytes": 60798
+        }
+      ]
+    },
+    {
+      "route": "/brands",
+      "samples": [
+        {
+          "status": 200,
+          "headersMs": 21.43,
+          "totalMs": 21.57,
+          "bytes": 21204
+        },
+        {
+          "status": 200,
+          "headersMs": 18.47,
+          "totalMs": 18.62,
+          "bytes": 21204
+        },
+        {
+          "status": 200,
+          "headersMs": 15.41,
+          "totalMs": 15.56,
+          "bytes": 21204
+        },
+        {
+          "status": 200,
+          "headersMs": 9.6,
+          "totalMs": 9.75,
+          "bytes": 21204
+        },
+        {
+          "status": 200,
+          "headersMs": 10.34,
+          "totalMs": 10.51,
+          "bytes": 21204
+        }
+      ]
+    },
+    {
+      "route": "/buying-guide",
+      "samples": [
+        {
+          "status": 200,
+          "headersMs": 8.28,
+          "totalMs": 8.4,
+          "bytes": 23741
+        },
+        {
+          "status": 200,
+          "headersMs": 8.02,
+          "totalMs": 8.11,
+          "bytes": 23741
+        },
+        {
+          "status": 200,
+          "headersMs": 7.9,
+          "totalMs": 8.1,
+          "bytes": 23741
+        },
+        {
+          "status": 200,
+          "headersMs": 8.29,
+          "totalMs": 8.41,
+          "bytes": 23741
+        },
+        {
+          "status": 200,
+          "headersMs": 8.51,
+          "totalMs": 8.65,
+          "bytes": 23741
+        }
+      ]
+    },
+    {
+      "route": "/products/167/biore-uv-aqua-rich-watery-essence-spf50-pa-70g-167",
+      "samples": [
+        {
+          "status": 200,
+          "headersMs": 14.86,
+          "totalMs": 14.96,
+          "bytes": 30179
+        },
+        {
+          "status": 200,
+          "headersMs": 11.13,
+          "totalMs": 11.26,
+          "bytes": 30179
+        },
+        {
+          "status": 200,
+          "headersMs": 12.23,
+          "totalMs": 12.33,
+          "bytes": 30179
+        },
+        {
+          "status": 200,
+          "headersMs": 10.48,
+          "totalMs": 10.59,
+          "bytes": 30179
+        },
+        {
+          "status": 200,
+          "headersMs": 9.61,
+          "totalMs": 9.72,
+          "bytes": 30179
+        }
+      ]
+    }
+  ],
+  "bundles": [
+    {
+      "name": "AdminDashboard-DR01PG_9.js",
+      "bytes": 586540,
+      "gzipBytes": 167037
+    },
+    {
+      "name": "AdminLanguageProvider-BVPa7JBJ.js",
+      "bytes": 864,
+      "gzipBytes": 496
+    },
+    {
+      "name": "AdminPager-DNh_dXtn.js",
+      "bytes": 9941,
+      "gzipBytes": 4011
+    },
+    {
+      "name": "AdminSupply-C8hMDx9Y.js",
+      "bytes": 25024,
+      "gzipBytes": 8200
+    },
+    {
+      "name": "BrandShop-BdOeHk01.js",
+      "bytes": 12797,
+      "gzipBytes": 4503
+    },
+    {
+      "name": "Brands-CACw9bzO.js",
+      "bytes": 729,
+      "gzipBytes": 419
+    },
+    {
+      "name": "BuyerProductDetails-CKocwiRU.js",
+      "bytes": 7442,
+      "gzipBytes": 2242
+    },
+    {
+      "name": "BuyingGuide-Dg_dTj_n.js",
+      "bytes": 2256,
+      "gzipBytes": 946
+    },
+    {
+      "name": "Checkout-Bbckp1nK.js",
+      "bytes": 50148,
+      "gzipBytes": 13775
+    },
+    {
+      "name": "CommerceMetrics-BDc79pQr.js",
+      "bytes": 18456,
+      "gzipBytes": 6056
+    },
+    {
+      "name": "CustomerSupport-BpefQ6O2.js",
+      "bytes": 279,
+      "gzipBytes": 202
+    },
+    {
+      "name": "Fulfilments-KI3H9Hf0.js",
+      "bytes": 25290,
+      "gzipBytes": 8885
+    },
+    {
+      "name": "Legal-DzvdQbdD.js",
+      "bytes": 40289,
+      "gzipBytes": 13778
+    },
+    {
+      "name": "Login-BP73pkhE.js",
+      "bytes": 343,
+      "gzipBytes": 253
+    },
+    {
+      "name": "MyAccount-BMKWOxYu.js",
+      "bytes": 32741,
+      "gzipBytes": 8276
+    },
+    {
+      "name": "OperationsHealth-EFYN5o96.js",
+      "bytes": 11049,
+      "gzipBytes": 4258
+    },
+    {
+      "name": "OrderPrint-hiyfatQk.js",
+      "bytes": 11379,
+      "gzipBytes": 3335
+    },
+    {
+      "name": "PendingApproval-FkS8iQ00.js",
+      "bytes": 8324,
+      "gzipBytes": 2151
+    },
+    {
+      "name": "ProductDetail-DcWmHLH8.js",
+      "bytes": 175164,
+      "gzipBytes": 54528
+    },
+    {
+      "name": "ProductList-Fbp5QRNy.js",
+      "bytes": 12841,
+      "gzipBytes": 4122
+    },
+    {
+      "name": "ProductReview-CJIhWrpM.js",
+      "bytes": 11213,
+      "gzipBytes": 3723
+    },
+    {
+      "name": "Quotations-zS7Z4YNX.js",
+      "bytes": 19366,
+      "gzipBytes": 6026
+    },
+    {
+      "name": "Register-DuteBtaH.js",
+      "bytes": 16140,
+      "gzipBytes": 5170
+    },
+    {
+      "name": "ResetPassword-BXA1yJ9V.js",
+      "bytes": 5069,
+      "gzipBytes": 1929
+    },
+    {
+      "name": "SmilyProductDrafts-C0aEH-0Y.js",
+      "bytes": 70176,
+      "gzipBytes": 10700
+    },
+    {
+      "name": "SupplyEvidence-Dl8iufEK.js",
+      "bytes": 40253,
+      "gzipBytes": 12670
+    },
+    {
+      "name": "TradeDocuments-BESbi0mX.js",
+      "bytes": 14153,
+      "gzipBytes": 4714
+    },
+    {
+      "name": "Wholesale-DZXc2dgy.js",
+      "bytes": 7125,
+      "gzipBytes": 2134
+    },
+    {
+      "name": "Wishlist-9atOfN4N.js",
+      "bytes": 2993,
+      "gzipBytes": 1095
+    },
+    {
+      "name": "accountOrders-D8dbEV5P.js",
+      "bytes": 677,
+      "gzipBytes": 435
+    },
+    {
+      "name": "admin-locales-Dq2FipZN.js",
+      "bytes": 87669,
+      "gzipBytes": 29087
+    },
+    {
+      "name": "cn2t-DDyjQPTw.js",
+      "bytes": 1100388,
+      "gzipBytes": 451877
+    },
+    {
+      "name": "index-C-HoyJno.js",
+      "bytes": 518149,
+      "gzipBytes": 176515
+    },
+    {
+      "name": "locale-de-CsE9A8fE.js",
+      "bytes": 38518,
+      "gzipBytes": 14147
+    },
+    {
+      "name": "locale-en-BZsRxitJ.js",
+      "bytes": 41219,
+      "gzipBytes": 14964
+    },
+    {
+      "name": "locale-es-bkPqJg5d.js",
+      "bytes": 38240,
+      "gzipBytes": 13936
+    },
+    {
+      "name": "locale-fil-CtBInNdj.js",
+      "bytes": 45591,
+      "gzipBytes": 14896
+    },
+    {
+      "name": "locale-fr-FWTTu18E.js",
+      "bytes": 39503,
+      "gzipBytes": 14168
+    },
+    {
+      "name": "locale-id-DhFLFaKO.js",
+      "bytes": 35584,
+      "gzipBytes": 13026
+    },
+    {
+      "name": "locale-ja-CuPoUNGK.js",
+      "bytes": 53725,
+      "gzipBytes": 18371
+    },
+    {
+      "name": "locale-ko-DkjKPw29.js",
+      "bytes": 50704,
+      "gzipBytes": 17959
+    },
+    {
+      "name": "locale-ru-CmmyH8aV.js",
+      "bytes": 55236,
+      "gzipBytes": 16544
+    },
+    {
+      "name": "locale-th-CQTopQlC.js",
+      "bytes": 70015,
+      "gzipBytes": 15875
+    },
+    {
+      "name": "locale-vi-8Uosbpsk.js",
+      "bytes": 42551,
+      "gzipBytes": 13745
+    },
+    {
+      "name": "locale-zh-Dlq8WCl-.js",
+      "bytes": 41379,
+      "gzipBytes": 17162
+    },
+    {
+      "name": "locale-zh-TW-D1QtaADV.js",
+      "bytes": 41409,
+      "gzipBytes": 17254
+    },
+    {
+      "name": "paypal-BSXS5Be7.js",
+      "bytes": 2116,
+      "gzipBytes": 1152
+    },
+    {
+      "name": "productReviews-BEdXc9Gd.js",
+      "bytes": 17781,
+      "gzipBytes": 7270
+    },
+    {
+      "name": "registrationPhone-1v20N_Ov.js",
+      "bytes": 119608,
+      "gzipBytes": 29694
+    },
+    {
+      "name": "vendor-icons-DuFEcqaA.js",
+      "bytes": 15432,
+      "gzipBytes": 5723
+    },
+    {
+      "name": "vendor-react-CMX9qEAp.js",
+      "bytes": 232552,
+      "gzipBytes": 74477
+    },
+    {
+      "name": "vendor-supabase-CPBQX_2L.js",
+      "bytes": 209992,
+      "gzipBytes": 54715
+    },
+    {
+      "name": "vendor-ui-DjvygMIG.js",
+      "bytes": 32719,
+      "gzipBytes": 10992
+    }
+  ],
+  "pages": [
+    {
+      "profile": "desktop",
+      "route": "/",
+      "status": 200,
+      "lcpMs": 292,
+      "clsObserved": 0.0002708333333333334,
+      "ttfbMs": 16.19999998807907,
+      "domContentLoadedMs": 95.70000004768372,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "Japanese Products Wholesale for Businesses | WELMES",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "desktop",
+      "route": "/products?search=Biore",
+      "status": 200,
+      "lcpMs": 452,
+      "clsObserved": 0.0007822788065843621,
+      "ttfbMs": 2.099999964237213,
+      "domContentLoadedMs": 53.30000001192093,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "WELMES Business",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ],
+      "searchToDetail": "PASS (anonymous fixture navigation)"
+    },
+    {
+      "profile": "desktop",
+      "route": "/products/167/biore-uv-aqua-rich-watery-essence-spf50-pa-70g-167",
+      "status": 200,
+      "lcpMs": 312,
+      "clsObserved": 0.003535493827160494,
+      "ttfbMs": 9.199999988079071,
+      "domContentLoadedMs": 102.20000004768372,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "Biore UV Aqua Rich Watery Essence SPF50+ PA++++ 70g Wholesale | WELMES",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "desktop",
+      "route": "/brands",
+      "status": 200,
+      "lcpMs": 120,
+      "clsObserved": 0,
+      "ttfbMs": 10,
+      "domContentLoadedMs": 92,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "Japanese Brands Wholesale Directory | WELMES",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "desktop",
+      "route": "/buying-guide",
+      "status": 200,
+      "lcpMs": 72,
+      "clsObserved": 0,
+      "ttfbMs": 7.100000023841858,
+      "domContentLoadedMs": 82.19999998807907,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "How to buy Japanese products wholesale with WELMES",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "desktop",
+      "route": "/register",
+      "status": 200,
+      "lcpMs": 80,
+      "clsObserved": 0,
+      "ttfbMs": 1.5,
+      "domContentLoadedMs": 44.799999952316284,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "WELMES - Japanese Cosmetics Wholesale Platform",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "desktop",
+      "route": "/login",
+      "status": 200,
+      "lcpMs": 108,
+      "clsObserved": 0,
+      "ttfbMs": 0.699999988079071,
+      "domContentLoadedMs": 52.69999998807907,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "WELMES Business",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "desktop",
+      "route": "/support",
+      "status": 200,
+      "lcpMs": 80,
+      "clsObserved": 0.08225949502743483,
+      "ttfbMs": 0.40000003576278687,
+      "domContentLoadedMs": 40.10000002384186,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "WELMES Business",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "desktop",
+      "route": "/terms",
+      "status": 200,
+      "lcpMs": 416,
+      "clsObserved": 0,
+      "ttfbMs": 0.5,
+      "domContentLoadedMs": 40.19999998807907,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "WELMES Business",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "desktop",
+      "route": "/privacy",
+      "status": 200,
+      "lcpMs": 404,
+      "clsObserved": 0,
+      "ttfbMs": 0.5999999642372131,
+      "domContentLoadedMs": 40.5,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "WELMES Business",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "desktop",
+      "route": "/ko/buying-guide",
+      "status": 200,
+      "lcpMs": 76,
+      "clsObserved": 0,
+      "ttfbMs": 8.399999976158142,
+      "domContentLoadedMs": 86.69999998807907,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "WELMES에서 일본 상품을 도매로 구매하는 방법",
+      "language": "ko",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "desktop",
+      "route": "/zh-TW/buying-guide",
+      "status": 200,
+      "lcpMs": 228,
+      "clsObserved": 0,
+      "ttfbMs": 98.09999996423721,
+      "domContentLoadedMs": 228.5,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "如何透過 WELMES 批發採購日本商品",
+      "language": "zh-TW",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "desktop",
+      "route": "/fil/buying-guide",
+      "status": 200,
+      "lcpMs": 72,
+      "clsObserved": 0,
+      "ttfbMs": 7.100000023841858,
+      "domContentLoadedMs": 80.19999998807907,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "Paano bumili ng mga produktong Hapones nang pakyawan sa WELMES",
+      "language": "fil",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "mobile",
+      "route": "/",
+      "status": 200,
+      "lcpMs": 96,
+      "clsObserved": 0,
+      "ttfbMs": 13.599999964237213,
+      "domContentLoadedMs": 102.39999997615814,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "Japanese Products Wholesale for Businesses | WELMES",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "mobile",
+      "route": "/products?search=Biore",
+      "status": 200,
+      "lcpMs": 444,
+      "clsObserved": 0,
+      "ttfbMs": 0.5,
+      "domContentLoadedMs": 41.80000001192093,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "WELMES Business",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ],
+      "searchToDetail": "PASS (anonymous fixture navigation)"
+    },
+    {
+      "profile": "mobile",
+      "route": "/products/167/biore-uv-aqua-rich-watery-essence-spf50-pa-70g-167",
+      "status": 200,
+      "lcpMs": 312,
+      "clsObserved": 0.0018247223004528546,
+      "ttfbMs": 33.69999998807907,
+      "domContentLoadedMs": 91.70000004768372,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "Biore UV Aqua Rich Watery Essence SPF50+ PA++++ 70g Wholesale | WELMES",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "mobile",
+      "route": "/brands",
+      "status": 200,
+      "lcpMs": 116,
+      "clsObserved": 0,
+      "ttfbMs": 7.399999976158142,
+      "domContentLoadedMs": 83,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "Japanese Brands Wholesale Directory | WELMES",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "mobile",
+      "route": "/buying-guide",
+      "status": 200,
+      "lcpMs": 308,
+      "clsObserved": 0,
+      "ttfbMs": 11.199999988079071,
+      "domContentLoadedMs": 98.69999998807907,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "How to buy Japanese products wholesale with WELMES",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "mobile",
+      "route": "/register",
+      "status": 200,
+      "lcpMs": 72,
+      "clsObserved": 0,
+      "ttfbMs": 0.5999999642372131,
+      "domContentLoadedMs": 41.60000002384186,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "WELMES - Japanese Cosmetics Wholesale Platform",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "mobile",
+      "route": "/login",
+      "status": 200,
+      "lcpMs": 88,
+      "clsObserved": 0,
+      "ttfbMs": 0.7999999523162842,
+      "domContentLoadedMs": 46,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "WELMES Business",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "mobile",
+      "route": "/support",
+      "status": 200,
+      "lcpMs": 104,
+      "clsObserved": 0.18047172459381022,
+      "ttfbMs": 1.600000023841858,
+      "domContentLoadedMs": 58.5,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "WELMES Business",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "mobile",
+      "route": "/terms",
+      "status": 200,
+      "lcpMs": 420,
+      "clsObserved": 0,
+      "ttfbMs": 0.5,
+      "domContentLoadedMs": 38.60000002384186,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "WELMES Business",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "mobile",
+      "route": "/privacy",
+      "status": 200,
+      "lcpMs": 428,
+      "clsObserved": 0,
+      "ttfbMs": 0.5999999642372131,
+      "domContentLoadedMs": 38.700000047683716,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "WELMES Business",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "mobile",
+      "route": "/ko/buying-guide",
+      "status": 200,
+      "lcpMs": 72,
+      "clsObserved": 0,
+      "ttfbMs": 8.799999952316284,
+      "domContentLoadedMs": 86.30000001192093,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "WELMES에서 일본 상품을 도매로 구매하는 방법",
+      "language": "ko",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "mobile",
+      "route": "/zh-TW/buying-guide",
+      "status": 200,
+      "lcpMs": 72,
+      "clsObserved": 0,
+      "ttfbMs": 7.600000023841858,
+      "domContentLoadedMs": 83.89999997615814,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "如何透過 WELMES 批發採購日本商品",
+      "language": "zh-TW",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "mobile",
+      "route": "/fil/buying-guide",
+      "status": 200,
+      "lcpMs": 312,
+      "clsObserved": 0,
+      "ttfbMs": 16.5,
+      "domContentLoadedMs": 71.80000001192093,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "Paano bumili ng mga produktong Hapones nang pakyawan sa WELMES",
+      "language": "fil",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "slow-mobile",
+      "route": "/",
+      "status": 200,
+      "lcpMs": 4612,
+      "clsObserved": 0,
+      "ttfbMs": 17.69999998807907,
+      "domContentLoadedMs": 8817.800000011921,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "Japanese Products Wholesale for Businesses | WELMES",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "profile": "slow-mobile",
+      "route": "/products/167/biore-uv-aqua-rich-watery-essence-spf50-pa-70g-167",
+      "status": 200,
+      "lcpMs": 3844,
+      "clsObserved": 0.0018247223004528546,
+      "ttfbMs": 15.900000035762787,
+      "domContentLoadedMs": 6563.600000023842,
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "title": "Biore UV Aqua Rich Watery Essence SPF50+ PA++++ 70g Wholesale | WELMES",
+      "language": "en",
+      "inp": "NOT_MEASURED: no representative interaction/field population",
+      "errors": [],
+      "blockedOrigins": [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com"
+      ]
+    }
+  ]
+}

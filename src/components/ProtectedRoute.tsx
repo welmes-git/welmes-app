@@ -1,4 +1,4 @@
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useStore } from '../store/useStore';
 
 interface ProtectedRouteProps {
@@ -10,6 +10,7 @@ export default function ProtectedRoute({
   children,
   requireApproved = false,
 }: ProtectedRouteProps) {
+  const location = useLocation();
   const { isAuthenticated, isAdmin, currentUser, authLoading } = useStore();
 
   // 세션 복원 대기 중 — 빈 화면으로 대기 (로그인 리다이렉트 방지)
@@ -22,7 +23,7 @@ export default function ProtectedRoute({
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to={`/login?returnTo=${encodeURIComponent(location.pathname + location.search)}`} replace />;
   }
 
   if (isAdmin) {

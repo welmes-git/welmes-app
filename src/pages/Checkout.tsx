@@ -1,3 +1,10 @@
+import {smilyCartPricing} from '../lib/smilyPricing';
+import WiseTransferInstructions from '../components/WiseTransferInstructions';
+import SupplyConfirmationNotice from '../components/SupplyConfirmationNotice';
+import { cartQuoteMatches, requestCartQuote } from '../lib/cartQuote';
+import { buyerSupportEnabled, useBuyerSupport } from '../lib/buyerSupport';
+import { supportCopy } from '../content/supportCopy';
+import { brandDisplayName } from '../lib/brandDisplay';
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PayPalButtons, PayPalScriptProvider, usePayPalScriptReducer } from '@paypal/react-paypal-js';
@@ -6,11 +13,14 @@ import { localizedName } from '../lib/productName';
 import { useStore } from '../store/useStore';
 import type { ShippingAddress } from '../store/useStore';
 import * as db from '../lib/db';
-import { createPayPalOrder, capturePayPalOrder, paymentErrorKey } from '../lib/paypal';
+import { createPayPalOrder, capturePayPalOrder, recoverPayPalOrder, resumePayPalOrderCreation, paymentErrorKey, PaymentError } from '../lib/paypal';
+import type {PayPalRecovery} from '../lib/paypal';
+import {checkoutCartSignature,readPayPalAttempt,savePayPalAttempt,clearPayPalAttempt,paypalAttemptKey} from '../lib/paypalAttempt';
+import type {PayPalAttempt} from '../lib/paypalAttempt';
 import { useCurrency } from '../context/CurrencyContext';
 import { getCurrencyInfo } from '../lib/currency';
 import type { CurrencyCode } from '../lib/currency';
-import { BANK_ACCOUNTS, isPlaceholderAccount } from '../config/bankAccounts';
+import { BANK_ACCOUNT } from '../config/bankAccounts';
 import { COUNTRIES } from '../config/countries';
 import {
   ChevronRight,
@@ -65,7 +75,7 @@ function genIdempotencyKey() {
 function CheckoutContent() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
-  const { cart, currentUser, placeOrder, syncOrderAfterPayment, clearCart, isAuthenticated, showToast } = useStore();
+  const { cart, cartLoading, cartError, syncCart, currentUser, placeOrder, syncOrderAfterPayment, clearCart, isAuthenticated, showToast } = useStore();
   /* Only `formatPrice` is taken. The page no longer converts anything itself:
      display formatting lives in CurrencyContext and every charge amount comes
      from the server. `convert`/`rates` used to be needed here to quote wire
@@ -93,18 +103,37 @@ function CheckoutContent() {
     chargeAmount: 0,
     paymentDueAt: null as string | null,
   });
-  const [paymentMethod, setPaymentMethod] = useState<'paypal' | 'bank_transfer'>('bank_transfer');
-  /* Wire transfers arrive in the currency of the account the buyer picks, so the
-     order is denominated in that currency and reconciles exactly. JPY is the
-     default; the other accounts stay available for buyers whose bank cannot send
-     yen cheaply. */
-  const [selectedBankCurrency, setSelectedBankCurrency] = useState(CHARGE_CURRENCY as string);
+  const [paymentMethod, setPaymentMethod] = useState<'paypal' | 'bank_transfer'>(
+    PAYPAL_CONFIGURED ? 'paypal' : 'bank_transfer',
+  );
+  const bankConfigured = BANK_ACCOUNT.accountName.trim().length > 0;
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [placing, setPlacing] = useState(false);
   /** Stable for the lifetime of this checkout so retries resolve to one order. */
-  const idempotencyKey = useRef(genIdempotencyKey());
+  const idempotencyKey = useRef<string>(genIdempotencyKey());
   /** Our order id for the PayPal order currently in flight. */
   const pendingOrderId = useRef<string | null>(null);
+  const [paymentPending, setPaymentPending] = useState<PayPalAttempt | null>(null);
+  const [recovery,setRecovery]=useState<PayPalRecovery|null>(null);
+  const attemptRef=useRef<PayPalAttempt|null>(null);
+  const pendingStorageKey = currentUser?.id ? `welmes:paypal-pending:${currentUser.id}` : '';
+  useEffect(() => {
+    if (!pendingStorageKey||!currentUser?.id) { setPaymentPending(null);attemptRef.current=null;return; }
+    const durable=readPayPalAttempt(currentUser.id);
+    if(durable){attemptRef.current=durable;if(durable.idempotencyKey)idempotencyKey.current=durable.idempotencyKey;pendingOrderId.current=durable.orderId??null;setPaymentPending(durable);setPaymentMethod('paypal');}
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(pendingStorageKey) || 'null');
+      if (!durable && saved && typeof saved.orderId === 'string' && typeof saved.paypalOrderId === 'string') {
+        pendingOrderId.current = saved.orderId;
+        attemptRef.current=saved;
+        setPaymentPending(saved);
+        setPaymentMethod('paypal');
+      }
+    } catch { /* Storage may be unavailable; the account order remains authoritative. */ }
+    const memberId=currentUser.id;
+    const changed=(event:StorageEvent)=>{if(event.key===paypalAttemptKey(memberId)){const saved=readPayPalAttempt(memberId);if(saved){attemptRef.current=saved;setRecovery(null);setPaymentPending(saved);}}};
+    window.addEventListener('storage',changed);return()=>window.removeEventListener('storage',changed);
+  }, [pendingStorageKey,currentUser?.id]);
 
   /* ─── Keep the server's FX table warm ───
      `place_order` reads the charge rate from `fx_rates` and refuses a
@@ -150,37 +179,43 @@ function CheckoutContent() {
      The destination decides the tax rate (Japan 10%, export 0%), so the quote is
      refreshed whenever the cart or the country changes. Nothing here is computed
      locally. */
+  const [quoteError,setQuoteError]=useState(false);
+  const [quoteRetry,setQuoteRetry]=useState(0);
   useEffect(() => {
-    if (cart.length === 0) return;
+    if (cart.length === 0 || !isAuthenticated || !currentUser?.id || (currentUser.status !== 'approved' && !currentUser.isAdmin)) return;
     let mounted = true;
     (async () => {
-      const { quote: q } = await db.quoteOrder(cart, shipping);
-      if (mounted && q) setQuote(q);
+      try {
+        const { quote: q } = await requestCartQuote(currentUser.id, cart, shipping, db.quoteOrder);
+        if (mounted) {setQuoteResult(q?{memberId:currentUser.id,quote:q}:null);setQuoteError(!cartQuoteMatches(q,cart));}
+      } catch {
+        if (mounted) {setQuoteResult(null);setQuoteError(true);}
+      }
     })();
     return () => { mounted = false; };
-  }, [cart, shipping]);
+  }, [cart, shipping,quoteRetry,isAuthenticated,currentUser?.id,currentUser?.status,currentUser?.isAdmin]);
 
-  const subtotal = cart.reduce(
-    (sum, item) => sum + (item.setOption?.wholesalePrice ?? item.product.wholesalePrice) * item.quantity,
-    0
-  );
+  const localPricing=smilyCartPricing(cart);
+  const subtotal=localPricing.total;
   const totalUnits = cart.reduce(
     (sum, item) => sum + (item.setOption?.unitsPerSet ?? 1) * item.quantity,
     0
   );
-  const [quote, setQuote] = useState<db.OrderQuote | null>(null);
-  const vat = quote?.tax ?? 0;
-  const shippingFee = quote?.shippingFee ?? 0;
-  const total = quote?.total ?? subtotal;
+  const [quoteResult, setQuoteResult] = useState<{memberId:string;quote:db.OrderQuote} | null>(null);
+  const quote = isAuthenticated&&(currentUser?.status==='approved'||currentUser?.isAdmin)&&quoteResult?.memberId===currentUser?.id ? quoteResult.quote : null;
+  const quoteReady=cartQuoteMatches(quote,cart)&&(quote.shipTo??'')===(shipping.countryCode||shipping.country||'').toUpperCase();
+  const vat = quoteReady ? quote.tax : 0;
+  const shippingFee = quoteReady?quote.shippingFee:0;
+  const total = quoteReady?quote.total:subtotal;
   /* The server's subtotal wins over the locally derived one. They diverge whenever
      a catalogue price moved after the item was added to the cart, and the server's
      figure is the one that gets charged. */
-  const shownSubtotal = quote?.subtotal ?? subtotal;
+  const shownSubtotal = quoteReady?quote.subtotal:subtotal;
   /** Current price for a cart line, falling back to the cart snapshot pre-quote. */
   const linePrice = (productId: number, setOptionId?: string) => {
-    const line = quote?.lines.find(
+    const line = quoteReady?quote.lines.find(
       (l) => l.productId === productId && (l.setOptionId ?? undefined) === setOptionId,
-    );
+    ):undefined;
     return line?.unitPrice;
   };
 
@@ -202,7 +237,18 @@ function CheckoutContent() {
     );
   }
 
-  if (cart.length === 0 && step !== 'confirmed') {
+  if (cartLoading && step !== 'confirmed' && !paymentPending) {
+    return <div role="status" className="mx-auto max-w-[640px] px-4 py-20 text-center text-ink-500">{t('common.loading')}</div>;
+  }
+
+  if (cartError && step !== 'confirmed' && !paymentPending) {
+    return <div role="alert" className="mx-auto max-w-[640px] px-4 py-20 text-center">
+      <p>{t('common.error')}</p>
+      <button type="button" onClick={() => { void syncCart(); }} className="mt-4 underline">{t('home.retryProducts')}</button>
+    </div>;
+  }
+
+  if (cart.length === 0 && step !== 'confirmed' && !paymentPending) {
     return (
       <div className="max-w-[640px] mx-auto px-4 py-20 text-center">
         <Package size={48} className="mx-auto text-line-strong mb-4" />
@@ -253,7 +299,9 @@ function CheckoutContent() {
      are only a preview — whatever the server returns is what we show and what
      was stored. */
   async function handlePlaceOrder() {
-    if (placing) return;
+    const pending=currentUser?.id?readPayPalAttempt(currentUser.id):null;
+    if(pending){attemptRef.current=pending;setPaymentPending(pending);setPaymentMethod('paypal');return;}
+    if (placing || !bankConfigured || !quoteReady || paymentPending) return;
     if (!validateShipping()) {
       showToast(t('checkout.fixShippingFirst'), 'error');
       return;
@@ -265,10 +313,7 @@ function CheckoutContent() {
       paymentMethod: 'bank_transfer',
       poNumber,
       notes,
-      // Wire transfers are quoted in the account currency. The rate is looked up
-      // server-side from `fx_rates`; sending it from here let a buyer choose the
-      // amount their incoming wire would be reconciled against.
-      chargeCurrency: selectedBankCurrency,
+      chargeCurrency: BANK_ACCOUNT.currency,
       idempotencyKey: idempotencyKey.current,
     });
     setPlacing(false);
@@ -304,6 +349,12 @@ function CheckoutContent() {
     chargeAmount?: number;
     paymentDueAt?: string | null;
   }) {
+    if(useStore.getState().currentUser?.id!==currentUser?.id)return;
+    const attemptSignature=attemptRef.current?.cartSignature;
+    setPaymentPending(null);
+    setRecovery(null);
+    if(currentUser?.id)clearPayPalAttempt(currentUser.id);
+    if (pendingStorageKey) { try { sessionStorage.removeItem(pendingStorageKey); } catch { /* optional recovery storage */ } }
     setConfirmed({
       subtotal: result.subtotal,
       vat: result.vat,
@@ -315,7 +366,8 @@ function CheckoutContent() {
       chargeAmount: result.chargeAmount ?? result.total,
       paymentDueAt: result.paymentDueAt ?? null,
     });
-    clearCart();
+    if(!attemptSignature||attemptSignature===checkoutCartSignature(useStore.getState().cart))clearCart();
+    attemptRef.current=null;
     setOrderId(id);
     setStep('confirmed');
   }
@@ -331,21 +383,39 @@ function CheckoutContent() {
      the amount itself and capture directly, so the charge was whatever the page
      said it was and nothing ever checked that the money matched the order. */
   async function createPayPalOrderHandler(): Promise<string> {
+    if (paymentPending) throw new PaymentError('PAYMENT_PENDING', 202, undefined, paymentPending.orderId);
     if (!validateShipping()) {
       showToast(t('checkout.fixShippingFirst'), 'error');
       throw new Error('INVALID_SHIPPING');
     }
+    const saved=currentUser?.id?readPayPalAttempt(currentUser.id):null;
+    const requestedSignature=checkoutCartSignature(cart);
+    // After a confirmed not-found read, corrected input can retry the same key.
+    // Keep the older cart signature until the server confirms this payload: a
+    // late original request may still win, in which case the hash guard rejects
+    // this revision and its newer cart must remain untouched.
+    const attempt:PayPalAttempt={idempotencyKey:saved?.idempotencyKey||idempotencyKey.current,cartSignature:saved?.cartSignature||requestedSignature};
+    attemptRef.current=attempt;
+    if(currentUser?.id)savePayPalAttempt(currentUser.id,attempt);
+    try {
     const created = await createPayPalOrder({
       items: cart,
       shipping,
       poNumber,
       notes,
       displayCurrency: CHARGE_CURRENCY,
-      idempotencyKey: idempotencyKey.current,
+      idempotencyKey: attempt.idempotencyKey!,
     });
     pendingOrderId.current = created.orderId;
+    attemptRef.current={...attempt,cartSignature:requestedSignature,orderId:created.orderId,paypalOrderId:created.paypalOrderId};
+    if(currentUser?.id)savePayPalAttempt(currentUser.id,attemptRef.current);
+    if (pendingStorageKey) { try { sessionStorage.setItem(pendingStorageKey, JSON.stringify({orderId:created.orderId,paypalOrderId:created.paypalOrderId})); } catch { /* account history still preserves the order */ } }
     if (created.fxStale) console.warn('[checkout] charged on fallback FX rates');
     return created.paypalOrderId;
+    } catch(error){
+      const pending={...attempt,orderId:error instanceof PaymentError?error.orderId:undefined};
+      attemptRef.current=pending;if(currentUser?.id)savePayPalAttempt(currentUser.id,pending);setRecovery(null);setPaymentPending(pending);throw error;
+    }
   }
 
   async function onPayPalApprove(data: { orderID?: string }) {
@@ -356,28 +426,50 @@ function CheckoutContent() {
     }
     setPlacing(true);
     try {
-      // The server captures, then compares amount + currency + custom_id against
-      // the stored order before anything is marked paid. A declined or mismatched
-      // capture releases the stock (and refunds) server-side.
+      // Only a verified completed payment can clear the cart. An uncertain or
+      // mismatched capture stays reserved for reconciliation and operator review.
       const result = await capturePayPalOrder(data.orderID, ourOrderId);
+      setPaymentMethod('paypal');
       await syncOrderAfterPayment(result.orderId);
       finishOrder(result.orderId, result);
     } catch (error) {
-      showToast(t(paymentErrorKey(error)), 'error');
+      const pending={...attemptRef.current,orderId:ourOrderId,paypalOrderId:data.orderID};
+      attemptRef.current=pending;if(currentUser?.id)savePayPalAttempt(currentUser.id,pending);
+      setPaymentPending(pending);
+      if (!(error instanceof PaymentError && error.code === 'PAYMENT_PENDING')) showToast(t(paymentErrorKey(error)), 'error');
     } finally {
       setPlacing(false);
     }
   }
 
-  /* Before the order exists the buyer is choosing; afterwards the currency is
-     fixed on the order, so the confirmation screen must follow the order rather
-     than local UI state. */
-  const activeBankCurrency = step === 'confirmed' ? confirmed.chargeCurrency : selectedBankCurrency;
-  const selectedBank = BANK_ACCOUNTS.find((b) => b.currency === activeBankCurrency) ?? BANK_ACCOUNTS[0];
-  const bankNotConfigured = isPlaceholderAccount(selectedBank);
+  async function checkExistingPayment(){
+    if(!paymentPending||placing)return;setPlacing(true);
+    try {
+      const found=await recoverPayPalOrder({idempotencyKey:paymentPending.idempotencyKey,orderId:paymentPending.orderId});
+      if(useStore.getState().currentUser?.id!==currentUser?.id)return;
+      setRecovery(found);
+      if(!found.found)return;
+      const pending={...paymentPending,orderId:found.orderId,paypalOrderId:found.paypalOrderId};
+      attemptRef.current=pending;pendingOrderId.current=found.orderId??null;setPaymentPending(pending);
+      if(currentUser?.id)savePayPalAttempt(currentUser.id,pending);
+      if(!found.reviewRequired&&found.orderId&&found.paypalOrderId&&(found.paymentStatus==='paid'||found.providerStatus==='COMPLETED'||found.providerStatus==='APPROVED')){
+        const paid=await capturePayPalOrder(found.paypalOrderId,found.orderId,found.providerStatus!=='APPROVED');
+        setPaymentMethod('paypal');await syncOrderAfterPayment(paid.orderId);finishOrder(paid.orderId,paid);
+      }
+    }catch(error){showToast(t(paymentErrorKey(error)),'error');}finally{setPlacing(false);}
+  }
 
-  // Wire transfers must be made in the bank account's currency, so convert the
-  // JPY-based total into that currency instead of the display currency
+  async function resumeExistingApproval():Promise<string>{
+    if(!paymentPending)throw new Error('NO_CHECKOUT_ATTEMPT');
+    if(paymentPending.paypalOrderId)return paymentPending.paypalOrderId;
+    const created=await resumePayPalOrderCreation({idempotencyKey:paymentPending.idempotencyKey,orderId:paymentPending.orderId});
+    const pending={...paymentPending,orderId:created.orderId,paypalOrderId:created.paypalOrderId};
+    attemptRef.current=pending;pendingOrderId.current=created.orderId;setPaymentPending(pending);
+    if(currentUser?.id)savePayPalAttempt(currentUser.id,pending);return created.paypalOrderId;
+  }
+
+  const showConfirmedBankDetails = bankConfigured && confirmed.chargeCurrency === BANK_ACCOUNT.currency;
+
   /**
    * The amount to remit, exactly as the server froze it on the order.
    *
@@ -396,8 +488,22 @@ function CheckoutContent() {
   /* ─── Step indicator ─── */
   const stepIndex = STEPS.findIndex((s) => s.key === step);
 
+  if (paymentPending && step !== 'confirmed') return <section className="mx-auto max-w-2xl px-4 py-16" aria-labelledby="payment-pending-title">
+    <h1 id="payment-pending-title" className="font-serif text-2xl">{t('checkout.paymentPendingTitle', {defaultValue:'Payment confirmation in progress'})}</h1>
+    <p role="status" className="mt-4 leading-7">{t('checkout.paymentPendingDescription', {defaultValue:'Your payment result needs confirmation. Your order and cart are preserved. Check the existing payment before starting another order.'})}</p>
+    {paymentPending.orderId&&<p className="my-4 break-all">{t('checkout.orderId')}: {paymentPending.orderId}</p>}
+    {(recovery?.reviewRequired||(recovery?.found&&!recovery.paypalOrderId&&!recovery.retryAllowed))&&<p role="alert" className="my-4">{t('checkout.creationReview',{defaultValue:'This order requires staff review. Check its order history and contact support before another payment.'})}</p>}
+    {recovery?.found===false&&<div className="my-4"><p>{t('checkout.creationNotFound',{defaultValue:'No saved order was found for this attempt. Retry using the same checkout reference; your cart is preserved.'})}</p><button className="mt-3 underline" onClick={()=>{if(paymentPending.idempotencyKey)idempotencyKey.current=paymentPending.idempotencyKey;setPaymentPending(null);setRecovery(null);}}>{t('checkout.retrySameCheckout',{defaultValue:'Return to the same checkout'})}</button></div>}
+    <div className="flex flex-wrap gap-4">
+      <button type="button" disabled={placing} className="bg-ink-700 text-white px-5 py-3 disabled:opacity-50" onClick={()=>void checkExistingPayment()}>{placing?t('common.loading'):t('checkout.checkExistingPayment',{defaultValue:'Check payment status'})}</button>
+      <button type="button" className="underline" onClick={()=>navigate('/account')}>{t('checkout.viewOrders', {defaultValue:'View order history'})}</button>
+    </div>
+    {PAYPAL_CONFIGURED&&recovery?.found&&!recovery.reviewRequired&&(['CREATED','PAYER_ACTION_REQUIRED'].includes(recovery.providerStatus||'')||(!recovery.paypalOrderId&&recovery.retryAllowed))&&<div className="mt-6"><p className="mb-3 text-sm">{t('checkout.resumeExistingApproval',{defaultValue:'Continue approval for this existing order. No new WELMES order will be created.'})}</p><PayPalButtons createOrder={resumeExistingApproval} onApprove={onPayPalApprove} onError={()=>showToast(t('checkout.paymentUnavailable'),'error')} /></div>}
+  </section>;
+
   return (
     <div className="bg-canvas min-h-screen pb-16">
+      {step!=='confirmed' && <div className="max-w-[960px] mx-auto px-4 pt-4"><SupplyConfirmationNotice context={{items:cart.map(item=>({id:item.product.id,label:localizedName(item.product,i18n.language),quantity:item.quantity,variant:item.setOption?.description,jan:item.product.jan}))}} /></div>}
       {/* Page header */}
       <div className="bg-white border-b border-line">
         <div className="max-w-[960px] mx-auto px-4 py-5 flex items-center gap-3">
@@ -411,7 +517,7 @@ function CheckoutContent() {
               <ArrowLeft size={18} />
             </button>
           )}
-          <h1 className="font-serif text-[30px] font-normal leading-[38px] text-ink-700">{t('checkout.title')}</h1>
+          <h1 className="font-serif text-[30px] font-normal leading-[38px] text-ink-700">{t('checkout.title')}</h1>{buyerSupportEnabled && <button type="button" className="mt-3 text-sm underline" onClick={()=>useBuyerSupport.getState().show()}>{(supportCopy[i18n.language] || supportCopy.en).launcher}</button>}
         </div>
 
         {/* Step progress */}
@@ -472,7 +578,7 @@ function CheckoutContent() {
 
                 {cart.map((item) => {
                   const unitPrice = linePrice(item.product.id, item.setOption?.id)
-                    ?? (item.setOption?.wholesalePrice ?? item.product.wholesalePrice);
+                    ?? (localPricing.lines.find(line=>line.item===item)?.price??0);
                   const lineTotal = unitPrice * item.quantity;
                   return (
                     <div
@@ -491,7 +597,7 @@ function CheckoutContent() {
                           className="w-[56px] h-[56px] object-cover rounded-lg border border-line shrink-0"
                         />
                         <div>
-                          <p className="text-[11px] text-ink-300 uppercase font-medium">{item.product.brand}</p>
+                          <p className="text-[11px] text-ink-300 uppercase font-medium">{brandDisplayName(item.product.brand, i18n.language)}</p>
                           <p className="text-[13px] text-ink-900 font-medium leading-tight">{localizedName(item.product, i18n.language)}</p>
                           {localizedName(item.product, i18n.language) !== item.product.name && (
                             <p className="text-[11px] text-ink-300 leading-tight">{item.product.name}</p>
@@ -787,7 +893,7 @@ function CheckoutContent() {
                       </div>
                       <Building2 size={15} className={paymentMethod === 'bank_transfer' ? 'text-ink-900' : 'text-ink-300'} />
                       <div>
-                        <p className="text-[13px] font-semibold text-ink-900">{t('checkout.bankTransfer')}</p>
+                        <p className="text-[13px] font-semibold text-ink-900">{t('checkout.bankTransfer')} / Wise</p>
                         <p className="text-[10px] text-ink-500">{t('checkout.bankTransferDesc')}</p>
                       </div>
                     </button>
@@ -820,32 +926,9 @@ function CheckoutContent() {
                   {/* Bank transfer details */}
                   {paymentMethod === 'bank_transfer' && (
                     <div className="bg-sunken rounded-lg border border-line p-3 space-y-2">
-                      <div className="flex gap-1.5">
-                        {BANK_ACCOUNTS.map((b) => (
-                          <button
-                            key={b.currency}
-                            onClick={() => setSelectedBankCurrency(b.currency)}
-                            className={`px-3 py-1 rounded text-[11px] font-bold transition-colors ${
-                              selectedBankCurrency === b.currency
-                                ? 'bg-ink-700 text-white'
-                                : 'bg-white text-ink-500 border border-line-strong hover:border-ink-300'
-                            }`}
-                          >
-                            {b.currency}
-                          </button>
-                        ))}
-                      </div>
-                      <div className="space-y-1.5 text-[12px]">
-                        <BankRow label={t('checkout.bankLabel')} value={selectedBank.bankName} field="bank" copiedField={copiedField} onCopy={copyToClipboard} />
-                        <BankRow label={t('checkout.accountNameLabel')} value={selectedBank.accountName} field="name" copiedField={copiedField} onCopy={copyToClipboard} />
-                        <BankRow label={t('checkout.accountNoLabel')} value={selectedBank.accountNumber} field="account" copiedField={copiedField} onCopy={copyToClipboard} />
-                        <BankRow label={t('checkout.swiftLabel')} value={selectedBank.swiftCode} field="swift" copiedField={copiedField} onCopy={copyToClipboard} />
-                        {selectedBank.routingNumber && (
-                          <BankRow label={t('checkout.routingLabel')} value={selectedBank.routingNumber} field="routing" copiedField={copiedField} onCopy={copyToClipboard} />
-                        )}
-                      </div>
-                      <p className="text-[10px] text-ink-300 pt-1">{selectedBank.note}</p>
-                      {bankNotConfigured && (
+                      {bankConfigured ? (
+                        <WiseTransferInstructions copiedField={copiedField} onCopy={copyToClipboard} />
+                      ) : (
                         <div className="flex items-start gap-2 mt-2 p-2 bg-canvas border border-line-strong rounded-lg">
                           <AlertTriangle size={13} className="text-signal-error shrink-0 mt-0.5" />
                           <p className="text-[10px] text-ink-700 leading-relaxed">{t('checkout.bankNotConfigured')}</p>
@@ -854,6 +937,9 @@ function CheckoutContent() {
                     </div>
                   )}
 
+                  {localPricing.base>0&&<p className="mb-3 text-xs leading-5 text-ink-500">{t('smilyPricing.applied',{percent:localPricing.percent})}</p>}
+                  {quoteError&&<div role="alert" className="mb-3 text-sm"><p>{t('common.error')}</p><button type="button" onClick={()=>setQuoteRetry(value=>value+1)} className="mt-2 underline">{t('home.retryProducts')}</button></div>}
+                  {!quoteReady&&!quoteError&&<p role="status" className="mb-3 text-sm text-ink-500">{t('common.loading')}</p>}
                   {/* PayPal buttons */}
                   {paymentMethod === 'paypal' && (
                     <div>
@@ -862,7 +948,7 @@ function CheckoutContent() {
                       ) : (
                         <PayPalButtons
                           style={{ layout: 'horizontal', color: 'black', shape: 'rect', label: 'paypal', height: 44 }}
-                          disabled={placing}
+                          disabled={placing||!quoteReady}
                           createOrder={createPayPalOrderHandler}
                           onApprove={onPayPalApprove}
                           onError={(err) => {
@@ -871,7 +957,7 @@ function CheckoutContent() {
                             if (String(err).includes('INVALID_SHIPPING')) return;
                             showToast(t(paymentErrorKey(err)), 'error');
                           }}
-                          onCancel={() => showToast(t('checkout.paypalCancelled'), 'error')}
+                          onCancel={() => {if(attemptRef.current)setPaymentPending(attemptRef.current);showToast(t('checkout.paypalCancelled'), 'error');}}
                         />
                       )}
                     </div>
@@ -881,7 +967,7 @@ function CheckoutContent() {
                   {paymentMethod === 'bank_transfer' && (
                     <button
                       onClick={() => handlePlaceOrder()}
-                      disabled={placing || bankNotConfigured}
+                      disabled={placing || !bankConfigured || !quoteReady}
                       className="w-full h-11 bg-ink-700 text-white rounded-lg text-[14px] hover:bg-ink-900 transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {placing ? t('common.loading') : t('checkout.placeOrder')}
@@ -959,35 +1045,22 @@ function CheckoutContent() {
             </div>
 
             {/* Bank transfer instructions */}
-            {paymentMethod === 'bank_transfer' && (
+            {paymentMethod === 'bank_transfer' && showConfirmedBankDetails && (
               <div className="bg-white rounded-sm border border-line overflow-hidden mb-5">
                 <div className="px-5 py-4 border-b border-line flex items-center gap-2">
                   <Building2 size={15} className="text-ink-500" />
                   <h3 className="text-[14px] font-medium text-ink-700">{t('checkout.bankInstructions')}</h3>
                 </div>
                 <div className="px-5 py-4 space-y-3">
-                  <p className="text-[13px] text-ink-500">
-                    {t('checkout.bankInstructionsDesc', { orderId })}
-                  </p>
-                  {/* No currency tabs here any more. The order is denominated in
-                      confirmed.chargeCurrency, and letting the buyer switch after
-                      placing it showed an amount the order would never be
-                      reconciled against. */}
+                  <WiseTransferInstructions orderPlaced copiedField={copiedField} onCopy={copyToClipboard} />
                   <div className="bg-sunken rounded-lg border border-line p-3 space-y-1.5 text-[12px]">
-                    <BankRow label={t('checkout.bankLabel')} value={selectedBank.bankName} field="c-bank" copiedField={copiedField} onCopy={copyToClipboard} />
-                    <BankRow label={t('checkout.accountNameLabel')} value={selectedBank.accountName} field="c-name" copiedField={copiedField} onCopy={copyToClipboard} />
-                    <BankRow label={t('checkout.accountNoLabel')} value={selectedBank.accountNumber} field="c-account" copiedField={copiedField} onCopy={copyToClipboard} />
-                    <BankRow label={t('checkout.swiftLabel')} value={selectedBank.swiftCode} field="c-swift" copiedField={copiedField} onCopy={copyToClipboard} />
-                    {selectedBank.routingNumber && (
-                      <BankRow label={t('checkout.routingLabel')} value={selectedBank.routingNumber} field="c-routing" copiedField={copiedField} onCopy={copyToClipboard} />
-                    )}
-                    <div className="pt-1 flex justify-between items-center border-t border-line mt-1">
+                    <div className="flex justify-between items-center">
                       <span className="text-ink-500 font-medium">{t('checkout.amount')}</span>
                       <span className="font-bold tabular-nums text-ink-900 text-[13px]">{formatChargeAmount()}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-ink-500 font-medium">{t('checkout.reference')}</span>
-                      <span className="font-mono font-bold text-ink-900">{orderId}</span>
+                      <span className="text-ink-500 font-medium">{t('checkout.orderId')}</span>
+                      <button type="button" onClick={() => copyToClipboard(orderId, 'orderId')} className="font-mono font-bold text-ink-900 inline-flex items-center gap-2" aria-label={t('checkout.wise.copyOrderNumber')}>{orderId}{copiedField === 'orderId' ? <CheckCircle2 size={13} /> : <Copy size={13} />}</button>
                     </div>
                     {confirmed.paymentDueAt && (
                       <div className="flex justify-between items-center">
@@ -999,10 +1072,6 @@ function CheckoutContent() {
                     )}
                   </div>
                   <p className="text-[11px] text-ink-300">{t('checkout.bankPaymentNote')}</p>
-                  {/* Industry terms put intermediary bank charges on the remitter
-                      ("OUR"), but SHA is most banks' default, so without saying so
-                      the transfer arrives short and the order looks underpaid. */}
-                  <p className="text-[11px] text-ink-500 leading-relaxed">{t('checkout.wireFeesNote')}</p>
                   {confirmed.paymentDueAt && (
                     <p className="text-[11px] text-ink-500 leading-relaxed">
                       {t('checkout.paymentDueNote', {
@@ -1014,8 +1083,14 @@ function CheckoutContent() {
               </div>
             )}
 
+            {paymentMethod === 'bank_transfer' && !showConfirmedBankDetails && (
+              <p role="alert" className="bg-sunken border border-line rounded-sm px-5 py-4 mb-6 text-[13px] text-ink-700">
+                {t('checkout.bankTransferContact')}
+              </p>
+            )}
+
             {/* What's next */}
-            <div className="bg-sunken border border-line rounded-sm px-5 py-4 mb-6 text-[13px] text-ink-500 space-y-2">
+            {(paymentMethod !== 'bank_transfer' || showConfirmedBankDetails) && <div className="bg-sunken border border-line rounded-sm px-5 py-4 mb-6 text-[13px] text-ink-500 space-y-2">
               <p className="font-semibold text-ink-700">{t('checkout.whatsNext')}</p>
               <ol className="list-decimal list-inside space-y-1 text-ink-500">
                 {paymentMethod === 'bank_transfer' ? (
@@ -1034,7 +1109,7 @@ function CheckoutContent() {
                   </>
                 )}
               </ol>
-            </div>
+            </div>}
 
             {/* Actions */}
             <div className="flex gap-3">
@@ -1083,39 +1158,6 @@ function input(hasError: boolean) {
       ? 'border-signal-error'
       : 'border-line-strong focus:border-ink-900'
   }`;
-}
-
-function BankRow({
-  label,
-  value,
-  field,
-  copiedField,
-  onCopy,
-}: {
-  label: string;
-  value: string;
-  field: string;
-  copiedField: string | null;
-  onCopy: (text: string, field: string) => void;
-}) {
-  const { t } = useTranslation();
-  return (
-    <div className="flex items-center justify-between gap-2">
-      <span className="text-ink-500 shrink-0 w-[90px]">{label}</span>
-      <span className="font-semibold text-ink-900 truncate flex-1">{value}</span>
-      <button
-        onClick={() => onCopy(value, field)}
-        className="shrink-0 text-ink-300 hover:text-ink-900 transition-colors"
-        title={t('common.copy')}
-      >
-        {copiedField === field ? (
-          <CheckCircle2 size={13} className="text-signal-ok" />
-        ) : (
-          <Copy size={13} />
-        )}
-      </button>
-    </div>
-  );
 }
 
 export default function Checkout() {

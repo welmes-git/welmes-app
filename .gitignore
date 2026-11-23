@@ -40,3 +40,10 @@ scripts/.image-backup-*.json
 scripts/.desc-backup-*.json
 scripts/.sd-urls-*.json
 scripts/.i18n/
+.vercel
+
+# Local buyer support inbox and private attachments
+.local-support/
+
+# Keep redacted, reproducible audit execution evidence.
+!docs/audit/evidence/*.log

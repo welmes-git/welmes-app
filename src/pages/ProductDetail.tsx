@@ -1,15 +1,28 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import {smilyRule,smilyUnitPrice,smilyCartPricing} from '../lib/smilyPricing';
+import { buyerSupportEnabled, useBuyerSupport } from '../lib/buyerSupport';
+import { brandDisplayName } from '../lib/brandDisplay';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams, Link, useNavigate, Navigate } from 'react-router-dom';
 import { useStore } from '../store/useStore';
-import type { SetOption } from '../store/useStore';
+import type { ReactNode } from 'react';
+import type { Product, SetOption } from '../store/useStore';
 import { useCatalogPage, useProduct } from '../hooks/useCatalog';
+import { useIsMobile } from '../hooks/use-mobile';
 import { productSlug } from '../lib/productUrl';
 import { displaySections, sectionLabelKey } from '../lib/productDescription';
 import { useCurrency } from '../context/CurrencyContext';
 import { useTranslation } from 'react-i18next';
 import { localizedName } from '../lib/productName';
+import { buildProductSeo } from '../lib/productSeo';
 import ProductSeo from '../components/ProductSeo';
 import ProductCard from '../components/ProductCard';
+import BuyerProductDetails from '../components/BuyerProductDetails';
+import ProductImage from '../components/ProductImage';
+import CatalogSnapshotNotice from '../components/CatalogSnapshotNotice';
+import SupplyConfirmationNotice from '../components/SupplyConfirmationNotice';
+import Nmn60000Description from '../components/Nmn60000Description';
+import { quoteOnlyCopy } from '../content/quoteOnlyCopy';
+import { sunFlorePricingCopy } from '../content/sunFlorePricingCopy';
 import { BADGE_TAGS, hasJapanese, maskDigits } from '../lib/utils';
 import * as db from '../lib/db';
 import type { Review } from '../lib/db';
@@ -25,17 +38,17 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 
-export default function ProductDetail() {
+export default function ProductDetail({ previewProduct, previewControls, catalogProductId }: { previewProduct?: Product; previewControls?: ReactNode; catalogProductId?:number } = {}) {
   const { id, slug } = useParams<{ id: string; slug?: string }>();
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
-  const { addToCart, isAuthenticated, currentUser, showToast, toggleWishlist, isWishlisted } =
+  const { addToCart, isAuthenticated, currentUser, showToast, toggleWishlist, isWishlisted, wishlistLoading, wishlistSaving, wishlistError } =
     useStore();
   const { formatPrice, currencyInfo } = useCurrency();
   const [setQty, setSetQty] = useState<Record<string, number>>({});
   const [activeTab, setActiveTab] = useState<'info' | 'reviews' | 'shipping'>('info');
   const [activeImageIdx, setActiveImageIdx] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const isMobile = useIsMobile();
 
   const [reviews, setReviews] = useState<Review[]>([]);
   const [reviewsLoading, setReviewsLoading] = useState(false);
@@ -46,13 +59,7 @@ export default function ProductDetail() {
   const [reviewSubmitting, setReviewSubmitting] = useState(false);
   const [reviewError, setReviewError] = useState('');
 
-  useEffect(() => {
-    const handler = () => setIsMobile(window.innerWidth < 640);
-    window.addEventListener('resize', handler);
-    return () => window.removeEventListener('resize', handler);
-  }, []);
-
-  const productId = Number(id);
+  const productId = Number(catalogProductId ?? id);
 
   const loadReviews = useCallback(async () => {
     setReviewsLoading(true);
@@ -66,8 +73,8 @@ export default function ProductDetail() {
   }, [productId, currentUser]);
 
   useEffect(() => {
-    if (activeTab === 'reviews') queueMicrotask(() => { void loadReviews(); });
-  }, [activeTab, loadReviews]);
+    if (!previewProduct && activeTab === 'reviews') queueMicrotask(() => { void loadReviews(); });
+  }, [activeTab, loadReviews, previewProduct]);
 
   async function submitReview() {
     if (!currentUser) return;
@@ -102,19 +109,30 @@ export default function ProductDetail() {
   // otherwise the page permanently shows "no set options". useProduct handles
   // that hand-over; the spinner covers the fetch so a real product never
   // flashes as "not found".
-  const { data: product, loading: productsLoading } = useProduct(productId);
+  const fetched = useProduct(previewProduct ? NaN : productId);
+  const product = previewProduct || fetched.data;
+  const productsLoading = !previewProduct && fetched.loading;
   // Related = newest products in the same category (one small query).
-  const relatedCategory = product?.category;
-  const relatedQuery = useMemo(
-    () => (relatedCategory ? { category: relatedCategory, sort: 'recent' as const, limit: 7 } : null),
-    [relatedCategory],
-  );
+  const relatedCategory = previewProduct ? undefined : product?.category;
+  const relatedQuery = relatedCategory ? { category: relatedCategory, sort: 'recent' as const, limit: 7 } : null;
   const related = useCatalogPage(relatedQuery);
   // Readable name for the active language; falls back to English, then Japanese.
   const displayName = product ? localizedName(product, i18n.language) : '';
+  const buyerSummary = product ? buildProductSeo(product,'https://www.welmes.business',i18n.language).description : '';
 
   const isVerified = currentUser?.status === 'approved';
-  const canSeePrice = isAuthenticated && isVerified;
+  const quoteOnly = product?.tags.includes('quote-only') ?? false;
+  const quoteCopy = quoteOnlyCopy[i18n.language] || quoteOnlyCopy.en;
+  const canSeePrice = isAuthenticated && isVerified && !fetched.placeholder && !product?.publicOnly && !product?.snapshotGeneratedAt;
+  const smily=product?smilyRule(product):undefined;
+  const sunFlore = product?.jan === '4595434919012';
+  const sunFloreCopy = sunFlorePricingCopy(i18n.language);
+  const caseOption=product?.setOptions?.find(option=>option.id==='SMILY_CASE');
+  const selection=(product?.setOptions??[]).filter(option=>(setQty[option.id]??0)>0).map(option=>({product:product!,quantity:setQty[option.id],setOption:option}));
+  const selectionPrice=smilyCartPricing(selection.length?selection:product&&caseOption?[{product,quantity:1,setOption:caseOption}]:[]);
+  const optionPrice=(option:SetOption)=>smily&&option.id==='SMILY_CASE'?smilyUnitPrice(smily.referencePriceJPY,selectionPrice.percent)*smily.caseUnits:option.wholesalePrice;
+  const optionLabel=(option:SetOption)=>sunFlore ? sunFloreCopy.options[option.unitsPerSet] || option.description : option.id==='SMILY_CASE'?t('smilyPricing.case',{count:option.unitsPerSet}):option.id.startsWith('SMILY_TEST_')?t('smilyPricing.test',{count:option.unitsPerSet}):option.description;
+
 
   const changeQty = (setId: string, delta: number) => {
     setSetQty((prev) => ({
@@ -125,7 +143,7 @@ export default function ProductDetail() {
 
   const grandTotal = product
     ? (product.setOptions ?? []).reduce((sum, opt) => {
-        return sum + opt.wholesalePrice * (setQty[opt.id] ?? 0);
+        return sum + optionPrice(opt) * (setQty[opt.id] ?? 0);
       }, 0)
     : 0;
 
@@ -134,6 +152,7 @@ export default function ProductDetail() {
     : [];
 
   const handleAddToCart = () => {
+    if (previewProduct) return;
     if (!isAuthenticated) {
       showToast(t('productDetail.loginToAddCart'), 'info');
       navigate('/login');
@@ -143,7 +162,7 @@ export default function ProductDetail() {
       showToast(t('productDetail.verifyToOrder'), 'info');
       return;
     }
-    if (!product) return;
+    if (!product || quoteOnly || !canSeePrice) return;
     if (product.stock <= 0) {
       showToast(t('productDetail.outOfStock'), 'error');
       return;
@@ -161,15 +180,20 @@ export default function ProductDetail() {
       showToast(t('productDetail.notEnoughStock', { stock: product.stock }), 'error');
       return;
     }
-    selectedSets.forEach((opt) => {
-      addToCart(product, setQty[opt.id], opt);
-    });
+    for (const opt of selectedSets) {
+      if (addToCart(product, setQty[opt.id], sunFlore ? { ...opt, description: optionLabel(opt) } : opt) === false) return;
+    }
     showToast(`${selectedSets.length} set(s) ${t('productDetail.addedToCart')}`, 'success');
     setSetQty({});
   };
 
   const handleOrderInquiry = () => {
-    showToast(t('productDetail.orderInquiryComingSoon'), 'info');
+    if(!product)return;
+    if(buyerSupportEnabled){
+      const selected=(product.setOptions || []).filter(option=>setQty[option.id]>0).map(option=>({id:product.id,label:displayName,brand:brandDisplayName(product.brand,i18n.language),jan:product.jan,quantity:setQty[option.id],variant:sunFlore ? optionLabel(option) : option.description}));
+      useBuyerSupport.getState().show({items:selected.length?selected:[{id:product.id,label:displayName,brand:brandDisplayName(product.brand,i18n.language),jan:product.jan}]});
+    }
+    else navigate(`/support?product=${product.id}&name=${encodeURIComponent(displayName.slice(0,120))}`);
   };
 
   const ratingLabels = ['', t('review.poor'), t('review.fair'), t('review.good'), t('review.veryGood'), t('review.excellent')];
@@ -197,7 +221,7 @@ export default function ProductDetail() {
   // Canonical slug redirect: the id is authoritative, so a missing or stale slug
   // is corrected with a single replace navigation to /products/{id}/{slug}.
   const canonicalSlug = productSlug(product);
-  if (slug !== canonicalSlug) {
+  if (!previewProduct && slug !== canonicalSlug) {
     return <Navigate to={`/products/${product.id}/${canonicalSlug}`} replace />;
   }
 
@@ -222,7 +246,7 @@ export default function ProductDetail() {
         <span className={`${size === 'sm' ? 'h-7 w-9' : 'h-9 w-11'} flex items-center justify-center border-x border-line-strong text-[13px] font-medium tabular-nums text-ink-900`}>
           {qty}
         </span>
-        <button type="button" aria-label="+" onClick={() => changeQty(setId, 1)} disabled={!canSeePrice}
+        <button type="button" aria-label="+" onClick={() => changeQty(setId, 1)} disabled={!canSeePrice || (product?.setOptions?.find(option=>option.id===setId)?.unitsPerSet ?? Infinity) * (qty + 1) > (product?.stock ?? 0)}
           className={`${box} flex items-center justify-center text-ink-700 hover:bg-sunken disabled:opacity-30`}>
           <Plus size={11} />
         </button>
@@ -240,8 +264,9 @@ export default function ProductDetail() {
 
   return (
     <div className="min-h-screen bg-white">
-      <ProductSeo product={product} />
+      {!previewProduct && <ProductSeo product={product} />}
       <div className="page-container py-8">
+        <CatalogSnapshotNotice generatedAt={product.snapshotGeneratedAt} />
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-[13px] text-ink-500 mb-6">
           <Link to="/" className="hover:text-ink-700">
@@ -267,8 +292,13 @@ export default function ProductDetail() {
               return (
                 <>
                   <div className="aspect-square bg-canvas border border-line rounded-md overflow-hidden mb-3 relative">
-                    <img
+                    <ProductImage
                       src={current}
+                      use="detail"
+                      width={1280}
+                      height={1280}
+                      loading="eager"
+                      fetchPriority="high"
                       alt={`${displayName} wholesale product image`}
                       className="w-full h-full object-cover"
                     />
@@ -295,7 +325,7 @@ export default function ProductDetail() {
                             idx === activeImageIdx ? 'border-ink-700' : 'border-line'
                           }`}
                         >
-                          <img src={url} alt={`thumb ${idx + 1}`} className="w-full h-full object-cover" />
+                          <ProductImage src={url} use="thumbnail" width={64} height={64} alt={`thumb ${idx + 1}`} className="w-full h-full object-cover" />
                         </button>
                       ))}
                     </div>
@@ -309,10 +339,10 @@ export default function ProductDetail() {
           <div>
             {/* Brand */}
             <Link
-              to={`/products?brand=${product.brand}`}
+              to={`/products?brand=${brandDisplayName(product.brand, i18n.language)}`}
               className="text-[14px] text-ink-500 hover:text-ink-900 transition-colors"
             >
-              {product.brand}
+              {brandDisplayName(product.brand, i18n.language)}
             </Link>
 
             {/* Name */}
@@ -326,12 +356,13 @@ export default function ProductDetail() {
             )}
             {product.name === product.nameEn && <div className="mb-3" />}
 
-            {product.seoDescription && (
-              <p className="mb-4 max-w-2xl text-[14px] leading-6 text-ink-500" lang="en">
-                {product.seoDescription}
+            {buyerSummary && (
+              <p className="mb-4 max-w-2xl text-[14px] leading-6 text-ink-500" lang={i18n.language}>
+                {buyerSummary}
               </p>
             )}
 
+            {!previewProduct && <>
             {/* Rating */}
             <div className="flex items-center gap-2 mb-4">
               <div className="flex">
@@ -362,26 +393,54 @@ export default function ProductDetail() {
                   {tag}
                 </span>
               ))}
-              <span className="text-[11.5px] tabular-nums text-ink-500">
+              <span className="text-[11.5px] tabular-nums text-ink-500" hidden={quoteOnly}>
                 {t('productDetail.stock')}: {product.stock}
               </span>
             </div>
 
+            </>}
+            {!previewProduct && <SupplyConfirmationNotice context={{items:[{id:product.id,label:localizedName(product,i18n.language),brand:brandDisplayName(product.brand,i18n.language),jan:product.jan}]}} />}
+            {smily&&<div className="mb-5 rounded-sm border border-line bg-[#FAFAF8] p-4 text-sm leading-6">
+              <h2 className="font-medium">{t('smilyPricing.title')}</h2>
+              {canSeePrice&&<><p className="mt-2">{t('smilyPricing.tiers')}</p><p className="mt-2">{t('smilyPricing.trial')}</p><p className="mt-2">{t('smilyPricing.terms')}</p><p className="mt-3 font-medium">{t('smilyPricing.applied',{percent:selectionPrice.percent})}</p></>}
+              {product.stock<=0&&<p className="mt-3 text-ink-500">{t('smilyPricing.availability')}</p>}
+              {caseOption&&product.stock<caseOption.unitsPerSet&&<p className="mt-3 text-ink-500">{t('smilyPricing.caseUnavailable',{count:caseOption.unitsPerSet})}</p>}
+            </div>}
             {/* Set Order Table */}
-            {product.setOptions && product.setOptions.length > 0 ? (
+            {previewProduct ? previewControls : quoteOnly ? (
+              <div className="mb-5 rounded-lg border border-line bg-sunken p-4">
+                <h2 className="text-base font-medium">{quoteCopy.price}</h2>
+                <p className="mt-2 text-sm leading-6 text-ink-500">{quoteCopy.terms}</p>
+              </div>
+            ) : !canSeePrice ? (
+              <div className="mb-5 rounded-lg border border-line bg-sunken p-4">
+                <div className="flex items-start gap-2">
+                  <Lock size={16} className="mt-0.5 shrink-0 text-ink-500" />
+                  <p className="text-[14px] leading-6 text-ink-700">
+                    {isAuthenticated ? t('productDetail.approvalToViewOptions') : t('productDetail.loginToOrder')}
+                  </p>
+                </div>
+                <button onClick={() => navigate(isAuthenticated ? '/pending' : '/login')} className="mt-3 text-[13px] font-bold text-ink-900 underline underline-offset-2">
+                  {isAuthenticated ? t('productDetail.viewApplicationStatus') : t('productDetail.loginArrow')}
+                </button>
+                {!isAuthenticated&&<div className="mt-3 flex flex-wrap gap-4 text-sm"><Link to="/register" className="font-bold underline">{t('productDetail.buyerRegister')}</Link><Link to="/buying-guide" className="underline text-ink-500">{t('productDetail.buyerGuide')}</Link></div>}
+
+              </div>
+            ) : product.setOptions && product.setOptions.length > 0 ? (
               <div className="mb-5">
                 {isMobile ? (
                   /* Mobile: Card layout */
                   <div className="flex flex-col gap-2">
                     {product.setOptions.map((opt: SetOption) => {
                       const qty = setQty[opt.id] ?? 0;
-                      const unitWholesale = Math.round(opt.wholesalePrice / opt.unitsPerSet);
+                      const unitWholesale = Math.round(optionPrice(opt) / opt.unitsPerSet);
                       const unitOriginal = Math.round(opt.originalPrice / opt.unitsPerSet);
                       return (
                         <div key={opt.id} className={`rounded-sm border border-line p-3 transition-colors ${qty > 0 ? selectedRow : 'bg-canvas'}`}>
                           <div className="mb-2 flex items-center gap-2">
-                            <span className="rounded-sm border border-line-strong bg-canvas px-[7px] py-[3px] text-[11px] font-bold tracking-[0.02em] text-ink-700">{opt.id}</span>
-                            <span className="text-[13px] font-semibold text-ink-700">{opt.description}</span>
+                            {!sunFlore && <span className="rounded-sm border border-line-strong bg-canvas px-[7px] py-[3px] text-[11px] font-bold tracking-[0.02em] text-ink-700">{opt.id}</span>}
+                            <span className="text-[13px] font-semibold text-ink-700">{optionLabel(opt)}</span>
+                            {sunFlore && opt.unitsPerSet === 6 && <span className="rounded-sm bg-ink-700 px-2 py-1 text-xs text-white">{sunFloreCopy.recommended}</span>}
                           </div>
                           <p className="mb-2 text-[11px] text-ink-500">{t('productDetail.unitsPerSet', { count: opt.unitsPerSet })}</p>
                           <div className="mb-2.5 flex items-end justify-between">
@@ -401,10 +460,10 @@ export default function ProductDetail() {
                               {canSeePrice ? (
                                 <>
                                   <p className="text-[11px] tabular-nums text-ink-300 line-through">{formatPrice(opt.originalPrice)}</p>
-                                  <p className="text-[15px] font-bold tabular-nums text-ink-900">{formatPrice(opt.wholesalePrice)}</p>
+                                  <p className="text-[15px] font-bold tabular-nums text-ink-900">{formatPrice(optionPrice(opt))}</p>
                                 </>
                               ) : (
-                                <p className="text-[15px] font-bold text-ink-900">{lockedPrice(opt.wholesalePrice)}</p>
+                                <p className="text-[15px] font-bold text-ink-900">{lockedPrice(optionPrice(opt))}</p>
                               )}
                               <p className="text-[10px] text-ink-500">1 set ({opt.unitsPerSet}pcs)</p>
                             </div>
@@ -429,12 +488,13 @@ export default function ProductDetail() {
                     <div className="divide-y divide-line border-t border-line">
                       {product.setOptions.map((opt: SetOption) => {
                         const qty = setQty[opt.id] ?? 0;
-                        const unitWholesale = Math.round(opt.wholesalePrice / opt.unitsPerSet);
+                        const unitWholesale = Math.round(optionPrice(opt) / opt.unitsPerSet);
                         const unitOriginal = Math.round(opt.originalPrice / opt.unitsPerSet);
                         return (
                           <div key={opt.id} className={`grid grid-cols-[1fr_92px_112px_auto] gap-x-3 items-center px-3 py-3 transition-colors ${qty > 0 ? selectedRow : 'hover:bg-sunken'}`}>
                             <div className="min-w-0">
-                              <p className="text-[13px] font-medium text-ink-700"><span className="mr-1.5 font-bold text-ink-900">{opt.id}</span>{opt.description}</p>
+                              <p className="text-[13px] font-medium text-ink-700">{!sunFlore && <span className="mr-1.5 font-bold text-ink-900">{opt.id}</span>}{optionLabel(opt)}</p>
+                              {sunFlore && opt.unitsPerSet === 6 && <span className="mt-1 inline-block rounded-sm bg-ink-700 px-2 py-1 text-xs text-white">{sunFloreCopy.recommended}</span>}
                               <p className="mt-0.5 text-[11px] text-ink-500">{t('productDetail.unitsPerSet', { count: opt.unitsPerSet })}</p>
                             </div>
                             <div className="text-right">
@@ -452,10 +512,10 @@ export default function ProductDetail() {
                               {canSeePrice ? (
                                 <>
                                   <p className="text-[11px] tabular-nums text-ink-300 line-through">{formatPrice(opt.originalPrice)}</p>
-                                  <p className="text-[15px] font-bold tabular-nums text-ink-900">{formatPrice(opt.wholesalePrice)}</p>
+                                  <p className="text-[15px] font-bold tabular-nums text-ink-900">{formatPrice(optionPrice(opt))}</p>
                                 </>
                               ) : (
-                                <p className="text-[15px] font-bold text-ink-900">{lockedPrice(opt.wholesalePrice)}</p>
+                                <p className="text-[15px] font-bold text-ink-900">{lockedPrice(optionPrice(opt))}</p>
                               )}
                               <p className="text-[10px] text-ink-500">1 set ({opt.unitsPerSet}pcs)</p>
                             </div>
@@ -467,31 +527,13 @@ export default function ProductDetail() {
                   </div>
                 )}
 
-                {/* Login / approval prompt */}
-                {!canSeePrice && (
-                  <div className="mt-3 flex items-center gap-2 px-1">
-                    <Lock size={14} className="text-ink-500" />
-                    <p className="text-[13px] text-ink-500">
-                      {isAuthenticated
-                        ? t('productDetail.verifyToViewPrices')
-                        : t('productDetail.loginToOrder')}
-                    </p>
-                    <button
-                      onClick={() => navigate(isAuthenticated ? '/register' : '/login')}
-                      className="text-[13px] font-bold text-ink-900 underline underline-offset-2"
-                    >
-                      {isAuthenticated ? t('productDetail.verifyNow') : t('productDetail.loginArrow')}
-                    </button>
-                  </div>
-                )}
-
                 {/* Grand Total */}
                 {canSeePrice && grandTotal > 0 && (
-                  <div className="mt-3 flex items-center justify-between border-t border-line pt-3">
-                    <div className="text-[13px] tabular-nums text-ink-500">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
+                    <div className="min-w-0 flex-1 text-[13px] tabular-nums text-ink-500">
                       {selectedSets.map((opt) => (
                         <span key={opt.id} className="mr-3">
-                          {opt.id} × {setQty[opt.id]}
+                          {sunFlore ? optionLabel(opt) : opt.id} × {setQty[opt.id]}
                         </span>
                       ))}
                     </div>
@@ -511,18 +553,26 @@ export default function ProductDetail() {
               </div>
             )}
 
+            {sunFlore && <div className="mb-5 flex justify-end border-t border-line pt-3">
+              <button type="button" onClick={handleOrderInquiry} className="group inline-flex min-h-10 items-center gap-2 rounded-sm px-2 text-[13px] font-medium text-ink-500 transition-colors hover:bg-sunken hover:text-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-700">
+                <MessageCircle size={15} aria-hidden="true" />
+                <span>{sunFloreCopy.bulk}</span>
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+              </button>
+            </div>}
             {/* Actions */}
             <div className="flex gap-2">
               <button
-                onClick={() => {
+                onClick={async () => {
                   if (!isAuthenticated) {
                     showToast(t('wishlist.loginRequired'), 'info');
                     navigate('/login');
                     return;
                   }
-                  toggleWishlist(product.id);
+                  if (!(await toggleWishlist(product.id))) return;
                   showToast(t(wishlisted ? 'wishlist.removedFromWishlist' : 'wishlist.addedToWishlist'), 'success');
                 }}
+                disabled={!!previewProduct || wishlistLoading || wishlistError || wishlistSaving.includes(product.id)}
                 aria-pressed={wishlisted}
                 aria-label={t('wishlist.title')}
                 className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-colors ${
@@ -537,14 +587,16 @@ export default function ProductDetail() {
               >
                 <Share2 size={18} />
               </button>
-              <button
+              {!quoteOnly && <button
+                disabled={!!previewProduct || (!!smily && product.stock<=0)}
                 onClick={handleAddToCart}
                 className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border-[1.5px] border-ink-900 bg-canvas text-[14px] font-bold text-ink-900 transition-colors hover:bg-sunken"
               >
                 <ShoppingCart size={16} />
                 {t('productDetail.addToCart')}
-              </button>
+              </button>}
               <button
+                disabled={!!previewProduct && !buyerSupportEnabled}
                 onClick={handleOrderInquiry}
                 className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-ink-700 text-[14px] text-white transition-colors hover:bg-ink-900"
               >
@@ -558,7 +610,7 @@ export default function ProductDetail() {
         {/* Tabs */}
         <div className="border-b border-line mb-6">
           <div className="flex gap-0">
-            {(['info', 'reviews', 'shipping'] as const).map((tab) => (
+            {(previewProduct ? ['info'] as const : ['info', 'reviews', 'shipping'] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
@@ -582,6 +634,12 @@ export default function ProductDetail() {
         <div className="mb-16">
           {activeTab === 'info' && (
             <div className="prose max-w-none">
+              <BuyerProductDetails product={product} locale={i18n.language} />
+              {[5988, 5989, 5990].includes(product.id) && (
+                <div className="mb-12 border-b border-line pb-12">
+                  <Nmn60000Description supplierId={product.id === 5988 ? 'nmn36000' : product.id === 5990 ? 'nmn12000' : 'nmn60000'} />
+                </div>
+              )}
               {(() => {
                 // Translation for the active language when available, otherwise the
                 // parsed Japanese source — so section headings show in every
@@ -635,7 +693,7 @@ export default function ProductDetail() {
                   <tbody>
                     <tr className="border-b border-line">
                       <td className="py-2.5 text-ink-500 w-[120px]">{t('productDetail.brand')}</td>
-                      <td className="py-2.5 text-ink-700">{product.brand}</td>
+                      <td className="py-2.5 text-ink-700">{brandDisplayName(product.brand, i18n.language)}</td>
                     </tr>
                     <tr className="border-b border-line">
                       <td className="py-2.5 text-ink-500">{t('products.category')}</td>
@@ -644,17 +702,17 @@ export default function ProductDetail() {
                     <tr className="border-b border-line">
                       <td className="py-2.5 text-ink-500">{t('productDetail.stock')}</td>
                       <td className="py-2.5 text-ink-700">
-                        {t('cart.units', { count: product.stock })}
+                        {quoteOnly ? quoteCopy.availability : previewProduct ? t('brands.drafts.unknown') : t('cart.units', { count: product.stock })}
                       </td>
                     </tr>
                     <tr>
                       <td className="py-2.5 text-ink-500">{t('productDetail.status')}</td>
                       <td className="py-2.5">
                         <span className="inline-flex items-center gap-1.5 text-[12px] text-ink-700">
-                          <span className={`h-1.5 w-1.5 rounded-full ${product.stock <= 0 ? 'bg-signal-error' : product.status === 'active' ? 'bg-signal-ok' : 'bg-ink-300'}`} />
+                          <span className={`h-1.5 w-1.5 rounded-full ${quoteOnly ? 'bg-ink-300' : product.stock <= 0 ? 'bg-signal-error' : product.status === 'active' ? 'bg-signal-ok' : 'bg-ink-300'}`} />
                           {/* Availability follows stock; imported-but-unreviewed
                               (inactive, in stock) products show as coming soon */}
-                          {product.stock <= 0
+                          {quoteOnly ? quoteCopy.availability : previewProduct ? t('productDetail.comingSoon') : product.stock <= 0
                             ? t('productDetail.outOfStock')
                             : product.status === 'active' ? t('productDetail.inStock') : t('productDetail.comingSoon')}
                         </span>

@@ -1,0 +1,51 @@
+{
+  "names": {},
+  "descriptions": {
+    "20": {
+      "vi": {
+        "overview": "Sữa rửa mặt dưỡng ẩm chứa Pitera™",
+        "spec": "Water, Sodium Lauroyl Glutamate, PG, PEG-150 Stearate, Galactomyces Ferment Filtrate (Milk), Sodium PCA, Glycol Stearate, BG, Cocamide MEA, Phenethyl Alcohol, Methylparaben, Propylparaben, Stearamide AMP, Glycerin, Rosa Multiflora Oil, Pentylene Glycol, Salix Alba (Willow) Bark Extract, Dipotassium Glycyrrhizinate (2K), Hydroxyphenyl Propamidobenzoic Acid",
+        "extras": ["Làm sạch và chăm sóc da trong 1 sản phẩm\nVừa làm sạch hiệu quả, vừa chăm sóc làn da đẹp."]
+      },
+      "th": {
+        "overview": "โฟมล้างหน้าเพิ่มความชุ่มชื้นผสม Pitera™",
+        "spec": "Water, Sodium Lauroyl Glutamate, PG, PEG-150 Stearate, Galactomyces Ferment Filtrate (Milk), Sodium PCA, Glycol Stearate, BG, Cocamide MEA, Phenethyl Alcohol, Methylparaben, Propylparaben, Stearamide AMP, Glycerin, Rosa Multiflora Oil, Pentylene Glycol, Salix Alba (Willow) Bark Extract, Dipotassium Glycyrrhizinate (2K), Hydroxyphenyl Propamidobenzoic Acid",
+        "extras": ["ทำความสะอาดและบำรุงผิวครบใน 1 ผลิตภัณฑ์\nทั้งประสิทธิภาพการทำความสะอาดและการดูแลผิวให้ดูสุขภาพดี"]
+      },
+      "id": {
+        "overview": "Pembersih wajah pelembap dengan Pitera™",
+        "spec": "Water, Sodium Lauroyl Glutamate, PG, PEG-150 Stearate, Galactomyces Ferment Filtrate (Milk), Sodium PCA, Glycol Stearate, BG, Cocamide MEA, Phenethyl Alcohol, Methylparaben, Propylparaben, Stearamide AMP, Glycerin, Rosa Multiflora Oil, Pentylene Glycol, Salix Alba (Willow) Bark Extract, Dipotassium Glycyrrhizinate (2K), Hydroxyphenyl Propamidobenzoic Acid",
+        "extras": ["Membersihkan dan merawat kulit dalam 1 produk\nMembersihkan dengan baik sekaligus merawat kulit agar tampak sehat."]
+      }
+    },
+    "27": {
+      "vi": {
+        "overview": "Tự tin rạng rỡ vào sáng hôm sau.\nLàn da mộc sáng trong và rạng ngời.",
+        "spec": "Water, Galactomyces Ferment Filtrate (Milk), BG, Xanthan Gum, Sodium Salicylate, Methylparaben, EDTA-2Na",
+        "extras": [
+          "Một miếng mặt nạ chứa lượng tinh chất có Pitera™ tương đương khoảng 1 chaiᴵ trong 1 miếng.",
+          "Pitera™ kết hợp hiệu quả làm mát da\nDưỡng ẩm đậm đặc, phong phú.",
+          "Sử dụng 100% cotton cao cấp, dịu nhẹ với da. Phù hợp với nhiều loại da."
+        ]
+      },
+      "th": {
+        "overview": "มั่นใจได้ตั้งแต่เช้าวันถัดไป\nเผยผิวใสกระจ่างและเปล่งประกายอย่างเป็นธรรมชาติ",
+        "spec": "Water, Galactomyces Ferment Filtrate (Milk), BG, Xanthan Gum, Sodium Salicylate, Methylparaben, EDTA-2Na",
+        "extras": [
+          "มาสก์ 1 แผ่นมีเอสเซนส์ผสม Pitera™ ในปริมาณประมาณ 1 ขวดᴵ",
+          "Pitera™ × ผลลัพธ์การทำให้ผิวเย็นลง\nมอบความชุ่มชื้นเข้มข้นอย่างเต็มที่",
+          "ใช้คอตตอนคุณภาพดีที่อ่อนโยนต่อผิว 100% เหมาะสำหรับผู้ที่มีสภาพผิวหลากหลาย"
+        ]
+      },
+      "id": {
+        "overview": "Tampil percaya diri keesokan pagi.\nKulit tampak bening, jernih, dan bercahaya.",
+        "spec": "Water, Galactomyces Ferment Filtrate (Milk), BG, Xanthan Gum, Sodium Salicylate, Methylparaben, EDTA-2Na",
+        "extras": [
+          "1 lembar masker mengandung essence dengan Pitera™ sekitar sebanyak 1 botolᴵ.",
+          "Pitera™ × efek pendinginan kulit\nMelembapkan secara intensif dan menyeluruh.",
+          "Menggunakan 100% kapas berkualitas tinggi yang lembut di kulit. Dapat digunakan pada berbagai jenis kulit."
+        ]
+      }
+    }
+  }
+}

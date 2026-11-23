@@ -1,0 +1,134 @@
+[
+  {
+    "jan": "4580554980905",
+    "referencePriceJPY": 3600,
+    "caseUnits": 48,
+    "testEligible": true
+  },
+  {
+    "jan": "4580554980912",
+    "referencePriceJPY": 13600,
+    "caseUnits": 24,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554981254",
+    "referencePriceJPY": 16250,
+    "caseUnits": 14,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554981346",
+    "referencePriceJPY": 3600,
+    "caseUnits": 48,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554981926",
+    "referencePriceJPY": 1800,
+    "caseUnits": 48,
+    "testEligible": true
+  },
+  {
+    "jan": "4580554982404",
+    "referencePriceJPY": 5200,
+    "caseUnits": 24,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554982411",
+    "referencePriceJPY": 7999,
+    "caseUnits": 14,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554982657",
+    "referencePriceJPY": 1980,
+    "caseUnits": 48,
+    "testEligible": true
+  },
+  {
+    "jan": "4580554981988",
+    "referencePriceJPY": 8000,
+    "caseUnits": 48,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554981599",
+    "referencePriceJPY": 6000,
+    "caseUnits": 48,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554982558",
+    "referencePriceJPY": 7800,
+    "caseUnits": 24,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554982510",
+    "referencePriceJPY": 350,
+    "caseUnits": 192,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554982626",
+    "referencePriceJPY": 1750,
+    "caseUnits": 80,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554981711",
+    "referencePriceJPY": 50000,
+    "caseUnits": 24,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554981940",
+    "referencePriceJPY": 62000,
+    "caseUnits": 24,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554981957",
+    "referencePriceJPY": 20000,
+    "caseUnits": 24,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554982398",
+    "referencePriceJPY": 3800,
+    "caseUnits": 24,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554982480",
+    "referencePriceJPY": 9200,
+    "caseUnits": 24,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554982473",
+    "referencePriceJPY": 9800,
+    "caseUnits": 45,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554982114",
+    "referencePriceJPY": 8600,
+    "caseUnits": 24,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554982121",
+    "referencePriceJPY": 7800,
+    "caseUnits": 24,
+    "testEligible": false
+  },
+  {
+    "jan": "4580554982503",
+    "referencePriceJPY": 7200,
+    "caseUnits": 24,
+    "testEligible": false
+  }
+]

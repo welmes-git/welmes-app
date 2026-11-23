@@ -1,0 +1,15 @@
+✔ registration formats and file constraints reject unusable applications (0.904875ms)
+✔ business application lifecycle enforces authentication, consent, review and durable mail (1469.9975ms)
+✔ reorder uses current product and exact current option with no historical prices (1.445667ms)
+✔ deleted, inactive, public snapshot, changed or removed packs reject the whole reorder (0.160875ms)
+✔ aggregated packs and existing cart consume the same stock pool (0.113334ms)
+✔ invalid quantities, unknown pricing and altered existing packs require review (0.105459ms)
+✔ duplicate historical rows merge before a server quote, preserving current snapshots (0.134459ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1595.88325

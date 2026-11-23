@@ -1,0 +1,13 @@
+
+> my-app@0.0.0 lint
+> eslint .
+
+
+/Users/kimmingyu/Developer/WELMES/app/output/member-mail-deployment-20261006/deployment-source/functions/_shared/member-information-mail.ts
+  38:7  error  'esc' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/kimmingyu/Developer/WELMES/app/supabase/functions/_shared/member-information-mail.ts
+  38:7  error  'esc' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 2 problems (2 errors, 0 warnings)
+

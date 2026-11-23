@@ -1,0 +1,23 @@
+{
+  "completedAt": "2026-10-26T07:19:26.609Z",
+  "production": "https://www.welmes.business",
+  "deployment": "https://welmes-3l7j3irl3-welmes0001-8815s-projects.vercel.app",
+  "deploymentId": "dpl_9i4yDi4KqpcXKPJobeyhsJCphyTA",
+  "previousDeploymentId": "dpl_BoxRyDFfUjURB1JQvNrbUPKwo7dV",
+  "previousDeployment": "https://welmes-5jl1gadyj-welmes0001-8815s-projects.vercel.app",
+  "sourceFilesCompared": 539,
+  "changedSourceFiles": [
+    "src/components/support/BuyerSupport.tsx"
+  ],
+  "migration": "supabase/migrations/20261026_buyer_support_dedup.sql",
+  "status": "PROMOTED_AND_VERIFIED",
+  "http": {
+    "support": 200,
+    "supportApi": 200,
+    "unauthorizedAdmin": 403,
+    "home": 200,
+    "products": 200
+  },
+  "realTestInquiriesCreated": 0,
+  "realTestEmailsSent": 0
+}

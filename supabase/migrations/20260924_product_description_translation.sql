@@ -63,7 +63,7 @@ create table if not exists public.product_description_translation_runs (
   id                 uuid primary key default gen_random_uuid(),
   product_id         bigint references public.products (id) on delete cascade,
   sd_product_id      text,
-  provider           text not null check (provider in ('gemini', 'openai', 'anthropic', 'qwen', 'deepseek')),
+  provider           text not null check (provider in ('openai', 'anthropic', 'qwen', 'deepseek')),
   model              text not null,
   prompt_version     text not null,
   input_hash         text not null,
@@ -129,7 +129,7 @@ begin
   if not public.is_admin() then
     raise exception 'admin required' using errcode = '42501';
   end if;
-  if p_provider not in ('gemini', 'openai', 'anthropic', 'qwen', 'deepseek') then
+  if p_provider not in ('openai', 'anthropic', 'qwen', 'deepseek') then
     raise exception 'unsupported provider: %', p_provider using errcode = '22023';
   end if;
   if nullif(trim(p_model), '') is null or nullif(trim(p_input_hash), '') is null then

@@ -33,7 +33,7 @@ export function parseWorkerArgs(argv) {
   if (values.ids && ids.length === 0) throw new Error('--ids did not contain a valid positive product ID');
   if (flags.has('enqueue-only') && ids.length === 0) throw new Error('--enqueue-only requires --ids');
   return {
-    provider: values.provider || 'gemini',
+    provider: values.provider || 'openai',
     model: values.model || '',
     ids,
     limit,
@@ -49,7 +49,7 @@ export function parseWorkerArgs(argv) {
   };
 }
 
-export function buildJobPayload(product, officialSources = [], { grounding = true, provider = 'gemini', model = '', env = process.env } = {}) {
+export function buildJobPayload(product, officialSources = [], { grounding = true, provider = 'openai', model = '', env = process.env } = {}) {
   const job = buildEnrichmentJob(product, officialSources, { grounding, provider, model, env, force: true });
   return job.sourcePayload;
 }

@@ -1,0 +1,104 @@
+.wm-about { background: var(--wm-canvas); color: var(--wm-ink-700); font-size: 16px; line-height: 26px; overflow-wrap: anywhere; }
+.wm-about *, .wm-about *::before, .wm-about *::after { min-width: 0; }
+.wm-about h1, .wm-about h2, .wm-about h3, .wm-about p { margin: 0; }
+.wm-about h1, .wm-about h2 { color: var(--wm-ink-900); font-weight: 400; text-wrap: balance; }
+.wm-about h1 { font-size: 30px; line-height: 38px; white-space: pre-line; }
+.wm-about h2 { font-size: 30px; line-height: 38px; }
+.wm-about h3 { color: var(--wm-ink-900); font-size: 20px; line-height: 28px; font-weight: 500; }
+.wm-about a { transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
+.wm-about a:focus-visible { outline: 2px solid var(--wm-ink-900); outline-offset: 5px; }
+.wm-about .about-eyebrow { color: var(--wm-ink-500); font-size: 12px; line-height: 20px; letter-spacing: .08em; margin-bottom: 24px; }
+.about-hero { padding-top: 24px; padding-bottom: 64px; }
+.about-breadcrumb { font-size: 12px; line-height: 20px; color: var(--wm-ink-500); margin-bottom: 48px; }
+.about-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; margin: 0; padding: 0; }
+.about-breadcrumb a:hover { color: var(--wm-ink-900); text-decoration: underline; }
+.wm-about .about-lead { font-size: 18px; line-height: 26px; max-width: 60ch; margin-top: 24px; }
+.wm-about .about-operator { font-size: 14px; line-height: 22px; margin-top: 24px; color: var(--wm-ink-500); }
+.about-operator span { margin-inline: 4px; }
+.about-actions { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin-top: 32px; }
+.about-button { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 12px 24px; border: 1px solid var(--wm-ink-900); border-radius: 4px; font-size: 14px; line-height: 20px; text-align: center; color: var(--wm-ink-900); }
+.about-button:hover { background: var(--wm-sunken); }
+.about-button-primary { background: var(--wm-ink-900); color: var(--wm-canvas); }
+.about-button-primary:hover { background: var(--wm-ink-700); }
+.wm-about .about-note { font-size: 14px; line-height: 22px; color: var(--wm-ink-500); margin-top: 24px; }
+.wm-about .about-question { margin-top: 24px; font-size: 14px; line-height: 22px; }
+.about-question a { text-decoration: underline; text-underline-offset: 4px; }
+.about-origin { display: none; }
+.about-section { padding-block: 64px; border-top: 1px solid var(--wm-line); }
+.about-section-title { max-width: 850px; margin-bottom: 40px !important; }
+.about-introduction { display: grid; gap: 40px; align-items: center; }
+.about-introduction-copy > p:not(.about-eyebrow) { margin-top: 24px; max-width: 65ch; }
+.about-introduction-copy .about-category-list { font-size: 14px; line-height: 24px; color: var(--wm-ink-500); }
+.about-introduction-copy > .about-text-link { margin-top: 24px; }
+.about-product { margin: 0; width: 100%; max-width: 520px; }
+.about-product img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: var(--wm-sunken); }
+.about-product figcaption { font-size: 12px; line-height: 20px; color: var(--wm-ink-500); margin-top: 12px; }
+.about-text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; line-height: 22px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.about-text-link svg { flex: 0 0 auto; }
+.about-text-link:hover { color: var(--wm-ink-500); }
+.about-capability { display: grid; gap: 16px; border-top: 1px solid var(--wm-line); padding-block: 32px; }
+.about-capability:last-child { border-bottom: 1px solid var(--wm-line); }
+.about-row-number, .about-step-number { font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; color: var(--wm-ink-500); }
+.about-row-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
+.about-steps { list-style: none; margin: 0; padding: 0; }
+.about-steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px; padding-block: 24px; border-top: 1px solid var(--wm-line); }
+.about-steps li:last-child { border-bottom: 1px solid var(--wm-line); }
+.about-step-number { padding-top: 4px; }
+.about-steps p { margin-top: 16px; }
+.about-process-note { margin-top: 32px; }
+.about-process-note > p { color: var(--wm-ink-500); font-size: 14px; line-height: 22px; }
+.about-process-note > a { margin-top: 8px; }
+.about-company { display: grid; gap: 32px; }
+.about-company dl { margin: 0; }
+.about-company-row { border-top: 1px solid var(--wm-line); padding-block: 20px; display: grid; gap: 8px; }
+.about-company-row:last-child { border-bottom: 1px solid var(--wm-line); }
+.about-company dt { font-size: 14px; line-height: 22px; color: var(--wm-ink-500); }
+.about-company dd { margin: 0; overflow-wrap: anywhere; }
+.about-company address { font-style: normal; }
+.about-representative { display: block; }
+.about-company a { text-decoration: underline; text-underline-offset: 4px; }
+.about-vision > h2, .about-vision > p { max-width: 800px; }
+.about-vision > p:last-child { margin-top: 32px; }
+.about-conversion { background: var(--wm-sunken); padding-block: 64px; }
+.about-conversion h2 { max-width: 850px; }
+.wm-about .about-conversion-intro { max-width: 65ch; margin-top: 24px; }
+.about-supplier { display: grid; gap: 16px; border-top: 1px solid var(--wm-line-strong); margin-top: 64px; padding-top: 32px; }
+.about-supplier > div { max-width: 65ch; }
+.about-supplier .about-text-link { margin-top: 16px; }
+html:lang(ko) .wm-about .font-serif, html:lang(ja) .wm-about .font-serif, html:lang(zh) .wm-about .font-serif, html:lang(zh-TW) .wm-about .font-serif { font-weight: 600; }
+html:lang(zh-TW) .wm-about { font-family: "Hanken Grotesk", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
+html:lang(zh-TW) .wm-about .font-serif { font-family: "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
+@media (min-width: 640px) {
+  .about-actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .about-button { min-width: 208px; }
+  .about-company-row { grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr); gap: 24px; }
+}
+@media (min-width: 1024px) {
+  .wm-about { font-size: 18px; line-height: 26px; }
+  .wm-about h1 { font-size: 52px; line-height: 64px; }
+  .wm-about h2 { font-size: 38px; line-height: 50px; }
+  .wm-about h3 { font-size: 22px; line-height: 32px; }
+  .wm-about .about-lead { font-size: 22px; line-height: 32px; }
+  .about-hero { padding-top: 32px; padding-bottom: 96px; }
+  .about-breadcrumb { margin-bottom: 64px; }
+  .about-hero-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 48px; }
+  .about-origin { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding-top: 44px; font-size: 12px; line-height: 20px; color: var(--wm-ink-500); }
+  .about-origin span:first-child { letter-spacing: .12em; margin-bottom: 24px; }
+  .about-section { padding-block: 96px; }
+  .about-section-title { margin-bottom: 48px !important; }
+  .about-introduction { grid-template-columns: minmax(0, 5fr) minmax(0, 1fr) minmax(0, 6fr); gap: 0; }
+  .about-introduction-copy { grid-column: 3; grid-row: 1; }
+  .about-product { grid-column: 1; grid-row: 1; }
+  .about-capability { grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(0, 7fr); gap: 32px; padding-block: 40px; }
+  .about-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; }
+  .about-steps li { display: block; padding-block: 24px 0; }
+  .about-steps li:last-child { border-bottom: 0; }
+  .about-step-number { display: block; padding: 0; margin-bottom: 24px; }
+  .about-steps h3 { font-size: 20px; line-height: 28px; }
+  .about-steps p { font-size: 16px; line-height: 26px; }
+  .about-process-note { margin-top: 48px; }
+  .about-company { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 48px; }
+  .about-conversion { padding-block: 96px; }
+  .about-supplier { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; margin-top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .wm-about a { transition: none; } }

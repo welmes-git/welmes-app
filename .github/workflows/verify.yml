@@ -1,0 +1,30 @@
+name: Verify local commerce flows
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_SUPABASE_URL: https://audit-fixture.supabase.co
+      VITE_SUPABASE_ANON_KEY: public-anon-test-key
+      PUBLIC_SITE_URL: http://127.0.0.1:4197
+      PAYPAL_ENV: sandbox
+      TRAFFIC_ANALYTICS_ENABLED: '1'
+      TEST_TRAFFIC_SSR_ENABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
+        env:
+          VITE_TRAFFIC_ANALYTICS_ENABLED: '1'
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser:audit

@@ -195,12 +195,37 @@ function url(path: string) {
 
 interface OrderItem { name: string; brand: string; quantity: number; setDescription: string; price: number }
 interface OrderPlacedData {
+  language?: string
   buyerEmail: string; orderId: string; memberName: string
   items: OrderItem[]; subtotal: number; vat: number; total: number
   currency: string; date: string; shippingCountry?: string
 }
 
+function buyerOrderCopy(language?: string) {
+  if (language === 'fil') return {
+    orderConfirmed: 'Kinumpirma ang order', thankYou: 'Salamat, {{name}}.', received: 'Natanggap na ang order mo at pinoproseso na ito.',
+    orderId: 'Numero ng order', date: 'Petsa', items: 'Mga inorder na produkto', subtotal: 'Subtotal (hindi kasama ang buwis)', vat: 'VAT (10%)', total: 'Kabuuan',
+    followup: 'Susuriin ng aming team ang order at magpapadala ng proforma invoice. Ipapadala ang mga produkto kapag nakumpirma na ang bayad.', viewOrders: 'Tingnan ang mga order ko',
+    shipped: 'Naipadala na', onTheWay: 'Ipinadala na ang order mo.', shippedIntro: 'Kumusta, {{name}}. Naipadala na ang order mo.', tracking: 'Mga detalye sa pagsubaybay', carrier: 'Tagapaghatid', trackingNo: 'Numero sa pagsubaybay', shippedOn: 'Petsa ng pagpapadala', trackPackage: 'Subaybayan ang padala', trackAt: 'Maaari mo ring subaybayan ang padala rito:',
+    paymentConfirmed: 'Nakumpirma ang bayad', paymentReceived: 'Natanggap na namin ang bayad mo.', paymentIntro: 'Salamat, {{name}}. Nakumpirma na ang bayad at inihahanda na ang order para ipadala. Magpapadala kami ng tracking details kapag naipadala na ito.', viewOrder: 'Tingnan ang dokumento ng order',
+    completed: 'Kumpleto na', orderComplete: 'Kumpleto na ang order mo.', completeIntro: 'Kumusta, {{name}}. Tapos na ang order. Kung may kulang o sira sa mga produkto, tumugon sa email na ito para matulungan ka namin.', orderAgain: 'Umorder muli',
+    cancelled: 'Kinansela', orderCancelled: 'Kinansela ang order mo.', cancelledIntro: 'Kumusta, {{name}}. Kinansela ang order sa ibaba. Ire-refund ang anumang bayad na natanggap na para rito.', reason: 'Dahilan', cancellationHelp: 'Kung hindi mo inaasahan ang pagkansela, tumugon sa email na ito para masuri namin agad.', contactSupport: 'Makipag-ugnayan sa suporta',
+  }
+  return {
+    orderConfirmed: 'Order Confirmed', thankYou: 'Thank you, {{name}}.', received: 'Your order has been received and is being processed.',
+    orderId: 'Order ID', date: 'Date', items: 'Items Ordered', subtotal: 'Subtotal (excl. VAT)', vat: 'VAT (10%)', total: 'Total',
+    followup: 'Our team will review your order and send a proforma invoice. Goods will be dispatched after payment confirmation.', viewOrders: 'View My Orders',
+    shipped: 'Shipped', onTheWay: 'Your order is on its way.', shippedIntro: 'Hi, {{name}}. Your order has been dispatched.', tracking: 'Tracking Details', carrier: 'Carrier', trackingNo: 'Tracking No.', shippedOn: 'Shipped On', trackPackage: 'Track My Package', trackAt: 'You can also track your shipment here:',
+    paymentConfirmed: 'Payment Confirmed', paymentReceived: "We've received your payment.", paymentIntro: "Thank you, {{name}}. Your payment has been confirmed and your order is being prepared for dispatch. We'll email you tracking details when it ships.", viewOrder: 'View Order Document',
+    completed: 'Completed', orderComplete: 'Your order is complete.', completeIntro: 'Hi, {{name}}. This order is now closed. If anything is missing or damaged, reply to this email and we will help.', orderAgain: 'Order Again',
+    cancelled: 'Cancelled', orderCancelled: 'Your order has been cancelled.', cancelledIntro: 'Dear {{name}}, the order below has been cancelled. Any payment already received for it will be refunded.', reason: 'Reason', cancellationHelp: "If this was unexpected, reply to this email and we'll look into it right away.", contactSupport: 'Contact Support',
+  }
+}
+
+const fillMail = (text: string, name: string) => text.replace('{{name}}', esc(name))
+
 function orderPlacedBuyerHtml(d: OrderPlacedData) {
+  const c = buyerOrderCopy(d.language)
   const cur = esc(d.currency)
   const rows = (d.items ?? []).map(i => `
     <tr>
@@ -213,35 +238,35 @@ function orderPlacedBuyerHtml(d: OrderPlacedData) {
     </tr>`).join('')
 
   return base(`
-    ${label('Order Confirmed')}
-    <h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:${INK_900};letter-spacing:-0.01em;">Thank you, ${esc(d.memberName)}.</h1>
-    <p style="margin:0 0 28px;font-size:14px;color:${INK_500};line-height:1.7;">Your order has been received and is being processed.</p>
+    ${label(c.orderConfirmed)}
+    <h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:${INK_900};letter-spacing:-0.01em;">${fillMail(c.thankYou,d.memberName)}</h1>
+    <p style="margin:0 0 28px;font-size:14px;color:${INK_500};line-height:1.7;">${c.received}</p>
 
     ${panel(`
       <table width="100%" cellpadding="0" cellspacing="0">
         <tr>
-          <td><p style="margin:0;font-size:10px;color:${INK_500};text-transform:uppercase;letter-spacing:.14em;">Order ID</p><p style="margin:6px 0 0;font-size:14px;font-weight:700;font-family:monospace;color:${INK_900};">${esc(d.orderId)}</p></td>
-          <td align="right"><p style="margin:0;font-size:10px;color:${INK_500};text-transform:uppercase;letter-spacing:.14em;">Date</p><p style="margin:6px 0 0;font-size:14px;color:${INK_900};">${esc(d.date)}</p></td>
+          <td><p style="margin:0;font-size:10px;color:${INK_500};text-transform:uppercase;letter-spacing:.14em;">${c.orderId}</p><p style="margin:6px 0 0;font-size:14px;font-weight:700;font-family:monospace;color:${INK_900};">${esc(d.orderId)}</p></td>
+          <td align="right"><p style="margin:0;font-size:10px;color:${INK_500};text-transform:uppercase;letter-spacing:.14em;">${c.date}</p><p style="margin:6px 0 0;font-size:14px;color:${INK_900};">${esc(d.date)}</p></td>
         </tr>
       </table>`)}
 
-    ${caption('Items Ordered')}
+    ${caption(c.items)}
     <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${LINE};">${rows}</table>
 
     <table width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;margin-top:18px;">
-      <tr><td style="padding:4px 0;color:${INK_500};">Subtotal (excl. VAT)</td><td align="right" style="color:${INK_700};">${cur} ${num(d.subtotal).toLocaleString()}</td></tr>
-      <tr><td style="padding:4px 0;color:${INK_500};">VAT (10%)</td><td align="right" style="color:${INK_700};">${cur} ${num(d.vat).toLocaleString()}</td></tr>
+      <tr><td style="padding:4px 0;color:${INK_500};">${c.subtotal}</td><td align="right" style="color:${INK_700};">${cur} ${num(d.subtotal).toLocaleString()}</td></tr>
+      <tr><td style="padding:4px 0;color:${INK_500};">${c.vat}</td><td align="right" style="color:${INK_700};">${cur} ${num(d.vat).toLocaleString()}</td></tr>
       <tr>
-        <td style="padding:14px 0 0;border-top:1px solid ${INK_900};font-size:15px;font-weight:700;color:${INK_900};">Total</td>
+        <td style="padding:14px 0 0;border-top:1px solid ${INK_900};font-size:15px;font-weight:700;color:${INK_900};">${c.total}</td>
         <td align="right" style="padding:14px 0 0;border-top:1px solid ${INK_900};font-size:15px;font-weight:700;color:${INK_900};">${cur} ${num(d.total).toLocaleString()}</td>
       </tr>
     </table>
 
     ${divider()}
     <p style="margin:0 0 24px;font-size:13px;color:${INK_500};line-height:1.8;">
-      Our team will review your order and send a proforma invoice. Goods will be dispatched after payment confirmation.
+      ${c.followup}
     </p>
-    ${button(url('/account'), 'View My Orders')}
+    ${button(url('/account'), c.viewOrders)}
   `)
 }
 
@@ -279,6 +304,7 @@ function orderPlacedAdminHtml(d: OrderPlacedData) {
 // review (previously nothing notified them at all).
 
 interface MemberRegisteredData {
+  language?: string
   email: string; companyName: string; businessNumber: string
   representative: string; phone: string; date: string
 }
@@ -295,6 +321,15 @@ function rows(pairs: [string, string][]) {
 }
 
 function memberRegisteredBuyerHtml(d: MemberRegisteredData) {
+  if (d.language === 'fil') return base(`
+    ${label('Natanggap ang aplikasyon')}
+    <h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:${INK_900};">Salamat sa pag-apply, ${esc(d.companyName)}.</h1>
+    <p style="margin:0 0 28px;font-size:14px;color:${INK_500};line-height:1.8;">Natanggap namin ang pagpaparehistro ng iyong negosyo at sinusuri na ito ng aming team. Karaniwang tumatagal ng <strong style="color:${INK_900};">1–2 araw ng negosyo</strong> ang pagsusuri. Mag-email kami sa iyo kapag may pasya na.</p>
+    ${panel(rows([['Kumpanya',d.companyName],['Numero ng rehistro ng negosyo',d.businessNumber],['Isinumite noong',d.date]]))}
+    ${caption('Habang naghihintay')}
+    <p style="margin:0 0 24px;font-size:13px;color:${INK_500};line-height:1.8;">Maaari mo nang tingnan ang katalogo at mag-save ng mga produkto sa wishlist. Magiging available ang mga presyong pakyawan kapag naaprubahan na ang iyong account.</p>
+    ${button(url('/products'),'Tingnan ang mga produkto')}
+  `)
   return base(`
     ${label('Application Received')}
     <h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:${INK_900};letter-spacing:-0.01em;">Thanks for applying, ${esc(d.companyName)}.</h1>
@@ -398,32 +433,34 @@ function memberRejectedHtml(d: MemberData) {
 // ── 6. Order Shipped ─────────────────────────────────────────────────────────
 
 interface ShippedData {
+  language?: string
   buyerEmail: string; orderId: string; memberName: string
   trackingCarrier: string; trackingNumber: string; trackingShippedAt: string
 }
 
 function orderShippedHtml(d: ShippedData) {
+  const c = buyerOrderCopy(d.language)
   const trackUrl = `https://www.17track.net/en/track#nums=${encodeURIComponent(String(d.trackingNumber ?? ''))}`
   return base(`
-    ${label('Shipped')}
-    <h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:${INK_900};letter-spacing:-0.01em;">Your order is on its way.</h1>
+    ${label(c.shipped)}
+    <h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:${INK_900};letter-spacing:-0.01em;">${c.onTheWay}</h1>
     <p style="margin:0 0 28px;font-size:14px;color:${INK_500};line-height:1.8;">
-      Hi <strong style="color:${INK_900};">${esc(d.memberName)}</strong>, your order has been dispatched.
+      ${fillMail(c.shippedIntro,d.memberName)}
     </p>
 
-    ${caption('Tracking Details')}
+    ${caption(c.tracking)}
     <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${LINE};margin-bottom:28px;font-size:13px;">
-      <tr><td style="padding:11px 0;border-bottom:1px solid ${LINE};color:${INK_500};width:120px;">Order ID</td><td style="padding:11px 0;border-bottom:1px solid ${LINE};font-family:monospace;font-weight:700;color:${INK_900};">${esc(d.orderId)}</td></tr>
-      <tr><td style="padding:11px 0;border-bottom:1px solid ${LINE};color:${INK_500};">Carrier</td><td style="padding:11px 0;border-bottom:1px solid ${LINE};font-weight:600;color:${INK_900};">${esc(d.trackingCarrier)}</td></tr>
-      <tr><td style="padding:11px 0;border-bottom:1px solid ${LINE};color:${INK_500};">Tracking No.</td><td style="padding:11px 0;border-bottom:1px solid ${LINE};font-family:monospace;font-size:15px;font-weight:700;color:${INK_900};">${esc(d.trackingNumber)}</td></tr>
-      <tr><td style="padding:11px 0;border-bottom:1px solid ${LINE};color:${INK_500};">Shipped On</td><td style="padding:11px 0;border-bottom:1px solid ${LINE};color:${INK_900};">${esc(d.trackingShippedAt)}</td></tr>
+      <tr><td style="padding:11px 0;border-bottom:1px solid ${LINE};color:${INK_500};width:120px;">${c.orderId}</td><td style="padding:11px 0;border-bottom:1px solid ${LINE};font-family:monospace;font-weight:700;color:${INK_900};">${esc(d.orderId)}</td></tr>
+      <tr><td style="padding:11px 0;border-bottom:1px solid ${LINE};color:${INK_500};">${c.carrier}</td><td style="padding:11px 0;border-bottom:1px solid ${LINE};font-weight:600;color:${INK_900};">${esc(d.trackingCarrier)}</td></tr>
+      <tr><td style="padding:11px 0;border-bottom:1px solid ${LINE};color:${INK_500};">${c.trackingNo}</td><td style="padding:11px 0;border-bottom:1px solid ${LINE};font-family:monospace;font-size:15px;font-weight:700;color:${INK_900};">${esc(d.trackingNumber)}</td></tr>
+      <tr><td style="padding:11px 0;border-bottom:1px solid ${LINE};color:${INK_500};">${c.shippedOn}</td><td style="padding:11px 0;border-bottom:1px solid ${LINE};color:${INK_900};">${esc(d.trackingShippedAt)}</td></tr>
     </table>
 
-    ${button(trackUrl, 'Track My Package')}
+    ${button(trackUrl, c.trackPackage)}
 
     ${divider()}
     <p style="margin:0;font-size:11px;color:${INK_300};line-height:1.7;word-break:break-all;">
-      You can also track your shipment at <a href="${trackUrl}" style="color:${INK_500};">${esc(trackUrl)}</a>
+      ${c.trackAt} <a href="${trackUrl}" style="color:${INK_500};">${esc(trackUrl)}</a>
     </p>
   `)
 }
@@ -434,6 +471,7 @@ function orderShippedHtml(d: ShippedData) {
 // to find out unless they happened to open the site again.
 
 interface OrderStatusData {
+  language?: string
   buyerEmail: string; orderId: string; memberName: string
   total: number; currency: string; date: string
   /** Optional free-text note from the admin; the section is omitted when absent. */
@@ -442,67 +480,66 @@ interface OrderStatusData {
 
 /** Shared order summary block so the three status emails stay visually consistent. */
 function orderSummary(d: OrderStatusData) {
+  const c = buyerOrderCopy(d.language)
   return panel(`
     <table width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;">
-      <tr><td style="padding:5px 0;color:${INK_500};">Order ID</td><td align="right" style="padding:5px 0;font-family:monospace;font-weight:700;color:${INK_900};">${esc(d.orderId)}</td></tr>
-      <tr><td style="padding:5px 0;color:${INK_500};">Order Date</td><td align="right" style="padding:5px 0;color:${INK_900};font-weight:600;">${esc(d.date)}</td></tr>
-      <tr><td style="padding:5px 0;color:${INK_500};">Total</td><td align="right" style="padding:5px 0;color:${INK_900};font-weight:700;">${esc(d.currency)} ${num(d.total).toLocaleString()}</td></tr>
+      <tr><td style="padding:5px 0;color:${INK_500};">${c.orderId}</td><td align="right" style="padding:5px 0;font-family:monospace;font-weight:700;color:${INK_900};">${esc(d.orderId)}</td></tr>
+      <tr><td style="padding:5px 0;color:${INK_500};">${c.date}</td><td align="right" style="padding:5px 0;color:${INK_900};font-weight:600;">${esc(d.date)}</td></tr>
+      <tr><td style="padding:5px 0;color:${INK_500};">${c.total}</td><td align="right" style="padding:5px 0;color:${INK_900};font-weight:700;">${esc(d.currency)} ${num(d.total).toLocaleString()}</td></tr>
     </table>`)
 }
 
 function orderPaymentConfirmedHtml(d: OrderStatusData) {
+  const c = buyerOrderCopy(d.language)
   return base(`
-    ${label('Payment Confirmed')}
-    <h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:${INK_900};letter-spacing:-0.01em;">We've received your payment.</h1>
+    ${label(c.paymentConfirmed)}
+    <h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:${INK_900};letter-spacing:-0.01em;">${c.paymentReceived}</h1>
     <p style="margin:0 0 28px;font-size:14px;color:${INK_500};line-height:1.8;">
-      Thank you, <strong style="color:${INK_900};">${esc(d.memberName)}</strong>. Your payment has been
-      confirmed and your order is now being prepared for dispatch. We'll email you
-      again with tracking details the moment it ships.
+      ${fillMail(c.paymentIntro,d.memberName)}
     </p>
 
     ${orderSummary(d)}
 
-    ${button(url(`/order/${encodeURIComponent(d.orderId)}/print`), 'View Order Document')}
+    ${button(url(`/order/${encodeURIComponent(d.orderId)}/print`), c.viewOrder)}
   `)
 }
 
 function orderCompletedHtml(d: OrderStatusData) {
+  const c = buyerOrderCopy(d.language)
   return base(`
-    ${label('Completed')}
-    <h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:${INK_900};letter-spacing:-0.01em;">Your order is complete.</h1>
+    ${label(c.completed)}
+    <h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:${INK_900};letter-spacing:-0.01em;">${c.orderComplete}</h1>
     <p style="margin:0 0 28px;font-size:14px;color:${INK_500};line-height:1.8;">
-      Hi <strong style="color:${INK_900};">${esc(d.memberName)}</strong>, this order is now closed. We hope
-      the goods arrived in perfect condition — if anything is missing or damaged,
-      reply to this email and we'll sort it out.
+      ${fillMail(c.completeIntro,d.memberName)}
     </p>
 
     ${orderSummary(d)}
 
-    ${buttonGhost(url('/products'), 'Order Again')}
+    ${buttonGhost(url('/products'), c.orderAgain)}
   `)
 }
 
 function orderCancelledHtml(d: OrderStatusData) {
+  const c = buyerOrderCopy(d.language)
   return base(`
-    ${label('Cancelled')}
-    <h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:${INK_900};letter-spacing:-0.01em;">Your order has been cancelled.</h1>
+    ${label(c.cancelled)}
+    <h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:${INK_900};letter-spacing:-0.01em;">${c.orderCancelled}</h1>
     <p style="margin:0 0 28px;font-size:14px;color:${INK_500};line-height:1.8;">
-      Dear <strong style="color:${INK_900};">${esc(d.memberName)}</strong>, the order below has been
-      cancelled. Any payment already received for it will be refunded.
+      ${fillMail(c.cancelledIntro,d.memberName)}
     </p>
 
     ${orderSummary(d)}
 
     ${d.reason ? `
     <div style="border-left:2px solid ${INK_900};padding:2px 0 2px 16px;margin-bottom:28px;">
-      <p style="margin:0 0 6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:${INK_500};">Reason</p>
+      <p style="margin:0 0 6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:${INK_500};">${c.reason}</p>
       <p style="margin:0;font-size:13px;color:${INK_700};line-height:1.8;">${esc(d.reason)}</p>
     </div>` : ''}
 
     <p style="margin:0 0 24px;font-size:13px;color:${INK_500};line-height:1.8;">
-      If this was unexpected, reply to this email and we'll look into it right away.
+      ${c.cancellationHelp}
     </p>
-    ${buttonGhost(url('/support'), 'Contact Support')}
+    ${buttonGhost(url('/support'), c.contactSupport)}
   `)
 }
 
@@ -545,16 +582,30 @@ Deno.serve(async (req) => {
       return json({ error: 'Forbidden' }, 403)
     }
 
+    // Membership decisions are delivered exclusively by the transactional
+    // outbox. Legacy browser calls acknowledge that event, never send twice.
+    if (['member_registered', 'member_approved', 'member_rejected'].includes(type)) {
+      const sb = createClient(SUPABASE_URL, SERVICE_ROLE_KEY)
+      const {data: member, error: memberError} = await sb.from('members').select('id').eq('email', data?.email).maybeSingle()
+      if (memberError) return json({error:'Member lookup failed'}, 500)
+      if (!member) return json({error:'Member not found'}, 404)
+      const event = type === 'member_registered' ? 'submitted' : type === 'member_approved' ? 'approved' : 'rejected'
+      const {data: queued, error: queueError} = await sb.from('member_mail_outbox').select('id,status').eq('member_id', member.id).eq('event',event).eq('audience','member').order('created_at',{ascending:false}).limit(1).maybeSingle()
+      if (queueError) return json({error:'Mail queue lookup failed'}, 500)
+      if (!queued) return json({error:'Member event has not been queued'}, 409)
+      return json({queued:true,mailId:queued.id,status:queued.status},200)
+    }
+
     switch (type) {
       case 'order_placed':
         await Promise.all([
-          sendEmail(data.buyerEmail, `Order Confirmed — ${data.orderId}`, orderPlacedBuyerHtml(data)),
+          sendEmail(data.buyerEmail, `${data.language === 'fil' ? 'Kinumpirma ang order' : 'Order Confirmed'} — ${data.orderId}`, orderPlacedBuyerHtml(data)),
           sendEmail(ADMIN_EMAIL, `[New Order] ${data.orderId} from ${data.memberName}`, orderPlacedAdminHtml(data)),
         ])
         break
       case 'member_registered':
         await Promise.all([
-          sendEmail(data.email, 'Your WELMES Business Application Has Been Received', memberRegisteredBuyerHtml(data)),
+          sendEmail(data.email, data.language === 'fil' ? 'Natanggap ang aplikasyon mo sa WELMES' : 'Your WELMES Business Application Has Been Received', memberRegisteredBuyerHtml(data)),
           sendEmail(ADMIN_EMAIL, `[New Application] ${data.companyName}`, memberRegisteredAdminHtml(data)),
         ])
         break
@@ -565,16 +616,16 @@ Deno.serve(async (req) => {
         await sendEmail(data.email, 'Update on your WELMES Business Account Application', memberRejectedHtml(data))
         break
       case 'order_shipped':
-        await sendEmail(data.buyerEmail, `Your order has been shipped — ${data.orderId}`, orderShippedHtml(data))
+        await sendEmail(data.buyerEmail, `${data.language === 'fil' ? 'Naipadala na ang order mo' : 'Your order has been shipped'} — ${data.orderId}`, orderShippedHtml(data))
         break
       case 'order_payment_confirmed':
-        await sendEmail(data.buyerEmail, `Payment confirmed — ${data.orderId}`, orderPaymentConfirmedHtml(data))
+        await sendEmail(data.buyerEmail, `${data.language === 'fil' ? 'Nakumpirma ang bayad' : 'Payment confirmed'} — ${data.orderId}`, orderPaymentConfirmedHtml(data))
         break
       case 'order_completed':
-        await sendEmail(data.buyerEmail, `Order completed — ${data.orderId}`, orderCompletedHtml(data))
+        await sendEmail(data.buyerEmail, `${data.language === 'fil' ? 'Kumpleto na ang order' : 'Order completed'} — ${data.orderId}`, orderCompletedHtml(data))
         break
       case 'order_cancelled':
-        await sendEmail(data.buyerEmail, `Order cancelled — ${data.orderId}`, orderCancelledHtml(data))
+        await sendEmail(data.buyerEmail, `${data.language === 'fil' ? 'Kinansela ang order' : 'Order cancelled'} — ${data.orderId}`, orderCancelledHtml(data))
         break
       default:
         throw new Error(`Unknown email type: ${type}`)

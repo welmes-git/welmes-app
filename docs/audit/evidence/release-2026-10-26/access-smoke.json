@@ -1,0 +1,56 @@
+[
+  {
+    "rpc": "product_review_api",
+    "status": 401,
+    "code": "42501",
+    "denied": true
+  },
+  {
+    "rpc": "supply_evidence_api",
+    "status": 401,
+    "code": "42501",
+    "denied": true
+  },
+  {
+    "rpc": "order_fulfilment_api",
+    "status": 401,
+    "code": "42501",
+    "denied": true
+  },
+  {
+    "rpc": "admin_commerce_measurement",
+    "status": 401,
+    "code": "42501",
+    "denied": true
+  },
+  {
+    "endpoint": "unknown PayPal action",
+    "status": 404,
+    "expectedNotFound": true
+  },
+  {
+    "endpoint": "paypal create without session",
+    "status": 401,
+    "denied": true
+  },
+  {
+    "endpoint": "paypal capture without session",
+    "status": 401,
+    "denied": true
+  },
+  {
+    "endpoint": "paypal reconcile without session",
+    "status": 401,
+    "denied": true
+  },
+  {
+    "endpoint": "paypal recover without session",
+    "status": 401,
+    "denied": true
+  },
+  {
+    "endpoint": "paypal resume_create without session",
+    "status": 401,
+    "denied": true
+  }
+]

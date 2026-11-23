@@ -1,0 +1,35 @@
+{
+  "appliedAt": "2026-10-26T10:52:20.409Z",
+  "migration": "supabase/migrations/20261119_market_rankings.sql",
+  "sha256": "31fa2c9c37bef0d9228521411316c84800a96bb2894e273d1156943d5ae20245",
+  "result": [
+    {
+      "release": {
+        "cron": [
+          {
+            "active": true,
+            "jobname": "welmes-market-rankings",
+            "schedule": "17 * * * *"
+          }
+        ],
+        "countries": 15,
+        "generation": {
+          "id": true,
+          "version": "paid-buyer-reach-v1",
+          "until_at": "2026-10-26T10:00:00+00:00",
+          "generated_at": "2026-10-26T10:52:21.976401+00:00"
+        },
+        "japanStatus": "insufficient",
+        "globalStatus": "insufficient",
+        "anonRefreshAllowed": false,
+        "publishedScoreRows": 0,
+        "sourceRecordsPreserved": {
+          "orders": 13,
+          "order_items": 13
+        },
+        "anonScoresSelectAllowed": false,
+        "authenticatedRefreshAllowed": false
+      }
+    }
+  ]
+}

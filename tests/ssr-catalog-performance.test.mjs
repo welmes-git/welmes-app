@@ -1,0 +1,97 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createPublicPageLoader} from '../server/catalog.mjs';
+import {createSsrHandler} from '../server/runtime.mjs';
+
+const env = {SUPABASE_URL:'https://example.invalid', SUPABASE_ANON_KEY:'test-public-key'};
+const facets = {total:5990, brands:[['Biore',100]], priceMin:0, priceMax:0};
+
+test('public page cache deduplicates requests, strips prices, preserves createdAt and uses stale cards on outage', async () => {
+ let time=0,calls=0,fail=false;
+ const load=createPublicPageLoader({now:()=>time});
+ const options={env,fetchImpl:async()=>{calls++;if(fail)throw new Error('statement timeout');return Response.json({total:5990,items:[{id:1,name:'Public item',created_at:'2026-10-01',wholesale_price:999,original_price:1999,set_options:[{source_price:50}]}]});}};
+ const [a,b]=await Promise.all([load('catalog_list',{p_limit:12},options),load('catalog_list',{p_limit:12},options)]);
+ assert.equal(calls,1);assert.deepEqual(a,b);assert.equal(a.items[0].createdAt,'2026-10-01');assert.equal(a.items[0].wholesalePrice,0);assert.deepEqual(a.items[0].setOptions,[]);
+ time=61000;fail=true;assert.deepEqual(await load('catalog_list',{p_limit:12},options),a);
+ time=3600001;await assert.rejects(load('catalog_list',{p_limit:12},options),/timeout/);
+});
+
+test('public SSR loads only the two 12-card queries and aggregated facets', async () => {
+ const queries=[];
+ const handler=createSsrHandler({env,loadFacets:async()=>facets,loadPage:async(query)=>{queries.push(query);return {total:5990,items:[]};},listCatalog:async()=>{throw new Error('full scan forbidden');}});
+ const r=await handler(new Request('https://www.welmes.business/ko/'));
+ // trailing slash redirect is independent of database
+ assert.equal(r.status,301);
+ const page=await handler(new Request('https://www.welmes.business/ko'));
+ assert.equal(page.status,200);assert.deepEqual(queries,[{sort:'recent',limit:12},{sort:'newest',limit:12}]);
+ assert.match(page.headers.get('server-timing'),/catalogue;dur=/);
+ const html=await page.text();assert.match(html,/<html lang="ko"/);assert.match(html,/"total":5990/);assert.doesNotMatch(html,/wholesalePrice|originalPrice|setOptions/);
+});
+
+test('DB outage keeps landing HTML usable and uncached, without declaring empty product pages successful', async () => {
+ const handler=createSsrHandler({env,loadFacets:async()=>{throw new Error('statement timeout');},loadPage:async()=>{throw new Error('statement timeout');}});
+ const r=await handler(new Request('https://www.welmes.business/'));
+ assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');
+ const html=await r.text();assert.match(html,/<h1/);assert.match(html,/"pages":\[\]/);assert.doesNotMatch(html,/Temporarily unavailable/);
+ const brand=await handler(new Request('https://www.welmes.business/brands/Biore'));
+ assert.equal(brand.status,503); // unavailable data must not become a false 404
+});
+
+test('directory SSR does not request card pages',async()=>{
+ let calls=0;
+ const handler=createSsrHandler({env,loadFacets:async()=>facets,loadPage:async()=>{calls++;throw new Error('unexpected card query');}});
+ for(const path of ['/buying-guide','/brands'])assert.equal((await handler(new Request('https://www.welmes.business'+path))).status,200);
+ assert.equal(calls,0);
+});
+
+test('partial home failures retain successful cards and leave missing facets loading', async()=>{
+ const handler=createSsrHandler({env,loadFacets:async()=>{throw new Error('facets timeout');},loadPage:async(query)=>{if(query.sort==='newest')throw new Error('arrivals timeout');return {total:5990,items:[]};}});
+ const r=await handler(new Request('https://www.welmes.business/'));
+ assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');
+ const html=await r.text();const payload=JSON.parse(html.match(/window\.__WELMES_SSR_CATALOG__=(.*?)<\/script>/)[1]);
+ assert.equal(payload.facetsUnavailable,true);assert.equal(payload.pages.length,1);assert.equal(payload.pages[0].query.sort,'recent');
+});
+
+test('database outages keep language sitemaps available with known public routes only',async()=>{
+ const unavailable=async()=>{throw new Error('quota restricted');};
+ const handler=createSsrHandler({env,listProducts:unavailable,loadFacets:unavailable});
+ for(const language of ['en','ko','zh-TW']){
+  const response=await handler(new Request(`https://www.welmes.business/sitemaps/${language}.xml`));
+  assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/^application\/xml/);
+  assert.equal(response.headers.get('cache-control'),'no-store');assert.equal(response.headers.get('x-welmes-sitemap-status'),'degraded');
+  const xml=await response.text();assert.match(xml,/buying-guide/);assert.doesNotMatch(xml,/<loc>[^<]*\/products\//);
+ }
+});
+
+test('sitemaps use aggregate facets and omit malformed lastmod dates',async()=>{
+ let scans=0;
+ const product={id:7,name:'日本の商品',nameEn:'Example Japanese Skincare',nameEnStatus:'human_approved',seoSlug:'example-skincare-7',status:'active',seoLanguages:['en'],updatedAt:'not-a-date',brand:'Acme',category:'Skincare',description:'',images:[],image:'',reviews:0,rating:0};
+ const handler=createSsrHandler({env,listProducts:async()=>[product],loadFacets:async()=>facets,listFacets:async()=>{scans++;throw new Error('full scan forbidden');}});
+ const response=await handler(new Request('https://www.welmes.business/sitemaps/en.xml'));
+ assert.equal(response.status,200);assert.equal(scans,0);assert.equal(response.headers.get('x-welmes-sitemap-status'),'complete');
+ const xml=await response.text();assert.match(xml,/products\/7\/example-skincare-7/);assert.doesNotMatch(xml,/<lastmod>/);
+});
+
+test('encoded Japanese brand aliases redirect to canonical paths and page two keeps its own canonical',async()=>{
+ const facets={total:25,brands:[['ビオレ(Biore)',25]],priceMin:0,priceMax:0};
+ const handler=createSsrHandler({env,loadFacets:async()=>facets,loadPage:async()=>({total:25,items:[]})});
+ const canonical='/brands/'+encodeURIComponent('ビオレ');
+ const alias=await handler(new Request('https://www.welmes.business/brands/'+encodeURIComponent('ビオレ(Biore)')+'?page=2'));
+ assert.equal(alias.status,301);assert.equal(alias.headers.get('location'),'https://www.welmes.business'+canonical+'?page=2');
+ const page=await handler(new Request('https://www.welmes.business'+canonical+'?page=2'));
+ assert.equal(page.status,200);assert.ok((await page.text()).includes(`rel="canonical" href="https://www.welmes.business${canonical}?page=2"`));
+ const filtered=await handler(new Request('https://www.welmes.business'+canonical+'?category=Skincare'));
+ assert.match(await filtered.text(),/name="robots" content="noindex,follow"/);
+});
+
+test('wholesale pages remain useful without a database and Traditional Chinese keeps its own canonical',async()=>{
+ let databaseCalls=0;
+ const unexpected=async()=>{databaseCalls++;throw new Error('editorial page must not query the database');};
+ const handler=createSsrHandler({env,loadFacets:unexpected,loadPage:unexpected});
+ for(const path of ['/wholesale','/ko/wholesale/skincare','/zh-TW/wholesale/skincare']){
+  const response=await handler(new Request('https://www.welmes.business'+path));
+  assert.equal(response.status,200);const html=await response.text();assert.match(html,/<h1\b/);assert.ok(html.includes(`rel="canonical" href="https://www.welmes.business${path}"`));
+ }
+ assert.equal((await handler(new Request('https://www.welmes.business/wholesale/no-such-category'))).status,404);
+ assert.equal(databaseCalls,0);
+});

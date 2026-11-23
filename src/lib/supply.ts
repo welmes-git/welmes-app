@@ -25,7 +25,7 @@ export interface Supplier {
 
 export interface ProductSupply { productId: number; supplierId: string; costPrice: number }
 
-export type PurchaseOrderStatus = 'draft' | 'sent' | 'accepted' | 'received' | 'cancelled';
+export type PurchaseOrderStatus = 'draft' | 'sent' | 'accepted' | 'partially_received' | 'received' | 'cancelled';
 
 export interface PurchaseOrderItem {
   id: string;
@@ -193,14 +193,13 @@ export async function updatePurchaseOrder(
   return supabase.from('purchase_orders').update(row).eq('id', id);
 }
 
-/** Warehouse check-in: record received pieces per line and close the PO. */
-export async function receivePurchaseOrder(id: string, received: { itemId: string; qty: number }[]) {
-  for (const r of received) {
-    const { error } = await supabase.from('purchase_order_items').update({ qty_received: r.qty }).eq('id', r.itemId);
-    if (error) return { error };
-  }
-  return supabase
-    .from('purchase_orders')
-    .update({ status: 'received', received_at: new Date().toISOString() })
-    .eq('id', id);
+/** Atomic cumulative receipt. Repeat with the same request key after a network failure.
+ * Partial receipts remain open; only fully received POs close. Stock allocation is separate.
+ */
+export async function receivePurchaseOrder(id: string, received: { itemId: string; qty: number }[], requestKey: string = crypto.randomUUID()) {
+  return supabase.rpc('receive_purchase_order', {
+    p_purchase_order_id: id,
+    p_received: received.map(line => ({ item_id: line.itemId, qty: line.qty })),
+    p_request_key: requestKey,
+  });
 }

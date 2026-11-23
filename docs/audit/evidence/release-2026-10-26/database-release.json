@@ -1,0 +1,52 @@
+{
+  "appliedAt": "2026-10-26T04:53:37.804Z",
+  "migrations": [
+    "20261105_payment_integrity.sql",
+    "20261106_legacy_communication_permissions.sql",
+    "20261107_commercial_rfq.sql",
+    "20261108_atomic_receiving.sql",
+    "20261109_member_country_identifiers.sql",
+    "20261110_trade_documents.sql",
+    "20261111_commerce_relations.sql",
+    "20261112_member_suspension.sql",
+    "20261113_operations_health.sql",
+    "20261114_paypal_creation_recovery.sql",
+    "20261115_supply_evidence.sql",
+    "20261116_fulfilment_ledger.sql",
+    "20261117_commerce_measurement.sql",
+    "20261118_product_review.sql"
+  ],
+  "sourceHashes": {
+    "20261105_payment_integrity.sql": "cf111430e763878a566729cb3433a0fcab904fcbd12d8527a4edc0b2f3990371",
+    "20261106_legacy_communication_permissions.sql": "39fb6ffcca269de65aa41b1fb2e48b51ae2f3d2e166d709269c500d5dee0d962",
+    "20261107_commercial_rfq.sql": "19fcb245b07995e117edf04f663e2c9826d6552be1f42482959ba53536ffb8e3",
+    "20261108_atomic_receiving.sql": "7d04ee5b83833a052df0c5699fe07ff3ab051128d4c2f5323d9fb0e8d6807a2b",
+    "20261109_member_country_identifiers.sql": "ae997505a41e6f9aea5abc8d25ba7c51164c4b9cf9488bf6fd1338a2c3fdb952",
+    "20261110_trade_documents.sql": "f3d4e8682c0932b8a91637d867f911a8a7877238bc35b40f8ab4ad05a1f12b01",
+    "20261111_commerce_relations.sql": "f42ff33a47e7f344f161d257ba61bb39cb81a8bbb57972b7f5a7834c0a8004fb",
+    "20261112_member_suspension.sql": "4bf4bbf9260a48fc8d06b349d60e6a2235dec6a61c0fcde623e43c701af93a3d",
+    "20261113_operations_health.sql": "8e69cc772330b74cc8465d81458636ee6031fcc7180cde25b74fe45a64dc76c3",
+    "20261114_paypal_creation_recovery.sql": "5c312fa207502322fe1b75362564e4f67a68f1adedc188b273c4cc22d38e14ab",
+    "20261115_supply_evidence.sql": "d60cc743c2bd554c065ef19653b39e3ce02ba060c24b53c938168406d728f22b",
+    "20261116_fulfilment_ledger.sql": "798664a50283a83777b697e18f592bd1660d5c95cc86b5a42ea99ba8c1572c29",
+    "20261117_commerce_measurement.sql": "8bd294f05125eb753a2c375b6e0b40604f50e8d30d37256f4d3f693aa95691ac",
+    "20261118_product_review.sql": "7cbae347cbef044898fbe35505d5df1f33d6b28853890465c68453ca869d463f"
+  },
+  "result": [
+    {
+      "release": {
+        "version": 1,
+        "fulfilment": true,
+        "measurement": true,
+        "productReview": true,
+        "ordersPreserved": 13
+      }
+    }
+  ],
+  "rehearsalScope": "Local reconstruction of actual public columns/constraints/functions/views/triggers and affected data. Supabase platform modeled; existing generated search columns represented as plain columns. No connected writes.",
+  "localRehearsal": "PASS",
+  "restoredOrderCount": 13,
+  "restoredIntegrityVersion": 1,
+  "backupScope": "Protected local public schema catalog and affected members/orders/order_items data; reconstructed post-migration PGlite dump restore tested. Not a full Supabase Auth/Storage/role/platform backup. Managed backup count=0 and PITR=false at check time.",
+  "backupDirectory": "/Users/kimmingyu/.codex/backups/welmes-release-20261026"
+}

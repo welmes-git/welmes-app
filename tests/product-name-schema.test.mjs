@@ -30,7 +30,7 @@ test('workflow constraints enumerate supported statuses and sources', () => {
 
 test('AI details stay in an admin-only audit table', () => {
   assert.match(migration, /create table if not exists public\.product_name_enrichment_runs/);
-  for (const provider of ['gemini', 'openai', 'anthropic', 'qwen', 'deepseek']) {
+  for (const provider of ['openai', 'anthropic', 'qwen', 'deepseek']) {
     assert.match(migration, new RegExp(`'${provider}'`));
   }
   assert.match(migration, /alter table public\.product_name_enrichment_runs enable row level security/);

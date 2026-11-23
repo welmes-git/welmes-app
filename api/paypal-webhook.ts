@@ -16,15 +16,13 @@
 //      that fails is answered 401 without touching the database.
 //
 //   2. IDEMPOTENCY. PayPal retries a delivery until it receives a 2xx, so repeats
-//      are normal rather than exceptional. `claim_webhook_event` inserts the event
-//      id as a primary key and reports whether this delivery is the first; a replay
-//      returns 200 and does nothing. Replaying a refund would otherwise restore
-//      stock twice.
+//      are normal rather than exceptional. `apply_paypal_webhook_event` commits
+//      the event, provider ledger, order transition and outcome atomically.
 //
 // Env: PAYPAL_WEBHOOK_ID (from the PayPal dashboard where the webhook is
 //      registered), plus the PayPal and service-role credentials used elsewhere.
 import { createClient } from '@supabase/supabase-js';
-import { interpretEvent, eventId } from '../server/webhook.mjs';
+import { interpretEvent, eventId, readNodeWebhookBody, readWebWebhookBody } from '../server/webhook.mjs';
 
 const env = (...keys: string[]): string => {
   for (const key of keys) {
@@ -42,6 +40,17 @@ function json(body: Record<string, unknown>, status = 200): Response {
     status,
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
   });
+}
+
+function methodNotAllowed(): Response {
+  const response = json({ code: 'METHOD_NOT_ALLOWED' }, 405);
+  response.headers.set('allow', 'POST');
+  return response;
+}
+
+function bodyReadError(error: unknown): Response {
+  const tooLarge = (error as { message?: unknown } | null)?.message === 'WEBHOOK_BODY_TOO_LARGE';
+  return json({ code: tooLarge ? 'PAYLOAD_TOO_LARGE' : 'INVALID_BODY' }, tooLarge ? 413 : 400);
 }
 
 async function paypalToken(): Promise<string> {
@@ -107,9 +116,14 @@ async function verifySignature(headers: Headers, rawBody: string): Promise<boole
 }
 
 async function handle(request: Request): Promise<Response> {
-  if (request.method !== 'POST') return json({ code: 'METHOD_NOT_ALLOWED' }, 405);
+  if (request.method !== 'POST') return methodNotAllowed();
 
-  const rawBody = await request.text();
+  let rawBody: string;
+  try {
+    rawBody = await readWebWebhookBody(request);
+  } catch (error) {
+    return bodyReadError(error);
+  }
   if (!rawBody) return json({ code: 'EMPTY_BODY' }, 400);
 
   let verified: boolean;
@@ -141,63 +155,17 @@ async function handle(request: Request): Promise<Response> {
   const decision = interpretEvent(event);
   const supabase = admin();
 
-  const { data: claimed, error: claimError } = await supabase.rpc('claim_webhook_event', {
-    p_event_id: id,
-    p_event_type: String(event.event_type ?? ''),
-    p_order_id: decision.orderId ?? null,
-    p_payload: event,
-  });
-  if (claimError) return json({ code: 'SERVER_ERROR', detail: claimError.message }, 500);
-  if (claimed === false) {
-    // Already handled. 200 so PayPal stops retrying.
-    return json({ ok: true, duplicate: true, eventId: id });
-  }
-
-  const finish = async (outcome: string, extra: Record<string, unknown> = {}) => {
-    await supabase.rpc('record_webhook_outcome', { p_event_id: id, p_outcome: outcome });
-    return json({ ok: true, eventId: id, outcome, ...extra });
-  };
-
+  // One DB transaction owns the event id, provider ledgers, order row and outcome.
+  // An old DB has no safe fallback: return non-2xx so PayPal retries after rollout.
   try {
-    if (decision.action === 'ignore') {
-      return await finish(decision.reason ?? 'ignored');
-    }
-
-    if (decision.action === 'refund') {
-      const { data, error } = await supabase.rpc('refund_order', {
-        p_reference: decision.reference,
-        p_amount: decision.amount,
-        p_reason: decision.reason,
-        p_order_id: decision.orderId,
-      });
-      if (error) return json({ code: 'SERVER_ERROR', detail: error.message }, 500);
-      const row = (data ?? {}) as Record<string, unknown>;
-      // An unmatched reference is recorded, not retried: PayPal would redeliver
-      // forever, and the real fix is a human looking at why nothing matched.
-      return await finish(
-        row.matched ? (row.already_refunded ? 'already_refunded' : 'refunded') : 'no_matching_order',
-        { orderId: row.order_id ?? null },
-      );
-    }
-
-    if (decision.action === 'dispute') {
-      const { data, error } = await supabase.rpc('flag_order_dispute', {
-        p_reference: decision.reference,
-        p_status: decision.disputeStatus,
-        p_reason: decision.reason,
-        p_order_id: decision.orderId,
-      });
-      if (error) return json({ code: 'SERVER_ERROR', detail: error.message }, 500);
-      const row = (data ?? {}) as Record<string, unknown>;
-      return await finish(
-        row.matched ? `dispute_${decision.disputeStatus}` : 'no_matching_order',
-        { orderId: row.order_id ?? null },
-      );
-    }
-
-    return await finish('unknown_action');
-  } catch (error) {
-    return json({ code: 'SERVER_ERROR', detail: (error as Error).message }, 500);
+    const { data, error } = await supabase.rpc('apply_paypal_webhook_event', {
+      p_event: event,
+      p_decision: decision,
+    });
+    if (error) return json({ code: 'WEBHOOK_RETRY_REQUIRED', eventId: id }, 503);
+    return json({ ok: true, eventId: id, ...((data ?? {}) as Record<string, unknown>) });
+  } catch {
+    return json({ code: 'WEBHOOK_RETRY_REQUIRED', eventId: id }, 503);
   }
 }
 
@@ -205,6 +173,12 @@ async function handle(request: Request): Promise<Response> {
 // for the same reason api/ssr.ts does it: Vercel may use either.
 type NodeReq = { url?: string; method?: string; headers: Record<string, string | string[] | undefined>; body?: unknown };
 type NodeRes = { statusCode: number; setHeader: (k: string, v: string) => void; end: (b?: string) => void };
+
+async function sendNodeResponse(response: Response, res: NodeRes): Promise<void> {
+  res.statusCode = response.status;
+  response.headers.forEach((value, key) => res.setHeader(key, value));
+  res.end(await response.text());
+}
 
 export default async function handler(a: Request | NodeReq, b?: NodeRes): Promise<Response | void> {
   if (b && typeof b.end === 'function') {
@@ -214,26 +188,23 @@ export default async function handler(a: Request | NodeReq, b?: NodeRes): Promis
       if (typeof value === 'string') headers.set(key, value);
       else if (Array.isArray(value) && value[0]) headers.set(key, value[0]);
     }
-    // Vercel may hand over an already-parsed body. Re-serialising changes the bytes
-    // PayPal signed, so verification would fail — `bodyParser: false` in the config
-    // below keeps it raw, and this is the fallback if that ever stops applying.
-    const raw = typeof req.body === 'string'
-      ? req.body
-      : req.body === undefined || req.body === null ? '' : JSON.stringify(req.body);
     const method = (req.method || 'POST').toUpperCase();
+    if (method !== 'POST') return sendNodeResponse(methodNotAllowed(), b);
+    // With bodyParser disabled, IncomingMessage carries an unread stream rather
+    // than req.body. Consume it before constructing the Web Request.
+    let raw: string;
+    try {
+      raw = await readNodeWebhookBody(req);
+    } catch (error) {
+      return sendNodeResponse(bodyReadError(error), b);
+    }
     const request = new Request(`https://internal.invalid${req.url || '/api/paypal-webhook'}`, {
       method,
       headers,
-      // `new Request` throws when a GET or HEAD carries a body, which surfaced as
-      // FUNCTION_INVOCATION_FAILED instead of the 405 the handler would have
-      // returned. api/paypal.ts already guards this the same way.
-      body: ['GET', 'HEAD'].includes(method) ? undefined : raw,
+      body: raw,
     });
     const response = await handle(request);
-    b.statusCode = response.status;
-    response.headers.forEach((value, key) => b.setHeader(key, value));
-    b.end(await response.text());
-    return;
+    return sendNodeResponse(response, b);
   }
   return handle(a as Request);
 }

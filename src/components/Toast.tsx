@@ -1,8 +1,10 @@
+import {useAdminLanguage} from "../context/AdminLanguageContext";
 import { useEffect } from 'react';
 import { useStore } from '../store/useStore';
 import { CheckCircle, XCircle, Info, X } from 'lucide-react';
 
 export default function Toast() {
+  const {a,active}=useAdminLanguage();
   const { toast, clearToast } = useStore();
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export default function Toast() {
         <span className="text-[13px] font-medium flex-1">{toast.message}</span>
         <button
           onClick={clearToast}
-          aria-label="Close"
+          aria-label={active?a("Close"):"Close"}
           className="shrink-0 text-ink-500 hover:text-ink-900 transition-colors"
         >
           <X size={16} />

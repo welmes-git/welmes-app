@@ -15,7 +15,7 @@ const SECTIONS = [
 test('buildTranslationJob builds RPC params with hash and target langs', () => {
   const job = buildTranslationJob({ id: 97, sd_product_id: 'sd-97', descriptionSections: SECTIONS }, { env: {}, targetLangs: ['en', 'ko'] });
   assert.equal(job.rpcParams.p_product_id, 97);
-  assert.equal(job.rpcParams.p_provider, 'gemini');
+  assert.equal(job.rpcParams.p_provider, 'openai');
   assert.deepEqual(job.rpcParams.p_target_langs, ['en', 'ko']);
   assert.equal(job.rpcParams.p_input_hash, job.inputHash);
   assert.equal(job.rpcParams.p_source_payload.sections.length, 3);

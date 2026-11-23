@@ -1,0 +1,207 @@
+{
+  "measuredAt": "2026-10-19T07:53:50.551Z",
+  "phase": "after",
+  "scope": "Local fixture only; cold browser context per page; external network blocked; LCP candidate and unwindowed shift observations, not field CWV. Slow profile 150ms latency / 1.6Mbps down / .75Mbps up / 4x CPU. No INP or country network measurement.",
+  "measurements": [
+    {
+      "profile": "desktop",
+      "route": "/",
+      "lcpMs": 396,
+      "clsObserved": 0.0002708333333333334,
+      "language": "en",
+      "domContentLoadedMs": 301.69999998807907,
+      "js": [
+        {
+          "path": "/assets/vendor-react-V1xvxgrt.js",
+          "transferSize": 232852,
+          "encodedBodySize": 232552,
+          "durationMs": 13.200000017881393
+        },
+        {
+          "path": "/assets/index-D2tRTM6W.js",
+          "transferSize": 771124,
+          "encodedBodySize": 770824,
+          "durationMs": 15.200000017881393
+        },
+        {
+          "path": "/assets/locale-en-BZsRxitJ.js",
+          "transferSize": 41519,
+          "encodedBodySize": 41219,
+          "durationMs": 15.700000017881393
+        },
+        {
+          "path": "/assets/vendor-icons-BVYpp_eZ.js",
+          "transferSize": 15732,
+          "encodedBodySize": 15432,
+          "durationMs": 16.80000001192093
+        },
+        {
+          "path": "/assets/vendor-supabase-CPBQX_2L.js",
+          "transferSize": 210292,
+          "encodedBodySize": 209992,
+          "durationMs": 16.200000017881393
+        },
+        {
+          "path": "/assets/vendor-ui-DIbwXzYr.js",
+          "transferSize": 33019,
+          "encodedBodySize": 32719,
+          "durationMs": 20.5
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "desktop",
+      "route": "/ko/buying-guide",
+      "lcpMs": 124,
+      "clsObserved": 0.0002760416666666667,
+      "language": "ko",
+      "domContentLoadedMs": 62.599999994039536,
+      "js": [
+        {
+          "path": "/assets/vendor-react-V1xvxgrt.js",
+          "transferSize": 232852,
+          "encodedBodySize": 232552,
+          "durationMs": 9.400000005960464
+        },
+        {
+          "path": "/assets/locale-en-BZsRxitJ.js",
+          "transferSize": 41519,
+          "encodedBodySize": 41219,
+          "durationMs": 10.800000011920929
+        },
+        {
+          "path": "/assets/vendor-icons-BVYpp_eZ.js",
+          "transferSize": 15732,
+          "encodedBodySize": 15432,
+          "durationMs": 11.300000011920929
+        },
+        {
+          "path": "/assets/vendor-supabase-CPBQX_2L.js",
+          "transferSize": 210292,
+          "encodedBodySize": 209992,
+          "durationMs": 12.600000023841858
+        },
+        {
+          "path": "/assets/index-D2tRTM6W.js",
+          "transferSize": 771124,
+          "encodedBodySize": 770824,
+          "durationMs": 17
+        },
+        {
+          "path": "/assets/vendor-ui-DIbwXzYr.js",
+          "transferSize": 33019,
+          "encodedBodySize": 32719,
+          "durationMs": 18.099999994039536
+        },
+        {
+          "path": "/assets/locale-ko-DVhE5Z-K.js",
+          "transferSize": 45083,
+          "encodedBodySize": 44783,
+          "durationMs": 2.4000000059604645
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "slow-mobile",
+      "route": "/",
+      "lcpMs": 4612,
+      "clsObserved": 0.00477443229037982,
+      "language": "en",
+      "domContentLoadedMs": 11366,
+      "js": [
+        {
+          "path": "/assets/index-D2tRTM6W.js",
+          "transferSize": 771124,
+          "encodedBodySize": 770824,
+          "durationMs": 11048.300000011921
+        },
+        {
+          "path": "/assets/locale-en-BZsRxitJ.js",
+          "transferSize": 41519,
+          "encodedBodySize": 41219,
+          "durationMs": 1371.2999999821186
+        },
+        {
+          "path": "/assets/vendor-react-V1xvxgrt.js",
+          "transferSize": 232852,
+          "encodedBodySize": 232552,
+          "durationMs": 5669.899999976158
+        },
+        {
+          "path": "/assets/vendor-icons-BVYpp_eZ.js",
+          "transferSize": 15732,
+          "encodedBodySize": 15432,
+          "durationMs": 2009.5
+        },
+        {
+          "path": "/assets/vendor-ui-DIbwXzYr.js",
+          "transferSize": 33019,
+          "encodedBodySize": 32719,
+          "durationMs": 3097.0999999940395
+        },
+        {
+          "path": "/assets/vendor-supabase-CPBQX_2L.js",
+          "transferSize": 210292,
+          "encodedBodySize": 209992,
+          "durationMs": 5293.4000000059605
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "slow-mobile",
+      "route": "/ko/buying-guide",
+      "lcpMs": 4196,
+      "clsObserved": 0,
+      "language": "ko",
+      "domContentLoadedMs": 7776.699999988079,
+      "js": [
+        {
+          "path": "/assets/index-D2tRTM6W.js",
+          "transferSize": 771124,
+          "encodedBodySize": 770824,
+          "durationMs": 7334.4000000059605
+        },
+        {
+          "path": "/assets/vendor-react-V1xvxgrt.js",
+          "transferSize": 232852,
+          "encodedBodySize": 232552,
+          "durationMs": 4642.399999976158
+        },
+        {
+          "path": "/assets/vendor-icons-BVYpp_eZ.js",
+          "transferSize": 15732,
+          "encodedBodySize": 15432,
+          "durationMs": 612.7000000178814
+        },
+        {
+          "path": "/assets/locale-en-BZsRxitJ.js",
+          "transferSize": 41519,
+          "encodedBodySize": 41219,
+          "durationMs": 1348.5
+        },
+        {
+          "path": "/assets/vendor-supabase-CPBQX_2L.js",
+          "transferSize": 210292,
+          "encodedBodySize": 209992,
+          "durationMs": 4424.200000017881
+        },
+        {
+          "path": "/assets/vendor-ui-DIbwXzYr.js",
+          "transferSize": 33019,
+          "encodedBodySize": 32719,
+          "durationMs": 1685.0999999940395
+        },
+        {
+          "path": "/assets/locale-ko-DVhE5Z-K.js",
+          "transferSize": 45083,
+          "encodedBodySize": 44783,
+          "durationMs": 394.5
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

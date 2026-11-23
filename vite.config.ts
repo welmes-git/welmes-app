@@ -1,17 +1,20 @@
 import path from "path"
 import react from "@vitejs/plugin-react"
-import { defineConfig } from "vite"
+import { defineConfig, loadEnv } from "vite"
+import { createLocalSupport } from "./server/local-support.mjs"
 import { inspectAttr } from 'kimi-plugin-inspect-react'
 
 // https://vite.dev/config/
-export default defineConfig(({ isSsrBuild }) => ({
+export default defineConfig(({ isSsrBuild, mode, command }) => ({
   base: '/',
-  plugins: [react(), ...(!isSsrBuild ? [inspectAttr()] : [])],
+  plugins: [{ name: "welmes-local-support", configureServer(server) { server.middlewares.use(createLocalSupport({root:process.env.WELMES_LOCAL_SUPPORT_ROOT || process.cwd(),env:loadEnv(mode,process.cwd(),"VITE_")})); } }, react(), ...(command === 'serve' && !isSsrBuild ? [inspectAttr()] : [])],
   server: {
     port: 3000,
-    host: true,
+    host: '127.0.0.1',
   },
   build: isSsrBuild ? {
+    // Vercel serves public media from dist/client; server functions need JS only.
+    copyPublicDir: false,
     rollupOptions: { output: { entryFileNames: 'entry-server.js' } },
   } : {
     rollupOptions: {
@@ -27,7 +30,9 @@ export default defineConfig(({ isSsrBuild }) => ({
         chunkFileNames: 'assets/[name]-[hash].js',
         assetFileNames: 'assets/[name]-[hash][extname]',
         manualChunks(id) {
-          if (id.includes('/src/locales/')) return 'app-locales';
+          if (id.includes('/src/locales/admin/')) return 'admin-locales';
+          const locale = id.match(/\/src\/locales\/([^/]+)\/translation\.json/);
+          if (locale) return `locale-${locale[1]}`;
           if (!id.includes('node_modules')) return undefined;
           if (id.includes('@supabase')) return 'vendor-supabase';
           if (id.includes('lucide-react')) return 'vendor-icons';

@@ -86,7 +86,7 @@ Mirror of `product_name_enrichment_runs`. One run = one (product, target-languag
 translation job. Columns (same lease/retry machinery):
 
 - `id uuid pk`, `product_id bigint`, `sd_product_id text`
-- `provider text` (gemini/openai/anthropic/qwen/deepseek), `model text`
+- `provider text` (openai/anthropic/qwen/deepseek), `model text`
 - `prompt_version text`, `input_hash text` (SHA-256 of source sections + langs + prompt)
 - `target_langs text[]` (e.g. `{en,zh,ko}`)
 - `source_payload jsonb` (immutable snapshot: `{ sections: [{key,label,value}], sourceLang: 'ja' }`)

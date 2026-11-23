@@ -17,9 +17,8 @@
 //    like "/api/ssr?path=/robots.txt" and `new URL(path)` throws — which looks
 //    identical to an init failure from the outside. Both are supported below.
 //
-// Errors are returned as text instead of being allowed to escape, so a
-// misconfiguration is diagnosable from the response body rather than requiring
-// deployment log access.
+// Diagnostics belong in server logs; public error bodies must not disclose
+// filesystem paths or dependency internals.
 import { handleSsrRequest } from '../server/runtime.mjs';
 
 type NodeLikeRequest = {
@@ -38,11 +37,15 @@ function isNodeStyle(a: unknown, b: unknown): boolean {
 }
 
 /** Rebuild the original route: the rewrite delivers it via ?path= or x-vercel-original-url. */
-function resolvePath(rawUrl: string, header: string | null): string {
+export function resolvePath(rawUrl: string, header: string | null): string {
   const probe = new URL(rawUrl, 'https://placeholder.invalid');
-  const fromQuery = probe.searchParams.get('path');
-  const original = header || fromQuery || `${probe.pathname}${probe.search}`;
-  return original.startsWith('/') ? original : `/${original}`;
+  const original = header || probe.searchParams.get('path') || probe.pathname;
+  const route = new URL(original, 'https://placeholder.invalid');
+  const existing = new Set(route.searchParams.keys());
+  for (const [key,value] of probe.searchParams) {
+    if(key !== 'path' && !existing.has(key)) route.searchParams.append(key,value);
+  }
+  return route.pathname + route.search;
 }
 
 function headerValue(headers: NodeLikeRequest['headers'], key: string): string | null {
@@ -81,10 +84,11 @@ export default async function handler(a: Request | NodeLikeRequest, b?: NodeLike
       res.end(method === 'HEAD' ? undefined : Buffer.from(await response.arrayBuffer()));
       return;
     } catch (error) {
+      console.error('[ssr-request]', error);
       res.statusCode = 500;
       res.setHeader('content-type', 'text/plain; charset=utf-8');
       res.setHeader('cache-control', 'no-store');
-      res.end(`SSR failed: ${(error as Error)?.stack || (error as Error)?.message || String(error)}`);
+      res.end('Service temporarily unavailable. Please try again.');
       return;
     }
   }
@@ -100,7 +104,8 @@ export default async function handler(a: Request | NodeLikeRequest, b?: NodeLike
     const path = resolvePath(request.url, request.headers.get('x-vercel-original-url'));
     return await render(incoming.origin, path, method);
   } catch (error) {
-    return new Response(`SSR failed: ${(error as Error)?.stack || (error as Error)?.message || String(error)}`, {
+    console.error('[ssr-request]', error);
+    return new Response('Service temporarily unavailable. Please try again.', {
       status: 500,
       headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
     });

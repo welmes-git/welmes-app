@@ -1,21 +1,37 @@
+import BuyerSupportWidget from './components/support/BuyerSupport';
+import TrafficPreferences from './components/analytics/TrafficPreferences';
 import { useEffect, lazy, Suspense } from 'react';
-import { Routes, Route, Navigate, useParams } from 'react-router-dom';
+import { Routes, Route, Navigate, useParams, useNavigate } from 'react-router-dom';
 import { useStore } from './store/useStore';
 import { supabase } from './lib/supabase';
 import { productPath } from './lib/productUrl';
 import { useProduct } from './hooks/useCatalog';
+import { markRecovery, clearRecovery } from './lib/passwordRecovery';
+import ClientPreferences from './components/ClientPreferences';
+import LanguageRecommendation from './components/LanguageRecommendation';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Toast from './components/Toast';
-import ProductDetail from './pages/ProductDetail';
+import { usePublicRouteComponents } from './context/PublicRouteComponents';
 import ProtectedRoute from './components/ProtectedRoute';
+import NotFound from './pages/NotFound';
 
-const Home = lazy(() => import('./pages/Home'));
+const Legal = lazy(() => import('./pages/Legal'));
+import Home from './pages/Home';
+import PublicPageSeo from './components/PublicPageSeo';
 const ProductList = lazy(() => import('./pages/ProductList'));
 const Login = lazy(() => import('./pages/Login'));
 const Register = lazy(() => import('./pages/Register'));
+const AdminLanguageProvider = lazy(() => import('./components/admin/AdminLanguageProvider'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 const AdminSupply = lazy(() => import('./pages/AdminSupply'));
+const OperationsHealth = lazy(() => import('./pages/OperationsHealth'));
+const ProductReview = lazy(() => import('./pages/ProductReview'));
+const Fulfilments = lazy(() => import('./pages/Fulfilments'));
+const SupplyEvidence = lazy(() => import('./pages/SupplyEvidence'));
+const CommerceMetrics = lazy(() => import('./pages/CommerceMetrics'));
+const Quotations = lazy(() => import('./pages/Quotations'));
+const TradeDocuments = lazy(() => import('./pages/TradeDocuments'));
 const CustomerSupport = lazy(() => import('./pages/CustomerSupport'));
 const Checkout = lazy(() => import('./pages/Checkout'));
 const MyAccount = lazy(() => import('./pages/MyAccount'));
@@ -39,37 +55,50 @@ function LegacyProductRedirect() {
 }
 
 function App() {
+  const {ProductDetail,SmilyProductDetail,Brands,BrandShop,BuyingGuide,Wholesale,About}=usePublicRouteComponents();
   const { initAuth } = useStore();
+  const navigate = useNavigate();
 
   useEffect(() => {
     // Restore session on mount
     initAuth();
 
     // Keep auth state in sync with Supabase session changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_IN') {
+        // Run outside the auth callback so Supabase's session lock is released.
+        setTimeout(() => { void useStore.getState().initAuth(); }, 0);
+      }
       if (event === 'SIGNED_OUT') {
-        useStore.setState({
-          currentUser: null, isAuthenticated: false, isAdmin: false,
-          notifications: [], cart: [], wishlist: [],
-        });
+        clearRecovery();
+        useStore.getState().clearAuth();
       }
       if (event === 'PASSWORD_RECOVERY') {
         // Supabase has consumed the recovery token from the URL and given us a
         // session — send the user somewhere they can actually set a password.
-        window.history.replaceState(null, '', '/reset-password');
+        if (session) markRecovery(session.user.id, session.expires_at || Math.floor(Date.now() / 1000) + 3600);
+        navigate('/reset-password', { replace: true });
       }
     });
 
     return () => subscription.unsubscribe();
-  }, [initAuth]);
+  }, [initAuth, navigate]);
 
   return (
     <div className="min-h-screen flex flex-col">
+      <TrafficPreferences />
       <Suspense fallback={<main className="min-h-[50vh] flex items-center justify-center" aria-busy="true">Loading…</main>}>
         <Routes>
         {/* Admin route without header/footer */}
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/admin/supply" element={<><AdminSupply /><Toast /></>} />
+        <Route path="/admin" element={<AdminLanguageProvider><AdminDashboard /><Toast /></AdminLanguageProvider>} />
+        <Route path="/admin/supply" element={<AdminLanguageProvider><AdminSupply /><Toast /></AdminLanguageProvider>} />
+        <Route path="/admin/operations" element={<AdminLanguageProvider><OperationsHealth /><Toast /></AdminLanguageProvider>} />
+        <Route path="/admin/product-reviews" element={<AdminLanguageProvider><ProductReview admin /><Toast /></AdminLanguageProvider>} />
+        <Route path="/admin/fulfilments" element={<AdminLanguageProvider><Fulfilments admin /><Toast /></AdminLanguageProvider>} />
+        <Route path="/admin/supply-evidence" element={<AdminLanguageProvider><SupplyEvidence admin /><Toast /></AdminLanguageProvider>} />
+        <Route path="/admin/commerce-metrics" element={<AdminLanguageProvider><CommerceMetrics /><Toast /></AdminLanguageProvider>} />
+        <Route path="/admin/quotations" element={<AdminLanguageProvider><Quotations admin /><Toast /></AdminLanguageProvider>} />
+        <Route path="/admin/trade-documents" element={<AdminLanguageProvider><TradeDocuments admin /><Toast /></AdminLanguageProvider>} />
         {/* Sign-up is a full-screen flow with its own compact header (Faire) */}
         <Route path="/register" element={<><Register /><Toast /></>} />
 
@@ -78,16 +107,27 @@ function App() {
           path="*"
           element={
             <>
+              <PublicPageSeo />
+              <LanguageRecommendation />
               <Header />
               <main className="flex-1">
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/products" element={<ProductList />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/buying-guide" element={<BuyingGuide />} />
+                  <Route path="/wholesale" element={<Wholesale />} />
+                  <Route path="/wholesale/:category" element={<Wholesale />} />
+                  <Route path="/brands" element={<Brands />} />
+                  <Route path="/brands/smily-method/products/:jan" element={<SmilyProductDetail />} />
+                  <Route path="/brands/:brand" element={<BrandShop />} />
                   {/* Canonical product path: /products/{id}/{stable-slug} */}
                   <Route path="/products/:id/:slug?" element={<ProductDetail />} />
                   {/* Legacy /product/:id → canonical redirect (server rewrite serves the SPA) */}
                   <Route path="/product/:id" element={<LegacyProductRedirect />} />
                   <Route path="/login" element={<Login />} />
+                  <Route path="/terms" element={<Legal kind="terms" />} />
+                  <Route path="/privacy" element={<Legal kind="privacy" />} />
                   <Route path="/support" element={<CustomerSupport />} />
                   <Route path="/pending" element={<PendingApproval />} />
                   <Route path="/reset-password" element={<ResetPassword />} />
@@ -104,14 +144,22 @@ function App() {
                   <Route path="/checkout" element={
                     <ProtectedRoute requireApproved><Checkout /></ProtectedRoute>
                   } />
+                  <Route path="/quotations" element={<ProtectedRoute requireApproved><Quotations /></ProtectedRoute>} />
+                  <Route path="/product-reviews" element={<ProtectedRoute requireApproved><ProductReview /></ProtectedRoute>} />
+                  <Route path="/fulfilments" element={<ProtectedRoute><Fulfilments /></ProtectedRoute>} />
+                  <Route path="/supply-availability" element={<ProtectedRoute requireApproved><SupplyEvidence /></ProtectedRoute>} />
+                  <Route path="/trade-documents" element={<ProtectedRoute requireApproved><TradeDocuments /></ProtectedRoute>} />
+                  <Route path="*" element={<NotFound />} />
                 </Routes>
               </main>
               <Footer />
               <Toast />
+              <BuyerSupportWidget />
             </>
           }
         />
         </Routes>
+        <ClientPreferences />
       </Suspense>
     </div>
   );

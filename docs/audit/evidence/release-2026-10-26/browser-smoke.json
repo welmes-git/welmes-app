@@ -1,0 +1,101 @@
+{
+  "scope": "Anonymous production browser smoke, images/fonts/media blocked, tracking blocked and FX fixture; no form submission/payment/customer notification",
+  "results": [
+    {
+      "width": 390,
+      "route": "/",
+      "status": 200,
+      "finalPath": "/",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/brands",
+      "status": 200,
+      "finalPath": "/brands",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/products/167",
+      "status": 200,
+      "finalPath": "/products/167/uv-70g-biore-167",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/ko/buying-guide",
+      "status": 200,
+      "finalPath": "/ko/buying-guide",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/product-reviews",
+      "status": 200,
+      "finalPath": "/login",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/fulfilments",
+      "status": 200,
+      "finalPath": "/login",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "status": 200,
+      "finalPath": "/",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/brands",
+      "status": 200,
+      "finalPath": "/brands",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/products/167",
+      "status": 200,
+      "finalPath": "/products/167/uv-70g-biore-167",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/ko/buying-guide",
+      "status": 200,
+      "finalPath": "/ko/buying-guide",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/product-reviews",
+      "status": 200,
+      "finalPath": "/login",
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/fulfilments",
+      "status": 200,
+      "finalPath": "/login",
+      "errors": [],
+      "overflow": false
+    }
+  ]
+}

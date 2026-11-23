@@ -1,11 +1,13 @@
+import {buyerSupportEnabled} from '../lib/buyerSupport';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Eye, EyeOff, X } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import Logo from './Logo';
 import * as db from '../lib/db';
+import { validEmail, safeReturnTo, authErrorKey } from '../lib/authFlow';
 
 // Faire Slate form field: 14/20 label, 40px field, 1px #dadada, 4px radius, 16px padding
 const labelCls = 'text-[14px] leading-5 text-ink-700';
@@ -22,36 +24,59 @@ const fieldCls =
  */
 export function SignInForm({ inModal = false, onDone }: { inModal?: boolean; onDone?: () => void }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const { login, showToast } = useStore();
   const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [sendingReset, setSendingReset] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorKey, setErrorKey] = useState('');
+  const [cooldown, setCooldown] = useState(0);
+  const busy = useRef(false);
+  useEffect(() => {
+    if (!cooldown) return;
+    const timer = setTimeout(() => setCooldown(value => value - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [cooldown]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !password.trim() || !(await login(email, password))) {
-      showToast(t('auth.loginFailed'), 'error');
-      return;
-    }
-    onDone?.();
-    // Send the signed-in user wherever their account state belongs
-    const user = useStore.getState().currentUser;
-    if (user?.isAdmin) navigate('/admin');
-    else if (user && user.status !== 'approved') navigate('/pending');
-    else if (!inModal) navigate('/');
+    if (busy.current) return;
+    if (!validEmail(email) || !password) { setErrorKey('authFlow.invalidEmail'); return; }
+    busy.current = true;
+    setSubmitting(true);
+    setErrorKey('');
+    try {
+      if (!(await login(email.trim(), password))) { setErrorKey('auth.loginFailed'); return; }
+      onDone?.();
+      const user = useStore.getState().currentUser;
+      const returnTo = safeReturnTo(new URLSearchParams(location.search).get('returnTo'));
+      if (user?.isAdmin) navigate('/admin');
+      else if(buyerSupportEnabled && returnTo?.split(/[?#]/)[0]==='/support')navigate(returnTo,{replace:true});
+      else if (user && user.status === 'pending' && user.applicationState !== 'submitted') navigate('/register');
+      else if (user && user.status !== 'approved') navigate('/pending');
+      else if (returnTo) navigate(returnTo, { replace: true });
+      else if (!inModal) navigate('/');
+    } catch (error) {
+      setErrorKey(error instanceof Error && error.message === 'profile_unavailable' ? 'authFlow.profileUnavailable' : authErrorKey(error));
+    } finally { busy.current = false; setSubmitting(false); }
   };
 
-  const handleForgotPassword = async () => {
+  const sendEmail = async (confirmation = false) => {
+    if (busy.current || cooldown) return;
+    if (!validEmail(email)) { setErrorKey('authFlow.invalidEmail'); return; }
+    busy.current = true;
     setSendingReset(true);
-    const { error } = await db.sendPasswordReset(email.trim());
-    setSendingReset(false);
-    if (error) {
-      showToast(error.message, 'error');
-      return;
-    }
-    showToast(t('auth.resetSent', { email: email.trim() }), 'success');
+    try {
+      const { error } = confirmation ? await db.resendSignupEmail(email.trim()) : await db.sendPasswordReset(email.trim());
+      if (error) { setErrorKey(authErrorKey(error)); return; }
+      setErrorKey('');
+      setCooldown(60);
+      showToast(t(confirmation ? 'authFlow.confirmSent' : 'authFlow.resetSent'), 'success');
+    } catch (error) { setErrorKey(authErrorKey(error)); }
+    finally { busy.current = false; setSendingReset(false); }
   };
 
   const hasEmail = email.trim() !== '';
@@ -108,16 +133,18 @@ export function SignInForm({ inModal = false, onDone }: { inModal?: boolean; onD
         >
           <button
             type="button"
-            onClick={handleForgotPassword}
-            disabled={!hasEmail || sendingReset}
+            onClick={() => void sendEmail()}
+            disabled={!hasEmail || sendingReset || submitting || cooldown > 0}
             className="text-[14px] leading-5 text-ink-700 underline underline-offset-[0.25em] hover:text-ink-900"
           >
-            {sendingReset ? t('common.loading') : t('auth.forgotPassword')}
+            {sendingReset ? t('common.loading') : cooldown ? t('authFlow.resendIn', { seconds: cooldown }) : t('auth.forgotPassword')}
           </button>
         </div>
 
-        <button type="submit" className="mt-4 h-12 w-full rounded-sm bg-ink-700 px-5 text-[14px] leading-5 text-white transition-colors hover:bg-ink-900">
-          {t('signin.signIn')}
+        {errorKey && <p role="alert" className="mt-4 text-sm text-red-700">{t(errorKey)}</p>}
+        {errorKey === 'authFlow.unconfirmed' && <button type="button" disabled={sendingReset || submitting || cooldown > 0} onClick={() => void sendEmail(true)} className="mt-3 text-sm underline">{t('authFlow.resendConfirmation')}</button>}
+        <button type="submit" disabled={submitting || sendingReset} className="mt-4 h-12 w-full rounded-sm bg-ink-700 px-5 text-[14px] leading-5 text-white transition-colors hover:bg-ink-900">
+          {submitting ? t('common.loading') : t('signin.signIn')}
         </button>
       </form>
 

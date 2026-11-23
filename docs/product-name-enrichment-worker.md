@@ -12,7 +12,7 @@ completed product insert. Products stay `inactive` on registration regardless of
 name confidence; the worker's completion RPC only updates the `name_en_*` fields.
 Queuing is OFF by default; opt in per run with `--enrich` (names) and
 `--translate` (descriptions); choose the model provider with
-`--provider=<gemini|openai|anthropic|qwen|deepseek>`.
+`--provider=<openai|anthropic|qwen|deepseek>`.
 
 ## Prerequisites
 
@@ -28,10 +28,10 @@ VITE_SUPABASE_URL=...
 VITE_SUPABASE_ANON_KEY=...
 WELMES_ADMIN_EMAIL=...
 WELMES_ADMIN_PASSWORD=...
-GEMINI_API_KEY=...
+OPENAI_API_KEY=...
 ```
 
-`GEMINI_API_KEY` must be a Gemini Developer API key created for the billed/free-tier project in Google AI Studio. Do not use a Google One/AI Pro token or OAuth credential in this field, and never prefix it with `VITE_`.
+Configure only the API key for the selected supported provider.
 
 ## Commands
 

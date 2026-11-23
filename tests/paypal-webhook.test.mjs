@@ -11,6 +11,7 @@ import { interpretEvent, eventId, HANDLED_EVENTS } from '../server/webhook.mjs';
 
 test('only the events we act on are handled', () => {
   assert.deepEqual(HANDLED_EVENTS, [
+    'PAYMENT.CAPTURE.COMPLETED',
     'PAYMENT.CAPTURE.REFUNDED',
     'PAYMENT.CAPTURE.REVERSED',
     'PAYMENT.CAPTURE.DENIED',
@@ -23,7 +24,7 @@ test('only the events we act on are handled', () => {
 test('unrelated events are acknowledged, not acted on', () => {
   // PayPal sends plenty we do not care about; acting on an unknown shape would be
   // guessing, and a non-2xx would make them retry it forever.
-  for (const type of ['PAYMENT.CAPTURE.COMPLETED', 'CHECKOUT.ORDER.APPROVED', 'BILLING.SUBSCRIPTION.CREATED']) {
+  for (const type of ['CHECKOUT.ORDER.APPROVED', 'BILLING.SUBSCRIPTION.CREATED']) {
     const r = interpretEvent({ event_type: type, resource: {} });
     assert.equal(r.action, 'ignore', `${type} must be ignored`);
     assert.match(r.reason, /UNHANDLED/);
@@ -49,17 +50,18 @@ test('a refund resolves the capture from links[rel=up], not the refund id', () =
   });
   assert.equal(r.action, 'refund');
   assert.equal(r.reference, 'CAPTURE-123');
-  assert.equal(r.orderId, 'ORD-20260923-AB12C');
-  assert.equal(r.amount, 509);
+  assert.equal(r.orderId, null, 'refund custom_id identifies the refund, not our order');
+  assert.equal(r.refundId, 'REFUND-999');
+  assert.equal(r.amount, '509.00');
   assert.equal(r.currency, 'USD');
 });
 
-test('a refund with no up link falls back to the resource id', () => {
+test('a refund without its capture link must not be matched using its refund id', () => {
   const r = interpretEvent({
     event_type: 'PAYMENT.CAPTURE.REFUNDED',
     resource: { id: 'CAPTURE-123', amount: { value: '100', currency_code: 'JPY' } },
   });
-  assert.equal(r.reference, 'CAPTURE-123');
+  assert.equal(r.reference, null);
 });
 
 test('reversed and denied captures use the resource id directly', () => {
@@ -72,7 +74,7 @@ test('reversed and denied captures use the resource id directly', () => {
       event_type: type,
       resource: { id: 'CAPTURE-456', custom_id: 'ORD-X', amount: { value: '1', currency_code: 'JPY' } },
     });
-    assert.equal(r.action, 'refund', `${type} must release the order`);
+    assert.equal(r.action, 'review', `${type} requires reconciliation without automatic stock release`);
     assert.equal(r.reference, 'CAPTURE-456');
     assert.match(r.reason, reason);
   }

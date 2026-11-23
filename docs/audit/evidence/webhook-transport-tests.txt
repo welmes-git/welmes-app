@@ -1,0 +1,18 @@
+✔ raw Node and Web webhook streams preserve whitespace and split UTF-8 through verification (145.842542ms)
+✔ forged webhook signatures never claim an event or mutate an order (15.226208ms)
+✔ unsupported webhook methods return 405 without consuming a Node stream (9.371541ms)
+✔ a temporary refund failure remains retryable after the event id has been claimed (13.599208ms)
+✔ a failed outcome write returns 500 so PayPal can retry instead of losing completion evidence (21.494417ms)
+✔ an incomplete dispute duplicate returns 503 and cannot overwrite a newer resolved state (9.404666ms)
+✔ oversized declared Node body returns 413 before reading or verifying any bytes (8.164417ms)
+✔ undeclared Node body stops reading as soon as streamed bytes cross the limit (8.809333ms)
+✔ Web webhook enforces declared and actual streamed size before signature verification (15.195583ms)
+✔ exact limit is accepted and already parsed Node bodies are bounded by UTF-8 bytes (11.686292ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 546.565542

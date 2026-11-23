@@ -36,15 +36,17 @@ export interface PayPalCaptureResult {
 export class PaymentError extends Error {
   code: string;
   status: number;
-  constructor(code: string, status: number, detail?: string) {
+  orderId?: string;
+  constructor(code: string, status: number, detail?: string, orderId?: string) {
     super(detail ? `${code}: ${detail}` : code);
     this.name = 'PaymentError';
     this.code = code;
     this.status = status;
+    this.orderId = orderId;
   }
 }
 
-async function call<T>(action: 'create' | 'capture', body: unknown): Promise<T> {
+async function call<T>(action: 'create' | 'capture' | 'reconcile' | 'recover' | 'resume_create', body: unknown): Promise<T> {
   const { data } = await supabase.auth.getSession();
   const accessToken = data.session?.access_token;
   if (!accessToken) throw new PaymentError('NOT_AUTHENTICATED', 401);
@@ -59,11 +61,13 @@ async function call<T>(action: 'create' | 'capture', body: unknown): Promise<T> 
   let payload: Record<string, unknown> = {};
   try { payload = text ? JSON.parse(text) : {}; } catch { /* non-JSON error page */ }
 
-  if (!res.ok) {
+  // HTTP 202 acknowledges reconciliation, never a completed payment.
+  if (!res.ok || res.status === 202 || payload.code === 'PAYMENT_PENDING') {
     throw new PaymentError(
       String(payload.code || 'PAYMENT_ENDPOINT_UNAVAILABLE'),
       res.status,
       String(payload.detail ?? payload.reason ?? text.slice(0, 200)),
+      typeof payload.orderId === 'string' ? payload.orderId : undefined,
     );
   }
   return payload as T;
@@ -92,9 +96,24 @@ export function createPayPalOrder(input: {
   });
 }
 
-/** Captures and verifies. On any failure the server releases the reservation. */
-export function capturePayPalOrder(paypalOrderId: string, orderId: string): Promise<PayPalCaptureResult> {
-  return call<PayPalCaptureResult>('capture', { paypalOrderId, orderId });
+/** Captures or reconciles the bound payment. Uncertain outcomes keep the reservation. */
+export async function capturePayPalOrder(paypalOrderId: string, orderId: string, verifyOnly=false): Promise<PayPalCaptureResult> {
+  const result = await call<PayPalCaptureResult>('capture', { paypalOrderId, orderId, ...(verifyOnly?{verifyOnly:true}:{}) });
+  if (result.orderId !== orderId || typeof result.alreadyPaid !== 'boolean'
+    || ![result.subtotal,result.vat,result.total,result.chargeAmount].every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=0)
+    || !/^[A-Z]{3}$/.test(result.chargeCurrency || '')) {
+    throw new PaymentError('PAYMENT_RECONCILIATION_REQUIRED', 503, 'Incomplete payment confirmation', orderId);
+  }
+  return result;
+}
+
+export interface PayPalRecovery {found:boolean;orderId?:string;paypalOrderId?:string;paymentStatus?:string;providerStatus?:string;reviewRequired?:boolean;retryAllowed?:boolean}
+export function recoverPayPalOrder(input:{idempotencyKey?:string;orderId?:string}):Promise<PayPalRecovery> {return call('recover',input);}
+export function resumePayPalOrderCreation(input:{idempotencyKey?:string;orderId?:string}):Promise<PayPalCreateResult> {return call('resume_create',input);}
+
+/** Operator supplies a review reason; the server obtains amounts and ids from PayPal. */
+export function reconcilePayPalOrder(orderId: string, reason: string): Promise<{orderId:string;reconciled:boolean}> {
+  return call('reconcile', {orderId,reason});
 }
 
 /** Maps a server error code onto a translation key in `checkout.*`. */

@@ -1,0 +1,48 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {PGlite} from '@electric-sql/pglite';
+test('approval commits one localized outbox event; queue failure rolls back approval; leases and retry limits protect delivery',async()=>{
+ const pg=new PGlite();
+ try {
+  await pg.exec(`create role anon;create role authenticated;create role service_role;create schema auth;create schema storage;
+   create function auth.uid() returns uuid language sql as $$select nullif(current_setting('request.jwt.sub',true),'')::uuid$$;
+   create function auth.role() returns text language sql as $$select 'service_role'::text$$;
+   create function public.is_admin() returns boolean language sql as $$select true$$;
+   create table auth.users(id uuid primary key,email_confirmed_at timestamptz,raw_user_meta_data jsonb default '{}');
+   create table members(id uuid primary key default gen_random_uuid(),auth_id uuid references auth.users,email text unique,company_name text default '',business_number text default '',representative text default '',phone text default '',address text default '',status text default 'pending',is_admin boolean default false,certificate_url text);
+   create table storage.objects(bucket_id text,name text);create table storage.buckets(id text,file_size_limit bigint,allowed_mime_types text[]);`);
+  await pg.exec(await fs.readFile(new URL('../supabase/migrations/20261006_member_application.sql',import.meta.url),'utf8'));
+  await pg.exec(await fs.readFile(new URL('../supabase/migrations/20261030_member_mail_delivery.sql',import.meta.url),'utf8'));
+  await pg.exec(await fs.readFile(new URL('../supabase/migrations/20261120_admin_review_unsubmitted.sql',import.meta.url),'utf8'));
+  const uid='00000000-0000-0000-0000-000000000001';
+  await pg.query("insert into auth.users values($1,now(),'{\"language\":\"fr-FR\"}')",[uid]);
+  await pg.query("insert into members(id,auth_id,email,company_name,business_country,application_state) values($1,$1,'buyer@example.test','Buyer','TW','submitted')",[uid]);
+  assert.equal((await pg.query('select public.member_email_language($1) as language',[uid])).rows[0].language,'zh-TW');
+  await pg.query("update members set business_country='OTHER' where id=$1",[uid]);
+  assert.equal((await pg.query('select public.member_email_language($1) as language',[uid])).rows[0].language,'fr');
+  await pg.query("update members set business_country='KR',status='approved' where id=$1",[uid]);
+  await pg.query("update members set status='approved' where id=$1",[uid]);
+  const rows=(await pg.query('select * from member_mail_outbox')).rows;
+  assert.equal(rows.length,1);assert.equal(rows[0].payload.language,'ko');assert.equal(rows[0].event,'approved');
+  const claims=(await pg.query('select * from claim_member_mail(10)')).rows;
+  assert.equal(claims.length,1);assert.ok(claims[0].first_attempt_at);
+  assert.equal((await pg.query('select * from claim_member_mail(10)')).rows.length,0);
+  await pg.query("update member_mail_outbox set status='failed',attempts=8 where id=$1",[rows[0].id]);
+  assert.equal((await pg.query('select * from claim_member_mail(10)')).rows.length,0);
+  await pg.query('select retry_member_mail($1)',[rows[0].id]);
+  assert.equal((await pg.query('select * from claim_member_mail(10)')).rows.length,1);
+  await pg.query("update member_mail_outbox set status='failed',first_attempt_at=now()-interval '24 hours' where id=$1",[rows[0].id]);
+  await assert.rejects(pg.query('select retry_member_mail($1)',[rows[0].id]),/RECONCILIATION/);
+  assert.equal((await pg.query('select * from claim_member_mail(10)')).rows.length,0);
+  await pg.query("insert into members(email,application_state,certificate_url) values('draft-approval@example.test','draft',null),('draft-rejection@example.test','draft',null)");
+  await pg.query("update members set status='approved' where email='draft-approval@example.test'");
+  await pg.query("update members set status='rejected' where email='draft-rejection@example.test'");
+  const decisions=(await pg.query("select m.status,m.application_state,m.certificate_url,o.event from members m join member_mail_outbox o on o.member_id=m.id where m.email like 'draft-%@example.test' order by m.email")).rows;
+  assert.deepEqual(decisions.map(x=>[x.status,x.application_state,x.certificate_url,x.event]),[['approved','draft',null,'approved'],['rejected','draft',null,'rejected']]);
+  await pg.query("insert into members(email,application_state) values('rollback@example.test','submitted')");
+  await pg.exec("alter table member_mail_outbox add constraint simulate_queue_failure check(event<>'approved') not valid");
+  await assert.rejects(pg.query("update members set status='approved' where email='rollback@example.test'"));
+  assert.equal((await pg.query("select status from members where email='rollback@example.test'")).rows[0].status,'pending');
+ } finally {await pg.close();}
+});

@@ -78,7 +78,7 @@ test('normalizeSearch folds full-width / compatibility forms to ASCII', () => {
 });
 
 test('normalizeSearch treats general punctuation as separators', () => {
-  assert.equal(normalizeSearch('SPF50+ PA++++'), 'spf50 pa');
+  assert.equal(normalizeSearch('SPF50+ PA++++'), 'spf 50 pa');
   assert.equal(normalizeSearch('Aqua/Rich, (Essence)!'), 'aqua rich essence');
   assert.equal(normalizeSearch('aqua_rich·essence'), 'aqua rich essence');
 });

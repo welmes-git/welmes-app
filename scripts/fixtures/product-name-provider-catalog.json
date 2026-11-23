@@ -7,21 +7,6 @@
     "Model quality is not inferred from price; run the fixture benchmark before production selection."
   ],
   "providers": {
-    "gemini": {
-      "model": "gemini-3.8-flash",
-      "envKey": "GEMINI_API_KEY",
-      "currency": "USD",
-      "inputPerMillion": 0.75,
-      "outputPerMillion": 3.75,
-      "structuredOutput": "json_schema",
-      "grounding": "google_search",
-      "groundingPrice": "5,000 search requests/month free across Gemini 3.x, then USD 14/1,000 requests",
-      "docs": [
-        "https://ai.google.dev/gemini-api/docs/pricing",
-        "https://ai.google.dev/gemini-api/docs/structured-output",
-        "https://ai.google.dev/gemini-api/docs/google-search"
-      ]
-    },
     "openai": {
       "model": "gpt-5.6-luna",
       "envKey": "OPENAI_API_KEY",

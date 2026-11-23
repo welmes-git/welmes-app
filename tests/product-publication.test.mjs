@@ -52,20 +52,20 @@ test('server loader queries products_public with a positive id only', async () =
   assert.equal(await loadPublicProduct(-1, { fetchImpl }), null);
 });
 
-test('sitemap catalogue loader paginates until the final partial page', async () => {
-  const offsets = [];
+test('sitemap catalogue loader uses ordered compact changes until the final partial page', async () => {
+  const cursors = [];
   const fetchImpl = async (url) => {
     const parsed = new URL(url);
-    const offset = Number(parsed.searchParams.get('offset'));
-    offsets.push(offset);
+    const offset = Number(parsed.searchParams.get('id').slice(3));
+    cursors.push(offset);
     const size = offset === 0 ? 1000 : 2;
     const rows = Array.from({ length: size }, (_, index) => ({
-      id: offset + index + 1, name: 'N', name_en: 'Name', seo_slug: `name-${offset + index + 1}`,
-      name_en_status: 'auto_approved', status: 'active',
+      id: offset + index + 1, seo_slug: `name-${offset + index + 1}`,seo_languages:['en'],
+      changed_at:'2026-10-19T00:01:00Z',seo_readiness_version:2,status: 'active',
     }));
     return new Response(JSON.stringify(rows), { status: 200 });
   };
-  const rows = await listIndexableProducts({ env: { SUPABASE_URL: 'https://db.example', SUPABASE_ANON_KEY: 'anon' }, fetchImpl });
+  const rows = await listIndexableProducts({ env: { SUPABASE_URL: 'https://pagination.example', SUPABASE_ANON_KEY: 'anon' }, fetchImpl,seoManifest:{version:2,generatedAt:'2026-10-19T00:00:00Z',products:[]} });
   assert.equal(rows.length, 1002);
-  assert.deepEqual(offsets, [0, 1000]);
+  assert.deepEqual(cursors, [0, 1000]);
 });

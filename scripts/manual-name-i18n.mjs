@@ -1,17 +1,16 @@
 #!/usr/bin/env node
 /**
- * Hand-translated product names, through the SAME rules and write path as
- * `npm run translate:names` — only the translator differs (no AI API call).
+ * Hand-translated product names with no AI API call.
  *
  *   node scripts/manual-name-i18n.mjs export [--size=200]
  *     → scripts/.i18n/names-NNN.src.tsv   ("id<TAB>brand<TAB>normalized Japanese name")
  *   node scripts/manual-name-i18n.mjs apply scripts/.i18n/names-NNN.json [--dry-run]
- *     translation file shape (same as buildBatchPrompt's contract):
+ *     translation file shape:
  *     { "<id>": { "en": "...", "zh": "...", "ko": "..." }, ... }
  *
  * apply re-reads each product and skips it unless it is still a translation
  * target (admin-locked / already translated rows are never overwritten), then
- * runs validateBatch() and buildNameUpdatePatch() exactly like translate:names.
+ * runs validateBatch() and buildNameUpdatePatch() before writing.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,11 +20,16 @@ import {
   isNameTranslationTarget,
 } from './lib/product-name-i18n.mjs';
 import { fetchAllRows } from '../src/lib/fetchAllRows.ts';
+import { parseManualNameArgs, manualNameExportLine } from './lib/manual-name-options.mjs';
 
 const DIR = 'scripts/.i18n';
-const [cmd, fileArg, ...rest] = process.argv.slice(2);
-const flag = (n) => [fileArg, ...rest].includes(`--${n}`);
-const opt = (n, d) => { const m = [fileArg, ...rest].find((a) => a?.startsWith(`--${n}=`)); return m ? m.split('=')[1] : d; };
+const options = parseManualNameArgs(process.argv.slice(2));
+const cmd = options.command, fileArg = options.file;
+if (cmd === 'help') {
+  console.log('usage: export [--size=1..1000] | apply <file.json> [--dry-run]');
+  process.exit(0);
+}
+if (cmd === 'apply' && !fs.existsSync(fileArg)) throw new Error('Translation file does not exist');
 
 const env = loadLocalEnv();
 const { createClient } = await import('@supabase/supabase-js');
@@ -42,13 +46,13 @@ async function loadAll() {
 }
 
 if (cmd === 'export') {
-  const size = Number(opt('size', 200));
+  const size = options.size;
   const targets = selectNameTargets(await loadAll());
   fs.mkdirSync(DIR, { recursive: true });
   let n = 0;
   for (let i = 0; i < targets.length; i += size) {
     // Brand is context only: normalizeSourceName strips 【ブランド】 prefixes.
-    const lines = targets.slice(i, i + size).map((p) => `${p.id}\t${p.brand ?? ''}\t${normalizeSourceName(p.name)}`);
+    const lines = targets.slice(i, i + size).map(manualNameExportLine);
     fs.writeFileSync(path.join(DIR, `names-${String(++n).padStart(3, '0')}.src.tsv`), `${lines.join('\n')}\n`);
   }
   console.log(`exported ${targets.length} names into ${n} file(s) of ≤${size} in ${DIR}/`);
@@ -69,14 +73,14 @@ if (cmd === 'export') {
   for (const u of updates) {
     if (u.status === 'translated') summary.translated++;
     else { summary.reviewRequired++; console.log(`  ⚠ #${u.id} ${JSON.stringify(u.violations)}`); }
-    if (flag('dry-run')) continue;
+    if (options.dryRun) continue;
     const patch = buildNameUpdatePatch(u.names, u.status) ?? { name_i18n_status: 'review_required' };
     // Re-check the target condition in the UPDATE so a concurrent admin lock wins.
     const { error } = await supabase.from('products_admin').update(patch)
       .eq('id', u.id).eq('name_i18n_manual_locked', false).in('name_i18n_status', ['pending', 'failed']);
     if (error) { summary.writeErrors++; console.log(`  ✗ #${u.id} ${error.message}`); }
   }
-  console.log(`${flag('dry-run') ? '(dry-run) ' : ''}${JSON.stringify(summary)}`);
+  console.log(`${options.dryRun ? '(dry-run) ' : ''}${JSON.stringify(summary)}`);
   if (summary.writeErrors) process.exitCode = 1;
 } else {
   console.log('usage: export [--size=N] | apply <file.json> [--dry-run]');

@@ -1,3 +1,4 @@
+import { toTraditionalChinese } from './traditionalChinese.ts';
 // Canonical product-description section keys, in template order.
 // Mirrors DESCRIPTION_SECTION_TEMPLATE in scripts/lib/sd-core.mjs (backend).
 // See docs/product-description-i18n-contract.md.
@@ -29,21 +30,22 @@ export function sectionLabelKey(key: SectionKey): string {
 /**
  * Given the description_i18n map and the current UI language, return the ordered
  * localized sections to render, or null when no translation exists for that
- * language (caller should fall back to the raw Japanese description).
+ * language (caller decides whether English or source text is an appropriate fallback).
  */
 export function localizedSections(
   descriptionI18n: Record<string, DescriptionI18n> | undefined,
   language: string,
 ): { key: SectionKey | null; value: string }[] | null {
-  const langBlock = descriptionI18n?.[language];
+  const langBlock = descriptionI18n?.[language] || (language === 'zh-TW' && descriptionI18n?.zh ? { ...descriptionI18n.zh, extras: descriptionI18n.zh.extras?.map((extra) => ({ label: toTraditionalChinese(extra.label), value: toTraditionalChinese(extra.value) })) } : undefined);
   if (!langBlock) return null;
+  const convert = language === 'zh-TW' && !descriptionI18n?.[language];
   const out: { key: SectionKey | null; value: string }[] = [];
   for (const key of SECTION_KEYS) {
     const value = langBlock[key];
-    if (value && value.trim()) out.push({ key, value: value.trim() });
+    if (value && value.trim()) out.push({ key, value: convert ? toTraditionalChinese(value.trim()) : value.trim() });
   }
   for (const extra of langBlock.extras || []) {
-    if (extra?.value?.trim()) out.push({ key: null, value: `${extra.label}\n${extra.value}`.trim() });
+    if (extra?.value?.trim()) out.push({ key: null, value: `${convert ? toTraditionalChinese(extra.label) : extra.label}\n${convert ? toTraditionalChinese(extra.value) : extra.value}`.trim() });
   }
   return out.length ? out : null;
 }
@@ -139,5 +141,20 @@ export function displaySections(
   language: string,
   description: string | undefined,
 ): { key: SectionKey | null; value: string }[] | null {
-  return localizedSections(descriptionI18n, language) ?? sourceSections(description);
+  const localized = localizedSections(descriptionI18n, language);
+  if (language === 'fil') {
+    const english = localizedSections(descriptionI18n, 'en');
+    if (!localized) return english;
+    const pick = new Map((localized || []).filter((section) => section.key).map((section) => [section.key, section]));
+    const fallback = new Map((english || []).filter((section) => section.key).map((section) => [section.key, section]));
+    const sections = SECTION_KEYS.flatMap((key) => {
+      const section = pick.get(key) || fallback.get(key);
+      return section ? [section] : [];
+    });
+    const extras = (localized || []).filter((section) => !section.key);
+    sections.push(...(extras.length ? extras : (english || []).filter((section) => !section.key)));
+    return sections.length ? sections : null;
+  }
+  if (localized) return localized;
+  return sourceSections(description);
 }

@@ -20,8 +20,8 @@ const BIORE_PRODUCT = {
 // ── buildEnrichmentJob (pure) ──────────────────────────────────────────
 test('buildEnrichmentJob snapshots matched official sources and enables grounding', () => {
   const job = buildEnrichmentJob(BIORE_PRODUCT, OFFICIAL_SOURCES, { env: {} });
-  assert.equal(job.provider, 'gemini');
-  assert.equal(job.grounding, true); // gemini supports grounding + kao.com matched
+  assert.equal(job.provider, 'openai');
+  assert.equal(job.grounding, true); // openai supports grounding + kao.com matched
   assert.deepEqual(job.sourcePayload.officialSources, [OFFICIAL_SOURCES[0]]);
   assert.equal(job.sourcePayload.product.sourcePayload.jan, '4901301413246');
   assert.equal(job.sourcePayload.strategy.grounding, true);

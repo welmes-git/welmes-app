@@ -1,12 +1,14 @@
+import {changeSiteLanguage} from '../lib/changeLanguage';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useStore } from '../store/useStore';
 import type { AppNotification } from '../store/useStore';
 import CartDrawer from './CartDrawer';
+import SearchSuggestions from './SearchSuggestions';
 import Logo from './Logo';
 import CurrencySelector from './CurrencySelector';
 import { useTranslation } from 'react-i18next';
-import { useCatalogFacets } from '../hooks/useCatalog';
+import BrandDirectory from './BrandDirectory';
 import { categoryMenuColumns } from '../config/categoryMenu';
 import { useOutsideClick } from '../hooks/useOutsideClick';
 import { CURRENCIES } from '../lib/currency';
@@ -39,7 +41,8 @@ import {
 const LANGUAGES = [
   { code: 'en', label: 'EN', name: 'English' },
   { code: 'ja', label: 'JA', name: '日本語' },
-  { code: 'zh', label: 'ZH', name: '中文' },
+  { code: 'zh', label: 'ZH-CN', name: '简体中文' },
+  { code: 'zh-TW', label: 'ZH-TW', name: '繁體中文（台灣）' },
   { code: 'ko', label: 'KO', name: '한국어' },
   { code: 'es', label: 'ES', name: 'Español' },
   { code: 'fr', label: 'FR', name: 'Français' },
@@ -47,6 +50,7 @@ const LANGUAGES = [
   { code: 'vi', label: 'VI', name: 'Tiếng Việt' },
   { code: 'th', label: 'TH', name: 'ไทย' },
   { code: 'id', label: 'ID', name: 'Bahasa Indonesia' },
+  { code: 'fil', label: 'FIL', name: 'Filipino' },
   { code: 'ru', label: 'RU', name: 'Русский' },
 ];
 
@@ -61,6 +65,7 @@ export default function Header() {
   } = useStore();
   const { t, i18n } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
@@ -83,15 +88,22 @@ export default function Header() {
   }, [showMobileSearch]);
   const [showMobileCategory, setShowMobileCategory] = useState(false);
   const [showMobileBrandShop, setShowMobileBrandShop] = useState(false);
-  const [brandSearch, setBrandSearch] = useState('');
-  // Brand Shop lists brands we actually carry (same fallback as the product pages)
-  // Counted in the database (catalog_facets) — the header used to need the whole catalogue for this.
-  const { data: facets } = useCatalogFacets();
-  const brands = useMemo(() => (facets?.brands ?? []).map(([b]) => b), [facets]);
-  const filteredBrands = useMemo(
-    () => brands.filter((b) => b.toLowerCase().includes(brandSearch.trim().toLowerCase())),
-    [brands, brandSearch]
-  );
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const brandMenuRef = useRef<HTMLDivElement>(null);
+  const brandButtonRef = useRef<HTMLButtonElement>(null);
+  useOutsideClick(brandMenuRef, showBrandDropdown, () => setShowBrandDropdown(false));
+  useEffect(() => {
+    if (!showBrandDropdown && !showMobileBrandShop) return;
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') { setShowBrandDropdown(false); setShowMobileBrandShop(false); (showMobileBrandShop ? mobileMenuButtonRef : brandButtonRef).current?.focus(); } };
+    document.addEventListener('keydown', close);
+    return () => document.removeEventListener('keydown', close);
+  }, [showBrandDropdown, showMobileBrandShop]);
+  useEffect(() => {
+    if (!showMobileBrandShop) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previous; };
+  }, [showMobileBrandShop]);
   const [showNotifications, setShowNotifications] = useState(false);
   const notifRef = useRef<HTMLDivElement>(null);
   const megaMenuRef = useRef<HTMLElement>(null);
@@ -165,6 +177,7 @@ export default function Header() {
   useOutsideClick(userRef, showUserDropdown, () => setShowUserDropdown(false));
 
   const navItems = [
+    { label: 'ALL', path: '/products?sort=recent' },
     { label: t('nav.specialPrice'), path: '/products?sort=discount' },
     { label: t('nav.ranking'), path: '/products?sort=popular' },
     { label: t('nav.event'), path: '/products' },
@@ -289,7 +302,7 @@ export default function Header() {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    const term = searchQuery.trim();
+    const term = searchQuery.trim().slice(0,200);
     if (term) {
       db.logSearchQuery(term, currentUser?.id);
       navigate(`/products?search=${encodeURIComponent(term)}`);
@@ -297,11 +310,14 @@ export default function Header() {
     }
   };
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    if (!(await logout())) return;
     navigate('/');
     setShowUserDropdown(false);
   };
+
+  // Align the active indicator with the header's bottom divider without moving text.
+  const activeNavClass = "relative text-ink-900 after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:h-[2px] after:bg-ink-900 after:content-['']";
 
   const isActive = (path: string) => {
     const [pathname, query = ''] = path.split('?');
@@ -320,6 +336,7 @@ export default function Header() {
             icons 20px apart and 20px from the edge; everything else lives in the menu drawer. */}
         <div className="flex h-[50px] md:h-[60px] items-center lg:pr-3">
           <button
+            ref={mobileMenuButtonRef}
             onClick={() => setShowMobileMenu(true)}
             aria-label="Menu"
             className="flex h-full shrink-0 items-center px-4 text-ink-700 lg:hidden"
@@ -331,7 +348,7 @@ export default function Header() {
           </Link>
 
           {/* Search — 40px pill, 1px #dadada, 16px icon inset 16px, text 14/20 */}
-          <form onSubmit={handleSearch} className="mx-4 hidden min-w-0 flex-1 lg:block" role="search">
+          <form onSubmit={handleSearch} className="relative mx-4 hidden min-w-0 flex-1 lg:block" role="search" onFocus={()=>setSearchFocused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setSearchFocused(false);}}>
             <label className="relative flex h-10 items-center rounded-full border border-line-control bg-canvas pr-4 focus-within:border-ink-700">
               <Search size={16} strokeWidth={1.5} className="pointer-events-none absolute left-4 text-ink-700" />
               <input
@@ -341,9 +358,13 @@ export default function Header() {
                 placeholder={t('nav.searchPlaceholder')}
                 aria-label={t('common.search')}
                 autoComplete="off"
+                maxLength={200}
+                onKeyDown={e=>{if(e.key==='Escape'){setSearchFocused(false);e.currentTarget.blur();}}}
                 className="w-full bg-transparent pl-10 text-[14px] leading-5 text-ink-700 placeholder:text-ink-500 focus:outline-none"
               />
             </label>
+
+            {searchFocused && <div className="absolute left-0 right-0 top-full z-50 mt-2"><SearchSuggestions search={searchQuery} visible={searchFocused} onChoose={()=>{setSearchFocused(false);setSearchQuery('');}}/></div>}
           </form>
           <div className="flex-1 lg:hidden" />
 
@@ -554,13 +575,13 @@ export default function Header() {
         </div>
 
         {/* Link row — lg+ only, 47px, centred, 14px regular. Faire uses 14px gaps between
-            long category names; our five short labels need 32–40px to read as separate items. */}
+            long category names; our six short labels need 32–40px to read as separate items. */}
         <nav ref={megaMenuRef} className="relative hidden h-[47px] items-center justify-center gap-10 lg:flex">
             <button
               onClick={() => setShowCategoryDropdown((v) => !v)}
               aria-expanded={showCategoryDropdown}
               className={`flex h-full items-center text-[14px] leading-5 transition-colors gap-1.5 ${
-                showCategoryDropdown ? 'text-ink-900 underline underline-offset-[6px]' : 'text-ink-700 hover:text-ink-900'
+                showCategoryDropdown ? activeNavClass : 'text-ink-700 hover:text-ink-900'
               }`}
             >
               <Menu size={16} strokeWidth={1.5} />
@@ -613,32 +634,12 @@ export default function Header() {
               </div>
             )}
 
-            {/* Brand Shop with dropdown */}
-            <div
-              className="relative h-full"
-              onMouseEnter={() => setShowBrandDropdown(true)}
-              onMouseLeave={() => setShowBrandDropdown(false)}
-            >
-              <button className="flex h-full items-center gap-1 text-[14px] leading-5 text-ink-700 hover:text-ink-900">
-                {t('nav.brandShop')}
-                <ChevronDown size={14} />
+            {/* Brand Shop: clickable, keyboard-accessible directory */}
+            <div className="relative h-full" ref={brandMenuRef}>
+              <button ref={brandButtonRef} onClick={() => setShowBrandDropdown(open => !open)} aria-expanded={showBrandDropdown} aria-controls="brand-shop-menu" className="flex h-full items-center gap-1 text-[14px] leading-5 text-ink-700 hover:text-ink-900">
+                {t('nav.brandShop')}<ChevronDown size={14} />
               </button>
-              {showBrandDropdown && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 w-[360px] bg-white border border-line rounded-lg shadow-hover py-3 z-50">
-                  <div className="grid grid-cols-2">
-                    {brands.map((brand) => (
-                      <Link
-                        key={brand}
-                        to={`/products?brand=${encodeURIComponent(brand)}`}
-                        className="px-5 py-2 text-[13px] text-ink-500 hover:bg-sunken hover:text-ink-900"
-                        onClick={() => setShowBrandDropdown(false)}
-                      >
-                        {brand}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
+              {showBrandDropdown && <div id="brand-shop-menu" className="absolute top-full left-1/2 -translate-x-1/2 w-[420px] max-w-[90vw] bg-white border border-line rounded-sm shadow-hover z-50"><BrandDirectory compact onSelect={() => setShowBrandDropdown(false)} /></div>}
             </div>
 
             {navItems.map((item) => (
@@ -647,7 +648,7 @@ export default function Header() {
                 to={item.path}
                 className={`flex h-full items-center text-[14px] leading-5 transition-colors ${
                   isActive(item.path)
-                    ? 'text-ink-900 underline underline-offset-[6px]'
+                    ? activeNavClass
                     : 'text-ink-700 hover:text-ink-900'
                 }`}
               >
@@ -687,6 +688,7 @@ export default function Header() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={t('nav.searchPlaceholderFull')}
+                    maxLength={200}
                     autoFocus
                     className="w-full h-[42px] pl-4 pr-10 bg-sunken rounded-full focus:outline-none"
                     style={{ fontSize: '16px' }}
@@ -700,33 +702,7 @@ export default function Header() {
 
             {/* Overlay Content */}
             <div className="flex-1 overflow-y-auto px-4 pt-5 pb-8">
-              {/* Keyword Recommendations */}
-              <div className="mb-6">
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="text-[15px] font-bold text-ink-900">{t('nav.keywordSuggestions')}</span>
-                  <span className="text-[12px] text-ink-300 font-normal">beta</span>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {[
-                    'Serum picks', 'Moisturizer TOP5', 'Sunscreen recs',
-                    'Cleansing oil', 'Vitamin C ampoule', 'Toner pad recs',
-                    'Collagen mask', 'New lip tints',
-                  ].map((kw) => (
-                    <button
-                      key={kw}
-                      onClick={() => {
-                        setSearchQuery(kw);
-                        navigate(`/products?search=${encodeURIComponent(kw)}`);
-                        setShowMobileSearch(false);
-                      }}
-                      className="px-4 py-2 bg-sunken rounded-full text-[13px] text-ink-700 hover:bg-line transition-colors"
-                    >
-                      {kw}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
+              {searchQuery.trim().length >= 2 ? <div className="mb-6"><SearchSuggestions search={searchQuery} visible={showMobileSearch} onChoose={()=>{setShowMobileSearch(false);setSearchQuery('');}}/></div> : <p className="mb-6 text-sm text-ink-500">{t('products.searchHelp')}</p>}
               {/* Trending Searches — real buyer search activity, not a fixed list */}
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -901,7 +877,7 @@ export default function Header() {
                     key: 'lang',
                     icon: <Globe size={16} strokeWidth={1.5} />,
                     label: LANGUAGES.find((l) => l.code === i18n.language)?.name ?? 'English',
-                    options: LANGUAGES.map((l) => ({ id: l.code, text: l.name, active: l.code === i18n.language, pick: () => i18n.changeLanguage(l.code) })),
+                    options: LANGUAGES.map((l) => ({ id: l.code, text: l.name, active: l.code === i18n.language, pick: () => changeSiteLanguage(l.code) })),
                   },
                   {
                     key: 'currency',
@@ -931,6 +907,10 @@ export default function Header() {
               </div>
               <hr className="mx-4 border-line-control" />
               <div className="p-4 text-ink-700">
+                <Link to="/about" onClick={() => setShowMobileMenu(false)} className="flex min-h-11 items-center justify-between">
+                  {t('about.label')}
+                  <ArrowRight size={18} strokeWidth={1.25} />
+                </Link>
                 <Link to="/support" onClick={() => setShowMobileMenu(false)} className="flex h-9 items-center justify-between">
                   {t('common.support')}
                   <ArrowRight size={18} strokeWidth={1.25} />
@@ -940,57 +920,22 @@ export default function Header() {
           </div>
         )}
 
-        {/* Mobile Brand Shop Full-Screen Overlay — Olive Young style searchable list */}
-        {showMobileBrandShop && (
-          <div className="fixed inset-0 bg-white z-[60] flex flex-col lg:hidden">
-            {/* Overlay Header */}
-            <div className="flex items-center justify-between px-4 h-[56px] border-b border-line shrink-0">
-              <button
-                onClick={() => { setShowMobileBrandShop(false); setBrandSearch(''); }}
-                className="text-ink-700 w-8"
-              >
-                <X size={22} />
-              </button>
-              <span className="text-[16px] font-bold text-ink-900">{t('nav.brandShop')}</span>
-              <span className="w-8" />
-            </div>
-
-            {/* Search */}
-            <div className="px-4 py-3 border-b border-line shrink-0">
-              <div className="relative">
-                <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-300" />
-                <input
-                  type="text"
-                  value={brandSearch}
-                  onChange={(e) => setBrandSearch(e.target.value)}
-                  placeholder={t('nav.brandSearchPlaceholder')}
-                  autoFocus
-                  className="w-full h-[42px] pl-10 pr-4 bg-sunken rounded-full focus:outline-none"
-                  style={{ fontSize: '16px' }}
-                />
-              </div>
-            </div>
-
-            {/* Brand list */}
-            <div className="flex-1 overflow-y-auto">
-              {filteredBrands.length === 0 ? (
-                <p className="text-center text-[13px] text-ink-500 py-16">{t('nav.noBrandsFound')}</p>
-              ) : (
-                filteredBrands.map((brand) => (
-                  <Link
-                    key={brand}
-                    to={`/products?brand=${encodeURIComponent(brand)}`}
-                    onClick={() => { setShowMobileBrandShop(false); setBrandSearch(''); }}
-                    className="flex items-center justify-between px-4 py-4 border-b border-line text-[15px] text-ink-900 active:bg-sunken"
-                  >
-                    {brand}
-                    <ChevronRight size={16} className="text-ink-300" />
-                  </Link>
-                ))
-              )}
-            </div>
+        {/* Mobile Brand Shop shares search, counts, states and brand destinations. */}
+        {showMobileBrandShop && <div role="dialog" aria-modal="true" aria-label={t('nav.brandShop')} className="fixed inset-0 bg-white z-[60] flex flex-col lg:hidden" onKeyDown={e => {
+          if (e.key === 'Escape') setShowMobileBrandShop(false);
+          if (e.key === 'Tab') {
+            const controls = [...e.currentTarget.querySelectorAll<HTMLElement>('button, input, select, a[href]')];
+            const first = controls[0], last = controls[controls.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+          }
+        }}>
+          <div className="flex items-center justify-between px-4 h-14 border-b border-line shrink-0">
+            <button aria-label={t('common.close')} onClick={() => { setShowMobileBrandShop(false); mobileMenuButtonRef.current?.focus(); }} className="w-10 h-10 flex items-center justify-center"><X size={22} /></button>
+            <span className="text-base font-medium">{t('nav.brandShop')}</span><span className="w-10" />
           </div>
-        )}
+          <div className="flex-1 overflow-y-auto"><BrandDirectory compact onSelect={() => setShowMobileBrandShop(false)} /></div>
+        </div>}
 
       </header>
 
@@ -1027,7 +972,7 @@ function LanguageSwitcher({ className = '', compact = false }: { className?: str
           {LANGUAGES.map((lang) => (
             <button
               key={lang.code}
-              onClick={() => { i18n.changeLanguage(lang.code); setOpen(false); }}
+              onClick={() => { changeSiteLanguage(lang.code); setOpen(false); }}
               className={`w-full px-3 py-1.5 text-left text-[12px] transition-colors hover:bg-sunken ${
                 i18n.language === lang.code ? 'font-bold text-ink-900' : 'text-ink-500'
               }`}

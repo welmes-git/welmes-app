@@ -1,0 +1,2326 @@
+[
+  {
+    "key": "skincare",
+    "category": "Skincare",
+    "terms": [],
+    "aliases": [
+      "Skincare",
+      "스킨케어",
+      "Skincare",
+      "スキンケア",
+      "护肤",
+      "Chăm sóc da",
+      "บำรุงผิว",
+      "Perawatan kulit",
+      "Cuidado facial",
+      "Soin visage",
+      "Hautpflege",
+      "Уход за кожей",
+      "pangangalaga sa balat",
+      "Pangangalaga sa balat"
+    ]
+  },
+  {
+    "key": "toner",
+    "category": null,
+    "terms": [
+      "toner",
+      "化粧水",
+      "토너",
+      "panghilamos toner"
+    ],
+    "aliases": [
+      "Toner",
+      "toner",
+      "化粧水",
+      "토너",
+      "스킨·토너",
+      "Toner",
+      "化粧水",
+      "爽肤水",
+      "Nước hoa hồng",
+      "โทนเนอร์",
+      "Toner",
+      "Tónico",
+      "Tonique",
+      "Toner",
+      "Тонер"
+    ]
+  },
+  {
+    "key": "serum",
+    "category": null,
+    "terms": [
+      "serum",
+      "essence",
+      "美容液",
+      "세럼",
+      "에센스",
+      "pampakinis serum"
+    ],
+    "aliases": [
+      "Serum",
+      "serum",
+      "essence",
+      "美容液",
+      "세럼",
+      "에센스",
+      "에센스·세럼·앰플",
+      "Essence · Serum · Ampoule",
+      "美容液・セラム・アンプル",
+      "精华·安瓶",
+      "Tinh chất · Serum · Ống",
+      "เอสเซนส์ · เซรั่ม · แอมพูล",
+      "Esens · Serum · Ampul",
+      "Esencia · Sérum · Ampolla",
+      "Essence · Sérum · Ampoule",
+      "Essenz · Serum · Ampulle",
+      "Эссенция · Сыворотка · Ампула"
+    ]
+  },
+  {
+    "key": "cream",
+    "category": null,
+    "terms": [
+      "cream",
+      "クリーム",
+      "크림",
+      "krim"
+    ],
+    "aliases": [
+      "Cream",
+      "cream",
+      "クリーム",
+      "크림",
+      "크림",
+      "Cream",
+      "クリーム",
+      "面霜",
+      "Kem dưỡng",
+      "ครีม",
+      "Krim",
+      "Crema",
+      "Crème",
+      "Creme",
+      "Крем"
+    ]
+  },
+  {
+    "key": "lotion",
+    "category": null,
+    "terms": [
+      "lotion",
+      "乳液",
+      "로션"
+    ],
+    "aliases": [
+      "Lotion",
+      "lotion",
+      "乳液",
+      "로션",
+      "로션",
+      "Lotion",
+      "乳液",
+      "乳液",
+      "Sữa dưỡng",
+      "โลชั่น",
+      "Losion",
+      "Loción",
+      "Lotion",
+      "Lotion",
+      "Лосьон"
+    ]
+  },
+  {
+    "key": "mistOil",
+    "category": null,
+    "terms": [
+      "Mist"
+    ],
+    "aliases": [
+      "Mist",
+      "Mist",
+      "미스트·오일",
+      "Mist · Oil",
+      "ミスト・オイル",
+      "喷雾·护肤油",
+      "Xịt khoáng · Dầu dưỡng",
+      "มิสต์ · ออยล์",
+      "Mist · Minyak",
+      "Bruma · Aceite",
+      "Brume · Huile",
+      "Spray · Öl",
+      "Мист · Масло"
+    ]
+  },
+  {
+    "key": "maskPack",
+    "category": "Mask Pack",
+    "terms": [],
+    "aliases": [
+      "Mask Pack",
+      "마스크팩",
+      "Mask Pack",
+      "マスク・パック",
+      "面膜",
+      "Mặt nạ",
+      "มาส์กแพ็ค",
+      "Masker",
+      "Mascarillas",
+      "Masques",
+      "Masken",
+      "Маски",
+      "mask pack",
+      "maskara sa mukha",
+      "Mask pack"
+    ]
+  },
+  {
+    "key": "sheetMask",
+    "category": null,
+    "terms": [
+      "sheet mask",
+      "フェイシャルマスク",
+      "シートマスク",
+      "시트마스크",
+      "마스크팩",
+      "mask na tela"
+    ],
+    "aliases": [
+      "Sheet",
+      "sheet mask",
+      "フェイシャルマスク",
+      "シートマスク",
+      "시트마스크",
+      "마스크팩",
+      "시트팩",
+      "Sheet Masks",
+      "シートマスク",
+      "片状面膜",
+      "Mặt nạ giấy",
+      "ชีทมาส์ก",
+      "Masker lembar",
+      "Mascarillas de tela",
+      "Masques en tissu",
+      "Tuchmasken",
+      "Тканевые маски"
+    ]
+  },
+  {
+    "key": "nosePack",
+    "category": null,
+    "terms": [
+      "Nose",
+      "panglinis ng pores sa ilong"
+    ],
+    "aliases": [
+      "Nose",
+      "Nose",
+      "코팩",
+      "Nose Packs",
+      "鼻パック",
+      "鼻贴",
+      "Miếng dán mũi",
+      "แผ่นแปะจมูก",
+      "Plester hidung",
+      "Parches nasales",
+      "Patchs nez",
+      "Nasenstrips",
+      "Полоски для носа"
+    ]
+  },
+  {
+    "key": "patchMask",
+    "category": null,
+    "terms": [
+      "Patch",
+      "patch para sa balat"
+    ],
+    "aliases": [
+      "Patch",
+      "Patch",
+      "패치",
+      "Patches",
+      "パッチ",
+      "局部贴",
+      "Miếng dán",
+      "แผ่นแปะ",
+      "Plester",
+      "Parches",
+      "Patchs",
+      "Patches",
+      "Патчи"
+    ]
+  },
+  {
+    "key": "cleansing",
+    "category": "Cleansing",
+    "terms": [],
+    "aliases": [
+      "Cleansing",
+      "클렌징",
+      "Cleansing",
+      "クレンジング",
+      "清洁",
+      "Làm sạch",
+      "คลีนซิ่ง",
+      "Pembersih",
+      "Limpieza",
+      "Nettoyants",
+      "Reinigung",
+      "Очищение",
+      "panglinis ng mukha",
+      "panglinis",
+      "Panglinis ng mukha"
+    ]
+  },
+  {
+    "key": "foamGel",
+    "category": null,
+    "terms": [
+      "Foam",
+      "facial wash",
+      "foam cleanser"
+    ],
+    "aliases": [
+      "Foam",
+      "Foam",
+      "클렌징폼·젤",
+      "Foam · Gel",
+      "フォーム・ジェル",
+      "洁面泡沫·啫喱",
+      "Sữa rửa mặt · Gel",
+      "โฟม · เจล",
+      "Busa · Gel",
+      "Espuma · Gel",
+      "Mousse · Gel",
+      "Schaum · Gel",
+      "Пенка · Гель"
+    ]
+  },
+  {
+    "key": "oilBalm",
+    "category": null,
+    "terms": [
+      "Balm",
+      "cleansing oil",
+      "cleansing balm"
+    ],
+    "aliases": [
+      "Balm",
+      "Balm",
+      "오일·밤",
+      "Oil · Balm",
+      "オイル・バーム",
+      "卸妆油·膏",
+      "Dầu · Sáp tẩy trang",
+      "ออยล์ · บาล์ม",
+      "Minyak · Balsem",
+      "Aceite · Bálsamo",
+      "Huile · Baume",
+      "Öl · Balsam",
+      "Масло · Бальзам"
+    ]
+  },
+  {
+    "key": "waterMilk",
+    "category": null,
+    "terms": [
+      "Cleansing Water",
+      "cleansing water",
+      "cleansing milk"
+    ],
+    "aliases": [
+      "Cleansing Water",
+      "Cleansing Water",
+      "워터·밀크",
+      "Water · Milk",
+      "ウォーター・ミルク",
+      "卸妆水·乳",
+      "Nước · Sữa tẩy trang",
+      "วอเตอร์ · มิลค์",
+      "Air · Susu pembersih",
+      "Agua · Leche",
+      "Eau · Lait",
+      "Wasser · Milch",
+      "Вода · Молочко"
+    ]
+  },
+  {
+    "key": "scrub",
+    "category": null,
+    "terms": [
+      "Scrub",
+      "facial scrub",
+      "pang-exfoliate"
+    ],
+    "aliases": [
+      "Scrub",
+      "Scrub",
+      "필링·스크럽",
+      "Peeling & Scrub",
+      "ピーリング・スクラブ",
+      "去角质·磨砂",
+      "Tẩy tế bào chết",
+      "พีลลิ่ง · สครับ",
+      "Peeling · Scrub",
+      "Peeling y exfoliante",
+      "Gommage",
+      "Peeling",
+      "Пилинг · Скраб"
+    ]
+  },
+  {
+    "key": "cleansingTissue",
+    "category": null,
+    "terms": [
+      "Tissue"
+    ],
+    "aliases": [
+      "Tissue",
+      "Tissue",
+      "티슈/패드",
+      "Tissues · Pads",
+      "ティッシュ・パッド",
+      "卸妆巾·棉片",
+      "Khăn · Bông tẩy trang",
+      "ทิชชู่ · แผ่นแพด",
+      "Tisu · Pad",
+      "Toallitas · Discos",
+      "Lingettes · Disques",
+      "Tücher · Pads",
+      "Салфетки · Диски"
+    ]
+  },
+  {
+    "key": "lipEyeRemover",
+    "category": null,
+    "terms": [
+      "Remover"
+    ],
+    "aliases": [
+      "Remover",
+      "Remover",
+      "립&아이 리무버",
+      "Lip & Eye Remover",
+      "リップ&アイリムーバー",
+      "唇眼卸妆",
+      "Tẩy trang mắt môi",
+      "รีมูฟเวอร์ริมฝีปากและดวงตา",
+      "Pembersih mata & bibir",
+      "Desmaquillante de ojos y labios",
+      "Démaquillant yeux et lèvres",
+      "Lippen- & Augen-Entferner",
+      "Демакияж глаз и губ"
+    ]
+  },
+  {
+    "key": "cleansingDevice",
+    "category": null,
+    "terms": [
+      "Cleansing Device"
+    ],
+    "aliases": [
+      "Cleansing Device",
+      "Cleansing Device",
+      "클렌징 디바이스",
+      "Cleansing Devices",
+      "クレンジングデバイス",
+      "洁面仪",
+      "Máy rửa mặt",
+      "เครื่องล้างหน้า",
+      "Alat pembersih wajah",
+      "Dispositivos de limpieza",
+      "Appareils nettoyants",
+      "Reinigungsgeräte",
+      "Гаджеты для очищения"
+    ]
+  },
+  {
+    "key": "sunCare",
+    "category": "Sun Care",
+    "terms": [],
+    "aliases": [
+      "Sun Care",
+      "선케어",
+      "Sun Care",
+      "日焼け止め",
+      "防晒",
+      "Chống nắng",
+      "กันแดด",
+      "Tabir surya",
+      "Protección solar",
+      "Protection solaire",
+      "Sonnenschutz",
+      "Солнцезащита",
+      "proteksyon sa araw",
+      "pang-araw",
+      "Proteksiyon sa araw"
+    ]
+  },
+  {
+    "key": "sunCream",
+    "category": null,
+    "terms": [
+      "sunscreen",
+      "sun cream",
+      "日焼け止め",
+      "선크림",
+      "자외선차단제",
+      "sunblock"
+    ],
+    "aliases": [
+      "Sun Cream",
+      "sunscreen",
+      "sun cream",
+      "日焼け止め",
+      "선크림",
+      "자외선차단제",
+      "선크림",
+      "Sun Cream",
+      "サンクリーム",
+      "防晒霜",
+      "Kem chống nắng",
+      "ครีมกันแดด",
+      "Krim tabir surya",
+      "Crema solar",
+      "Crème solaire",
+      "Sonnencreme",
+      "Солнцезащитный крем"
+    ]
+  },
+  {
+    "key": "sunStick",
+    "category": null,
+    "terms": [
+      "Sun Stick",
+      "sunscreen stick"
+    ],
+    "aliases": [
+      "Sun Stick",
+      "Sun Stick",
+      "선스틱",
+      "Sun Stick",
+      "サンスティック",
+      "防晒棒",
+      "Thỏi chống nắng",
+      "สติ๊กกันแดด",
+      "Stik tabir surya",
+      "Stick solar",
+      "Stick solaire",
+      "Sonnenstick",
+      "Стик"
+    ]
+  },
+  {
+    "key": "sunCushion",
+    "category": null,
+    "terms": [
+      "Sun Cushion",
+      "sun cushion"
+    ],
+    "aliases": [
+      "Sun Cushion",
+      "Sun Cushion",
+      "선쿠션",
+      "Sun Cushion",
+      "サンクッション",
+      "防晒气垫",
+      "Cushion chống nắng",
+      "ซันคุชชั่น",
+      "Cushion tabir surya",
+      "Cushion solar",
+      "Cushion solaire",
+      "Sonnen-Cushion",
+      "Солнцезащитный кушон"
+    ]
+  },
+  {
+    "key": "sunSpray",
+    "category": null,
+    "terms": [
+      "Sun Spray",
+      "sunscreen spray"
+    ],
+    "aliases": [
+      "Sun Spray",
+      "Sun Spray",
+      "선스프레이·선패치",
+      "Sun Spray · Patch",
+      "サンスプレー・パッチ",
+      "防晒喷雾·贴",
+      "Xịt · Miếng dán chống nắng",
+      "สเปรย์ · แผ่นแปะกันแดด",
+      "Semprotan · Plester tabir surya",
+      "Spray · Parche solar",
+      "Spray · Patch solaire",
+      "Sonnenspray · Patch",
+      "Спрей · Патчи"
+    ]
+  },
+  {
+    "key": "tanningAfterSun",
+    "category": null,
+    "terms": [
+      "After Sun"
+    ],
+    "aliases": [
+      "After Sun",
+      "After Sun",
+      "태닝/애프터선",
+      "Tanning · After Sun",
+      "タンニング・アフターサン",
+      "美黑·晒后修护",
+      "Nhuộm nâu · Sau nắng",
+      "แทนนิ่ง · อาฟเตอร์ซัน",
+      "Tanning · After sun",
+      "Bronceado · After sun",
+      "Bronzage · Après-soleil",
+      "Bräunung · After Sun",
+      "Загар · После солнца"
+    ]
+  },
+  {
+    "key": "makeup",
+    "category": "Makeup",
+    "terms": [],
+    "aliases": [
+      "Makeup",
+      "메이크업",
+      "Makeup",
+      "メイクアップ",
+      "彩妆",
+      "Trang điểm",
+      "เมคอัพ",
+      "Riasan",
+      "Maquillaje",
+      "Maquillage",
+      "Make-up",
+      "Макияж",
+      "makeup",
+      "pampaganda"
+    ]
+  },
+  {
+    "key": "lipMakeup",
+    "category": null,
+    "terms": [
+      "Lip",
+      "lipstick",
+      "pampaganda sa labi"
+    ],
+    "aliases": [
+      "Lip",
+      "Lip",
+      "립메이크업",
+      "Lip Makeup",
+      "リップメイク",
+      "唇部彩妆",
+      "Trang điểm môi",
+      "ลิปเมคอัพ",
+      "Riasan bibir",
+      "Labios",
+      "Lèvres",
+      "Lippen",
+      "Для губ"
+    ]
+  },
+  {
+    "key": "beautyTools",
+    "category": "Beauty Tools",
+    "terms": [],
+    "aliases": [
+      "Beauty Tools",
+      "뷰티소품",
+      "Beauty Tools",
+      "ビューティーツール",
+      "美容工具",
+      "Dụng cụ làm đẹp",
+      "อุปกรณ์ความงาม",
+      "Alat kecantikan",
+      "Accesorios de belleza",
+      "Accessoires beauté",
+      "Beauty-Tools",
+      "Бьюти-аксессуары",
+      "gamit sa pagpapaganda",
+      "Mga gamit sa pagpapaganda"
+    ]
+  },
+  {
+    "key": "eyelashTools",
+    "category": null,
+    "terms": [
+      "Eyelash"
+    ],
+    "aliases": [
+      "Eyelash",
+      "Eyelash",
+      "아이래쉬 툴",
+      "Eyelash Tools",
+      "アイラッシュツール",
+      "睫毛工具",
+      "Dụng cụ mi",
+      "อุปกรณ์ขนตา",
+      "Alat bulu mata",
+      "Herramientas de pestañas",
+      "Outils cils",
+      "Wimpern-Tools",
+      "Для ресниц"
+    ]
+  },
+  {
+    "key": "skincare",
+    "category": null,
+    "terms": [
+      "Derma Skincare",
+      "pangangalaga sa balat"
+    ],
+    "aliases": [
+      "Derma Skincare",
+      "Derma Skincare",
+      "스킨케어",
+      "Skincare",
+      "スキンケア",
+      "护肤",
+      "Chăm sóc da",
+      "บำรุงผิว",
+      "Perawatan kulit",
+      "Cuidado facial",
+      "Soin visage",
+      "Hautpflege",
+      "Уход за кожей"
+    ]
+  },
+  {
+    "key": "bodyCare",
+    "category": null,
+    "terms": [
+      "Derma Body",
+      "pangangalaga sa katawan"
+    ],
+    "aliases": [
+      "Derma Body",
+      "Derma Body",
+      "바디케어",
+      "Body Care",
+      "ボディケア",
+      "身体护理",
+      "Chăm sóc cơ thể",
+      "ดูแลผิวกาย",
+      "Perawatan tubuh",
+      "Cuidado corporal",
+      "Soin du corps",
+      "Körperpflege",
+      "Уход за телом"
+    ]
+  },
+  {
+    "key": "cleansing",
+    "category": null,
+    "terms": [
+      "Derma Cleansing",
+      "panglinis ng mukha",
+      "panglinis"
+    ],
+    "aliases": [
+      "Derma Cleansing",
+      "Derma Cleansing",
+      "클렌징",
+      "Cleansing",
+      "クレンジング",
+      "清洁",
+      "Làm sạch",
+      "คลีนซิ่ง",
+      "Pembersih",
+      "Limpieza",
+      "Nettoyants",
+      "Reinigung",
+      "Очищение"
+    ]
+  },
+  {
+    "key": "sunCare",
+    "category": null,
+    "terms": [
+      "Derma Sun",
+      "proteksyon sa araw",
+      "pang-araw"
+    ],
+    "aliases": [
+      "Derma Sun",
+      "Derma Sun",
+      "선케어",
+      "Sun Care",
+      "日焼け止め",
+      "防晒",
+      "Chống nắng",
+      "กันแดด",
+      "Tabir surya",
+      "Protección solar",
+      "Protection solaire",
+      "Sonnenschutz",
+      "Солнцезащита"
+    ]
+  },
+  {
+    "key": "maskPack",
+    "category": null,
+    "terms": [
+      "Derma Mask",
+      "mask pack",
+      "maskara sa mukha"
+    ],
+    "aliases": [
+      "Derma Mask",
+      "Derma Mask",
+      "마스크팩",
+      "Mask Pack",
+      "マスク・パック",
+      "面膜",
+      "Mặt nạ",
+      "มาส์กแพ็ค",
+      "Masker",
+      "Mascarillas",
+      "Masques",
+      "Masken",
+      "Маски"
+    ]
+  },
+  {
+    "key": "nail",
+    "category": "Nail",
+    "terms": [],
+    "aliases": [
+      "Nail",
+      "네일",
+      "Nail",
+      "ネイル",
+      "美甲",
+      "Móng",
+      "เล็บ",
+      "Kuku",
+      "Uñas",
+      "Ongles",
+      "Nägel",
+      "Ногти"
+    ]
+  },
+  {
+    "key": "basicNail",
+    "category": null,
+    "terms": [
+      "Nail Polish"
+    ],
+    "aliases": [
+      "Nail Polish",
+      "Nail Polish",
+      "일반네일",
+      "Nail Polish",
+      "ネイルポリッシュ",
+      "指甲油",
+      "Sơn móng",
+      "ยาทาเล็บ",
+      "Cat kuku",
+      "Esmalte de uñas",
+      "Vernis à ongles",
+      "Nagellack",
+      "Лак для ногтей"
+    ]
+  },
+  {
+    "key": "gelNail",
+    "category": null,
+    "terms": [
+      "Gel Nail"
+    ],
+    "aliases": [
+      "Gel Nail",
+      "Gel Nail",
+      "젤네일",
+      "Gel Nail",
+      "ジェルネイル",
+      "凝胶美甲",
+      "Móng gel",
+      "เจลเล็บ",
+      "Kuku gel",
+      "Uñas de gel",
+      "Gel",
+      "Gel-Nägel",
+      "Гель-лак"
+    ]
+  },
+  {
+    "key": "nailTip",
+    "category": null,
+    "terms": [
+      "Nail Tip"
+    ],
+    "aliases": [
+      "Nail Tip",
+      "Nail Tip",
+      "네일팁/스티커",
+      "Nail Tips · Stickers",
+      "ネイルチップ・ステッカー",
+      "甲片·贴纸",
+      "Móng úp · Sticker",
+      "เล็บปลอม · สติกเกอร์",
+      "Kuku palsu · Stiker",
+      "Tips · Pegatinas",
+      "Capsules · Stickers",
+      "Tips · Sticker",
+      "Типсы · Наклейки"
+    ]
+  },
+  {
+    "key": "nailCare",
+    "category": null,
+    "terms": [
+      "Nail Care"
+    ],
+    "aliases": [
+      "Nail Care",
+      "Nail Care",
+      "네일케어/리무버",
+      "Nail Care · Remover",
+      "ネイルケア・リムーバー",
+      "美甲护理·卸甲",
+      "Chăm sóc · Tẩy móng",
+      "บำรุงเล็บ · น้ำยาล้างเล็บ",
+      "Perawatan · Penghapus kuteks",
+      "Cuidado · Quitaesmalte",
+      "Soin · Dissolvant",
+      "Pflege · Entferner",
+      "Уход · Жидкость для снятия"
+    ]
+  },
+  {
+    "key": "hairCare",
+    "category": "Hair Care",
+    "terms": [],
+    "aliases": [
+      "Hair Care",
+      "헤어케어",
+      "Hair Care",
+      "ヘアケア",
+      "头发护理",
+      "Chăm sóc tóc",
+      "ดูแลเส้นผม",
+      "Perawatan rambut",
+      "Cuidado capilar",
+      "Soin capillaire",
+      "Haarpflege",
+      "Уход за волосами",
+      "pangangalaga sa buhok",
+      "Pangangalaga sa buhok"
+    ]
+  },
+  {
+    "key": "shampoo",
+    "category": null,
+    "terms": [
+      "shampoo",
+      "シャンプー",
+      "샴푸"
+    ],
+    "aliases": [
+      "Shampoo",
+      "shampoo",
+      "シャンプー",
+      "샴푸",
+      "샴푸·스케일러",
+      "Shampoo · Scaler",
+      "シャンプー・スケーラー",
+      "洗发水·头皮清洁",
+      "Dầu gội",
+      "แชมพู",
+      "Sampo",
+      "Champú",
+      "Shampooing",
+      "Shampoo",
+      "Шампунь"
+    ]
+  },
+  {
+    "key": "treatment",
+    "category": null,
+    "terms": [
+      "treatment",
+      "conditioner",
+      "トリートメント",
+      "コンディショナー",
+      "컨디셔너",
+      "린스",
+      "hair treatment"
+    ],
+    "aliases": [
+      "Treatment",
+      "treatment",
+      "conditioner",
+      "トリートメント",
+      "コンディショナー",
+      "컨디셔너",
+      "린스",
+      "트리트먼트·팩",
+      "Treatment · Pack",
+      "トリートメント・パック",
+      "护发素·发膜",
+      "Dầu xả · Ủ tóc",
+      "ทรีตเมนต์ · แฮร์แพ็ค",
+      "Perawatan · Masker rambut",
+      "Tratamiento · Mascarilla",
+      "Soin · Masque",
+      "Kur · Maske",
+      "Маски · Уход"
+    ]
+  },
+  {
+    "key": "scalpCare",
+    "category": null,
+    "terms": [
+      "Scalp",
+      "pangangalaga sa anit"
+    ],
+    "aliases": [
+      "Scalp",
+      "Scalp",
+      "두피케어",
+      "Scalp Care",
+      "頭皮ケア",
+      "头皮护理",
+      "Chăm sóc da đầu",
+      "ดูแลหนังศีรษะ",
+      "Perawatan kulit kepala",
+      "Cuero cabelludo",
+      "Cuir chevelu",
+      "Kopfhautpflege",
+      "Уход за кожей головы"
+    ]
+  },
+  {
+    "key": "hairEssence",
+    "category": null,
+    "terms": [
+      "Hair Essence"
+    ],
+    "aliases": [
+      "Hair Essence",
+      "Hair Essence",
+      "헤어에센스",
+      "Hair Essence",
+      "ヘアエッセンス",
+      "护发精华",
+      "Tinh chất dưỡng tóc",
+      "แฮร์เอสเซนส์",
+      "Esens rambut",
+      "Esencia capilar",
+      "Essence capillaire",
+      "Haaressenz",
+      "Эссенция для волос"
+    ]
+  },
+  {
+    "key": "hairColor",
+    "category": null,
+    "terms": [
+      "hair color",
+      "ヘアカラー",
+      "염색약"
+    ],
+    "aliases": [
+      "Hair Color",
+      "hair color",
+      "ヘアカラー",
+      "염색약",
+      "염모제/펌",
+      "Hair Color · Perm",
+      "カラー・パーマ",
+      "染发·烫发",
+      "Nhuộm · Uốn tóc",
+      "ยาย้อมผม · ดัดผม",
+      "Pewarna · Pengeriting rambut",
+      "Tinte · Permanente",
+      "Coloration · Permanente",
+      "Färbung · Dauerwelle",
+      "Окрашивание · Завивка"
+    ]
+  },
+  {
+    "key": "hairTools",
+    "category": null,
+    "terms": [
+      "Hair Dryer"
+    ],
+    "aliases": [
+      "Hair Dryer",
+      "Hair Dryer",
+      "헤어기기/브러시",
+      "Hair Devices · Brushes",
+      "ヘア機器・ブラシ",
+      "美发工具·梳子",
+      "Máy tạo kiểu · Lược",
+      "อุปกรณ์ผม · แปรง",
+      "Alat rambut · Sisir",
+      "Aparatos · Cepillos",
+      "Appareils · Brosses",
+      "Haargeräte · Bürsten",
+      "Приборы · Расчёски"
+    ]
+  },
+  {
+    "key": "styling",
+    "category": null,
+    "terms": [
+      "Styling",
+      "pang-ayos ng buhok"
+    ],
+    "aliases": [
+      "Styling",
+      "Styling",
+      "스타일링",
+      "Styling",
+      "スタイリング",
+      "造型",
+      "Tạo kiểu",
+      "จัดแต่งทรงผม",
+      "Penataan",
+      "Peinado",
+      "Coiffage",
+      "Styling",
+      "Стайлинг"
+    ]
+  },
+  {
+    "key": "bodyCare",
+    "category": "Body Care",
+    "terms": [],
+    "aliases": [
+      "Body Care",
+      "바디케어",
+      "Body Care",
+      "ボディケア",
+      "身体护理",
+      "Chăm sóc cơ thể",
+      "ดูแลผิวกาย",
+      "Perawatan tubuh",
+      "Cuidado corporal",
+      "Soin du corps",
+      "Körperpflege",
+      "Уход за телом",
+      "pangangalaga sa katawan",
+      "Pangangalaga sa katawan"
+    ]
+  },
+  {
+    "key": "showerBath",
+    "category": null,
+    "terms": [
+      "Shower",
+      "pangligo"
+    ],
+    "aliases": [
+      "Shower",
+      "Shower",
+      "샤워·입욕",
+      "Shower · Bath",
+      "シャワー・入浴",
+      "沐浴",
+      "Tắm · Ngâm",
+      "อาบน้ำ",
+      "Mandi",
+      "Ducha · Baño",
+      "Douche · Bain",
+      "Dusche · Bad",
+      "Душ · Ванна"
+    ]
+  },
+  {
+    "key": "bodyLotion",
+    "category": null,
+    "terms": [
+      "body lotion",
+      "ボディローション",
+      "바디로션"
+    ],
+    "aliases": [
+      "Body Lotion",
+      "body lotion",
+      "ボディローション",
+      "바디로션",
+      "바디로션·크림",
+      "Body Lotion · Cream",
+      "ボディローション・クリーム",
+      "身体乳·霜",
+      "Sữa dưỡng thể · Kem",
+      "โลชั่น · ครีมทาผิว",
+      "Losion · Krim tubuh",
+      "Loción · Crema corporal",
+      "Lait · Crème corps",
+      "Bodylotion · Creme",
+      "Лосьон · Крем для тела"
+    ]
+  },
+  {
+    "key": "mistOil",
+    "category": null,
+    "terms": [
+      "Body Oil"
+    ],
+    "aliases": [
+      "Body Oil",
+      "Body Oil",
+      "미스트·오일",
+      "Mist · Oil",
+      "ミスト・オイル",
+      "喷雾·护肤油",
+      "Xịt khoáng · Dầu dưỡng",
+      "มิสต์ · ออยล์",
+      "Mist · Minyak",
+      "Bruma · Aceite",
+      "Brume · Huile",
+      "Spray · Öl",
+      "Мист · Масло"
+    ]
+  },
+  {
+    "key": "hairRemoval",
+    "category": null,
+    "terms": [
+      "Wax"
+    ],
+    "aliases": [
+      "Wax",
+      "Wax",
+      "제모/왁싱",
+      "Hair Removal · Waxing",
+      "除毛・ワックス",
+      "脱毛·蜜蜡",
+      "Tẩy lông · Wax",
+      "กำจัดขน · แว็กซ์",
+      "Penghilang bulu · Waxing",
+      "Depilación",
+      "Épilation",
+      "Haarentfernung",
+      "Депиляция · Воск"
+    ]
+  },
+  {
+    "key": "deodorant",
+    "category": null,
+    "terms": [
+      "deodorant",
+      "デオドラント",
+      "데오드란트",
+      "pang-alis ng amoy"
+    ],
+    "aliases": [
+      "Deodorant",
+      "deodorant",
+      "デオドラント",
+      "데오드란트",
+      "데오드란트",
+      "Deodorant",
+      "デオドラント",
+      "除臭剂",
+      "Khử mùi",
+      "ระงับกลิ่นกาย",
+      "Deodoran",
+      "Desodorante",
+      "Déodorant",
+      "Deodorant",
+      "Дезодорант"
+    ]
+  },
+  {
+    "key": "fragrance",
+    "category": "Fragrance",
+    "terms": [],
+    "aliases": [
+      "Fragrance",
+      "향수·디퓨저",
+      "Fragrance",
+      "フレグランス",
+      "香氛",
+      "Nước hoa",
+      "น้ำหอม",
+      "Parfum",
+      "Fragancias",
+      "Parfums",
+      "Düfte",
+      "Ароматы",
+      "pabango",
+      "Pabango"
+    ]
+  },
+  {
+    "key": "perfume",
+    "category": null,
+    "terms": [
+      "perfume",
+      "香水",
+      "향수",
+      "pabango"
+    ],
+    "aliases": [
+      "Perfume",
+      "perfume",
+      "香水",
+      "향수",
+      "향수",
+      "Perfume",
+      "香水",
+      "香水",
+      "Nước hoa",
+      "น้ำหอม",
+      "Parfum",
+      "Perfume",
+      "Parfum",
+      "Parfüm",
+      "Парфюм"
+    ]
+  },
+  {
+    "key": "homeFragrance",
+    "category": null,
+    "terms": [
+      "Diffuser",
+      "pabango sa bahay"
+    ],
+    "aliases": [
+      "Diffuser",
+      "Diffuser",
+      "홈프래그런스",
+      "Home Fragrance",
+      "ホームフレグランス",
+      "家居香氛",
+      "Hương thơm nhà cửa",
+      "น้ำหอมสำหรับบ้าน",
+      "Pengharum ruangan",
+      "Fragancia para el hogar",
+      "Parfum d'intérieur",
+      "Raumduft",
+      "Ароматы для дома"
+    ]
+  },
+  {
+    "key": "healthFood",
+    "category": "Health Food",
+    "terms": [],
+    "aliases": [
+      "Health Food",
+      "건강식품",
+      "Health Food",
+      "健康食品",
+      "健康食品",
+      "Thực phẩm sức khỏe",
+      "อาหารเสริมสุขภาพ",
+      "Makanan kesehatan",
+      "Alimentos saludables",
+      "Compléments santé",
+      "Gesundheitsprodukte",
+      "Здоровое питание",
+      "pagkaing pangkalusugan",
+      "Pagkaing pangkalusugan"
+    ]
+  },
+  {
+    "key": "vitamin",
+    "category": null,
+    "terms": [
+      "Vitamin",
+      "bitamina"
+    ],
+    "aliases": [
+      "Vitamin",
+      "Vitamin",
+      "비타민",
+      "Vitamins",
+      "ビタミン",
+      "维生素",
+      "Vitamin",
+      "วิตามิน",
+      "Vitamin",
+      "Vitaminas",
+      "Vitamines",
+      "Vitamine",
+      "Витамины"
+    ]
+  },
+  {
+    "key": "supplement",
+    "category": null,
+    "terms": [
+      "supplement",
+      "サプリ",
+      "サプリメント",
+      "보충제",
+      "영양제",
+      "food supplement",
+      "suplemento"
+    ],
+    "aliases": [
+      "Supplement",
+      "supplement",
+      "サプリ",
+      "サプリメント",
+      "보충제",
+      "영양제",
+      "영양제",
+      "Supplements",
+      "サプリメント",
+      "营养补充剂",
+      "Thực phẩm bổ sung",
+      "อาหารเสริม",
+      "Suplemen",
+      "Suplementos",
+      "Compléments",
+      "Nahrungsergänzung",
+      "Добавки"
+    ]
+  },
+  {
+    "key": "probiotics",
+    "category": null,
+    "terms": [
+      "Probiotic",
+      "probiotics"
+    ],
+    "aliases": [
+      "Probiotic",
+      "Probiotic",
+      "유산균",
+      "Probiotics",
+      "乳酸菌",
+      "益生菌",
+      "Men vi sinh",
+      "โพรไบโอติกส์",
+      "Probiotik",
+      "Probióticos",
+      "Probiotiques",
+      "Probiotika",
+      "Пробиотики"
+    ]
+  },
+  {
+    "key": "innerBeauty",
+    "category": null,
+    "terms": [
+      "Collagen"
+    ],
+    "aliases": [
+      "Collagen",
+      "Collagen",
+      "슬리밍·이너뷰티",
+      "Slimming · Inner Beauty",
+      "スリミング・インナービューティー",
+      "塑形·内在美",
+      "Giảm cân · Đẹp từ bên trong",
+      "สลิมมิ่ง · อินเนอร์บิวตี้",
+      "Pelangsing · Inner beauty",
+      "Adelgazamiento · Belleza interior",
+      "Minceur · Beauté intérieure",
+      "Slimming · Inner Beauty",
+      "Красота изнутри"
+    ]
+  },
+  {
+    "key": "food",
+    "category": "Food",
+    "terms": [],
+    "aliases": [
+      "Food",
+      "푸드",
+      "Food",
+      "フード",
+      "食品",
+      "Thực phẩm",
+      "อาหาร",
+      "Makanan",
+      "Alimentación",
+      "Alimentation",
+      "Lebensmittel",
+      "Продукты",
+      "pagkain",
+      "Pagkain"
+    ]
+  },
+  {
+    "key": "dietFood",
+    "category": null,
+    "terms": [
+      "Diet"
+    ],
+    "aliases": [
+      "Diet",
+      "Diet",
+      "식단관리/이너뷰티",
+      "Diet · Inner Beauty",
+      "ダイエット・インナービューティー",
+      "膳食管理·内在美",
+      "Ăn kiêng · Đẹp từ bên trong",
+      "ควบคุมอาหาร · อินเนอร์บิวตี้",
+      "Diet · Inner beauty",
+      "Dieta · Belleza interior",
+      "Diète · Beauté intérieure",
+      "Diät · Inner Beauty",
+      "Диета · Красота изнутри"
+    ]
+  },
+  {
+    "key": "snacks",
+    "category": null,
+    "terms": [
+      "Snack",
+      "meryenda",
+      "snacks"
+    ],
+    "aliases": [
+      "Snack",
+      "Snack",
+      "과자/초콜릿/디저트",
+      "Snacks · Chocolate · Dessert",
+      "お菓子・チョコ・デザート",
+      "零食·巧克力·甜点",
+      "Bánh kẹo · Sô-cô-la",
+      "ขนม · ช็อกโกแลต · ของหวาน",
+      "Camilan · Cokelat · Dessert",
+      "Snacks · Chocolate · Postres",
+      "Snacks · Chocolat · Desserts",
+      "Snacks · Schokolade · Dessert",
+      "Снеки · Шоколад · Десерты"
+    ]
+  },
+  {
+    "key": "drinks",
+    "category": null,
+    "terms": [
+      "Drink",
+      "inumin"
+    ],
+    "aliases": [
+      "Drink",
+      "Drink",
+      "생수/음료/커피",
+      "Water · Drinks · Coffee",
+      "水・ドリンク・コーヒー",
+      "饮用水·饮料·咖啡",
+      "Nước · Đồ uống · Cà phê",
+      "น้ำ · เครื่องดื่ม · กาแฟ",
+      "Air · Minuman · Kopi",
+      "Agua · Bebidas · Café",
+      "Eau · Boissons · Café",
+      "Wasser · Getränke · Kaffee",
+      "Вода · Напитки · Кофе"
+    ]
+  },
+  {
+    "key": "instantFood",
+    "category": null,
+    "terms": [
+      "Instant"
+    ],
+    "aliases": [
+      "Instant",
+      "Instant",
+      "간편식/요리",
+      "Instant Food · Cooking",
+      "簡単食・料理",
+      "方便食品·烹饪",
+      "Đồ ăn liền",
+      "อาหารสำเร็จรูป",
+      "Makanan instan",
+      "Comida instantánea",
+      "Plats instantanés",
+      "Fertiggerichte",
+      "Готовая еда"
+    ]
+  },
+  {
+    "key": "babyFood",
+    "category": null,
+    "terms": [
+      "Baby Food",
+      "pagkain ng sanggol"
+    ],
+    "aliases": [
+      "Baby Food",
+      "Baby Food",
+      "베이비푸드",
+      "Baby Food",
+      "ベビーフード",
+      "婴儿食品",
+      "Đồ ăn dặm",
+      "อาหารเด็ก",
+      "Makanan bayi",
+      "Comida para bebé",
+      "Alimentation bébé",
+      "Babynahrung",
+      "Детское питание"
+    ]
+  },
+  {
+    "key": "healthGoods",
+    "category": "Health · Wellness Goods",
+    "terms": [],
+    "aliases": [
+      "Health · Wellness Goods",
+      "헬스/건강용품",
+      "Health · Wellness Goods",
+      "ヘルス・健康用品",
+      "健康用品",
+      "Đồ dùng sức khỏe",
+      "อุปกรณ์สุขภาพ",
+      "Peralatan kesehatan",
+      "Salud · Bienestar",
+      "Santé · Bien-être",
+      "Gesundheitsartikel",
+      "Товары для здоровья"
+    ]
+  },
+  {
+    "key": "patchCare",
+    "category": null,
+    "terms": [
+      "Patch"
+    ],
+    "aliases": [
+      "Patch",
+      "Patch",
+      "패치/국소케어",
+      "Patches · Spot Care",
+      "パッチ・部分ケア",
+      "贴布·局部护理",
+      "Miếng dán · Chăm sóc điểm",
+      "แผ่นแปะ · แคร์เฉพาะจุด",
+      "Plester · Perawatan titik",
+      "Parches · Cuidado localizado",
+      "Patchs · Soin ciblé",
+      "Pflaster · Punktuelle Pflege",
+      "Пластыри · Точечный уход"
+    ]
+  },
+  {
+    "key": "relaxGoods",
+    "category": null,
+    "terms": [
+      "Relax"
+    ],
+    "aliases": [
+      "Relax",
+      "Relax",
+      "릴랙스 용품",
+      "Relaxation Goods",
+      "リラックス用品",
+      "放松用品",
+      "Đồ thư giãn",
+      "อุปกรณ์ผ่อนคลาย",
+      "Peralatan relaksasi",
+      "Relajación",
+      "Relaxation",
+      "Entspannung",
+      "Для релаксации"
+    ]
+  },
+  {
+    "key": "medicalSupplies",
+    "category": null,
+    "terms": [
+      "Medical"
+    ],
+    "aliases": [
+      "Medical",
+      "Medical",
+      "생활/의료",
+      "Daily · Medical Supplies",
+      "生活・医療用品",
+      "生活·医疗用品",
+      "Đồ dùng y tế",
+      "ของใช้ · เวชภัณฑ์",
+      "Perlengkapan medis",
+      "Suministros médicos",
+      "Fournitures médicales",
+      "Medizinbedarf",
+      "Медицинские товары"
+    ]
+  },
+  {
+    "key": "massageSupport",
+    "category": null,
+    "terms": [
+      "Massage"
+    ],
+    "aliases": [
+      "Massage",
+      "Massage",
+      "마사지/보호대",
+      "Massage · Supports",
+      "マッサージ・サポーター",
+      "按摩·护具",
+      "Massage · Đai bảo vệ",
+      "นวด · อุปกรณ์พยุง",
+      "Pijat · Penyangga",
+      "Masaje · Soportes",
+      "Massage · Maintiens",
+      "Massage · Bandagen",
+      "Массаж · Бандажи"
+    ]
+  },
+  {
+    "key": "fitnessGoods",
+    "category": null,
+    "terms": [
+      "Fitness"
+    ],
+    "aliases": [
+      "Fitness",
+      "Fitness",
+      "운동용품",
+      "Fitness Goods",
+      "運動用品",
+      "运动用品",
+      "Dụng cụ thể thao",
+      "อุปกรณ์ออกกำลังกาย",
+      "Peralatan olahraga",
+      "Artículos deportivos",
+      "Articles de sport",
+      "Sportartikel",
+      "Спорттовары"
+    ]
+  },
+  {
+    "key": "oralCare",
+    "category": "Oral Care",
+    "terms": [],
+    "aliases": [
+      "Oral Care",
+      "구강용품",
+      "Oral Care",
+      "オーラルケア",
+      "口腔护理",
+      "Chăm sóc răng miệng",
+      "ดูแลช่องปาก",
+      "Perawatan mulut",
+      "Cuidado bucal",
+      "Hygiène bucco-dentaire",
+      "Mundpflege",
+      "Уход за полостью рта",
+      "pangangalaga sa bibig",
+      "Pangangalaga sa bibig"
+    ]
+  },
+  {
+    "key": "toothbrush",
+    "category": null,
+    "terms": [
+      "toothbrush",
+      "歯ブラシ",
+      "칫솔",
+      "sipilyo"
+    ],
+    "aliases": [
+      "Toothbrush",
+      "toothbrush",
+      "歯ブラシ",
+      "칫솔",
+      "칫솔",
+      "Toothbrushes",
+      "歯ブラシ",
+      "牙刷",
+      "Bàn chải",
+      "แปรงสีฟัน",
+      "Sikat gigi",
+      "Cepillos de dientes",
+      "Brosses à dents",
+      "Zahnbürsten",
+      "Зубные щётки"
+    ]
+  },
+  {
+    "key": "toothpaste",
+    "category": null,
+    "terms": [
+      "toothpaste",
+      "歯磨き",
+      "ハミガキ",
+      "치약",
+      "tutpeyst"
+    ],
+    "aliases": [
+      "Toothpaste",
+      "toothpaste",
+      "歯磨き",
+      "ハミガキ",
+      "치약",
+      "치약",
+      "Toothpaste",
+      "歯磨き粉",
+      "牙膏",
+      "Kem đánh răng",
+      "ยาสีฟัน",
+      "Pasta gigi",
+      "Pasta de dientes",
+      "Dentifrice",
+      "Zahnpasta",
+      "Зубная паста"
+    ]
+  },
+  {
+    "key": "afterOralCare",
+    "category": null,
+    "terms": [
+      "mouthwash",
+      "マウスウォッシュ",
+      "洗口",
+      "가글",
+      "pangmumog"
+    ],
+    "aliases": [
+      "Mouthwash",
+      "mouthwash",
+      "マウスウォッシュ",
+      "洗口",
+      "가글",
+      "애프터 구강케어",
+      "Mouthwash · After Care",
+      "マウスウォッシュ・アフターケア",
+      "漱口水·口腔护理",
+      "Nước súc miệng",
+      "น้ำยาบ้วนปาก",
+      "Obat kumur",
+      "Enjuague bucal",
+      "Bain de bouche",
+      "Mundspülung",
+      "Ополаскиватели"
+    ]
+  },
+  {
+    "key": "portableOralSet",
+    "category": null,
+    "terms": [
+      "Oral Set"
+    ],
+    "aliases": [
+      "Oral Set",
+      "Oral Set",
+      "휴대용세트",
+      "Portable Sets",
+      "携帯用セット",
+      "便携套装",
+      "Bộ du lịch",
+      "เซ็ตพกพา",
+      "Set portabel",
+      "Sets portátiles",
+      "Kits de voyage",
+      "Reisesets",
+      "Дорожные наборы"
+    ]
+  },
+  {
+    "key": "oralAppliance",
+    "category": null,
+    "terms": [
+      "Oral Device"
+    ],
+    "aliases": [
+      "Oral Device",
+      "Oral Device",
+      "구강가전",
+      "Oral Care Devices",
+      "口腔ケア家電",
+      "口腔电器",
+      "Máy chăm sóc răng",
+      "เครื่องดูแลช่องปาก",
+      "Alat perawatan mulut",
+      "Dispositivos bucales",
+      "Appareils dentaires",
+      "Mundpflegegeräte",
+      "Ирригаторы и приборы"
+    ]
+  },
+  {
+    "key": "femCare",
+    "category": null,
+    "terms": [
+      "Sanitary",
+      "pangangalaga ng kababaihan"
+    ],
+    "aliases": [
+      "Sanitary",
+      "Sanitary",
+      "생리/위생용품",
+      "Feminine Care",
+      "生理・衛生用品",
+      "生理·卫生用品",
+      "Băng vệ sinh",
+      "ผ้าอนามัย",
+      "Pembalut",
+      "Higiene femenina",
+      "Hygiène féminine",
+      "Damenhygiene",
+      "Женская гигиена"
+    ]
+  },
+  {
+    "key": "intimateCare",
+    "category": null,
+    "terms": [
+      "Intimate"
+    ],
+    "aliases": [
+      "Intimate",
+      "Intimate",
+      "Y존케어",
+      "Intimate Care",
+      "デリケートゾーンケア",
+      "私密护理",
+      "Chăm sóc vùng kín",
+      "ดูแลจุดซ่อนเร้น",
+      "Perawatan area intim",
+      "Cuidado íntimo",
+      "Soin intime",
+      "Intimpflege",
+      "Интимная гигиена"
+    ]
+  },
+  {
+    "key": "adultGoods",
+    "category": null,
+    "terms": [
+      "Adult"
+    ],
+    "aliases": [
+      "Adult",
+      "Adult",
+      "성인용품",
+      "Adult Products",
+      "アダルト用品",
+      "成人用品",
+      "Sản phẩm người lớn",
+      "สินค้าผู้ใหญ่",
+      "Produk dewasa",
+      "Productos para adultos",
+      "Produits pour adultes",
+      "Erwachsenenprodukte",
+      "Товары для взрослых"
+    ]
+  },
+  {
+    "key": "massageGel",
+    "category": null,
+    "terms": [
+      "Massage Gel"
+    ],
+    "aliases": [
+      "Massage Gel",
+      "Massage Gel",
+      "마사지젤/오일",
+      "Massage Gel · Oil",
+      "マッサージジェル・オイル",
+      "按摩凝胶·油",
+      "Gel · Dầu massage",
+      "เจลนวด · ออยล์",
+      "Gel · Minyak pijat",
+      "Gel · Aceite de masaje",
+      "Gel · Huile de massage",
+      "Massagegel · Öl",
+      "Гель · Масло для массажа"
+    ]
+  },
+  {
+    "key": "diapers",
+    "category": null,
+    "terms": [
+      "Diaper",
+      "lampin",
+      "diaper"
+    ],
+    "aliases": [
+      "Diaper",
+      "Diaper",
+      "기저귀",
+      "Diapers",
+      "おむつ",
+      "纸尿裤",
+      "Tã",
+      "ผ้าอ้อม",
+      "Popok",
+      "Pañales",
+      "Couches",
+      "Windeln",
+      "Подгузники"
+    ]
+  },
+  {
+    "key": "fashion",
+    "category": "Fashion",
+    "terms": [],
+    "aliases": [
+      "Fashion",
+      "패션",
+      "Fashion",
+      "ファッション",
+      "时尚",
+      "Thời trang",
+      "แฟชั่น",
+      "Fesyen",
+      "Moda",
+      "Mode",
+      "Mode",
+      "Мода",
+      "damit",
+      "fashion"
+    ]
+  },
+  {
+    "key": "underwear",
+    "category": null,
+    "terms": [
+      "Underwear",
+      "panloob na damit"
+    ],
+    "aliases": [
+      "Underwear",
+      "Underwear",
+      "언더웨어",
+      "Underwear",
+      "アンダーウェア",
+      "内衣",
+      "Đồ lót",
+      "ชุดชั้นใน",
+      "Pakaian dalam",
+      "Ropa interior",
+      "Sous-vêtements",
+      "Unterwäsche",
+      "Бельё"
+    ]
+  },
+  {
+    "key": "fashionAccessories",
+    "category": null,
+    "terms": [
+      "Accessory"
+    ],
+    "aliases": [
+      "Accessory",
+      "Accessory",
+      "패션잡화",
+      "Fashion Accessories",
+      "ファッション雑貨",
+      "时尚杂货",
+      "Phụ kiện thời trang",
+      "แฟชั่นแอคเซสซอรี่",
+      "Aksesori fesyen",
+      "Accesorios de moda",
+      "Accessoires de mode",
+      "Modeaccessoires",
+      "Аксессуары"
+    ]
+  },
+  {
+    "key": "sportswear",
+    "category": null,
+    "terms": [
+      "Sports"
+    ],
+    "aliases": [
+      "Sports",
+      "Sports",
+      "스포츠웨어",
+      "Sportswear",
+      "スポーツウェア",
+      "运动服饰",
+      "Đồ thể thao",
+      "ชุดกีฬา",
+      "Pakaian olahraga",
+      "Ropa deportiva",
+      "Vêtements de sport",
+      "Sportbekleidung",
+      "Спортивная одежда"
+    ]
+  },
+  {
+    "key": "homewear",
+    "category": null,
+    "terms": [
+      "Homewear"
+    ],
+    "aliases": [
+      "Homewear",
+      "Homewear",
+      "홈웨어",
+      "Homewear",
+      "ホームウェア",
+      "家居服",
+      "Đồ mặc nhà",
+      "ชุดอยู่บ้าน",
+      "Baju rumah",
+      "Ropa de casa",
+      "Tenues d'intérieur",
+      "Homewear",
+      "Домашняя одежда"
+    ]
+  },
+  {
+    "key": "homeLiving",
+    "category": "Home Living · Appliances",
+    "terms": [],
+    "aliases": [
+      "Home Living · Appliances",
+      "홈리빙/가전",
+      "Home Living · Appliances",
+      "ホームリビング・家電",
+      "家居·家电",
+      "Đồ gia dụng · Điện máy",
+      "ของใช้ในบ้าน · เครื่องใช้ไฟฟ้า",
+      "Rumah tangga · Elektronik",
+      "Hogar · Electrodomésticos",
+      "Maison · Électroménager",
+      "Wohnen · Haushaltsgeräte",
+      "Дом · Техника",
+      "Mga gamit sa bahay at appliance"
+    ]
+  },
+  {
+    "key": "appliances",
+    "category": null,
+    "terms": [
+      "Appliance"
+    ],
+    "aliases": [
+      "Appliance",
+      "Appliance",
+      "가전",
+      "Appliances",
+      "家電",
+      "家电",
+      "Điện gia dụng",
+      "เครื่องใช้ไฟฟ้า",
+      "Elektronik rumah",
+      "Electrodomésticos",
+      "Électroménager",
+      "Haushaltsgeräte",
+      "Техника"
+    ]
+  },
+  {
+    "key": "kitchen",
+    "category": null,
+    "terms": [
+      "Kitchen",
+      "kusina"
+    ],
+    "aliases": [
+      "Kitchen",
+      "Kitchen",
+      "키친",
+      "Kitchen",
+      "キッチン",
+      "厨房",
+      "Nhà bếp",
+      "ห้องครัว",
+      "Dapur",
+      "Cocina",
+      "Cuisine",
+      "Küche",
+      "Кухня"
+    ]
+  },
+  {
+    "key": "interior",
+    "category": null,
+    "terms": [
+      "Interior"
+    ],
+    "aliases": [
+      "Interior",
+      "Interior",
+      "인테리어",
+      "Interior",
+      "インテリア",
+      "室内装饰",
+      "Nội thất",
+      "ของแต่งบ้าน",
+      "Interior",
+      "Interiorismo",
+      "Décoration",
+      "Einrichtung",
+      "Интерьер"
+    ]
+  },
+  {
+    "key": "bathroom",
+    "category": null,
+    "terms": [
+      "Bath"
+    ],
+    "aliases": [
+      "Bath",
+      "Bath",
+      "욕실",
+      "Bathroom",
+      "バスルーム",
+      "浴室",
+      "Phòng tắm",
+      "ห้องน้ำ",
+      "Kamar mandi",
+      "Baño",
+      "Salle de bain",
+      "Bad",
+      "Ванная"
+    ]
+  },
+  {
+    "key": "cleaning",
+    "category": null,
+    "terms": [
+      "Detergent",
+      "panlinis"
+    ],
+    "aliases": [
+      "Detergent",
+      "Detergent",
+      "세제/청소",
+      "Detergent · Cleaning",
+      "洗剤・掃除",
+      "洗涤·清洁",
+      "Chất tẩy · Vệ sinh",
+      "น้ำยาซักล้าง · ทำความสะอาด",
+      "Deterjen · Pembersih",
+      "Detergente · Limpieza",
+      "Détergent · Nettoyage",
+      "Waschmittel · Reinigung",
+      "Моющие средства · Уборка"
+    ]
+  },
+  {
+    "key": "petSupplies",
+    "category": null,
+    "terms": [
+      "Pet",
+      "gamit para sa alagang hayop"
+    ],
+    "aliases": [
+      "Pet",
+      "Pet",
+      "반려동물",
+      "Pet Supplies",
+      "ペット用品",
+      "宠物用品",
+      "Đồ thú cưng",
+      "ของใช้สัตว์เลี้ยง",
+      "Perlengkapan hewan",
+      "Mascotas",
+      "Animalerie",
+      "Haustierbedarf",
+      "Для питомцев"
+    ]
+  },
+  {
+    "key": "hobby",
+    "category": "Hobby · Fancy",
+    "terms": [],
+    "aliases": [
+      "Hobby · Fancy",
+      "취미/팬시",
+      "Hobby · Fancy",
+      "ホビー・ファンシー",
+      "兴趣·文创",
+      "Sở thích · Đồ xinh",
+      "งานอดิเรก · แฟนซี",
+      "Hobi · Fancy",
+      "Hobby · Papelería",
+      "Loisirs · Fantaisie",
+      "Hobby · Fancy",
+      "Хобби · Фэнси"
+    ]
+  },
+  {
+    "key": "characterGoods",
+    "category": null,
+    "terms": [
+      "Character"
+    ],
+    "aliases": [
+      "Character",
+      "Character",
+      "캐릭터/굿즈",
+      "Character Goods",
+      "キャラクターグッズ",
+      "角色周边",
+      "Đồ nhân vật",
+      "สินค้าคาแรกเตอร์",
+      "Merchandise karakter",
+      "Merchandising",
+      "Produits dérivés",
+      "Charakter-Goods",
+      "Товары с персонажами"
+    ]
+  },
+  {
+    "key": "stationery",
+    "category": null,
+    "terms": [
+      "Stationery",
+      "gamit sa opisina",
+      "stationery"
+    ],
+    "aliases": [
+      "Stationery",
+      "Stationery",
+      "팬시/문구",
+      "Fancy · Stationery",
+      "ファンシー・文具",
+      "文具",
+      "Văn phòng phẩm",
+      "เครื่องเขียน",
+      "Alat tulis",
+      "Papelería",
+      "Papeterie",
+      "Schreibwaren",
+      "Канцелярия"
+    ]
+  },
+  {
+    "key": "digital",
+    "category": null,
+    "terms": [
+      "Digital"
+    ],
+    "aliases": [
+      "Digital",
+      "Digital",
+      "디지털/기기",
+      "Digital · Devices",
+      "デジタル・機器",
+      "数码·设备",
+      "Kỹ thuật số · Thiết bị",
+      "ดิจิทัล · อุปกรณ์",
+      "Digital · Perangkat",
+      "Digital · Dispositivos",
+      "Numérique · Appareils",
+      "Digital · Geräte",
+      "Цифровая техника"
+    ]
+  },
+  {
+    "key": "albums",
+    "category": null,
+    "terms": [
+      "Album"
+    ],
+    "aliases": [
+      "Album",
+      "Album",
+      "음반",
+      "Albums",
+      "アルバム・音盤",
+      "专辑",
+      "Album nhạc",
+      "อัลบั้ม",
+      "Album",
+      "Álbumes",
+      "Albums",
+      "Alben",
+      "Альбомы"
+    ]
+  }
+]

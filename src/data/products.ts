@@ -265,4 +265,4 @@ export const brands = [
   'FANCL',
 ];
 
-export const categories = ['All', 'Skincare', 'Makeup', 'Body/Hair', 'Health Food', 'Beauty Tools', 'Fragrance'];
+export const categories = ['All', 'Skincare', 'Makeup', 'Hair Care', 'Body Care', 'Cleansing', 'Mask Pack', 'Sun Care', 'Oral Care', 'Nail', 'Health Food', 'Beauty Tools', 'Fragrance', 'Food', 'Fashion', 'Health · Wellness Goods', 'Home Living · Appliances', 'Hobby · Fancy'];

@@ -1,0 +1,37 @@
+✔ GTIN validation preserves leading zeros and checks all supported lengths (1.641125ms)
+✔ public zero or omitted price and stock do not become original-data defects (16.33675ms)
+✔ duplicate JAN is review evidence and cannot prove duplicate internal SKU (0.946125ms)
+✔ presence, status and checksum failures are distinguished from unknown fields (0.184709ms)
+✔ image audit accepts relative and HTTP URLs but never claims availability (0.335667ms)
+✔ CLI rejects writes outside evidence directory before loading any data (59.285333ms)
+✔ public catalogue projection excludes prices, set pricing and supplier metadata (0.8445ms)
+✔ publication requires approved English naming and automatic publication requires 28-day metrics (0.249583ms)
+✔ server public product mapper never carries real prices or set pricing (0.606542ms)
+✔ server loader queries products_public with a positive id only (21.868708ms)
+✔ sitemap catalogue loader uses ordered compact changes until the final partial page (5.206208ms)
+✔ snapshot validation rejects private fields, duplicate IDs and stale content (0.973916ms)
+✔ quota sitemap fallback retains only certified active products with stored slugs (37.207083ms)
+✔ quota restrictions use the snapshot and repeated restricted calls are suppressed (1.497416ms)
+✔ fresh exported public cards stay small and detail fallback preserves approval state (308.466375ms)
+✔ temporary DB gateway outages use only public snapshot content and suppress repeat calls (6.736042ms)
+✔ upstream deadline timeout also serves public snapshot and avoids a retry storm (0.322042ms)
+✔ keeps only images whose filename matches this product SD ID (1.571042ms)
+✔ excludes recommended/related-product images (this is the reported bug) (0.099042ms)
+✔ dedupes webp/jpg and CDN transform-prefix variants, preferring the non-webp original (0.322375ms)
+✔ keeps multiple distinct images for the same product (0.156ms)
+✔ preserves document order of images (0.095791ms)
+✔ ignores non-product-image URLs (icons, banners, empty strings) (0.076875ms)
+✔ without sdId, still collects product images and dedupes (no ID filter) (0.08275ms)
+✔ the SSR projection carries the i18n columns (2.122292ms)
+✔ the SSR projection still withholds prices and set options (0.109833ms)
+✔ missing i18n columns degrade to undefined rather than throwing (0.074167ms)
+✔ the fetched product wins over the SSR placeholder once it arrives (0.10475ms)
+✔ an unrelated SSR product never substitutes for the requested one (0.065166ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 484.740709

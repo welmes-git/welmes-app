@@ -30,7 +30,7 @@ const sources = [
   { brand_name: 'Other', canonical_brand_name: 'Other', official_domain: 'other.example', active: true },
 ];
 const providerResult = {
-  provider: 'gemini', model: 'gemini-3.8-flash', promptVersion: 'product-name-v1',
+  provider: 'openai', model: 'gpt-5.6-luna', promptVersion: 'product-name-v1',
   candidateName: 'Biore UV Aqua Rich Watery Essence SPF50+ PA++++ 70g',
   seoTitle: 'Biore UV Aqua Rich Watery Essence SPF50+ PA++++ 70g Wholesale | WELMES',
   seoDescription: 'Biore UV sunscreen in a 70g format with SPF50+ PA++++ for wholesale buyers.',
@@ -51,11 +51,11 @@ test('official source aliases produce canonical brand and domains', () => {
 test('input hash is canonical, deterministic, model-sensitive, and strategy-sensitive', () => {
   const a = { brand: 'Biore', sourceName: 'Name', nested: { b: 2, a: 1 } };
   const b = { nested: { a: 1, b: 2 }, sourceName: 'Name', brand: 'Biore' };
-  assert.equal(hashEnrichmentInput(a, { provider: 'gemini', model: 'one' }), hashEnrichmentInput(b, { provider: 'gemini', model: 'one' }));
-  assert.notEqual(hashEnrichmentInput(a, { provider: 'gemini', model: 'one' }), hashEnrichmentInput(a, { provider: 'gemini', model: 'two' }));
+  assert.equal(hashEnrichmentInput(a, { provider: 'openai', model: 'one' }), hashEnrichmentInput(b, { provider: 'openai', model: 'one' }));
+  assert.notEqual(hashEnrichmentInput(a, { provider: 'openai', model: 'one' }), hashEnrichmentInput(a, { provider: 'openai', model: 'two' }));
   assert.notEqual(
-    hashEnrichmentInput(a, { provider: 'gemini', model: 'one', grounding: true }),
-    hashEnrichmentInput(a, { provider: 'gemini', model: 'one', grounding: false }),
+    hashEnrichmentInput(a, { provider: 'openai', model: 'one', grounding: true }),
+    hashEnrichmentInput(a, { provider: 'openai', model: 'one', grounding: false }),
   );
 });
 

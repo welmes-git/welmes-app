@@ -133,6 +133,10 @@ export function parseOrderRequest(body) {
   const s = body?.shipping;
   if (!s || typeof s !== 'object') throw new Error('INVALID_SHIPPING');
   const text = (v, max = 200) => String(v ?? '').trim().slice(0, max);
+  // Tax rules use the ISO code. Dropping it made a Japan address resolve as
+  // "JAPAN" instead of "JP", so PayPal omitted tax shown by quote_order.
+  const countryCode = text(s.countryCode).toUpperCase();
+  if (countryCode && !/^[A-Z]{2}$/.test(countryCode)) throw new Error('INVALID_SHIPPING');
   const shipping = {
     company: text(s.company),
     recipient: text(s.recipient),
@@ -143,6 +147,7 @@ export function parseOrderRequest(body) {
     state: text(s.state, 120),
     zipCode: text(s.zipCode, 40),
     country: text(s.country, 120),
+    ...(countryCode ? { countryCode } : {}),
   };
   for (const field of ['company', 'recipient', 'phone', 'addressLine1', 'city', 'zipCode', 'country']) {
     if (!shipping[field]) throw new Error('INVALID_SHIPPING');
@@ -193,8 +198,8 @@ export function verifyCapture(captureBody, expected) {
   // custom_id ties the PayPal order back to our order id, so a capture from a
   // different (cheaper) PayPal order cannot be replayed against this one.
   const customId = unit?.custom_id;
-  if (expected?.orderId && customId && String(customId) !== String(expected.orderId)) {
-    return fail(`ORDER_MISMATCH:${customId}`, seen);
+  if (expected?.orderId && String(customId ?? '') !== String(expected.orderId)) {
+    return fail(`ORDER_MISMATCH:${customId ?? 'MISSING_CUSTOM_ID'}`, seen);
   }
   if (!Number.isFinite(paidAmount) || paidAmount <= 0) {
     return fail('INVALID_PAID_AMOUNT', seen);

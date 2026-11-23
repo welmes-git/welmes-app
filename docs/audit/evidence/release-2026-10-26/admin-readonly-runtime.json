@@ -1,0 +1,37 @@
+{
+  "scope": "Actual read-only DB transactions with authenticated role and existing administrator claim. Response types only; no Auth login/business write.",
+  "results": [
+    {
+      "name": "health",
+      "rows": [
+        {
+          "response_type": "object"
+        }
+      ]
+    },
+    {
+      "name": "metrics",
+      "rows": [
+        {
+          "response_type": "object"
+        }
+      ]
+    },
+    {
+      "name": "supply",
+      "rows": [
+        {
+          "response_type": "object"
+        }
+      ]
+    },
+    {
+      "name": "reviews",
+      "rows": [
+        {
+          "response_type": "object"
+        }
+      ]
+    }
+  ]
+}

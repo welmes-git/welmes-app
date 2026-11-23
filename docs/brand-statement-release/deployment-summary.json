@@ -1,0 +1,47 @@
+{
+  "completedAt": "2026-10-26T15:12:44.160Z",
+  "status": "PROMOTED_AND_VERIFIED",
+  "deploymentId": "dpl_Bft76i2gRdd4sgHmPdhEx9VyEsHT",
+  "previousDeploymentId": "dpl_5oPPdLHR8PFLHibU5Vtq1zFUB7FC",
+  "url": "https://www.welmes.business/#brand-statement",
+  "changedFiles": [
+    "src/pages/Home.tsx",
+    "public/banners/brand-statement-basket.webp"
+  ],
+  "http": [
+    {
+      "route": "/",
+      "status": 200,
+      "newImage": true
+    },
+    {
+      "route": "/ko/",
+      "status": 200,
+      "newImage": true
+    }
+  ],
+  "image": {
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 386624,
+    "width": 1122,
+    "height": 1402,
+    "sha256": "ba6a0ac511f39b7440a34a59eefe1b61793a3aa42569d0bd9c1761181388d13a",
+    "matchesLocal": true
+  },
+  "databaseChanges": 0,
+  "newDependencies": 0,
+  "tests": {
+    "homeLint": true,
+    "productionBuild": true,
+    "ssrHttpPassed": 13
+  },
+  "browser": {
+    "liveImageLoaded": true,
+    "originalRatioPreserved": true,
+    "displayWidth": 448,
+    "displayHeight": 559.796875,
+    "horizontalOverflow": false,
+    "screenshot": "production.png"
+  }
+}

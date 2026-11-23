@@ -1,0 +1,48 @@
+COLD ORIGINAL TEST RUN 1
+[VITE] 4:16:05 PM [vite] (client) Forced re-optimization of dependencies
+[VITE] 
+  VITE v7.3.7  ready in 624 ms
+
+[VITE]   ➜  Local:   http://127.0.0.1:4187/
+✔ email confirmation can be resumed without storing a password or submitting a business application (4794.142625ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5065.743209
+RESULT 0
+COLD ORIGINAL TEST RUN 2
+[VITE] 4:16:10 PM [vite] (client) Forced re-optimization of dependencies
+[VITE] 
+  VITE v7.3.7  ready in 262 ms
+
+[VITE]   ➜  Local:   http://127.0.0.1:4187/
+✔ email confirmation can be resumed without storing a password or submitting a business application (4284.876292ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4551.500083
+RESULT 0
+COLD ORIGINAL TEST RUN 3
+[VITE] 4:16:15 PM [vite] (client) Forced re-optimization of dependencies
+[VITE] 
+  VITE v7.3.7  ready in 194 ms
+
+[VITE]   ➜  Local:   http://127.0.0.1:4187/
+✔ email confirmation can be resumed without storing a password or submitting a business application (4109.882875ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4373.106625
+RESULT 0

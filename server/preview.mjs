@@ -30,23 +30,46 @@ const inactiveFixture = {
   seoSlug: 'biore-pending-product-50ml-168',
   status: 'inactive',
 };
-const handler = createSsrHandler({
+const handler = process.env.SSR_LIVE_CATALOG === '1' ? createSsrHandler({
+  env: { ...process.env, PUBLIC_SITE_URL: process.env.PUBLIC_SITE_URL || `http://127.0.0.1:${port}` },
+}) : createSsrHandler({
   env: { ...process.env, PUBLIC_SITE_URL: process.env.PUBLIC_SITE_URL || `http://127.0.0.1:${port}` },
   loadProduct: async (id) => Number(id) === fixture.id ? fixture : Number(id) === inactiveFixture.id ? inactiveFixture : null,
   listProducts: async () => [fixture],
+  listCatalog: async () => [fixture],
 });
 
-const mime = { '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const mime = { '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.mp4': 'video/mp4', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url || '/', `http://127.0.0.1:${port}`);
-    if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/products/product')) {
-      const file = path.resolve(root, 'dist/client', `.${url.pathname}`);
-      if (!file.startsWith(path.resolve(root, 'dist/client'))) throw new Error('invalid path');
-      const data = await fs.readFile(file);
-      res.writeHead(200, { 'content-type': mime[path.extname(file)] || 'application/octet-stream' });
-      res.end(data);
-      return;
+    if(url.pathname==='/api/catalog'){
+      const {createCatalogHandler}=await import('../api/catalog.ts');
+      const response=await createCatalogHandler()(new Request(url,{method:req.method}));
+      res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));return;
+    }
+    if (url.pathname === '/api/search-console') {
+      const {searchConsole}=await import('../api/search-console.ts');
+      const response=await searchConsole(new Request(url,{method:req.method,headers:req.headers}));
+      res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));return;
+    }
+    if (url.pathname === '/api/traffic') {
+      const {collectTraffic} = await import('../api/traffic.ts');
+      const chunks=[];for await(const chunk of req)chunks.push(chunk);
+      const request=new Request(url,{method:req.method,headers:req.headers,...(req.method==='POST'?{body:Buffer.concat(chunks)}:{})});
+      const response=await collectTraffic(request);
+      res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));return;
+    }
+    const staticRoot = path.resolve(root, 'dist/client');
+    const file = path.resolve(staticRoot, `.${decodeURIComponent(url.pathname)}`);
+    if (file.startsWith(staticRoot + path.sep)) {
+      const stat = await fs.stat(file).catch(() => null);
+      if (stat?.isFile()) {
+        const data = await fs.readFile(file);
+        res.writeHead(200, { 'content-type': mime[path.extname(file)] || 'application/octet-stream' });
+        res.end(req.method === 'HEAD' ? undefined : data);
+        return;
+      }
     }
     const result = await handler(new Request(url, { method: req.method }));
     res.writeHead(result.status, Object.fromEntries(result.headers));

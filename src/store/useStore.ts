@@ -1,10 +1,35 @@
+import { REGISTRATION_VERSION, type BusinessCountry, type ApplicationState } from '../lib/memberRegistration';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { CurrencyCode } from '../lib/currency';
 import type { DescriptionI18n } from '../lib/productDescription';
 import * as db from '../lib/db';
+import i18n from '../i18n';
+import { legacyWishlist } from '../lib/memberAccount';
 import { clearCatalogCache } from '../lib/catalogCache';
-import { emailOrderPlaced, emailMemberRegistered, emailMemberApproved, emailMemberRejected, emailOrderShipped, emailOrderStatusChanged } from '../lib/email';
+import { canEditCart, createCartSync } from '../lib/cartSync';
+import { emailOrderPlaced, emailOrderShipped, emailOrderStatusChanged } from '../lib/email';
+
+let initialLegacyWishlist: number[] = [];
+try { if (typeof window !== 'undefined') initialLegacyWishlist = legacyWishlist(localStorage.getItem('welmes-store')); } catch { /* Storage unavailable. */ }
+let wishlistQueue: Promise<unknown> = Promise.resolve();
+let wishlistRequest = 0;
+let authEpoch = 0;
+let authRestoreRequest = 0;
+const cartSync = createCartSync<CartItem[]>();
+const signedOutState = { currentUser: null, isAuthenticated: false, isAdmin: false, authLoading: false, notifications: [], cart: [], cartLoading: false, cartError: false, wishlist: [], wishlistOwner: null, wishlistLoading: false, wishlistError: false, wishlistSaving: [], members: [], orders: [] };
+
+function persistCartChange(member: Member | null, save: () => Promise<unknown>) {
+  if (!member) return;
+  const epoch = authEpoch;
+  const current = () => epoch === authEpoch && useStore.getState().currentUser?.id === member.id;
+  void cartSync.write(save, current).catch(() => {
+    if (current()) {
+      useStore.setState({ cartError: true });
+      useStore.getState().showToast('' + i18n.t('common.error'), 'error');
+    }
+  });
+}
 
 export interface AppNotification {
   id: string;
@@ -35,6 +60,10 @@ export type ProductNameStatus = 'pending' | 'auto_approved' | 'review_required' 
 export type ProductNameSource = 'official' | 'grounded' | 'generated' | 'manual';
 
 export interface Product {
+  /** Present only while using a saved public catalogue during an outage. */
+  snapshotGeneratedAt?: string;
+  /** Public projections cannot provide a member's actionable wholesale price. */
+  publicOnly?: boolean;
   id: number;
   /** Original name as entered by the manufacturer/supplier (e.g. Japanese) */
   name: string;
@@ -44,6 +73,8 @@ export interface Product {
   nameI18n?: Record<string, string>;
   /** English-name workflow is independent from the storefront active/inactive status. */
   nameEnStatus?: ProductNameStatus;
+  /** Version 2 languages are source-bound publication reviews, independent of official-name enrichment. */
+  seoReadinessVersion?: number;
   nameEnConfidence?: number;
   nameEnSource?: ProductNameSource;
   nameEnGeneratedAt?: string;
@@ -75,6 +106,8 @@ export interface Product {
   description: string;
   /** AI-translated description sections keyed by language, e.g. { en: { overview, ... } } */
   descriptionI18n?: Record<string, DescriptionI18n>;
+  descriptionI18nStatus?: string;
+  seoLanguages?: string[];
   stock: number;
   status: 'active' | 'inactive';
   setOptions?: SetOption[];
@@ -94,11 +127,18 @@ export interface Member {
   representative: string;
   phone: string;
   address: string;
-  status: 'pending' | 'approved' | 'rejected';
+  status: 'pending' | 'approved' | 'rejected' | 'suspended';
+  accessRevision?: number;
+  suspendedPreviousStatus?: 'pending'|'approved'|'rejected';
+  suspendedAt?: string;
+  suspensionReason?: string;
   registeredDate: string;
   isAdmin: boolean;
   /** Storage path of the uploaded business-registration certificate */
   certificatePath?: string;
+  businessCountry?: BusinessCountry;
+  applicationState?: ApplicationState;
+  reviewReason?: string;
 }
 
 export interface CartItem {
@@ -133,6 +173,7 @@ export interface Order {
   memberName: string;
   items: CartItem[];
   subtotal: number;
+  shippingFee?: number;
   vat: number;
   total: number;
   status: 'pending' | 'processing' | 'shipped' | 'completed' | 'cancelled';
@@ -161,6 +202,10 @@ export interface Order {
   paymentDueAt?: string;
   /** charge_amount − paid_amount when a wire arrived short (bank fees). */
   paymentShortfall?: number;
+  paymentReviewRequired?: boolean;
+  refundedAmount?: number;
+  refundCurrency?: string;
+  disputeStatus?: string;
 }
 
 interface AppState {
@@ -170,8 +215,9 @@ interface AppState {
   isAdmin: boolean;
   authLoading: boolean;
   login: (email: string, password: string) => Promise<boolean>;
-  logout: () => void;
+  logout: (scope?: 'local' | 'global') => Promise<boolean>;
   initAuth: () => Promise<void>;
+  clearAuth: () => void;
 
   // Products — screens query pages/ids themselves (src/hooks/useCatalog.ts).
   /** Bumped whenever cached catalogue reads may be stale (admin edits, orders
@@ -195,20 +241,31 @@ interface AppState {
     phone: string;
     address: string;
     certificateFile?: File | null;
+    businessCountry: BusinessCountry;
+    agreeTerms: boolean;
+    agreePrivacy: boolean;
+    agreeMarketing: boolean;
   }) => Promise<{ error?: string }>;
   updateMember: (id: string, updates: Partial<Member>) => Promise<{ error?: string }>;
-  changePassword: (id: string, newPassword: string) => Promise<void>;
   approveMember: (id: string) => Promise<{ error?: string }>;
   rejectMember: (id: string) => Promise<{ error?: string }>;
 
   // Wishlist (stays local)
   wishlist: number[];
-  toggleWishlist: (productId: number) => void;
+  toggleWishlist: (productId: number) => Promise<boolean>;
+  wishlistOwner: string | null;
+  wishlistLoading: boolean;
+  wishlistError: boolean;
+  wishlistSaving: number[];
+  syncWishlist: () => Promise<void>;
+  clearWishlist: () => Promise<boolean>;
   isWishlisted: (productId: number) => boolean;
 
   // Cart (synced with server when logged in)
   cart: CartItem[];
-  addToCart: (product: Product, quantity?: number, setOption?: SetOption) => void;
+  cartLoading: boolean;
+  cartError: boolean;
+  addToCart: (product: Product, quantity?: number, setOption?: SetOption) => boolean;
   removeFromCart: (productId: number, setOptionId?: string) => void;
   updateCartQuantity: (productId: number, quantity: number, setOptionId?: string) => void;
   clearCart: () => void;
@@ -265,65 +322,69 @@ export const useStore = create<AppState>()(
       isAdmin: false,
       authLoading: true,
 
+      clearAuth: () => {
+        ++authEpoch;
+        ++authRestoreRequest;
+        clearCatalogCache();
+        set(state => ({ ...signedOutState, catalogVersion: state.catalogVersion + 1 }));
+      },
       initAuth: async () => {
+        const epoch = authEpoch;
+        const request = ++authRestoreRequest;
+        const current = () => epoch === authEpoch && request === authRestoreRequest;
         set({ authLoading: true });
-        const { data: { session } } = await db.getSession();
-        if (!session?.user) {
-          set({ authLoading: false });
-          return;
-        }
-        const member = await db.fetchMemberByAuthId(session.user.id);
-        if (member) {
-          set({
-            currentUser: member,
-            isAuthenticated: true,
-            isAdmin: member.isAdmin,
-            authLoading: false,
-          });
-          // No catalogue refresh needed: cached reads are keyed by viewer.
-          await get().syncCart();
-          get().loadNotifications();
-        } else {
-          set({ authLoading: false });
+        try {
+          const { data: { session }, error } = await db.getSession();
+          if (!current()) return;
+          if (error || !session?.user) { clearCatalogCache(); set(state => ({ ...signedOutState, catalogVersion: state.catalogVersion + 1 })); return; }
+          const member = await db.fetchMemberByAuthId(session.user.id);
+          if (!current()) return;
+          if (!member) { clearCatalogCache(); set(state => ({ ...signedOutState, catalogVersion: state.catalogVersion + 1 })); return; }
+          if (get().currentUser && get().currentUser?.id !== member.id) set(signedOutState);
+          set({ currentUser: member, isAuthenticated: true, isAdmin: member.isAdmin, authLoading: false });
+          void get().syncCart().catch(() => {});
+          void get().loadNotifications().catch(() => {});
+          void get().syncWishlist();
+        } catch {
+          if (current()) { clearCatalogCache(); set(state => ({ ...signedOutState, catalogVersion: state.catalogVersion + 1 })); }
         }
       },
 
       login: async (email, password) => {
-        const { data, error } = await db.signIn(email, password);
-        if (error || !data.user) {
-          console.error('[login] signIn failed:', error?.message, error?.status);
-          return false;
-        }
-
+        const epoch = authEpoch;
+        const { data, error } = await db.signIn(email.trim(), password);
+        if (error) throw error;
+        if (epoch !== authEpoch) { await db.signOut('local'); return false; }
+        if (!data.user) return false;
         const member = await db.fetchMemberByAuthId(data.user.id);
+        if (epoch !== authEpoch) return false;
         if (!member) {
-          console.error('[login] member not found for authId:', data.user.id);
-          return false;
+          await db.signOut('local');
+          set(signedOutState);
+          throw new Error('profile_unavailable');
         }
-
-        set({
-          currentUser: member,
-          isAuthenticated: true,
-          isAdmin: member.isAdmin,
-        });
-        await get().syncCart();
-        get().loadNotifications();
+        if (get().currentUser && get().currentUser?.id !== member.id) set(signedOutState);
+        set({ currentUser: member, isAuthenticated: true, isAdmin: member.isAdmin, authLoading: false });
+        void get().syncCart().catch(() => {});
+        void get().loadNotifications().catch(() => {});
+          void get().syncWishlist();
         return true;
       },
 
-      logout: async () => {
-        await db.signOut();
-        // Clear per-user state so it can't leak into the next account that logs
-        // in on a shared browser. The signed-in cart already lives on the server
-        // and is restored via syncCart() on the next login.
-        set({
-          currentUser: null,
-          isAuthenticated: false,
-          isAdmin: false,
-          notifications: [],
-          cart: [],
-          wishlist: [],
-        });
+      logout: async (scope = 'local') => {
+        ++authEpoch;
+        ++authRestoreRequest;
+        try {
+          const { error } = await db.signOut(scope);
+          if (error) { get().showToast(''+i18n.t('authFlow.logoutFailed'), 'error'); return false; }
+          try { if (typeof window !== 'undefined') sessionStorage.removeItem('welmes-registration-draft'); } catch { /* Storage may be unavailable. */ }
+          clearCatalogCache();
+          set(state => ({ ...signedOutState, catalogVersion: state.catalogVersion + 1 }));
+          return true;
+        } catch {
+          get().showToast(''+i18n.t('authFlow.logoutFailed'), 'error');
+          return false;
+        }
       },
 
       // ── Products ──────────────────────────────────────────────
@@ -354,7 +415,8 @@ export const useStore = create<AppState>()(
       },
 
       deleteProduct: async (id) => {
-        await db.deleteProductById(id);
+        const {error}=await db.deleteProductById(id);
+        if(error)throw error;
         get().invalidateCatalog();
       },
 
@@ -362,73 +424,54 @@ export const useStore = create<AppState>()(
       members: [],
 
       loadMembers: async () => {
+        const epoch = authEpoch;
         const members = await db.fetchAllMembers();
-        set({ members });
+        if (epoch === authEpoch && get().isAdmin) set({ members });
       },
 
-      registerMember: async ({ email, password, companyName, businessNumber, representative, phone, address, certificateFile }) => {
-        const { data, error } = await db.signUp(email, password, {
-          companyName, businessNumber, representative, phone, address,
-        });
-        if (error) return { error: error.message };
-        if (!data.user) return { error: 'Signup failed' };
-
-        // Upload the certificate now that we (usually) have a session from signUp.
-        // Best-effort: if there's no session (email confirmation on) or storage
-        // fails, we still create the account so registration isn't blocked.
-        let certificatePath: string | undefined;
+      registerMember: async ({ companyName, businessNumber, representative, phone, address, certificateFile, businessCountry, agreeTerms, agreePrivacy, agreeMarketing }) => {
+        const { data: { user }, error: authError } = await db.supabase.auth.getUser();
+        if (authError || !user) return { error: 'SIGN_IN_REQUIRED' };
+        const fields = { companyName, businessNumber, representative, phone, address, businessCountry };
+        // Preserve the application before uploading, so a failed upload can be retried.
+        const draft = await db.saveBusinessApplication(fields);
+        if (draft.error) return { error: draft.error.message };
+        if (draft.member) set({ currentUser: draft.member });
+        let certificatePath = draft.member?.certificatePath;
         if (certificateFile) {
-          certificatePath = (await db.uploadCertificate(data.user.id, certificateFile)) ?? undefined;
+          certificatePath = (await db.uploadCertificate(user.id, certificateFile)) ?? undefined;
+          if (!certificatePath) return { error: 'CERTIFICATE_UPLOAD_FAILED' };
         }
-
-        // Upsert full member record (trigger creates minimal row; we update with full details).
-        // Surface a failure here — otherwise the auth user exists but their
-        // business details were silently dropped (e.g. blocked by RLS).
-        const { error: memberErr } = await db.upsertMember(data.user.id, {
-          email, companyName, businessNumber, representative, phone, address, certificatePath,
-        });
-        if (memberErr) {
-          console.error('[registerMember] upsertMember failed:', memberErr.message);
-          return { error: memberErr.message };
-        }
-
-        // signUp already opened a Supabase session (Confirm Email is off), but
-        // nothing populated the app's own auth state — without this the buyer
-        // looks "logged out" to the UI right after registering, even though
-        // they're technically signed in, until they log in again manually.
-        const member = await db.fetchMemberByAuthId(data.user.id);
-        if (member) {
-          set({ currentUser: member, isAuthenticated: true, isAdmin: member.isAdmin });
-        }
-
-        // Confirms receipt to the applicant and — critically — alerts the
-        // admin, who otherwise has no way to know a new application is
-        // waiting (previously only found by checking the dashboard manually).
-        emailMemberRegistered({ email, companyName, businessNumber, representative, phone });
+        if (!certificatePath) return { error: 'CERTIFICATE_REQUIRED' };
+        const certificateDraft = await db.saveBusinessApplication({ ...fields, certificatePath });
+        if (certificateDraft.error) return { error: certificateDraft.error.message };
+        if (certificateDraft.member) set({ currentUser: certificateDraft.member });
+        const result = await db.saveBusinessApplication({ ...fields, certificatePath }, true,
+          { terms: agreeTerms, privacy: agreePrivacy, marketing: agreeMarketing, version: REGISTRATION_VERSION });
+        if (result.error) return { error: result.error.message };
+        if (result.member) set({ currentUser: result.member, isAuthenticated: true, isAdmin: result.member.isAdmin });
         return {};
       },
 
       updateMember: async (id, updates) => {
-        const { error } = await db.updateMemberById(id, updates);
+        const { data, error } = await db.updateMemberById(id, updates);
         if (error) {
           console.error('[updateMember]', error.message);
           return { error: error.message };
         }
+        if (!data) return { error: 'MEMBER_NOT_SAVED' };
+        const saved = db.rowToMember(data as Record<string, unknown>);
         set((state) => {
           const updatedMembers = state.members.map((m) =>
-            m.id === id ? { ...m, ...updates } : m
+            m.id === id ? saved : m
           );
           const updatedCurrent =
             state.currentUser?.id === id
-              ? { ...state.currentUser, ...updates }
+              ? saved
               : state.currentUser;
           return { members: updatedMembers, currentUser: updatedCurrent };
         });
         return {};
-      },
-
-      changePassword: async (_id, newPassword) => {
-        await db.supabase.auth.updateUser({ password: newPassword });
       },
 
       approveMember: async (id) => {
@@ -446,7 +489,6 @@ export const useStore = create<AppState>()(
         }));
         const member = get().members.find((m) => m.id === id);
         if (member) {
-          emailMemberApproved(member.email, member.companyName);
           get().addNotification({ memberId: id, type: 'member_approved' });
         }
         return {};
@@ -465,55 +507,91 @@ export const useStore = create<AppState>()(
         }));
         const member = get().members.find((m) => m.id === id);
         if (member) {
-          emailMemberRejected(member.email, member.companyName);
           get().addNotification({ memberId: id, type: 'member_rejected' });
         }
         return {};
       },
 
-      // ── Wishlist (local only) ────────────────────────────────
-      wishlist: [],
-
-      toggleWishlist: (productId) =>
-        set((state) => ({
-          wishlist: state.wishlist.includes(productId)
-            ? state.wishlist.filter((id) => id !== productId)
-            : [...state.wishlist, productId],
-        })),
-
+      // ── Account wishlist (server-backed; local values are only a migration seed) ──
+      wishlist: [], wishlistOwner: null, wishlistLoading: false, wishlistError: false, wishlistSaving: [],
+      syncWishlist: async () => {
+        const user = get().currentUser;
+        if (!user) return;
+        const epoch = authEpoch, request = ++wishlistRequest;
+        set({ wishlistLoading: true, wishlistError: false });
+        try {
+          const ids = await db.loadMyWishlist(initialLegacyWishlist);
+          initialLegacyWishlist = [];
+          if (epoch === authEpoch && user.id === get().currentUser?.id && request === wishlistRequest) set({ wishlist: ids, wishlistOwner: user.id, wishlistLoading: false });
+        } catch {
+          if (epoch === authEpoch && request === wishlistRequest) set({ wishlistLoading: false, wishlistError: true });
+        }
+      },
+      toggleWishlist: async (productId) => {
+        const user = get().currentUser;
+        if (!user || get().wishlistLoading || get().wishlistError || get().wishlistSaving.includes(productId)) return false;
+        const epoch = authEpoch;
+        set(state => ({ wishlistSaving: [...state.wishlistSaving, productId] }));
+        const job = wishlistQueue.then(async () => {
+          if (epoch !== authEpoch || get().currentUser?.id !== user.id) return false;
+          ++wishlistRequest;
+          const saved = !get().wishlist.includes(productId);
+          try {
+            await db.saveWishlistItem(productId, saved);
+            const ids = await db.loadMyWishlist();
+            if (epoch !== authEpoch || get().currentUser?.id !== user.id) return false;
+            set({ wishlist: ids, wishlistOwner: user.id, wishlistLoading: false, wishlistError: false });
+            return true;
+          } catch {
+            if (epoch === authEpoch) get().showToast(''+i18n.t('common.error'), 'error');
+            return false;
+          } finally {
+            if (epoch === authEpoch) set(state => ({ wishlistLoading: false, wishlistSaving: state.wishlistSaving.filter(id => id !== productId) }));
+          }
+        });
+        wishlistQueue = job.catch(() => false);
+        return job;
+      },
+      clearWishlist: async () => {
+        const user = get().currentUser;
+        if (!user || get().wishlistLoading || get().wishlistSaving.length) return false;
+        const epoch = authEpoch;
+        ++wishlistRequest; set({ wishlistLoading: true });
+        try {
+          await db.clearMyWishlist();
+          const ids = await db.loadMyWishlist();
+          if (epoch !== authEpoch || get().currentUser?.id !== user.id) return false;
+          set({ wishlist: ids, wishlistOwner: user.id });return true;
+        } catch { get().showToast(''+i18n.t('common.error'), 'error');return false; }
+        finally { if(epoch === authEpoch)set({wishlistLoading:false}); }
+      },
       isWishlisted: (productId) => get().wishlist.includes(productId),
 
       // ── Cart (synced with server when logged in) ─────────────
       cart: [],
+      cartLoading: false,
+      cartError: false,
 
       syncCart: async () => {
-        const { currentUser, cart: localCart } = get();
+        const { currentUser } = get();
         if (!currentUser) return;
-
-        const serverCart = await db.fetchServerCart(currentUser.id);
-
-        // Merge: combine local + server, take higher quantity for duplicates
-        const merged = [...serverCart];
-        for (const localItem of localCart) {
-          const key = `${localItem.product.id}__${localItem.setOption?.id ?? ''}`;
-          const existIdx = merged.findIndex(
-            (i) => `${i.product.id}__${i.setOption?.id ?? ''}` === key
-          );
-          if (existIdx >= 0) {
-            merged[existIdx] = {
-              ...merged[existIdx],
-              quantity: Math.max(merged[existIdx].quantity, localItem.quantity),
-            };
-          } else {
-            merged.push(localItem);
-          }
-        }
-
-        set({ cart: merged });
-        await db.replaceServerCart(currentUser.id, merged);
+        const epoch = authEpoch;
+        const current = () => epoch === authEpoch && get().currentUser?.id === currentUser.id;
+        set({ cartLoading: true, cartError: false });
+        await cartSync.restore(
+          () => db.fetchServerCart(currentUser.id),
+          cart => set({ cart, cartLoading: false, cartError: false }),
+          current,
+          () => set({ cartLoading: false, cartError: true }),
+        );
       },
 
       addToCart: (product, quantity = 1, setOption) => {
+        if (!canEditCart(get())) {
+          get().showToast('' + i18n.t(get().cartError ? 'common.error' : 'common.loading'), get().cartError ? 'error' : 'info');
+          return false;
+        }
+        cartSync.invalidate();
         set((state) => {
           const existing = state.cart.find(
             (item) =>
@@ -530,66 +608,72 @@ export const useStore = create<AppState>()(
           } else {
             newCart = [...state.cart, { product, quantity, setOption }];
           }
-          return { cart: newCart };
+          return { cart: newCart, cartLoading: false, cartError: false };
         });
         const { currentUser, cart } = get();
         if (currentUser) {
           const updatedItem = cart.find(
             (i) => i.product.id === product.id && i.setOption?.id === setOption?.id
           );
-          if (updatedItem) db.upsertCartItem(currentUser.id, updatedItem);
+          if (updatedItem) persistCartChange(currentUser, () => db.upsertCartItem(currentUser.id, updatedItem));
         }
+        return true;
       },
 
       removeFromCart: (productId, setOptionId) => {
+        cartSync.invalidate();
         set((state) => ({
           cart: state.cart.filter(
             (item) =>
               !(item.product.id === productId && item.setOption?.id === setOptionId)
-          ),
+          ), cartLoading: false, cartError: false,
         }));
         const { currentUser } = get();
-        if (currentUser) db.deleteCartItem(currentUser.id, productId, setOptionId);
+        if (currentUser) persistCartChange(currentUser, () => db.deleteCartItem(currentUser.id, productId, setOptionId));
       },
 
       updateCartQuantity: (productId, quantity, setOptionId) => {
+        cartSync.invalidate();
         set((state) => ({
           cart: state.cart.map((item) =>
             item.product.id === productId && item.setOption?.id === setOptionId
               ? { ...item, quantity }
               : item
-          ),
+          ), cartLoading: false, cartError: false,
         }));
         const { currentUser, cart } = get();
         if (currentUser) {
           const updatedItem = cart.find(
             (i) => i.product.id === productId && i.setOption?.id === setOptionId
           );
-          if (updatedItem) db.upsertCartItem(currentUser.id, updatedItem);
+          if (updatedItem) persistCartChange(currentUser, () => db.upsertCartItem(currentUser.id, updatedItem));
         }
       },
 
       clearCart: () => {
-        set({ cart: [] });
+        cartSync.invalidate();
+        set({ cart: [], cartLoading: false, cartError: false });
         const { currentUser } = get();
-        if (currentUser) db.clearServerCart(currentUser.id);
+        if (currentUser) persistCartChange(currentUser, () => db.clearServerCart(currentUser.id));
       },
 
       // ── Orders ────────────────────────────────────────────────
       orders: [],
 
       loadOrders: async () => {
+        const epoch = authEpoch;
         const orders = await db.fetchOrders();
-        set({ orders });
+        if (epoch === authEpoch && get().isAdmin) set({ orders });
       },
 
       loadMyOrders: async () => {
         const user = get().currentUser;
         if (!user) return;
+        const epoch = authEpoch;
         const orders = user.isAdmin
           ? await db.fetchOrders()
           : await db.fetchOrdersByMemberId(user.id);
-        set({ orders });
+        if (epoch === authEpoch && get().currentUser?.id === user.id) set({ orders });
       },
 
       placeOrder: async (input) => {
@@ -624,7 +708,8 @@ export const useStore = create<AppState>()(
       },
 
       updateOrderStatus: async (id, status) => {
-        await db.updateOrderStatusById(id, status);
+        const {error}=await db.updateOrderStatusById(id, status, get().orders.find(o=>o.id===id)?.status??'');
+        if(error)throw error;
         set((state) => ({
           orders: state.orders.map((o) =>
             o.id === id ? { ...o, status } : o
@@ -640,7 +725,7 @@ export const useStore = create<AppState>()(
           });
           // An in-app notification alone is invisible until the buyer next
           // opens the site, which is no good for a cancellation.
-          const member = get().members.find((m) => m.id === order.memberId);
+          const member = get().members.find((m) => m.id === order.memberId) ?? await db.fetchAdminMember(order.memberId);
           if (member?.email) {
             emailOrderStatusChanged(order, member.email);
           }
@@ -649,7 +734,8 @@ export const useStore = create<AppState>()(
 
       updateOrderShipping: async (id, carrier, trackingNumber) => {
         const shippedAt = new Date().toISOString().split('T')[0];
-        await db.updateOrderShippingById(id, carrier, trackingNumber, shippedAt);
+        const {error}=await db.updateOrderShippingById(id, carrier, trackingNumber, get().orders.find(o=>o.id===id)?.status??'');
+        if(error)throw error;
         set((state) => ({
           orders: state.orders.map((o) =>
             o.id === id
@@ -658,7 +744,7 @@ export const useStore = create<AppState>()(
           ),
         }));
         const order = get().orders.find((o) => o.id === id);
-        const member = get().members.find((m) => m.id === order?.memberId);
+        const member = get().members.find((m) => m.id === order?.memberId) ?? (order ? await db.fetchAdminMember(order.memberId) : null);
         if (member?.email && order) {
           emailOrderShipped(member.email, id, order.memberName, carrier, trackingNumber, shippedAt);
         }
@@ -682,8 +768,9 @@ export const useStore = create<AppState>()(
           set({ notifications: [] });
           return;
         }
+        const epoch = authEpoch;
         const notifications = await db.fetchNotificationsByMemberId(user.id);
-        set({ notifications });
+        if (epoch === authEpoch && get().currentUser?.id === user.id) set({ notifications });
       },
 
       addNotification: async (n) => {
@@ -737,9 +824,14 @@ export const useStore = create<AppState>()(
     {
       name: 'welmes-store',
       skipHydration: true,
+      merge: (persisted, current) => {
+        const data = persisted as Partial<AppState> | undefined;
+        return {...current, cart: Array.isArray(data?.cart) ? data.cart : current.cart, selectedCurrency: data?.selectedCurrency || current.selectedCurrency};
+      },
       partialize: (state) => ({
         cart: state.cart,
-        wishlist: state.wishlist,
+        wishlist: [],
+        wishlistOwner: state.currentUser?.id || state.wishlistOwner,
         selectedCurrency: state.selectedCurrency,
         // Notifications live in Supabase and are fetched per user — persisting
         // them locally would leak them across accounts on a shared browser

@@ -1,3 +1,5 @@
+import { brandDisplayName } from '../lib/brandDisplay';
+import {trackTraffic} from '../lib/trafficClient';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../store/useStore';
@@ -10,6 +12,8 @@ import { BADGE_TAGS, hasJapanese, maskDigits } from '../lib/utils';
 import { productPath } from '../lib/productUrl';
 import SignUpModal from './SignUpModal';
 import SignInModal from './SignIn';
+import ProductImage from './ProductImage';
+import { quoteOnlyCopy } from '../content/quoteOnlyCopy';
 
 interface ProductCardProps {
   /** Use the shared Product type so this card can't drift from the model */
@@ -21,19 +25,21 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const displayName = localizedName(product, i18n.language);
-  const { isAuthenticated, currentUser, addToCart, showToast, toggleWishlist, isWishlisted } = useStore();
+  const { isAuthenticated, currentUser, addToCart, showToast, toggleWishlist, isWishlisted, wishlistLoading, wishlistSaving, wishlistError } = useStore();
   const { formatPrice, currencyInfo } = useCurrency();
-  // Faire: signed-out visitors get the sign-up sheet instead of the product page
+  // Visitors can inspect the product; the price action opens registration.
   const [authModal, setAuthModal] = useState<'signup' | 'signin' | null>(null);
 
   const isVerified = currentUser?.status === 'approved';
-  const canSeePrice = isAuthenticated && isVerified;
+  const canSeePrice = isAuthenticated && isVerified && !product.publicOnly && !product.snapshotGeneratedAt;
   const wishlisted = isWishlisted(product.id);
-  const outOfStock = product.stock <= 0;
+  const quoteOnly = product.tags.includes('quote-only');
+  const quoteCopy = quoteOnlyCopy[i18n.language] || quoteOnlyCopy.en;
+  const outOfStock = !quoteOnly && product.stock <= 0;
   const hasSetOptions = (product.setOptions?.length ?? 0) > 0;
   const badge = outOfStock ? null : product.tags.find((tag) => BADGE_TAGS.includes(tag));
 
-  const handleWishlist = (e: React.MouseEvent) => {
+  const handleWishlist = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (!isAuthenticated) {
@@ -41,7 +47,7 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
       navigate('/login');
       return;
     }
-    toggleWishlist(product.id);
+    if (!(await toggleWishlist(product.id))) return;
     showToast(wishlisted ? t('wishlist.removedFromWishlist') : t('wishlist.addedToWishlist'), 'success');
   };
 
@@ -49,12 +55,14 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
     e.preventDefault();
     e.stopPropagation();
     // Signed in but unverified: the button is disabled, so this only runs signed out.
+    void trackTraffic('product_gate');
     setAuthModal('signup');
   };
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (quoteOnly || !canSeePrice) return;
     if (outOfStock) {
       showToast(t('productDetail.outOfStock'), 'error');
       return;
@@ -65,11 +73,12 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
       navigate(productPath(product));
       return;
     }
-    addToCart(product);
+    if (addToCart(product) === false) return;
     showToast(t('productDetail.addedToCart'), 'success');
   };
 
-  const priceText = formatPrice(product.wholesalePrice);
+  // Guest placeholders are independent of private prices and hydrate consistently.
+  const priceText = formatPrice(canSeePrice ? product.wholesalePrice : 0);
 
   // Faire x-small secondary button: 34px tall, 1px #dadada, 4px radius, 8px padding/gap
   const ctaCls =
@@ -78,11 +87,6 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
   return (
     <Link
       to={productPath(product)}
-      onClick={(e) => {
-        if (isAuthenticated) return;
-        e.preventDefault();
-        setAuthModal('signup');
-      }}
       className="group flex h-full flex-col tracking-[0.15px]"
     >
       {authModal === 'signup' && (
@@ -91,10 +95,12 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
       {authModal === 'signin' && <SignInModal onClose={() => setAuthModal(null)} />}
       {/* Image — 1:1, 4px radius, no border; a 2% black wash separates white packshots from the page */}
       <div className="relative">
-        <img
+        <ProductImage
           src={product.image}
           alt={displayName}
           loading="lazy"
+          width={480}
+          height={480}
           className="aspect-square w-full rounded-sm bg-canvas object-cover object-center"
         />
         <div className="pointer-events-none absolute inset-0 rounded-sm bg-black/[0.02]" />
@@ -112,6 +118,7 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
             onClick={handleWishlist}
             aria-label={t('wishlist.addedToWishlist')}
             aria-pressed={wishlisted}
+            disabled={wishlistLoading || wishlistError || wishlistSaving.includes(product.id)}
             className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-canvas text-ink-700 transition-colors hover:text-ink-900"
           >
             <Heart size={14} className={wishlisted ? 'fill-ink-900 text-ink-900' : ''} />
@@ -123,7 +130,7 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
       <div className="flex flex-col gap-[2px] pt-2">
         {/* Price — locked keeps the currency symbol crisp and blurs only the digits */}
         <div className="flex items-baseline gap-[2px] text-[18px] font-medium leading-[26px] text-ink-700">
-          {canSeePrice ? (
+          {quoteOnly ? <span className="text-sm">{quoteCopy.price}</span> : canSeePrice ? (
             <>
               {product.discount > 0 && (
                 <span className="tabular-nums mr-1 font-bold text-ink-900">{product.discount}%</span>
@@ -154,13 +161,15 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
         </h3>
       </div>
 
-      <p className={`truncate text-[14px] leading-5 text-ink-700 ${hasJapanese(product.brand) ? 'font-jp' : ''}`}>
-        {product.brand}
+      <p className={`truncate text-[14px] leading-5 text-ink-700 ${hasJapanese(brandDisplayName(product.brand, i18n.language)) ? 'font-jp' : ''}`}>
+        {brandDisplayName(product.brand, i18n.language)}
       </p>
 
       {/* Brand → CTA 12px. One fixed 34px slot so every tile in a row ends on the same line */}
       <div className="tile-cta mt-3 flex min-h-[34px] items-start">
-        {!canSeePrice ? (
+        {quoteOnly ? (
+          <span className={ctaCls}>{t('productDetail.orderInquiry')} <ArrowRight size={12} className="shrink-0" /></span>
+        ) : !canSeePrice ? (
           <button type="button" onClick={handleUnlock} disabled={isAuthenticated} className={ctaCls}>
             <span className="min-w-0 flex-1 text-pretty">
               {isAuthenticated ? t('products.pendingPrice') : t('products.unlockPrice')}

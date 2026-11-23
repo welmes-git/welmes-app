@@ -1,0 +1,11 @@
+{
+  "preparedAt": "2026-10-26T11:25:47.804Z",
+  "productionBefore": "dpl_76aqf73QkGq6cUzLXYMziR1SnDDd",
+  "verifiedSourceFiles": 542,
+  "changedFiles": [
+    "src/components/Header.tsx"
+  ],
+  "releaseDirectory": "/private/tmp/welmes-nav-indicator-release-xbHUeL",
+  "newDependencies": 0,
+  "databaseChanges": 0
+}

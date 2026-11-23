@@ -49,7 +49,7 @@ export function buildEnrichmentInput(product, officialSources = []) {
 }
 
 export function hashEnrichmentInput(input, {
-  provider = 'gemini', model = '', promptVersion = PROMPT_VERSION, grounding = true,
+  provider = 'openai', model = '', promptVersion = PROMPT_VERSION, grounding = true,
 } = {}) {
   return crypto.createHash('sha256')
     .update(canonicalJson({ input, provider, model, promptVersion, grounding: Boolean(grounding) }))
@@ -78,7 +78,7 @@ function snapshotOfficialSources(product, officialSources, matched) {
  * caller can skip enqueueing without overwriting a curated name.
  */
 export function buildEnrichmentJob(product, officialSources = [], {
-  provider = 'gemini',
+  provider = 'openai',
   model = '',
   env = process.env,
   grounding = true,
@@ -267,7 +267,7 @@ export function nextBackfillCursor(processedBatch = [], previous = null) {
  * worker per run. Returns provider currency plus a USD figure when convertible.
  */
 export function estimateBackfillCost(count, {
-  provider = 'gemini', env = process.env, avgInputTokens = 900, avgOutputTokens = 180,
+  provider = 'openai', env = process.env, avgInputTokens = 900, avgOutputTokens = 180,
 } = {}) {
   const per = estimateProviderCost(provider, { inputTokens: avgInputTokens, outputTokens: avgOutputTokens }, env);
   const round = (n) => (n == null ? null : Number((n * count).toFixed(6)));
@@ -576,7 +576,7 @@ export function validateEnrichmentOutput(input, providerResult, sourceType) {
 }
 
 export async function enrichProductName(product, {
-  provider = 'gemini', model = '', env = process.env, officialSources = [], grounding = true,
+  provider = 'openai', model = '', env = process.env, officialSources = [], grounding = true,
   callProvider = callProductNameProvider, inspectUrl,
 } = {}) {
   const input = buildEnrichmentInput(product, officialSources);

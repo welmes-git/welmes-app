@@ -1,0 +1,15 @@
+export const supplyConfirmationCopy: Record<string, { notice: string; action: string }> = {
+  en: { notice: 'The displayed quantity alone does not confirm physical stock, supplier allocation or dispatch timing. Check with WELMES before ordering.', action: 'Confirm availability' },
+  ja: { notice: '表示数量だけでは実物在庫、仕入先の引当、出荷時期は確定しません。ご注文前にWELMESへご確認ください。', action: '供給状況を確認' },
+  ko: { notice: '표시 수량만으로 실물 재고·공급 배정·출고일이 확정되지는 않습니다. 주문 전에 WELMES에 확인하세요.', action: '공급 가능 여부 확인' },
+  zh: { notice: '显示数量本身不代表实物库存、供应商配货或发货时间已确认。下单前请向 WELMES 核实。', action: '确认供货情况' },
+  'zh-TW': { notice: '顯示數量本身不代表實物庫存、供應商配貨或出貨時間已確認。下單前請向 WELMES 核實。', action: '確認供貨情況' },
+  es: { notice: 'La cantidad mostrada por sí sola no confirma el stock físico, la asignación del proveedor ni la fecha de envío. Consulta con WELMES antes de pedir.', action: 'Confirmar disponibilidad' },
+  fr: { notice: 'La quantité affichée ne confirme pas à elle seule le stock physique, l’allocation du fournisseur ou la date d’expédition. Consultez WELMES avant de commander.', action: 'Confirmer la disponibilité' },
+  de: { notice: 'Die angezeigte Menge allein bestätigt weder den physischen Bestand noch die Lieferantenzuteilung oder den Versandtermin. Fragen Sie vor der Bestellung bei WELMES nach.', action: 'Verfügbarkeit bestätigen' },
+  vi: { notice: 'Số lượng hiển thị không tự xác nhận tồn kho thực tế, phân bổ từ nhà cung cấp hoặc thời gian xuất hàng. Hãy kiểm tra với WELMES trước khi đặt.', action: 'Xác nhận khả năng cung ứng' },
+  th: { notice: 'จำนวนที่แสดงเพียงอย่างเดียวไม่ได้ยืนยันสต็อกจริง การจัดสรรจากผู้จัดหา หรือกำหนดส่งสินค้า กรุณาสอบถาม WELMES ก่อนสั่งซื้อ', action: 'ยืนยันความพร้อมของสินค้า' },
+  id: { notice: 'Jumlah yang ditampilkan saja tidak mengonfirmasi stok fisik, alokasi pemasok, atau waktu pengiriman. Tanyakan kepada WELMES sebelum memesan.', action: 'Konfirmasi ketersediaan' },
+  fil: { notice: 'Ang daming ipinapakita ay hindi sapat na kumpirmasyon ng pisikal na stock, alokasyon ng supplier o oras ng pagpapadala. Magtanong sa WELMES bago umorder.', action: 'Kumpirmahin ang availability' },
+  ru: { notice: 'Указанное количество само по себе не подтверждает физические остатки, выделение товара поставщиком или срок отправки. Уточните у WELMES перед заказом.', action: 'Подтвердить наличие' },
+};

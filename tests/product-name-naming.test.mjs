@@ -91,7 +91,7 @@ test('a blocking provider warning downgrades an otherwise-approvable official re
   };
   const sources = [{ brand_name: 'ビオレ', canonical_brand_name: 'Biore', official_domain: 'kao.com', active: true }];
   const providerResult = {
-    provider: 'gemini', model: 'gemini-3.8-flash', promptVersion: 'product-name-v1',
+    provider: 'openai', model: 'gpt-5.6-luna', promptVersion: 'product-name-v1',
     candidateName: 'Biore UV Aqua Rich SPF50+ PA++++ 70g',
     seoTitle: 'Biore UV Aqua Rich SPF50+ PA++++ 70g Wholesale | WELMES',
     seoDescription: 'Biore UV sunscreen 70g SPF50+ PA++++.',

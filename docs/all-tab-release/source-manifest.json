@@ -1,0 +1,13 @@
+{
+  "preparedAt": "2026-10-26T11:05:47.370Z",
+  "productionBefore": "dpl_FBBJxbD34A9H4iCX38cxLLNi7TkF",
+  "productionUrlBefore": "welmes-p3viclio3-welmes0001-8815s-projects.vercel.app",
+  "verifiedSourceFiles": 542,
+  "changedFiles": [
+    "src/components/Header.tsx"
+  ],
+  "releaseDirectory": "/private/tmp/welmes-all-tab-release-WdTtW8",
+  "allTabPath": "/products?sort=recent",
+  "newDependencies": 0,
+  "databaseChanges": 0
+}

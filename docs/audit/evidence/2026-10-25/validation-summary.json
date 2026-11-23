@@ -1,0 +1,376 @@
+{
+  "checkedOn": "2026-10-25",
+  "scope": "Local fixture/PGlite/mock verification; no production deployment/business-data mutation/live transaction/customer notification. Auth/Storage/provider services remain external gates.",
+  "lint": "PASS",
+  "apiTypes": "PASS",
+  "clientSSRAndCatalogBuild": "PASS",
+  "nodeTests": {
+    "tests": 587,
+    "pass": 587,
+    "fail": 0,
+    "skipped": 0
+  },
+  "ssrHTTP": {
+    "tests": 13,
+    "pass": 13,
+    "fail": 0,
+    "skipped": 0
+  },
+  "browserTests": {
+    "tests": 72,
+    "pass": 72,
+    "fail": 0,
+    "skipped": 0
+  },
+  "allMigrationsInstalledLocally": 68,
+  "localFullDumpRestore": "PASS",
+  "requestCoverage": {
+    "blocks": 1135,
+    "nonemptyLines": 1427,
+    "unmapped": 0,
+    "meaning": "Traceability, not percent of features/operations completed"
+  },
+  "catalogueReadOnly": {
+    "status": "READ_ONLY_AUDIT_COMPLETED",
+    "metrics": {
+      "rowCount": 5990,
+      "uniqueIds": 5990,
+      "active": 5985,
+      "withSetOptions": 5990,
+      "withObservedSupplierCost": 5935,
+      "withCostCheckTimestamp": 5935,
+      "stock50": 5454,
+      "duplicateJanGroups": 17
+    },
+    "missingDescriptions": 23,
+    "requests": 15,
+    "decodedBytes": 6833426
+  },
+  "performanceComparison": {
+    "checkedAt": "2026-10-25T07:33:09.599185+00:00",
+    "scope": "Local dependency audit, frozen CSS corpus and fixture browser/SSR measurements. No deployment, production mutation, customer notification, subscription or live transaction. Shared working tree changes can affect the main chunk; differences are not attributed to route splitting alone.",
+    "dependencies": {
+      "before": {
+        "info": 0,
+        "low": 0,
+        "moderate": 3,
+        "high": 1,
+        "critical": 0,
+        "total": 4
+      },
+      "after": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "productionAfter": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "zod": "4.3.5 -> 4.6.7",
+      "selectorParser": "6.1.4 -> 7.1.6 override",
+      "tailwind": "3.4.19 unchanged",
+      "css": {
+        "sameBytes": true,
+        "beforeBytes": 159232,
+        "afterBytes": 159232,
+        "beforeSha256": "1fd0300874fe7213a2bc8bd9f505229cdbc19edfef1889f2ba261e2d0e569030",
+        "afterSha256": "1fd0300874fe7213a2bc8bd9f505229cdbc19edfef1889f2ba261e2d0e569030",
+        "tailwindVersion": "3.4.19",
+        "selectorParserVersion": "7.1.6"
+      }
+    },
+    "initialJavaScript": {
+      "beforeRaw": 1315138,
+      "afterRaw": 1044671,
+      "rawReductionPercent": 20.57,
+      "beforeGzipEstimate": 407274,
+      "afterGzipEstimate": 335710,
+      "gzipReductionPercent": 17.57
+    },
+    "tests": {
+      "browser": {
+        "tests": 35,
+        "pass": 35,
+        "fail": 0,
+        "skip": 0
+      },
+      "ssrPackaging": {
+        "tests": 24,
+        "pass": 24,
+        "fail": 0,
+        "skip": 0
+      },
+      "typecheck": "PASS",
+      "changedTypeScriptLint": "PASS"
+    },
+    "fieldCWV": "NOT_MEASURED",
+    "slowHomeLcpGoal": "NOT_PASSED",
+    "observations": [
+      {
+        "profile": "desktop",
+        "route": "/",
+        "lcpMs": 312,
+        "clsObserved": 0.0002708333333333334,
+        "language": "en",
+        "domContentLoadedMs": 328.9000000357628,
+        "js": [
+          {
+            "path": "/assets/index-CVtgeyB8.js",
+            "transferSize": 513057,
+            "encodedBodySize": 512757,
+            "durationMs": 12.199999988079071
+          },
+          {
+            "path": "/assets/locale-en-BZsRxitJ.js",
+            "transferSize": 41519,
+            "encodedBodySize": 41219,
+            "durationMs": 11.800000011920929
+          },
+          {
+            "path": "/assets/vendor-icons-DuFEcqaA.js",
+            "transferSize": 15732,
+            "encodedBodySize": 15432,
+            "durationMs": 13.900000035762787
+          },
+          {
+            "path": "/assets/vendor-ui-DjvygMIG.js",
+            "transferSize": 33019,
+            "encodedBodySize": 32719,
+            "durationMs": 14.300000011920929
+          },
+          {
+            "path": "/assets/vendor-react-CMX9qEAp.js",
+            "transferSize": 232852,
+            "encodedBodySize": 232552,
+            "durationMs": 11.199999988079071
+          },
+          {
+            "path": "/assets/vendor-supabase-CPBQX_2L.js",
+            "transferSize": 210292,
+            "encodedBodySize": 209992,
+            "durationMs": 13
+          }
+        ],
+        "errors": []
+      },
+      {
+        "profile": "desktop",
+        "route": "/ko/buying-guide",
+        "lcpMs": 84,
+        "clsObserved": 0,
+        "language": "ko",
+        "domContentLoadedMs": 93.30000001192093,
+        "js": [
+          {
+            "path": "/assets/index-CVtgeyB8.js",
+            "transferSize": 513057,
+            "encodedBodySize": 512757,
+            "durationMs": 10.699999988079071
+          },
+          {
+            "path": "/assets/locale-en-BZsRxitJ.js",
+            "transferSize": 41519,
+            "encodedBodySize": 41219,
+            "durationMs": 10.199999988079071
+          },
+          {
+            "path": "/assets/vendor-react-CMX9qEAp.js",
+            "transferSize": 232852,
+            "encodedBodySize": 232552,
+            "durationMs": 9.800000011920929
+          },
+          {
+            "path": "/assets/vendor-icons-DuFEcqaA.js",
+            "transferSize": 15732,
+            "encodedBodySize": 15432,
+            "durationMs": 10.600000023841858
+          },
+          {
+            "path": "/assets/vendor-ui-DjvygMIG.js",
+            "transferSize": 33019,
+            "encodedBodySize": 32719,
+            "durationMs": 10.900000035762787
+          },
+          {
+            "path": "/assets/vendor-supabase-CPBQX_2L.js",
+            "transferSize": 210292,
+            "encodedBodySize": 209992,
+            "durationMs": 11.300000011920929
+          },
+          {
+            "path": "/assets/locale-ko-ChgU2a0s.js",
+            "transferSize": 50300,
+            "encodedBodySize": 50000,
+            "durationMs": 2.5
+          },
+          {
+            "path": "/assets/BuyingGuide-YAPDo92m.js",
+            "transferSize": 2556,
+            "encodedBodySize": 2256,
+            "durationMs": 7.599999964237213
+          }
+        ],
+        "errors": []
+      },
+      {
+        "profile": "slow-mobile",
+        "route": "/",
+        "lcpMs": 4508,
+        "clsObserved": 0.00477443229037982,
+        "language": "en",
+        "domContentLoadedMs": 8714.600000023842,
+        "js": [
+          {
+            "path": "/assets/index-CVtgeyB8.js",
+            "transferSize": 513057,
+            "encodedBodySize": 512757,
+            "durationMs": 8423.399999976158
+          },
+          {
+            "path": "/assets/locale-en-BZsRxitJ.js",
+            "transferSize": 41519,
+            "encodedBodySize": 41219,
+            "durationMs": 1364.5
+          },
+          {
+            "path": "/assets/vendor-react-CMX9qEAp.js",
+            "transferSize": 232852,
+            "encodedBodySize": 232552,
+            "durationMs": 5638.600000023842
+          },
+          {
+            "path": "/assets/vendor-supabase-CPBQX_2L.js",
+            "transferSize": 210292,
+            "encodedBodySize": 209992,
+            "durationMs": 5234.699999988079
+          },
+          {
+            "path": "/assets/vendor-icons-DuFEcqaA.js",
+            "transferSize": 15732,
+            "encodedBodySize": 15432,
+            "durationMs": 2009.5
+          },
+          {
+            "path": "/assets/vendor-ui-DjvygMIG.js",
+            "transferSize": 33019,
+            "encodedBodySize": 32719,
+            "durationMs": 3097.699999988079
+          }
+        ],
+        "errors": []
+      },
+      {
+        "profile": "slow-mobile",
+        "route": "/ko/buying-guide",
+        "lcpMs": 3592,
+        "clsObserved": 0,
+        "language": "ko",
+        "domContentLoadedMs": 6328.100000023842,
+        "js": [
+          {
+            "path": "/assets/vendor-react-CMX9qEAp.js",
+            "transferSize": 232852,
+            "encodedBodySize": 232552,
+            "durationMs": 4656.5
+          },
+          {
+            "path": "/assets/index-CVtgeyB8.js",
+            "transferSize": 513057,
+            "encodedBodySize": 512757,
+            "durationMs": 6051.300000011921
+          },
+          {
+            "path": "/assets/vendor-icons-DuFEcqaA.js",
+            "transferSize": 15732,
+            "encodedBodySize": 15432,
+            "durationMs": 606.0999999642372
+          },
+          {
+            "path": "/assets/locale-en-BZsRxitJ.js",
+            "transferSize": 41519,
+            "encodedBodySize": 41219,
+            "durationMs": 1333.0999999642372
+          },
+          {
+            "path": "/assets/vendor-supabase-CPBQX_2L.js",
+            "transferSize": 210292,
+            "encodedBodySize": 209992,
+            "durationMs": 4423.399999976158
+          },
+          {
+            "path": "/assets/vendor-ui-DjvygMIG.js",
+            "transferSize": 33019,
+            "encodedBodySize": 32719,
+            "durationMs": 1677.2000000476837
+          },
+          {
+            "path": "/assets/locale-ko-ChgU2a0s.js",
+            "transferSize": 50300,
+            "encodedBodySize": 50000,
+            "durationMs": 407.30000001192093
+          },
+          {
+            "path": "/assets/BuyingGuide-YAPDo92m.js",
+            "transferSize": 2556,
+            "encodedBodySize": 2256,
+            "durationMs": 186.0999999642372
+          }
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "finalInitialJSBytes": 1048773,
+  "externalGate": {
+    "checkedOn": "2026-10-25",
+    "scope": "Configuration classification only; no credentials or project hostname printed, no remote requests",
+    "databaseConnection": "HOSTED_PROJECT_NOT_VERIFIED_ISOLATED",
+    "paypalEnvironment": "LIVE_CONFIGURED",
+    "paypalCredentialsPresent": true,
+    "isolatedTestDatabaseConfirmed": false,
+    "testRecipientConfirmed": false,
+    "externalWriteTests": "NOT_RUN"
+  },
+  "evidenceHashes": {
+    "operations-health-admin-language.log": "b44f28578e23af4016a1294ea99675d4cc222ffb406bceb9dcd275fccc41d69f",
+    "browser.log": "c44dfa548c157ff753e00c17d9b73e8dc381ed3b516f4ec30dd0bbe896c977f8",
+    "account-controls-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "operations-health-sql.log": "1451cb8ed1db39b27e225a36275e8084bd662704ee639c698679216dfea62c8e",
+    "verify.log": "a8153c6d6fca55d17b37c8a6bec537c1a6939cbe93dacc70a9b60e767d920608",
+    "operations-health-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "operations-health-browser.log": "5967d62f1a85be12e4bb19b96cbb4d1f6697b9db6c29df3454cd7d3ba4980013",
+    "account-browser.log": "1db0d88619118fc8cb6fde3abaf1c5a12d1b2e4211c93d87124ec3b7a9d1cc91",
+    "full-schema.log": "8736dbd774f225d30ff409e8ddedf9afc5e7de5cfcfbdc66cdd4a124af802f42",
+    "account-controls-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "paypal-recovery.log": "f9a3a31253fbaa55610f81612e83b76cc4cb444309104790210771e9ff61ee4b",
+    "account-controls-browser.log": "0387638baa61be648b80dd47c9c93072f8384eff1a725afe3873bbdc16e74ef9",
+    "operations-health-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recovery-schema-final.log": "e93f00b7c39549b6a6122f501f74c64e325c76cba2605c0d2952210c1eab9181",
+    "checkout-browser.log": "0f48c9ca26e3af8ae6c2e3b3c88167529fa6ceba6d3e724f9823c3e808cd9594",
+    "live-product-readonly.log": "44cdd086b512b07b69e50731c3a81be750dca13334a82d87b943d1d9095df583",
+    "account-controls-sql.log": "ce323c12f5431d2af9a660d9932cbdbe9da0640c0d2eb13fb10f4e88221b3c2f"
+  },
+  "dependencyAdvisories": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "originalAttachmentVerified": true,
+  "missingDocumentationLinks": 0,
+  "auditArtifactSecretCheck": {
+    "filesChecked": 145,
+    "matches": 0,
+    "scope": "Current audit text artifacts compared with configured private secret values; no values printed. Not a complete repository/Git-history or unknown-secrets scan."
+  }
+}

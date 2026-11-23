@@ -1,0 +1,90 @@
+
+> my-app@0.0.0 build
+> tsc -b && npm run build:client && npm run build:server && npm run build:catalog && node server/build-seo-assets.mjs
+
+
+> my-app@0.0.0 build:client
+> vite build --outDir dist/client
+
+vite v7.3.0 building client environment for production...
+transforming...
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 2752 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/index.html                                    2.88 kB │ gzip:   1.11 kB
+dist/client/assets/AdminPager-BfobSJia.css                1.11 kB │ gzip:   0.41 kB
+dist/client/assets/index-C5wGxFcG.css                   127.78 kB │ gzip:  22.50 kB
+dist/client/assets/CustomerSupport-BKgia6xv.js            0.30 kB │ gzip:   0.23 kB
+dist/client/assets/Login-AazFDaOe.js                      0.39 kB │ gzip:   0.28 kB
+dist/client/assets/AdminLanguageProvider-D2YW8XK8.js      0.76 kB │ gzip:   0.48 kB
+dist/client/assets/Wishlist-BkVbTTJO.js                   4.11 kB │ gzip:   1.24 kB
+dist/client/assets/ResetPassword-BOEJjcFn.js              6.58 kB │ gzip:   2.12 kB
+dist/client/assets/PendingApproval-BZna0xf8.js           11.49 kB │ gzip:   2.36 kB
+dist/client/assets/AdminPager-CFHhQh9u.js                12.05 kB │ gzip:   4.14 kB
+dist/client/assets/vendor-icons-Bchn6vKX.js              15.43 kB │ gzip:   5.72 kB
+dist/client/assets/OrderPrint-CKwS-aSL.js                16.27 kB │ gzip:   3.88 kB
+dist/client/assets/ProductList-DoBG6qiT.js               17.60 kB │ gzip:   4.71 kB
+dist/client/assets/Register-CITd6mex.js                  19.62 kB │ gzip:   5.10 kB
+dist/client/assets/vendor-ui-BvicmwG1.js                 32.72 kB │ gzip:  10.99 kB
+dist/client/assets/AdminSupply-Bg00cdLT.js               32.97 kB │ gzip:   8.99 kB
+dist/client/assets/MyAccount-BD0u6DmZ.js                 37.75 kB │ gzip:   8.23 kB
+dist/client/assets/Legal-C_lDZKcz.js                     41.34 kB │ gzip:  13.95 kB
+dist/client/assets/Checkout-DXRRQjw1.js                  57.57 kB │ gzip:  14.11 kB
+dist/client/assets/admin-locales-BbafiCQw.js             66.17 kB │ gzip:  23.08 kB
+dist/client/assets/registrationPhone-1v20N_Ov.js        119.61 kB │ gzip:  29.69 kB
+dist/client/assets/vendor-supabase-CPBQX_2L.js          209.99 kB │ gzip:  54.72 kB
+dist/client/assets/vendor-react-CXWcxOwR.js             231.04 kB │ gzip:  73.88 kB
+dist/client/assets/app-locales-CqmCL-9l.js              566.50 kB │ gzip: 186.72 kB
+dist/client/assets/AdminDashboard-C1Lc3XXP.js           646.90 kB │ gzip: 172.90 kB
+dist/client/assets/index-DCSgBGY2.js                    831.49 kB │ gzip: 248.39 kB
+dist/client/assets/cn2t-DDyjQPTw.js                   1,100.39 kB │ gzip: 451.88 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.67s
+
+> my-app@0.0.0 build:server
+> vite build --ssr src/entry-server.tsx --outDir dist/server
+
+vite v7.3.0 building ssr environment for production...
+transforming...
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 176 modules transformed.
+rendering chunks...
+dist/server/assets/CustomerSupport-DdeQkC4a.js            0.52 kB
+dist/server/assets/Login-BjAeo9i3.js                      0.58 kB
+dist/server/assets/registrationPhone-BYI-GHZS.js          1.20 kB
+dist/server/assets/Wishlist-DZeLAY2T.js                   4.60 kB
+dist/server/assets/ResetPassword-ycgADhCx.js              8.74 kB
+dist/server/assets/PendingApproval-CATGmyuJ.js           11.56 kB
+dist/server/assets/AdminPager-CEFVYri2.js                14.87 kB
+dist/server/assets/OrderPrint-Ci-KkQTl.js                19.20 kB
+dist/server/assets/ProductList-Di487cf6.js               24.56 kB
+dist/server/assets/Register-CGIaWWlx.js                  25.38 kB
+dist/server/assets/Legal-_V2AJMA2.js                     41.81 kB
+dist/server/assets/AdminSupply-pyEs-f4s.js               44.50 kB
+dist/server/assets/MyAccount-CGLrjz7l.js                 47.62 kB
+dist/server/assets/Checkout-BY-5wCtL.js                  58.49 kB
+dist/server/assets/AdminLanguageProvider-twE28gsR.js     72.74 kB
+dist/server/assets/AdminDashboard-Blo0xn8h.js           324.44 kB
+dist/server/entry-server.js                           1,514.35 kB
+✓ built in 941ms
+
+> my-app@0.0.0 build:catalog
+> vite build --ssr src/lib/catalogQuery.ts --outDir dist/catalog
+
+vite v7.3.0 building ssr environment for production...
+transforming...
+✓ 6 modules transformed.
+rendering chunks...
+dist/catalog/entry-server.js  47.36 kB
+✓ built in 150ms
+{"seoManifest":"preserved","reason":"Public catalogue environment unavailable"}
+{"sourceCacheBuckets":60,"compressedBytes":9190721}

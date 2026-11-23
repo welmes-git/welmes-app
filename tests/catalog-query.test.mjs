@@ -44,7 +44,7 @@ test('inactive products stay listed (visibility policy unchanged)', () => {
 
 test('search uses the storefront normaliser and AND-matches tokens', () => {
   const q = (search) => queryCatalogLocally(catalogue, { search }, { canSeePrices: true }).items.map((p) => p.id).sort();
-  assert.deepEqual(q('biore'), [2]);
+  assert.deepEqual(q('biore'), [2, 3]); // English brand alias also matches ビオレ.
   assert.deepEqual(q('ＢＩＯＲＥ spf50'), [2]);
   assert.deepEqual(q('ビオレ'), [2, 3]);
   assert.deepEqual(q('ビオレ 洗顔'), [3]);

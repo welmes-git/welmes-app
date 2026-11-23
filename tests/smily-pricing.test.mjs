@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {PGlite} from '@electric-sql/pglite';
+import {smilyCartPricing} from '../src/lib/smilyPricing.ts';
+import rules from '../src/config/smilyPricing.json' with {type:'json'};
+test('server prices real case units, combined tier boundaries, stock-gated trials and existing products',async()=>{
+ const db=new PGlite();
+ try{
+ await db.exec(`create role anon;create role authenticated;
+ create table products(id bigserial primary key,name text,name_en text,name_i18n jsonb,name_en_status text,name_en_manual_locked boolean,name_i18n_status text check(name_i18n_status in ('pending','translated','review_required','failed','human_locked')),name_i18n_manual_locked boolean,brand text,category text,image text,images text[],original_price integer,wholesale_price integer,discount integer,tags text[],search_aliases text[],description text,jan text,stock integer,rating numeric,reviews integer,status text,set_options jsonb);
+ create table suppliers(id uuid primary key default gen_random_uuid(),name text,is_internal boolean,status text,payment_terms text,notes text);
+ create table product_supply(product_id bigint primary key,supplier_id uuid,cost_price numeric(12,2));
+ create function is_admin() returns boolean language sql as $$select false$$;
+ create function catalog_can_see_prices() returns boolean language sql as $$select coalesce(current_setting('test.prices',true),'false')='true'$$;
+ create table tax_rules(id integer primary key,active boolean,effective_from date,ship_to text,priority integer,rate numeric,mode text,note_key text);
+ insert into tax_rules values(1,true,'2020-01-01','JP',1,0.1,'domestic_vat','domestic'),(2,true,'2020-01-01',null,2,0,'export_exempt','export');`);
+ await db.exec(await fs.readFile('supabase/migrations/20261018_smily_method_pricing.sql','utf8'));
+ await db.exec(await fs.readFile('supabase/migrations/20261019_smily_order_price_rules.sql','utf8'));
+ const p=(await db.query('select * from products order by id')).rows;
+ assert.equal(p.length,22);assert.equal(p.find(p=>p.jan==='4580554982626').set_options[0].unitsPerSet,80);assert.ok(p.every(p=>p.stock===0));
+ const local=(product,quantity=1,option='SMILY_CASE')=>({product:{id:product.id,jan:product.jan,wholesalePrice:product.wholesale_price},quantity,setOption:product.set_options.find(o=>o.id===option)});
+ const input=items=>items.map(i=>({product_id:i.product.id,quantity:i.quantity,set_option_id:i.setOption?.id??null}));
+ const quote=async(items,country='KR')=>(await db.query('select _price_order($1,$2) q',[JSON.stringify(input(items)),JSON.stringify({countryCode:country})])).rows[0].q;
+ for(const product of p)for(const quantity of [1,2,5,12]){const items=[local(product,quantity)];const server=await quote(items);assert.equal(server.subtotal,smilyCartPricing(items).total);assert.equal(server.smily_percent,smilyCartPricing(items).percent);}
+ for(const quantities of [[1,1],[2,2],[4,3],[9,9]]){const items=quantities.map((q,i)=>local(p[i],q));assert.equal((await quote(items)).subtotal,smilyCartPricing(items).total);}
+ const cica=p.find(p=>p.jan==='4580554981926');assert.equal((await quote([local(cica)])).subtotal,47520);assert.equal((await quote([local(cica)],'JP')).tax,4752);
+ const nmn=p.find(p=>p.jan==='4580554981940');assert.equal((await quote([local(nmn)])).subtotal,744000);
+ await assert.rejects(()=>quote([{product:{id:cica.id},quantity:1}]),/SMILY_CASE_REQUIRED/);
+ await db.exec(`insert into products(id,name,wholesale_price,status,stock) values(999,'Other supplier',600000,'active',1000)`);
+ const mixed=[local(cica),{product:{id:999,wholesalePrice:600000},quantity:1}];const m=await quote(mixed);assert.equal(m.smily_percent,55);assert.equal(m.subtotal,647520);
+ await db.query('update smily_price_rules set test_enabled=true where product_id=$1',[cica.id]);
+ const trialProduct=(await db.query('select * from products where id=$1',[cica.id])).rows[0];
+ const trial=local(trialProduct,1,'SMILY_TEST_6');await assert.rejects(()=>quote([trial]),/SMILY_TEST_UNAVAILABLE/);
+ await db.query('update products set stock=100 where id=$1',[cica.id]);
+ await assert.rejects(()=>quote([trial]),/SMILY_TEST_MINIMUM_10000/);
+ const trial2={...trial,quantity:2};const trialQuote=await quote([trial2]);assert.equal(trialQuote.subtotal,14040);assert.equal(trialQuote.smily_standard_subtotal,0);
+ await db.query('update smily_price_rules set test_enabled=true where product_id=$1',[nmn.id]);
+ assert.equal((await db.query('select jsonb_array_length(set_options) as n from products where id=$1',[nmn.id])).rows[0].n,1);
+ await assert.rejects(()=>db.query('select quote_order($1,$2)',[JSON.stringify(input([local(cica)])),'{}']),/MEMBER_NOT_APPROVED/);
+ await db.exec(`set role authenticated`);assert.equal((await db.query('select count(*)::int n from smily_supplier_quote_lines')).rows[0].n,0);await db.exec('reset role');
+ await db.exec(`select set_config('test.prices','true',false)`);assert.equal((await db.query('select quote_order($1,$2) q',[JSON.stringify(input([local(cica)])),'{}'])).rows[0].q.subtotal,47520);
+ await db.exec(`insert into products(id,name,wholesale_price,status,stock) values(1000,'Boundary',500,'active',10000);insert into smily_price_rules(product_id,jan,reference_price,case_units) values(1000,'TEST_BOUNDARY',909,1)`);
+ const boundaryProduct=(await db.query('select * from products where id=1000')).rows[0];
+ for(const [quantity,percent] of [[399,55],[400,52],[999,52],[1000,50]])assert.equal((await quote([local(boundaryProduct,quantity)])).smily_percent,percent);
+ await db.exec(`create schema auth;create function auth.uid() returns uuid language sql as $$select '00000000-0000-0000-0000-000000000001'::uuid$$;
+ create function gen_random_bytes(n integer) returns bytea language sql volatile as $$select decode(substr(md5(random()::text),1,n*2),'hex')$$;
+ create table members(id uuid,auth_id uuid,status text,company_name text);
+ insert into members values('00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000001','approved','Test buyer');
+ create table fx_rates(currency text,rate_jpy numeric,fetched_at timestamptz);
+ create table orders(id text,member_id uuid,member_name text,subtotal numeric,vat numeric,total numeric,status text,date date,po_number text,notes text,shipping_address jsonb,payment_method text,payment_status text,payment_provider text,idempotency_key text,payment_due_at timestamptz,tax_rate numeric,tax_mode text,tax_note_key text,shipping_fee integer,incoterms text,ship_to_country text,charge_currency text,charge_amount numeric,fx_rate numeric);
+ create table order_items(order_id text,product_snapshot jsonb,quantity integer,set_option jsonb);`);
+ await db.exec(await fs.readFile('supabase/migrations/20261020_smily_order_snapshot.sql','utf8'));
+ await db.query('update products set stock=24 where id=$1',[nmn.id]);
+ const ordered=(await db.query(`select place_order($1,$2) q`,[JSON.stringify(input([local(nmn)])),JSON.stringify({recipient:'Buyer',addressLine1:'Test address',countryCode:'KR'})])).rows[0].q;
+ assert.equal(ordered.subtotal,744000);
+ const snapshot=(await db.query('select * from order_items')).rows[0];assert.equal(snapshot.set_option.wholesalePrice,744000);assert.equal(snapshot.set_option.priceVersion,'smily-20261004-v1');assert.equal(snapshot.product_snapshot.jan,nmn.jan);
+ assert.equal((await db.query('select stock from products where id=$1',[nmn.id])).rows[0].stock,0);
+ const ordersBefore=(await db.query('select count(*)::int n from orders')).rows[0].n;
+ await assert.rejects(()=>db.query('select place_order($1,$2)',[JSON.stringify(input([local(nmn)])),JSON.stringify({recipient:'Buyer',addressLine1:'Test address',countryCode:'KR'})]),/INSUFFICIENT_STOCK/);
+ assert.equal((await db.query('select count(*)::int n from orders')).rows[0].n,ordersBefore);
+ assert.equal(rules.length,22);
+ }finally{await db.close();}
+});

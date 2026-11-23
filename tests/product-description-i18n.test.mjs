@@ -101,6 +101,22 @@ test('validateTranslations: missing language flagged', () => {
   assert.ok(violations.en.length > 0);
 });
 
+test('validateTranslations accepts persisted extra blocks with label/value objects', () => {
+  const source = buildTranslationSource([
+    { key: 'overview', label: '商品説明', value: 'A simple product.' },
+    { key: null, label: '', value: '約１本分をこの1枚に。' },
+  ], ['fil']);
+  const { status, i18n, violations } = validateTranslations(source, {
+    fil: {
+      overview: 'Simpleng produkto.',
+      extras: [{ label: '', value: 'Katumbas ng 1 bote ang laman ng 1 sheet.' }],
+    },
+  });
+  assert.equal(status, 'auto_approved');
+  assert.deepEqual(violations, {});
+  assert.equal(i18n.fil.extras[0].value, 'Katumbas ng 1 bote ang laman ng 1 sheet.');
+});
+
 test('SECTION_KEYS matches template order', () => {
   assert.deepEqual(SECTION_KEYS, ['overview', 'usage', 'size', 'spec', 'shipping']);
 });

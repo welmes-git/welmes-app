@@ -42,8 +42,8 @@ export function hashTranslationInput(source, promptVersion = TRANSLATION_PROMPT_
 // Physical measurement units that must survive translation verbatim (they are
 // not natural-language words). Time words (週間/日/時間/주/일 …) are intentionally
 // excluded because they are meant to be translated (e.g. 3週間 → 3 weeks).
-const UNIT_TOKENS = /(\d+(?:[.,]\d+)?\s*(?:g|kg|mg|ml|mL|L|cm|mm|%|℃|°C|個|枚|本|袋|包|錠|粒))/gi;
-const NUMBER_TOKENS = /\d+(?:[.,]\d+)?/g;
+const UNIT_TOKENS = /([0-9０-９]+(?:[.,．][0-9０-９]+)?\s*(?:g|kg|mg|ml|mL|L|cm|mm|%|℃|°C)(?!\p{Script=Latin}))/giu;
+const NUMBER_TOKENS = /[0-9０-９]+(?:[.,．][0-9０-９]+)?/g;
 // SPF/PA are cosmetic-critical and must survive translation verbatim.
 const SPF_PA_TOKENS = /(SPF\s*\d+\+?|PA\s*\++)/gi;
 
@@ -52,7 +52,7 @@ function extractTokens(text, re) {
   const s = String(text || '');
   let m;
   const rx = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
-  while ((m = rx.exec(s)) !== null) out.push(m[0].replace(/\s+/g, '').toLowerCase());
+  while ((m = rx.exec(s)) !== null) out.push(m[0].replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[．]/g, '.').replace(/\s+/g, '').toLowerCase());
   return out.sort();
 }
 
@@ -110,7 +110,11 @@ export function checkSectionGuards(key, sourceValue, translatedValue) {
   }
   // Length sanity (very loose — only catches gross truncation/expansion).
   const ratio = out.length / Math.max(1, src.length);
-  if (ratio < 0.2 || ratio > 6) violations.push('length_out_of_bounds');
+  // Short Japanese dispatch labels expand naturally in other languages (e.g.
+  // 5営業日以内 -> Ipinapadala sa loob ng 5 araw ng negosyo). Number/unit guards
+  // above still apply; bound the absolute text and expansion for this one key.
+  const shortShipping = key === 'shipping' && src.length <= 20 && out.length <= 100 && ratio <= 20;
+  if (ratio < 0.2 || ratio > 6 && !shortShipping) violations.push('length_out_of_bounds');
 
   return violations;
 }
@@ -123,7 +127,7 @@ export function checkSectionGuards(key, sourceValue, translatedValue) {
  * omitted from publish and recorded in `violations`.
  *
  * @param {{sections:{key,label,value}[], targetLangs:string[]}} source
- * @param {Record<string, Record<string,string> & {extras?: string[]}>} translations
+ * @param {Record<string, Record<string,string> & {extras?: (string|{label?:string,value:string})[]}>} translations
  */
 export function validateTranslations(source, translations = {}) {
   const violations = {};
@@ -153,7 +157,12 @@ export function validateTranslations(source, translations = {}) {
       const outExtras = Array.isArray(t.extras) ? t.extras : [];
       const extras = [];
       srcExtras.forEach((s, i) => {
-        const v = outExtras[i];
+        const entry = outExtras[i];
+        // Persisted manual translations store extras as {label, value}; older
+        // translation jobs may provide plain strings. Validate the text in
+        // either representation rather than coercing an object to
+        // "[object Object]" and reporting false number/length failures.
+        const v = entry && typeof entry === 'object' ? entry.value : entry;
         const sectionViolations = checkSectionGuards(null, s.value, v);
         if (sectionViolations.length) langViolations.push(`extra[${i}]:${sectionViolations.join('|')}`);
         else extras.push({ label: s.label, value: String(v).trim() });
@@ -182,8 +191,8 @@ export function validateTranslations(source, translations = {}) {
  * @param {object} [opts] provider/model/env/targetLangs/priority/maxAttempts/force
  */
 export function buildTranslationJob(product, opts = {}) {
-  const provider = opts.provider || 'gemini';
-  const model = opts.model || (opts.env && opts.env.GEMINI_MODEL) || 'gemini-3.8-flash';
+  const provider = opts.provider || 'openai';
+  const model = opts.model || (opts.env && opts.env.OPENAI_NAME_MODEL) || 'manual-direct';
   const targetLangs = opts.targetLangs || DEFAULT_TARGET_LANGS;
   const source = buildTranslationSource(product.descriptionSections || [], targetLangs);
   if (!source.sections.length) return null;

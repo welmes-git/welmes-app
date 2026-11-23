@@ -1,0 +1,278 @@
+{
+  "checkedAt": "2026-10-19T07:09:14.037Z",
+  "mode": "anonymous read only, sequential 13 GET requests, no security probing",
+  "vantage": "execution host; country/last mile unverified",
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "url": "https://www.welmes.business/",
+      "headersMs": 1207.4,
+      "totalMs": 1210.8,
+      "decodedBytes": 123448,
+      "headers": {
+        "cache-control": "public, max-age=0",
+        "content-type": "text/html; charset=utf-8",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server-timing": "catalogue;dur=688.7",
+        "strict-transport-security": "max-age=63072000",
+        "x-content-type-options": "nosniff",
+        "x-vercel-cache": "MISS"
+      },
+      "title": "Japanese Products Wholesale for Businesses | WELMES",
+      "canonical": "https://www.welmes.business/",
+      "robots": "index,follow",
+      "h1Count": 1,
+      "privateKeyNames": []
+    },
+    {
+      "path": "/products?search=Biore",
+      "status": 200,
+      "url": "https://www.welmes.business/products?search=Biore",
+      "headersMs": 521.1,
+      "totalMs": 524.4,
+      "decodedBytes": 2905,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "text/html; charset=utf-8",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=63072000",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow",
+        "x-vercel-cache": "MISS"
+      },
+      "title": "WELMES - Japanese Cosmetics Wholesale Platform",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "privateKeyNames": []
+    },
+    {
+      "path": "/brands",
+      "status": 200,
+      "url": "https://www.welmes.business/brands",
+      "headersMs": 517,
+      "totalMs": 521.1,
+      "decodedBytes": 103321,
+      "headers": {
+        "cache-control": "public, max-age=0",
+        "content-type": "text/html; charset=utf-8",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server-timing": "catalogue;dur=27.5",
+        "strict-transport-security": "max-age=63072000",
+        "x-content-type-options": "nosniff",
+        "x-vercel-cache": "MISS"
+      },
+      "title": "Japanese Brands Wholesale Directory | WELMES",
+      "canonical": "https://www.welmes.business/brands",
+      "robots": "index,follow",
+      "h1Count": 1,
+      "privateKeyNames": []
+    },
+    {
+      "path": "/buying-guide",
+      "status": 200,
+      "url": "https://www.welmes.business/buying-guide",
+      "headersMs": 518.8,
+      "totalMs": 520.4,
+      "decodedBytes": 27917,
+      "headers": {
+        "cache-control": "public, max-age=0",
+        "content-type": "text/html; charset=utf-8",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server-timing": "catalogue;dur=9.2",
+        "strict-transport-security": "max-age=63072000",
+        "x-content-type-options": "nosniff",
+        "x-vercel-cache": "MISS"
+      },
+      "title": "How to buy Japanese products wholesale with WELMES",
+      "canonical": "https://www.welmes.business/buying-guide",
+      "robots": "index,follow",
+      "h1Count": 1,
+      "privateKeyNames": []
+    },
+    {
+      "path": "/ko/buying-guide",
+      "status": 200,
+      "url": "https://www.welmes.business/ko/buying-guide",
+      "headersMs": 524.3,
+      "totalMs": 526.1,
+      "decodedBytes": 27905,
+      "headers": {
+        "cache-control": "public, max-age=0",
+        "content-type": "text/html; charset=utf-8",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server-timing": "catalogue;dur=9.1",
+        "strict-transport-security": "max-age=63072000",
+        "x-content-type-options": "nosniff",
+        "x-vercel-cache": "MISS"
+      },
+      "title": "WELMES에서 일본 상품을 도매로 구매하는 방법",
+      "canonical": "https://www.welmes.business/ko/buying-guide",
+      "robots": "index,follow",
+      "h1Count": 1,
+      "privateKeyNames": []
+    },
+    {
+      "path": "/register",
+      "status": 200,
+      "url": "https://www.welmes.business/register",
+      "headersMs": 328.3,
+      "totalMs": 330.1,
+      "decodedBytes": 2905,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "text/html; charset=utf-8",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=63072000",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow",
+        "x-vercel-cache": "MISS"
+      },
+      "title": "WELMES - Japanese Cosmetics Wholesale Platform",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "privateKeyNames": []
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "url": "https://www.welmes.business/login",
+      "headersMs": 254.2,
+      "totalMs": 254.8,
+      "decodedBytes": 2905,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "text/html; charset=utf-8",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=63072000",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow",
+        "x-vercel-cache": "MISS"
+      },
+      "title": "WELMES - Japanese Cosmetics Wholesale Platform",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "privateKeyNames": []
+    },
+    {
+      "path": "/support",
+      "status": 200,
+      "url": "https://www.welmes.business/support",
+      "headersMs": 279.1,
+      "totalMs": 280.7,
+      "decodedBytes": 2905,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "text/html; charset=utf-8",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=63072000",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow",
+        "x-vercel-cache": "MISS"
+      },
+      "title": "WELMES - Japanese Cosmetics Wholesale Platform",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "privateKeyNames": []
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "url": "https://www.welmes.business/terms",
+      "headersMs": 192.1,
+      "totalMs": 192.6,
+      "decodedBytes": 2905,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "text/html; charset=utf-8",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=63072000",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow",
+        "x-vercel-cache": "MISS"
+      },
+      "title": "WELMES - Japanese Cosmetics Wholesale Platform",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "privateKeyNames": []
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "url": "https://www.welmes.business/privacy",
+      "headersMs": 343,
+      "totalMs": 344,
+      "decodedBytes": 2905,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "text/html; charset=utf-8",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=63072000",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, follow",
+        "x-vercel-cache": "MISS"
+      },
+      "title": "WELMES - Japanese Cosmetics Wholesale Platform",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "privateKeyNames": []
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "url": "https://www.welmes.business/robots.txt",
+      "headersMs": 687.4,
+      "totalMs": 688,
+      "decodedBytes": 2689,
+      "headers": {
+        "cache-control": "public, max-age=0",
+        "content-type": "text/plain; charset=utf-8",
+        "strict-transport-security": "max-age=63072000",
+        "x-content-type-options": "nosniff",
+        "x-vercel-cache": "MISS"
+      },
+      "h1Count": 0,
+      "privateKeyNames": []
+    },
+    {
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "url": "https://www.welmes.business/sitemap-index.xml",
+      "headersMs": 227.4,
+      "totalMs": 229.1,
+      "decodedBytes": 1072,
+      "headers": {
+        "cache-control": "public, max-age=0",
+        "content-type": "application/xml; charset=utf-8",
+        "strict-transport-security": "max-age=63072000",
+        "x-content-type-options": "nosniff",
+        "x-vercel-cache": "MISS"
+      },
+      "h1Count": 0,
+      "privateKeyNames": []
+    },
+    {
+      "path": "/api/catalog?kind=page&limit=1&offset=0",
+      "status": 200,
+      "url": "https://www.welmes.business/api/catalog?kind=page&limit=1&offset=0",
+      "headersMs": 840.1,
+      "totalMs": 841.8,
+      "decodedBytes": 1432,
+      "headers": {
+        "cache-control": "public, max-age=60",
+        "content-type": "application/json; charset=utf-8",
+        "strict-transport-security": "max-age=63072000",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex",
+        "x-vercel-cache": "MISS",
+        "x-welmes-catalogue-source": "live"
+      },
+      "h1Count": 0,
+      "privateKeyNames": [],
+      "catalogTotal": 5990,
+      "stock": [
+        50
+      ]
+    }
+  ]
+}

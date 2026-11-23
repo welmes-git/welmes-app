@@ -1,0 +1,24 @@
+{
+  "environment": "local PGlite only",
+  "externalCalls": 0,
+  "operatingDatabaseModified": false,
+  "partialRefund": {
+    "expectedCharge": 100,
+    "refundedAmountPassed": 1,
+    "order": {
+      "id": "PARTIAL",
+      "payment_status": "refunded",
+      "status": "cancelled"
+    },
+    "stock": 10
+  },
+  "lateCaptureAfterCancellation": {
+    "order": {
+      "id": "CANCELLED",
+      "payment_status": "paid",
+      "status": "cancelled",
+      "paid_amount": "100"
+    },
+    "stock": 10
+  }
+}

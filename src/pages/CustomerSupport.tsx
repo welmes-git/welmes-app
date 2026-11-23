@@ -1,3 +1,8 @@
+import WhatsAppIcon from '../components/WhatsAppIcon';
+import { BuyerSupportPage } from '../components/support/BuyerSupport';
+import { buyerSupportEnabled } from '../lib/buyerSupport';
+import {useLocation} from 'react-router-dom';
+import {inquiryProduct} from '../lib/catalogGrowth';
 import { useState, useEffect, useRef } from 'react';
 import { Phone, Mail, MapPin, Clock, ChevronDown, ChevronUp, Send, CheckCircle, MessageCircle, Loader2 } from 'lucide-react';
 import { useStore } from '../store/useStore';
@@ -30,7 +35,8 @@ function LiveChat() {
   const { t } = useTranslation();
   const [room, setRoom] = useState<SupportRoom | null>(null);
   const [messages, setMessages] = useState<SupportMessage[]>([]);
-  const [input, setInput] = useState('');
+  const location=useLocation();
+  const [input, setInput] = useState(()=>{const product=inquiryProduct(location.search);return product?`${t('support.productInquiryPrefill',{product:product.name})}\nProduct ID: ${product.id}`:'';});
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -206,12 +212,13 @@ function LiveChat() {
 
 type PageTab = 'faq' | 'contact' | 'chat';
 
-export default function CustomerSupport() {
+function LegacyCustomerSupport() {
   const { t } = useTranslation();
-  const [pageTab, setPageTab] = useState<PageTab>('faq');
+  const location=useLocation();
+  const [pageTab, setPageTab] = useState<PageTab>(()=>inquiryProduct(location.search)?'contact':'faq');
   const [activeCategory, setActiveCategory] = useState('membership');
   const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', category: '', message: '' });
+  const [form, setForm] = useState(()=>{const product=inquiryProduct(location.search);return {name:'',email:'',category:'',message:product?`${t('support.productInquiryPrefill',{product:product.name})}\nProduct ID: ${product.id}`:''};});
 
   const faqCategories = [
     { id: 'membership', label: t('support.faqCategories.membership') },
@@ -232,7 +239,7 @@ export default function CustomerSupport() {
   const formCategories = t('support.formCategories', { returnObjects: true }) as string[];
 
   const contactCards = [
-    { icon: Phone,  label: t('support.phone'),  value: '1544-1234',        sub: 'Mon – Fri  09:00 – 18:00\n(Lunch 12:00 – 13:00)' },
+    { icon: Phone,  label: t('support.phone'),  value: '+81 70-2301-0090',        sub: 'Mon – Fri  09:00 – 18:00\n(Lunch 12:00 – 13:00)' },
     { icon: Mail,   label: t('support.email'),  value: 'welmes0001@gmail.com', sub: 'We reply within 1 business day' },
     { icon: MapPin, label: t('support.address'), value: 'WELMES Tower 15F', sub: '123 Teheran-ro, Gangnam-gu\nSeoul, South Korea' },
     { icon: Clock,  label: t('support.hours'),  value: 'Mon – Fri',        sub: '09:00 – 18:00 KST\nClosed on weekends & holidays' },
@@ -273,6 +280,7 @@ export default function CustomerSupport() {
               <p className="text-[11px] text-ink-500 font-bold uppercase tracking-[0.02em] mb-1">{label}</p>
               <p className="text-[15px] font-bold tabular-nums text-ink-900 mb-1">{value}</p>
               <p className="text-[12px] text-ink-500 leading-relaxed whitespace-pre-line">{sub}</p>
+              {Icon===Phone&&<div className="mt-3"><a href="https://wa.me/817023010090" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 min-h-11 px-4 border border-line rounded-sm text-sm hover:bg-sunken transition-colors"><WhatsAppIcon className="shrink-0" />{t('support.whatsapp')}</a></div>}
             </div>
           ))}
         </div>
@@ -339,8 +347,9 @@ export default function CustomerSupport() {
                 {t('support.sendMessageDesc')}
               </p>
               <div className="bg-sunken rounded-sm p-5 space-y-3">
+                <a href="https://wa.me/817023010090" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 min-h-11 px-4 border border-line rounded-sm text-sm hover:bg-sunken transition-colors"><WhatsAppIcon className="shrink-0" />{t('support.whatsapp')}</a>
                 {[
-                  { label: t('support.phone'), value: '1544-1234' },
+                  { label: t('support.phone'), value: '+81 70-2301-0090' },
                   { label: t('support.email'), value: 'welmes0001@gmail.com' },
                   { label: t('support.hours'), value: 'Mon – Fri  09:00 – 18:00 KST' },
                 ].map(({ label, value }) => (
@@ -436,3 +445,5 @@ export default function CustomerSupport() {
     </div>
   );
 }
+
+export default function CustomerSupport() { return buyerSupportEnabled ? <BuyerSupportPage /> : <LegacyCustomerSupport />; }

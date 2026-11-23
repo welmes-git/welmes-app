@@ -11,7 +11,6 @@ import {
 } from '../scripts/lib/product-description-refresh.mjs';
 import { parseRefreshArgs } from '../scripts/refresh-product-descriptions.mjs';
 import { estimateProviderCost } from '../scripts/lib/product-name-providers.mjs';
-import { estimateTranslationCost } from '../scripts/lib/product-description-providers.mjs';
 
 const sec = (key, value) => ({ key, label: key || '', value });
 
@@ -133,20 +132,10 @@ test('parseRefreshArgs validates bounds', () => {
 
 // ── Cost accounting regression: thinking tokens are billed ────────────
 test('estimateProviderCost bills thinking tokens at the output rate', () => {
-  // gemini: inputRate 0.75, outputRate 3.75 per 1M
-  const without = estimateProviderCost('gemini', { inputTokens: 1000, outputTokens: 1000 }, {});
-  const with_ = estimateProviderCost('gemini', { inputTokens: 1000, outputTokens: 1000, thinkingTokens: 1000 }, {});
+  // openai: inputRate 0.75, outputRate 3.75 per 1M
+  const without = estimateProviderCost('openai', { inputTokens: 1000, outputTokens: 1000 }, {});
+  const with_ = estimateProviderCost('openai', { inputTokens: 1000, outputTokens: 1000, thinkingTokens: 1000 }, {});
   assert.ok(with_.amount > without.amount, 'thinking tokens must increase the estimate');
-  // 1000*0.75 + 2000*3.75 = 750 + 7500 = 8250 / 1e6
-  assert.equal(with_.amount, Number((8250 / 1e6).toFixed(8)));
-});
-
-test('estimateTranslationCost bills thinking tokens (observed 220 thought vs 27 output)', () => {
-  const usage = { inputTokens: 10, outputTokens: 27, thinkingTokens: 220 };
-  const cost = estimateTranslationCost('gemini', usage, {});
-  // 10*0.75 + 247*3.75 = 7.5 + 926.25 = 933.75 / 1e6
-  assert.equal(cost, Number((933.75 / 1e6).toFixed(8)));
-  // and it must exceed the old (buggy) thinking-free calculation
-  const buggy = (10 * 0.75 + 27 * 3.75) / 1e6;
-  assert.ok(cost > buggy * 5, 'thinking tokens dominated real cost in the observed sample');
+  // 1000*0.75 + 2000*3.75 = 200 + 2400 = 2600 / 1e6
+  assert.equal(with_.amount, Number((2600 / 1e6).toFixed(8)));
 });

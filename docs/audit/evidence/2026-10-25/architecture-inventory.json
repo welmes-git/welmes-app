@@ -1,0 +1,1034 @@
+{
+  "checkedOn": "2026-10-25",
+  "scope": "Static declarations, not deployed inventory; helpers/triggers/old declarations included.",
+  "routes": [
+    "/admin",
+    "/admin/supply",
+    "/admin/operations",
+    "/admin/quotations",
+    "/admin/trade-documents",
+    "/register",
+    "*",
+    "/",
+    "/products",
+    "/buying-guide",
+    "/wholesale",
+    "/wholesale/:category",
+    "/brands",
+    "/brands/smily-method/products/:jan",
+    "/brands/:brand",
+    "/products/:id/:slug?",
+    "/product/:id",
+    "/login",
+    "/terms",
+    "/privacy",
+    "/support",
+    "/pending",
+    "/reset-password",
+    "/account",
+    "/wishlist",
+    "/order/:id/print",
+    "/checkout",
+    "/quotations",
+    "/trade-documents",
+    "*"
+  ],
+  "apis": [
+    "api/catalog.ts",
+    "api/crawl.ts",
+    "api/fx.ts",
+    "api/locale.ts",
+    "api/paypal-webhook.ts",
+    "api/paypal.ts",
+    "api/search-console.ts",
+    "api/ssr.ts",
+    "api/support.ts",
+    "api/traffic.ts"
+  ],
+  "migrations": [
+    "20260707_notifications_and_chat_unread.sql",
+    "20260708_stock_management.sql",
+    "20260709_search_trends.sql",
+    "20260711_product_subcategory.sql",
+    "20260912_sd_source.sql",
+    "20260913_disable_leaked_demo_accounts.sql",
+    "20260914_sd_dealer.sql",
+    "20260915_sd_monitor.sql",
+    "20260916_sd_watchlist.sql",
+    "20260916_supply_pilot.sql",
+    "20260919_product_name_enrichment.sql",
+    "20260920_product_name_enrichment_worker.sql",
+    "20260920_product_name_review.sql",
+    "20260921_product_naming_backfill_guardrails.sql",
+    "20260922_product_publication_seo.sql",
+    "20260923_products_access_cutover.sql",
+    "20260924_product_description_translation.sql",
+    "20260925_product_name_translation.sql",
+    "20260926_secure_checkout.sql",
+    "20260927_secure_checkout_lockdown.sql",
+    "20260928_server_fx_rates.sql",
+    "20260929_wire_reconciliation.sql",
+    "20260930_destination_tax.sql",
+    "20261001_supplier_cost_price.sql",
+    "20261002_close_products_base_table.sql",
+    "20261003_buyer_support.sql",
+    "20261003_hide_source_price_from_buyers.sql",
+    "20261004_paypal_webhooks.sql",
+    "20261005_catalog_pagination.sql",
+    "20261006_member_application.sql",
+    "20261008_member_account.sql",
+    "20261009_localized_seo.sql",
+    "20261010_catalog_growth.sql",
+    "20261011_admin_console.sql",
+    "20261012_traffic_analytics.sql",
+    "20261013_search_console_api.sql",
+    "20261014_catalog_read_performance.sql",
+    "20261015_precise_product_search.sql",
+    "20261016_buyer_search_index.sql",
+    "20261017_multilingual_search_taxonomy.sql",
+    "20261018_smily_method_pricing.sql",
+    "20261019_smily_order_price_rules.sql",
+    "20261020_smily_order_snapshot.sql",
+    "20261021_smily_catalog.sql",
+    "20261022_catalog_jan.sql",
+    "20261023_smily_test_controls.sql",
+    "20261024_smily_stocked_trial_supply.sql",
+    "20261025_smily_initial_inventory.sql",
+    "20261026_member_information_requests.sql",
+    "20261027_member_information_request_language.sql",
+    "20261028_catalog_generated_column_write_permissions.sql",
+    "20261029_admin_authorization_statement_cache.sql",
+    "20261030_member_mail_delivery.sql",
+    "20261031_egress_read_optimization.sql",
+    "20261101_traffic_language_filters.sql",
+    "20261102_product_seo_publication.sql",
+    "20261103_public_product_source_cache.sql",
+    "20261104_catalog_taxonomy_normalization.sql",
+    "20261105_payment_integrity.sql",
+    "20261106_legacy_communication_permissions.sql",
+    "20261107_commercial_rfq.sql",
+    "20261108_atomic_receiving.sql",
+    "20261109_member_country_identifiers.sql",
+    "20261110_trade_documents.sql",
+    "20261111_commerce_relations.sql",
+    "20261112_member_suspension.sql",
+    "20261113_operations_health.sql",
+    "20261114_paypal_creation_recovery.sql"
+  ],
+  "tables": [
+    {
+      "name": "members",
+      "latestDefinitionFile": "supabase_schema.sql",
+      "line": 7
+    },
+    {
+      "name": "products",
+      "latestDefinitionFile": "supabase_schema.sql",
+      "line": 24
+    },
+    {
+      "name": "orders",
+      "latestDefinitionFile": "supabase_schema.sql",
+      "line": 45
+    },
+    {
+      "name": "order_items",
+      "latestDefinitionFile": "supabase_schema.sql",
+      "line": 62
+    },
+    {
+      "name": "support_rooms",
+      "latestDefinitionFile": "supabase_schema.sql",
+      "line": 162
+    },
+    {
+      "name": "support_messages",
+      "latestDefinitionFile": "supabase_schema.sql",
+      "line": 174
+    },
+    {
+      "name": "notifications",
+      "latestDefinitionFile": "supabase/migrations/20260707_notifications_and_chat_unread.sql",
+      "line": 11
+    },
+    {
+      "name": "search_queries",
+      "latestDefinitionFile": "supabase/migrations/20260709_search_trends.sql",
+      "line": 8
+    },
+    {
+      "name": "sd_product_changes",
+      "latestDefinitionFile": "supabase/migrations/20260915_sd_monitor.sql",
+      "line": 14
+    },
+    {
+      "name": "sd_watchlist",
+      "latestDefinitionFile": "supabase/migrations/20260916_sd_watchlist.sql",
+      "line": 11
+    },
+    {
+      "name": "suppliers",
+      "latestDefinitionFile": "supabase/migrations/20260916_supply_pilot.sql",
+      "line": 12
+    },
+    {
+      "name": "product_supply",
+      "latestDefinitionFile": "supabase/migrations/20260916_supply_pilot.sql",
+      "line": 37
+    },
+    {
+      "name": "purchase_orders",
+      "latestDefinitionFile": "supabase/migrations/20260916_supply_pilot.sql",
+      "line": 46
+    },
+    {
+      "name": "purchase_order_items",
+      "latestDefinitionFile": "supabase/migrations/20260916_supply_pilot.sql",
+      "line": 61
+    },
+    {
+      "name": "product_name_enrichment_runs",
+      "latestDefinitionFile": "supabase/migrations/20260919_product_name_enrichment.sql",
+      "line": 35
+    },
+    {
+      "name": "brand_official_sources",
+      "latestDefinitionFile": "supabase/migrations/20260920_product_name_enrichment_worker.sql",
+      "line": 15
+    },
+    {
+      "name": "product_name_quality_samples",
+      "latestDefinitionFile": "supabase/migrations/20260920_product_name_review.sql",
+      "line": 36
+    },
+    {
+      "name": "product_publication_settings",
+      "latestDefinitionFile": "supabase/migrations/20260922_product_publication_seo.sql",
+      "line": 63
+    },
+    {
+      "name": "product_description_translation_runs",
+      "latestDefinitionFile": "supabase/migrations/20260924_product_description_translation.sql",
+      "line": 62
+    },
+    {
+      "name": "fx_rates",
+      "latestDefinitionFile": "supabase/migrations/20260928_server_fx_rates.sql",
+      "line": 25
+    },
+    {
+      "name": "tax_rules",
+      "latestDefinitionFile": "supabase/migrations/20260930_destination_tax.sql",
+      "line": 58
+    },
+    {
+      "name": "buyer_support_rooms",
+      "latestDefinitionFile": "supabase/migrations/20261003_buyer_support.sql",
+      "line": 3
+    },
+    {
+      "name": "buyer_support_messages",
+      "latestDefinitionFile": "supabase/migrations/20261003_buyer_support.sql",
+      "line": 12
+    },
+    {
+      "name": "buyer_support_files",
+      "latestDefinitionFile": "supabase/migrations/20261003_buyer_support.sql",
+      "line": 17
+    },
+    {
+      "name": "buyer_support_continuations",
+      "latestDefinitionFile": "supabase/migrations/20261003_buyer_support.sql",
+      "line": 21
+    },
+    {
+      "name": "buyer_support_presence",
+      "latestDefinitionFile": "supabase/migrations/20261003_buyer_support.sql",
+      "line": 23
+    },
+    {
+      "name": "buyer_support_audit",
+      "latestDefinitionFile": "supabase/migrations/20261003_buyer_support.sql",
+      "line": 24
+    },
+    {
+      "name": "buyer_support_mail",
+      "latestDefinitionFile": "supabase/migrations/20261003_buyer_support.sql",
+      "line": 25
+    },
+    {
+      "name": "buyer_support_rate",
+      "latestDefinitionFile": "supabase/migrations/20261003_buyer_support.sql",
+      "line": 31
+    },
+    {
+      "name": "paypal_webhook_events",
+      "latestDefinitionFile": "supabase/migrations/20261004_paypal_webhooks.sql",
+      "line": 44
+    },
+    {
+      "name": "member_consents",
+      "latestDefinitionFile": "supabase/migrations/20261006_member_application.sql",
+      "line": 11
+    },
+    {
+      "name": "member_mail_outbox",
+      "latestDefinitionFile": "supabase/migrations/20261006_member_application.sql",
+      "line": 27
+    },
+    {
+      "name": "member_wishlist",
+      "latestDefinitionFile": "supabase/migrations/20261008_member_account.sql",
+      "line": 4
+    },
+    {
+      "name": "member_wishlist_imports",
+      "latestDefinitionFile": "supabase/migrations/20261008_member_account.sql",
+      "line": 15
+    },
+    {
+      "name": "product_launch_reviews",
+      "latestDefinitionFile": "supabase/migrations/20261010_catalog_growth.sql",
+      "line": 16
+    },
+    {
+      "name": "admin_order_events",
+      "latestDefinitionFile": "supabase/migrations/20261011_admin_console.sql",
+      "line": 64
+    },
+    {
+      "name": "traffic_metadata",
+      "latestDefinitionFile": "supabase/migrations/20261012_traffic_analytics.sql",
+      "line": 2
+    },
+    {
+      "name": "traffic_sessions",
+      "latestDefinitionFile": "supabase/migrations/20261012_traffic_analytics.sql",
+      "line": 6
+    },
+    {
+      "name": "traffic_events",
+      "latestDefinitionFile": "supabase/migrations/20261012_traffic_analytics.sql",
+      "line": 12
+    },
+    {
+      "name": "traffic_ingest_limits",
+      "latestDefinitionFile": "supabase/migrations/20261012_traffic_analytics.sql",
+      "line": 23
+    },
+    {
+      "name": "search_console_imports",
+      "latestDefinitionFile": "supabase/migrations/20261012_traffic_analytics.sql",
+      "line": 51
+    },
+    {
+      "name": "search_console_api_reports",
+      "latestDefinitionFile": "supabase/migrations/20261013_search_console_api.sql",
+      "line": 2
+    },
+    {
+      "name": "smily_price_rules",
+      "latestDefinitionFile": "supabase/migrations/20261018_smily_method_pricing.sql",
+      "line": 2
+    },
+    {
+      "name": "smily_supplier_quote_lines",
+      "latestDefinitionFile": "supabase/migrations/20261018_smily_method_pricing.sql",
+      "line": 3
+    },
+    {
+      "name": "catalog_seo_changes",
+      "latestDefinitionFile": "supabase/migrations/20261102_product_seo_publication.sql",
+      "line": 47
+    },
+    {
+      "name": "paypal_refunds",
+      "latestDefinitionFile": "supabase/migrations/20261105_payment_integrity.sql",
+      "line": 21
+    },
+    {
+      "name": "paypal_disputes",
+      "latestDefinitionFile": "supabase/migrations/20261105_payment_integrity.sql",
+      "line": 27
+    },
+    {
+      "name": "payment_reconciliation_events",
+      "latestDefinitionFile": "supabase/migrations/20261105_payment_integrity.sql",
+      "line": 32
+    },
+    {
+      "name": "commercial_rfqs",
+      "latestDefinitionFile": "supabase/migrations/20261107_commercial_rfq.sql",
+      "line": 4
+    },
+    {
+      "name": "commercial_quotations",
+      "latestDefinitionFile": "supabase/migrations/20261107_commercial_rfq.sql",
+      "line": 20
+    },
+    {
+      "name": "commercial_rfq_events",
+      "latestDefinitionFile": "supabase/migrations/20261107_commercial_rfq.sql",
+      "line": 37
+    },
+    {
+      "name": "purchase_receipts",
+      "latestDefinitionFile": "supabase/migrations/20261108_atomic_receiving.sql",
+      "line": 9
+    },
+    {
+      "name": "purchase_receipt_lines",
+      "latestDefinitionFile": "supabase/migrations/20261108_atomic_receiving.sql",
+      "line": 14
+    },
+    {
+      "name": "commercial_trade_documents",
+      "latestDefinitionFile": "supabase/migrations/20261110_trade_documents.sql",
+      "line": 3
+    },
+    {
+      "name": "cart_items",
+      "latestDefinitionFile": "supabase/bootstrap/commerce-relations.sql",
+      "line": 3
+    },
+    {
+      "name": "reviews",
+      "latestDefinitionFile": "supabase/bootstrap/commerce-relations.sql",
+      "line": 23
+    },
+    {
+      "name": "member_access_events",
+      "latestDefinitionFile": "supabase/migrations/20261112_member_suspension.sql",
+      "line": 18
+    }
+  ],
+  "views": [
+    {
+      "name": "product_name_queue_health",
+      "latestDefinitionFile": "supabase/migrations/20260921_product_naming_backfill_guardrails.sql",
+      "line": 246
+    },
+    {
+      "name": "products_public",
+      "latestDefinitionFile": "supabase/migrations/20261103_public_product_source_cache.sql",
+      "line": 4
+    },
+    {
+      "name": "product_prices_approved",
+      "latestDefinitionFile": "supabase/migrations/20261003_hide_source_price_from_buyers.sql",
+      "line": 24
+    },
+    {
+      "name": "products_admin",
+      "latestDefinitionFile": "supabase/migrations/20261002_close_products_base_table.sql",
+      "line": 33
+    },
+    {
+      "name": "product_name_pilot_metrics",
+      "latestDefinitionFile": "supabase/migrations/20260922_product_publication_seo.sql",
+      "line": 81
+    },
+    {
+      "name": "catalog_seo_public",
+      "latestDefinitionFile": "supabase/migrations/20261102_product_seo_publication.sql",
+      "line": 69
+    }
+  ],
+  "functions": [
+    {
+      "name": "is_admin",
+      "latestDefinitionFile": "supabase/migrations/20260707_notifications_and_chat_unread.sql",
+      "line": 31
+    },
+    {
+      "name": "handle_new_user",
+      "latestDefinitionFile": "supabase_schema.sql",
+      "line": 141
+    },
+    {
+      "name": "increment_room_unread",
+      "latestDefinitionFile": "supabase/migrations/20261106_legacy_communication_permissions.sql",
+      "line": 3
+    },
+    {
+      "name": "decrement_product_stock",
+      "latestDefinitionFile": "supabase/migrations/20260708_stock_management.sql",
+      "line": 12
+    },
+    {
+      "name": "restore_product_stock",
+      "latestDefinitionFile": "supabase/migrations/20260708_stock_management.sql",
+      "line": 49
+    },
+    {
+      "name": "get_trending_searches",
+      "latestDefinitionFile": "supabase/migrations/20260709_search_trends.sql",
+      "line": 33
+    },
+    {
+      "name": "generate_purchase_orders",
+      "latestDefinitionFile": "supabase/migrations/20261108_atomic_receiving.sql",
+      "line": 91
+    },
+    {
+      "name": "enqueue_product_name_enrichment",
+      "latestDefinitionFile": "supabase/migrations/20260920_product_name_enrichment_worker.sql",
+      "line": 100
+    },
+    {
+      "name": "claim_product_name_enrichments",
+      "latestDefinitionFile": "supabase/migrations/20260921_product_naming_backfill_guardrails.sql",
+      "line": 186
+    },
+    {
+      "name": "complete_product_name_enrichment",
+      "latestDefinitionFile": "supabase/migrations/20260921_product_naming_backfill_guardrails.sql",
+      "line": 70
+    },
+    {
+      "name": "fail_product_name_enrichment",
+      "latestDefinitionFile": "supabase/migrations/20260920_product_name_enrichment_worker.sql",
+      "line": 329
+    },
+    {
+      "name": "contains_japanese",
+      "latestDefinitionFile": "supabase/migrations/20260920_product_name_review.sql",
+      "line": 28
+    },
+    {
+      "name": "approve_product_name_review",
+      "latestDefinitionFile": "supabase/migrations/20260920_product_name_review.sql",
+      "line": 52
+    },
+    {
+      "name": "request_product_name_regeneration",
+      "latestDefinitionFile": "supabase/migrations/20260920_product_name_review.sql",
+      "line": 163
+    },
+    {
+      "name": "sync_product_name_manual_lock",
+      "latestDefinitionFile": "supabase/migrations/20260921_product_naming_backfill_guardrails.sql",
+      "line": 41
+    },
+    {
+      "name": "touch_product_updated_at",
+      "latestDefinitionFile": "supabase/migrations/20260922_product_publication_seo.sql",
+      "line": 8
+    },
+    {
+      "name": "auto_publish_eligible_products",
+      "latestDefinitionFile": "supabase/migrations/20260922_product_publication_seo.sql",
+      "line": 104
+    },
+    {
+      "name": "guard_product_publication",
+      "latestDefinitionFile": "supabase/migrations/20260923_products_access_cutover.sql",
+      "line": 5
+    },
+    {
+      "name": "enqueue_product_description_translation",
+      "latestDefinitionFile": "supabase/migrations/20260924_product_description_translation.sql",
+      "line": 110
+    },
+    {
+      "name": "claim_product_description_translations",
+      "latestDefinitionFile": "supabase/migrations/20260924_product_description_translation.sql",
+      "line": 201
+    },
+    {
+      "name": "complete_product_description_translation",
+      "latestDefinitionFile": "supabase/migrations/20260924_product_description_translation.sql",
+      "line": 252
+    },
+    {
+      "name": "fail_product_description_translation",
+      "latestDefinitionFile": "supabase/migrations/20260924_product_description_translation.sql",
+      "line": 325
+    },
+    {
+      "name": "place_order",
+      "latestDefinitionFile": "supabase/migrations/20261020_smily_order_snapshot.sql",
+      "line": 1
+    },
+    {
+      "name": "mark_order_paid",
+      "latestDefinitionFile": "supabase/migrations/20261105_payment_integrity.sql",
+      "line": 142
+    },
+    {
+      "name": "fail_order_payment",
+      "latestDefinitionFile": "supabase/migrations/20261105_payment_integrity.sql",
+      "line": 130
+    },
+    {
+      "name": "cancel_unpaid_order",
+      "latestDefinitionFile": "supabase/migrations/20260926_secure_checkout.sql",
+      "line": 370
+    },
+    {
+      "name": "upsert_fx_rates",
+      "latestDefinitionFile": "supabase/migrations/20260928_server_fx_rates.sql",
+      "line": 67
+    },
+    {
+      "name": "record_wire_payment",
+      "latestDefinitionFile": "supabase/migrations/20260929_wire_reconciliation.sql",
+      "line": 293
+    },
+    {
+      "name": "expire_unpaid_orders",
+      "latestDefinitionFile": "supabase/migrations/20260929_wire_reconciliation.sql",
+      "line": 399
+    },
+    {
+      "name": "_price_order",
+      "latestDefinitionFile": "supabase/migrations/20261019_smily_order_price_rules.sql",
+      "line": 127
+    },
+    {
+      "name": "quote_order",
+      "latestDefinitionFile": "supabase/migrations/20261019_smily_order_price_rules.sql",
+      "line": 158
+    },
+    {
+      "name": "buyer_support_limit",
+      "latestDefinitionFile": "supabase/migrations/20261003_buyer_support.sql",
+      "line": 40
+    },
+    {
+      "name": "buyer_support_room_view",
+      "latestDefinitionFile": "supabase/migrations/20261003_buyer_support.sql",
+      "line": 48
+    },
+    {
+      "name": "buyer_support_api",
+      "latestDefinitionFile": "supabase/migrations/20261003_buyer_support.sql",
+      "line": 64
+    },
+    {
+      "name": "expire_buyer_support_files",
+      "latestDefinitionFile": "supabase/migrations/20261003_buyer_support.sql",
+      "line": 207
+    },
+    {
+      "name": "claim_buyer_support_mail",
+      "latestDefinitionFile": "supabase/migrations/20261003_buyer_support.sql",
+      "line": 213
+    },
+    {
+      "name": "claim_webhook_event",
+      "latestDefinitionFile": "supabase/migrations/20261004_paypal_webhooks.sql",
+      "line": 67
+    },
+    {
+      "name": "record_webhook_outcome",
+      "latestDefinitionFile": "supabase/migrations/20261004_paypal_webhooks.sql",
+      "line": 87
+    },
+    {
+      "name": "refund_order",
+      "latestDefinitionFile": "supabase/migrations/20261105_payment_integrity.sql",
+      "line": 189
+    },
+    {
+      "name": "flag_order_dispute",
+      "latestDefinitionFile": "supabase/migrations/20261105_payment_integrity.sql",
+      "line": 192
+    },
+    {
+      "name": "catalog_normalize",
+      "latestDefinitionFile": "supabase/migrations/20261005_catalog_pagination.sql",
+      "line": 31
+    },
+    {
+      "name": "product_search_text",
+      "latestDefinitionFile": "supabase/migrations/20261005_catalog_pagination.sql",
+      "line": 50
+    },
+    {
+      "name": "catalog_strip_source_price",
+      "latestDefinitionFile": "supabase/migrations/20261005_catalog_pagination.sql",
+      "line": 83
+    },
+    {
+      "name": "catalog_can_see_prices",
+      "latestDefinitionFile": "supabase/migrations/20261005_catalog_pagination.sql",
+      "line": 98
+    },
+    {
+      "name": "catalog_card_json",
+      "latestDefinitionFile": "supabase/migrations/20261022_catalog_jan.sql",
+      "line": 1
+    },
+    {
+      "name": "catalog_detail_json",
+      "latestDefinitionFile": "supabase/migrations/20261009_localized_seo.sql",
+      "line": 31
+    },
+    {
+      "name": "catalog_search_tokens",
+      "latestDefinitionFile": "supabase/migrations/20261005_catalog_pagination.sql",
+      "line": 141
+    },
+    {
+      "name": "catalog_list",
+      "latestDefinitionFile": "supabase/migrations/20261015_precise_product_search.sql",
+      "line": 29
+    },
+    {
+      "name": "catalog_facets",
+      "latestDefinitionFile": "supabase/migrations/20261005_catalog_pagination.sql",
+      "line": 219
+    },
+    {
+      "name": "catalog_by_ids",
+      "latestDefinitionFile": "supabase/migrations/20261005_catalog_pagination.sql",
+      "line": 239
+    },
+    {
+      "name": "admin_product_page",
+      "latestDefinitionFile": "supabase/migrations/20261005_catalog_pagination.sql",
+      "line": 257
+    },
+    {
+      "name": "guard_member_application",
+      "latestDefinitionFile": "supabase/migrations/20261006_member_application.sql",
+      "line": 46
+    },
+    {
+      "name": "save_member_application",
+      "latestDefinitionFile": "supabase/migrations/20261109_member_country_identifiers.sql",
+      "line": 6
+    },
+    {
+      "name": "request_member_changes",
+      "latestDefinitionFile": "supabase/migrations/20261026_member_information_requests.sql",
+      "line": 4
+    },
+    {
+      "name": "member_application_events",
+      "latestDefinitionFile": "supabase/migrations/20261112_member_suspension.sql",
+      "line": 106
+    },
+    {
+      "name": "claim_member_mail",
+      "latestDefinitionFile": "supabase/migrations/20261030_member_mail_delivery.sql",
+      "line": 52
+    },
+    {
+      "name": "retry_member_mail",
+      "latestDefinitionFile": "supabase/migrations/20261030_member_mail_delivery.sql",
+      "line": 65
+    },
+    {
+      "name": "merge_my_wishlist",
+      "latestDefinitionFile": "supabase/migrations/20261008_member_account.sql",
+      "line": 19
+    },
+    {
+      "name": "set_my_wishlist",
+      "latestDefinitionFile": "supabase/migrations/20261008_member_account.sql",
+      "line": 32
+    },
+    {
+      "name": "clear_my_wishlist",
+      "latestDefinitionFile": "supabase/migrations/20261008_member_account.sql",
+      "line": 43
+    },
+    {
+      "name": "update_my_contact",
+      "latestDefinitionFile": "supabase/migrations/20261008_member_account.sql",
+      "line": 49
+    },
+    {
+      "name": "guard_approved_member_identity",
+      "latestDefinitionFile": "supabase/migrations/20261008_member_account.sql",
+      "line": 60
+    },
+    {
+      "name": "product_seo_languages",
+      "latestDefinitionFile": "supabase/migrations/20261009_localized_seo.sql",
+      "line": 2
+    },
+    {
+      "name": "growth_product_blockers",
+      "latestDefinitionFile": "supabase/migrations/20261010_catalog_growth.sql",
+      "line": 2
+    },
+    {
+      "name": "admin_growth_queue",
+      "latestDefinitionFile": "supabase/migrations/20261010_catalog_growth.sql",
+      "line": 25
+    },
+    {
+      "name": "admin_launch_product",
+      "latestDefinitionFile": "supabase/migrations/20261010_catalog_growth.sql",
+      "line": 48
+    },
+    {
+      "name": "admin_console_snapshot",
+      "latestDefinitionFile": "supabase/migrations/20261011_admin_console.sql",
+      "line": 3
+    },
+    {
+      "name": "admin_console_page",
+      "latestDefinitionFile": "supabase/migrations/20261112_member_suspension.sql",
+      "line": 123
+    },
+    {
+      "name": "admin_update_order",
+      "latestDefinitionFile": "supabase/migrations/20261011_admin_console.sql",
+      "line": 70
+    },
+    {
+      "name": "record_traffic_event",
+      "latestDefinitionFile": "supabase/migrations/20261012_traffic_analytics.sql",
+      "line": 26
+    },
+    {
+      "name": "admin_import_search_console",
+      "latestDefinitionFile": "supabase/migrations/20261012_traffic_analytics.sql",
+      "line": 58
+    },
+    {
+      "name": "admin_traffic_snapshot",
+      "latestDefinitionFile": "supabase/migrations/20261012_traffic_analytics.sql",
+      "line": 75
+    },
+    {
+      "name": "purge_traffic_analytics",
+      "latestDefinitionFile": "supabase/migrations/20261012_traffic_analytics.sql",
+      "line": 108
+    },
+    {
+      "name": "claim_search_console_sync",
+      "latestDefinitionFile": "supabase/migrations/20261013_search_console_api.sql",
+      "line": 13
+    },
+    {
+      "name": "catalog_buyer_normalize",
+      "latestDefinitionFile": "supabase/migrations/20261015_precise_product_search.sql",
+      "line": 3
+    },
+    {
+      "name": "catalog_buyer_names",
+      "latestDefinitionFile": "supabase/migrations/20261015_precise_product_search.sql",
+      "line": 9
+    },
+    {
+      "name": "catalog_buyer_brand",
+      "latestDefinitionFile": "supabase/migrations/20261015_precise_product_search.sql",
+      "line": 12
+    },
+    {
+      "name": "catalog_buyer_document",
+      "latestDefinitionFile": "supabase/migrations/20261017_multilingual_search_taxonomy.sql",
+      "line": 8
+    },
+    {
+      "name": "catalog_buyer_exact_names",
+      "latestDefinitionFile": "supabase/migrations/20261015_precise_product_search.sql",
+      "line": 24
+    },
+    {
+      "name": "catalog_buyer_taxonomy",
+      "latestDefinitionFile": "supabase/migrations/20261017_multilingual_search_taxonomy.sql",
+      "line": 2
+    },
+    {
+      "name": "_price_order_before_smily",
+      "latestDefinitionFile": "supabase/migrations/20261019_smily_order_price_rules.sql",
+      "line": 2
+    },
+    {
+      "name": "smily_sync_options",
+      "latestDefinitionFile": "supabase/migrations/20261019_smily_order_price_rules.sql",
+      "line": 164
+    },
+    {
+      "name": "smily_catalog",
+      "latestDefinitionFile": "supabase/migrations/20261021_smily_catalog.sql",
+      "line": 1
+    },
+    {
+      "name": "smily_set_test_enabled",
+      "latestDefinitionFile": "supabase/migrations/20261023_smily_test_controls.sql",
+      "line": 1
+    },
+    {
+      "name": "admin_member_mail_language",
+      "latestDefinitionFile": "supabase/migrations/20261030_member_mail_delivery.sql",
+      "line": 22
+    },
+    {
+      "name": "queue_member_information_request",
+      "latestDefinitionFile": "supabase/migrations/20261027_member_information_request_language.sql",
+      "line": 13
+    },
+    {
+      "name": "member_email_language",
+      "latestDefinitionFile": "supabase/migrations/20261030_member_mail_delivery.sql",
+      "line": 7
+    },
+    {
+      "name": "admin_product_summary_page",
+      "latestDefinitionFile": "supabase/migrations/20261031_egress_read_optimization.sql",
+      "line": 2
+    },
+    {
+      "name": "admin_translation_stats",
+      "latestDefinitionFile": "supabase/migrations/20261031_egress_read_optimization.sql",
+      "line": 70
+    },
+    {
+      "name": "admin_translation_overview",
+      "latestDefinitionFile": "supabase/migrations/20261031_egress_read_optimization.sql",
+      "line": 113
+    },
+    {
+      "name": "product_seo_source_hash",
+      "latestDefinitionFile": "supabase/migrations/20261102_product_seo_publication.sql",
+      "line": 4
+    },
+    {
+      "name": "product_seo_readiness",
+      "latestDefinitionFile": "supabase/migrations/20261102_product_seo_publication.sql",
+      "line": 8
+    },
+    {
+      "name": "guard_product_seo_review",
+      "latestDefinitionFile": "supabase/migrations/20261102_product_seo_publication.sql",
+      "line": 27
+    },
+    {
+      "name": "record_product_seo_change",
+      "latestDefinitionFile": "supabase/migrations/20261102_product_seo_publication.sql",
+      "line": 53
+    },
+    {
+      "name": "guard_payment_integrity",
+      "latestDefinitionFile": "supabase/migrations/20261105_payment_integrity.sql",
+      "line": 42
+    },
+    {
+      "name": "guard_order_item_supplier_cost",
+      "latestDefinitionFile": "supabase/migrations/20261105_payment_integrity.sql",
+      "line": 77
+    },
+    {
+      "name": "payment_integrity_version",
+      "latestDefinitionFile": "supabase/migrations/20261105_payment_integrity.sql",
+      "line": 87
+    },
+    {
+      "name": "bind_paypal_order",
+      "latestDefinitionFile": "supabase/migrations/20261114_paypal_creation_recovery.sql",
+      "line": 29
+    },
+    {
+      "name": "begin_paypal_capture",
+      "latestDefinitionFile": "supabase/migrations/20261105_payment_integrity.sql",
+      "line": 105
+    },
+    {
+      "name": "review_paypal_payment",
+      "latestDefinitionFile": "supabase/migrations/20261105_payment_integrity.sql",
+      "line": 121
+    },
+    {
+      "name": "reconcile_paypal_capture",
+      "latestDefinitionFile": "supabase/migrations/20261105_payment_integrity.sql",
+      "line": 167
+    },
+    {
+      "name": "apply_paypal_webhook_event",
+      "latestDefinitionFile": "supabase/migrations/20261105_payment_integrity.sql",
+      "line": 198
+    },
+    {
+      "name": "guard_support_message_identity",
+      "latestDefinitionFile": "supabase/migrations/20261106_legacy_communication_permissions.sql",
+      "line": 18
+    },
+    {
+      "name": "_validate_commercial_quotation",
+      "latestDefinitionFile": "supabase/migrations/20261107_commercial_rfq.sql",
+      "line": 55
+    },
+    {
+      "name": "commercial_rfq_api",
+      "latestDefinitionFile": "supabase/migrations/20261107_commercial_rfq.sql",
+      "line": 83
+    },
+    {
+      "name": "_guard_commercial_snapshot",
+      "latestDefinitionFile": "supabase/migrations/20261107_commercial_rfq.sql",
+      "line": 202
+    },
+    {
+      "name": "convert_commercial_rfq",
+      "latestDefinitionFile": "supabase/migrations/20261107_commercial_rfq.sql",
+      "line": 216
+    },
+    {
+      "name": "receive_purchase_order",
+      "latestDefinitionFile": "supabase/migrations/20261108_atomic_receiving.sql",
+      "line": 26
+    },
+    {
+      "name": "guard_purchase_receiving",
+      "latestDefinitionFile": "supabase/migrations/20261108_atomic_receiving.sql",
+      "line": 76
+    },
+    {
+      "name": "_validate_trade_document",
+      "latestDefinitionFile": "supabase/migrations/20261110_trade_documents.sql",
+      "line": 16
+    },
+    {
+      "name": "commercial_trade_document_api",
+      "latestDefinitionFile": "supabase/migrations/20261110_trade_documents.sql",
+      "line": 58
+    },
+    {
+      "name": "guard_issued_trade_document",
+      "latestDefinitionFile": "supabase/migrations/20261110_trade_documents.sql",
+      "line": 106
+    },
+    {
+      "name": "stamp_review_author",
+      "latestDefinitionFile": "supabase/bootstrap/commerce-relations.sql",
+      "line": 40
+    },
+    {
+      "name": "guard_member_access_state",
+      "latestDefinitionFile": "supabase/migrations/20261112_member_suspension.sql",
+      "line": 42
+    },
+    {
+      "name": "admin_set_member_access",
+      "latestDefinitionFile": "supabase/migrations/20261112_member_suspension.sql",
+      "line": 67
+    },
+    {
+      "name": "admin_operations_health",
+      "latestDefinitionFile": "supabase/migrations/20261113_operations_health.sql",
+      "line": 4
+    },
+    {
+      "name": "paypal_creation_recovery_version",
+      "latestDefinitionFile": "supabase/migrations/20261114_paypal_creation_recovery.sql",
+      "line": 7
+    },
+    {
+      "name": "begin_paypal_order_creation",
+      "latestDefinitionFile": "supabase/migrations/20261114_paypal_creation_recovery.sql",
+      "line": 8
+    },
+    {
+      "name": "guard_paypal_creation",
+      "latestDefinitionFile": "supabase/migrations/20261114_paypal_creation_recovery.sql",
+      "line": 41
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "checkedAt": "2026-10-19T07:10:21.897Z",
+  "mode": "local fixture SSR; 5 sequential requests each; first includes module cold start; no country simulation",
+  "metrics": [
+    {
+      "route": "/",
+      "samples": [
+        {
+          "status": 200,
+          "headersMs": 273.46,
+          "totalMs": 274.44,
+          "bytes": 60816
+        },
+        {
+          "status": 200,
+          "headersMs": 23.37,
+          "totalMs": 23.59,
+          "bytes": 60816
+        },
+        {
+          "status": 200,
+          "headersMs": 20.91,
+          "totalMs": 21.12,
+          "bytes": 60816
+        },
+        {
+          "status": 200,
+          "headersMs": 21.86,
+          "totalMs": 21.99,
+          "bytes": 60816
+        },
+        {
+          "status": 200,
+          "headersMs": 21.72,
+          "totalMs": 21.9,
+          "bytes": 60816
+        }
+      ]
+    },
+    {
+      "route": "/brands",
+      "samples": [
+        {
+          "status": 200,
+          "headersMs": 11.35,
+          "totalMs": 11.47,
+          "bytes": 21222
+        },
+        {
+          "status": 200,
+          "headersMs": 9.92,
+          "totalMs": 10.07,
+          "bytes": 21222
+        },
+        {
+          "status": 200,
+          "headersMs": 10.1,
+          "totalMs": 10.28,
+          "bytes": 21222
+        },
+        {
+          "status": 200,
+          "headersMs": 7.22,
+          "totalMs": 7.36,
+          "bytes": 21222
+        },
+        {
+          "status": 200,
+          "headersMs": 8.11,
+          "totalMs": 8.25,
+          "bytes": 21222
+        }
+      ]
+    },
+    {
+      "route": "/buying-guide",
+      "samples": [
+        {
+          "status": 200,
+          "headersMs": 7.64,
+          "totalMs": 7.76,
+          "bytes": 23759
+        },
+        {
+          "status": 200,
+          "headersMs": 7.19,
+          "totalMs": 7.28,
+          "bytes": 23759
+        },
+        {
+          "status": 200,
+          "headersMs": 8.12,
+          "totalMs": 8.22,
+          "bytes": 23759
+        },
+        {
+          "status": 200,
+          "headersMs": 7.19,
+          "totalMs": 7.27,
+          "bytes": 23759
+        },
+        {
+          "status": 200,
+          "headersMs": 6.57,
+          "totalMs": 6.68,
+          "bytes": 23759
+        }
+      ]
+    },
+    {
+      "route": "/products/167/biore-uv-aqua-rich-watery-essence-spf50-pa-70g-167",
+      "samples": [
+        {
+          "status": 200,
+          "headersMs": 11.45,
+          "totalMs": 11.53,
+          "bytes": 29835
+        },
+        {
+          "status": 200,
+          "headersMs": 9.01,
+          "totalMs": 9.1,
+          "bytes": 29835
+        },
+        {
+          "status": 200,
+          "headersMs": 9.15,
+          "totalMs": 9.25,
+          "bytes": 29835
+        },
+        {
+          "status": 200,
+          "headersMs": 9.23,
+          "totalMs": 9.32,
+          "bytes": 29835
+        },
+        {
+          "status": 200,
+          "headersMs": 8.28,
+          "totalMs": 8.38,
+          "bytes": 29835
+        }
+      ]
+    }
+  ],
+  "bundles": [
+    {
+      "name": "AdminDashboard-C1Lc3XXP.js",
+      "bytes": 646903,
+      "gzipBytes": 172901
+    },
+    {
+      "name": "AdminLanguageProvider-D2YW8XK8.js",
+      "bytes": 763,
+      "gzipBytes": 479
+    },
+    {
+      "name": "AdminPager-CFHhQh9u.js",
+      "bytes": 12052,
+      "gzipBytes": 4141
+    },
+    {
+      "name": "AdminSupply-Bg00cdLT.js",
+      "bytes": 32972,
+      "gzipBytes": 8994
+    },
+    {
+      "name": "Checkout-DXRRQjw1.js",
+      "bytes": 57568,
+      "gzipBytes": 14109
+    },
+    {
+      "name": "CustomerSupport-BKgia6xv.js",
+      "bytes": 299,
+      "gzipBytes": 233
+    },
+    {
+      "name": "Legal-C_lDZKcz.js",
+      "bytes": 41343,
+      "gzipBytes": 13952
+    },
+    {
+      "name": "Login-AazFDaOe.js",
+      "bytes": 388,
+      "gzipBytes": 275
+    },
+    {
+      "name": "MyAccount-BD0u6DmZ.js",
+      "bytes": 37754,
+      "gzipBytes": 8227
+    },
+    {
+      "name": "OrderPrint-CKwS-aSL.js",
+      "bytes": 16272,
+      "gzipBytes": 3882
+    },
+    {
+      "name": "PendingApproval-BZna0xf8.js",
+      "bytes": 11493,
+      "gzipBytes": 2355
+    },
+    {
+      "name": "ProductList-DoBG6qiT.js",
+      "bytes": 17601,
+      "gzipBytes": 4708
+    },
+    {
+      "name": "Register-CITd6mex.js",
+      "bytes": 19616,
+      "gzipBytes": 5098
+    },
+    {
+      "name": "ResetPassword-BOEJjcFn.js",
+      "bytes": 6580,
+      "gzipBytes": 2117
+    },
+    {
+      "name": "Wishlist-BkVbTTJO.js",
+      "bytes": 4106,
+      "gzipBytes": 1242
+    },
+    {
+      "name": "admin-locales-BbafiCQw.js",
+      "bytes": 66171,
+      "gzipBytes": 23076
+    },
+    {
+      "name": "app-locales-CqmCL-9l.js",
+      "bytes": 566496,
+      "gzipBytes": 186716
+    },
+    {
+      "name": "cn2t-DDyjQPTw.js",
+      "bytes": 1100388,
+      "gzipBytes": 451877
+    },
+    {
+      "name": "index-DCSgBGY2.js",
+      "bytes": 831491,
+      "gzipBytes": 248392
+    },
+    {
+      "name": "registrationPhone-1v20N_Ov.js",
+      "bytes": 119608,
+      "gzipBytes": 29694
+    },
+    {
+      "name": "vendor-icons-Bchn6vKX.js",
+      "bytes": 15432,
+      "gzipBytes": 5723
+    },
+    {
+      "name": "vendor-react-CXWcxOwR.js",
+      "bytes": 231037,
+      "gzipBytes": 73883
+    },
+    {
+      "name": "vendor-supabase-CPBQX_2L.js",
+      "bytes": 209992,
+      "gzipBytes": 54715
+    },
+    {
+      "name": "vendor-ui-BvicmwG1.js",
+      "bytes": 32719,
+      "gzipBytes": 10991
+    }
+  ]
+}

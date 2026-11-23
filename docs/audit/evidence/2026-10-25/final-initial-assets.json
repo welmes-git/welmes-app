@@ -1,0 +1,43 @@
+{
+  "scope": "Final build HTML initial JS; additional selected-route/locale chunks excluded; gzip estimate only. Benchmark comparison is in separately preserved before/after evidence.",
+  "assets": [
+    {
+      "name": "index-CcSiYmhy.js",
+      "bytes": 516859,
+      "gzipEstimateBytes": 175980,
+      "sha256": "dfe5e415596b581a693b6183f08efcf65a0f5877d62f307cf0efc2ec7b6a865f"
+    },
+    {
+      "name": "vendor-react-CMX9qEAp.js",
+      "bytes": 232552,
+      "gzipEstimateBytes": 74329,
+      "sha256": "73acc462a7ab6eb6fb9aa9c1f3c1d8053c4f9773c91ed6513cb0f3cad399c8fc"
+    },
+    {
+      "name": "locale-en-BZsRxitJ.js",
+      "bytes": 41219,
+      "gzipEstimateBytes": 14962,
+      "sha256": "b377afea0d906beb2bbcb8e4ac4e34d8d969c4b39e4d360f5937d07ab7c13291"
+    },
+    {
+      "name": "vendor-supabase-CPBQX_2L.js",
+      "bytes": 209992,
+      "gzipEstimateBytes": 54563,
+      "sha256": "1e5640f43eb0465f4c1865e69508cdf28ac33b934a512054085bfebc03a3cc3b"
+    },
+    {
+      "name": "vendor-icons-DuFEcqaA.js",
+      "bytes": 15432,
+      "gzipEstimateBytes": 5689,
+      "sha256": "02bae426171c64bbd6feb742bab98b881f7b9de6c68d8ed7449dd707a2354afe"
+    },
+    {
+      "name": "vendor-ui-DjvygMIG.js",
+      "bytes": 32719,
+      "gzipEstimateBytes": 10973,
+      "sha256": "0b80c51c496b10f22aad82118eb66045f37548b43d042ec6e3304e6119f10ad4"
+    }
+  ],
+  "totalBytes": 1048773,
+  "totalGzipEstimateBytes": 336496
+}

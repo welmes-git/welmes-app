@@ -1,0 +1,4 @@
+
+> my-app@0.0.0 typecheck:api
+> tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --types node,vite/client --allowJs --allowImportingTsExtensions --skipLibCheck api/paypal.ts api/ssr.ts api/fx.ts api/paypal-webhook.ts api/locale.ts api/crawl.ts api/catalog.ts
+

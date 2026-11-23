@@ -9,10 +9,10 @@
  *
  * Keep the two in step: same filters, same ordering, same tie-breakers.
  */
-import { matchesSearch, normalizeSearch } from './productSearch.ts';
+import { matchesSearch, normalizeSearch, searchRelevance } from './productSearch.ts';
 import type { Product } from '../store/useStore';
 
-export type CatalogSort = 'popular' | 'price-low' | 'price-high' | 'newest' | 'discount' | 'recent';
+export type CatalogSort = 'relevance' | 'popular' | 'price-low' | 'price-high' | 'newest' | 'discount' | 'recent';
 
 export interface CatalogQuery {
   search?: string;
@@ -26,11 +26,13 @@ export interface CatalogQuery {
 }
 
 export interface CatalogPage<T = Product> {
+  snapshotGeneratedAt?: string;
   total: number;
   items: T[];
 }
 
 export interface CatalogFacets {
+  snapshotGeneratedAt?: string;
   total: number;
   /** [brand, product count], most products first, then brand (code-unit order). */
   brands: [string, number][];
@@ -79,6 +81,7 @@ function orderRows(rows: Product[], sort: CatalogSort) {
     popular:      (a, b) => (b.reviews || 0) - (a.reviews || 0),
     newest:       (a, b) => b.id - a.id,
     recent:       null,
+    relevance:    null,
   };
   const cmp = primary[sort];
   return [...rows].sort((a, b) => (cmp ? cmp(a, b) : 0) || compareRecent(a, b));
@@ -108,7 +111,14 @@ export function queryCatalogLocally(
     && (priceMin == null || p.wholesalePrice >= priceMin)
     && (priceMax == null || p.wholesalePrice <= priceMax));
 
-  return { total: rows.length, items: orderRows(rows, sort).slice(offset, offset + limit) };
+  // Relevance depends only on this row and query. Calculate it once per row,
+  // rather than normalizing product names/aliases again in every comparison.
+  // The map is request-local, so later catalogue edits cannot reuse old scores.
+  const scores = sort === 'relevance'
+    ? new Map(rows.map(product => [product, searchRelevance(product, query.search ?? '')]))
+    : null;
+  const ordered = scores ? [...rows].sort((a,b) => scores.get(b)! - scores.get(a)! || compareRecent(a,b)) : orderRows(rows,sort);
+  return { total: rows.length, items: ordered.slice(offset, offset + limit) };
 }
 
 export function facetsLocally(products: Product[], { canSeePrices }: { canSeePrices: boolean }): CatalogFacets {

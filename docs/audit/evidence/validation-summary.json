@@ -1,0 +1,91 @@
+{
+  "checkedAt": "2026-10-19T07:34:35.542Z",
+  "scope": "local fixtures/PGlite/mocked external providers; production anonymous reads only",
+  "buildLintApi": "PASS via npm run verify",
+  "tests": {
+    "file": "verify-final.log",
+    "runs": [
+      {
+        "tests": 538,
+        "pass": 538,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "browser": {
+    "file": "browser-final.log",
+    "runs": [
+      {
+        "tests": 33,
+        "pass": 32,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1
+      }
+    ]
+  },
+  "publicRuntime": {
+    "pages": 28,
+    "not200": 0,
+    "pageErrorCases": 0,
+    "overflowCases": 0,
+    "searchToDetail": [
+      {
+        "profile": "desktop",
+        "result": "PASS (anonymous fixture navigation)"
+      },
+      {
+        "profile": "mobile",
+        "result": "PASS (anonymous fixture navigation)"
+      }
+    ]
+  },
+  "productionDependencyAdvisories": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "allDependencyAdvisories": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 5,
+    "critical": 0,
+    "total": 7
+  },
+  "performance": {
+    "beforeTotalJs": 4079044,
+    "afterTotalJs": 3895340,
+    "beforeEntry": {
+      "name": "index-DCSgBGY2.js",
+      "bytes": 831491,
+      "gzipBytes": 248392
+    },
+    "afterEntry": {
+      "name": "index-C5XNoDbM.js",
+      "bytes": 769796,
+      "gzipBytes": 240310
+    }
+  },
+  "blocked": [
+    "PayPal actual sandbox E2E",
+    "live grants/IDOR/storage/session revocation",
+    "physical stock/supplier contracts",
+    "freight/trade/tax/legal decisions",
+    "SEC-006/007/013",
+    "production deployment and DB changes not authorized"
+  ],
+  "conditionalSkip": "traffic-consent SSR-enabled test requires TEST_TRAFFIC_SSR_ENABLED=1 and matching analytics-enabled build; current test was not run"
+}

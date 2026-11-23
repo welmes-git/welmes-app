@@ -40,7 +40,7 @@ function resultFor(inputHash) {
 
 test('worker args parse bounded queue and safety options', () => {
   const parsed = parseWorkerArgs([
-    '--provider=gemini', '--model=gemini-fixed', '--ids=7,8,7,bad', '--limit=2', '--lease=120',
+    '--provider=openai', '--model=openai-fixed', '--ids=7,8,7,bad', '--limit=2', '--lease=120',
     '--max-attempts=4', '--priority=5', '--worker-id=test-worker', '--dry-run', '--force', '--no-grounding',
   ]);
   assert.deepEqual(parsed.ids, [7, 8]);
@@ -77,9 +77,9 @@ test('completion RPC payload contains only explicit name and audit fields', () =
 test('dry-run processes immutable snapshot without any Supabase mutation', async () => {
   const payload = buildJobPayload(product, sourceRows);
   const input = buildEnrichmentInput(payload.product, payload.officialSources);
-  const inputHash = hashEnrichmentInput(input, { provider: 'gemini', model: 'gemini-fixed', promptVersion: PROMPT_VERSION });
+  const inputHash = hashEnrichmentInput(input, { provider: 'openai', model: 'openai-fixed', promptVersion: PROMPT_VERSION });
   const run = {
-    id: 'run-1', product_id: 7, provider: 'gemini', model: 'gemini-fixed', input_hash: inputHash,
+    id: 'run-1', product_id: 7, provider: 'openai', model: 'openai-fixed', input_hash: inputHash,
     source_payload: payload,
   };
   let receivedOptions;
@@ -88,16 +88,16 @@ test('dry-run processes immutable snapshot without any Supabase mutation', async
     enrich: async (_product, options) => { receivedOptions = options; return resultFor(inputHash); },
   });
   assert.equal(processed.completionStatus, 'dry-run');
-  assert.equal(receivedOptions.model, 'gemini-fixed');
+  assert.equal(receivedOptions.model, 'openai-fixed');
   assert.equal(receivedOptions.grounding, true);
 });
 
 test('normal processing completes through the atomic RPC', async () => {
   const payload = buildJobPayload(product, sourceRows);
   const input = buildEnrichmentInput(payload.product, payload.officialSources);
-  const inputHash = hashEnrichmentInput(input, { provider: 'gemini', model: 'gemini-fixed', promptVersion: PROMPT_VERSION });
+  const inputHash = hashEnrichmentInput(input, { provider: 'openai', model: 'openai-fixed', promptVersion: PROMPT_VERSION });
   const run = {
-    id: 'run-2', product_id: 7, provider: 'gemini', model: 'gemini-fixed', input_hash: inputHash,
+    id: 'run-2', product_id: 7, provider: 'openai', model: 'openai-fixed', input_hash: inputHash,
     source_payload: payload,
   };
   let rpcCall;
@@ -120,7 +120,7 @@ test('hash mismatch aborts before completion RPC', async () => {
   let called = false;
   const supabase = { rpc: async () => { called = true; return { data: null, error: null }; } };
   await assert.rejects(() => processClaimedRun({
-    id: 'run-3', product_id: 7, provider: 'gemini', model: 'gemini-fixed', input_hash: 'expected',
+    id: 'run-3', product_id: 7, provider: 'openai', model: 'openai-fixed', input_hash: 'expected',
     source_payload: buildJobPayload(product, sourceRows),
   }, {
     supabase, workerId: 'worker-1', enrich: async () => resultFor('changed'),
@@ -138,7 +138,7 @@ test('duplicate enqueue requests carry the same immutable hash and reuse the DB 
     },
   };
   const options = {
-    provider: 'gemini', model: 'gemini-fixed', grounding: true, dryRun: false,
+    provider: 'openai', model: 'openai-fixed', grounding: true, dryRun: false,
     priority: 0, maxAttempts: 3, force: false,
   };
   const first = await enqueueProducts(supabase, [product], sourceRows, options, {});

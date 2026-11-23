@@ -1,0 +1,17 @@
+{
+  "completedAt": "2026-10-26T05:01:03.038Z",
+  "production": "https://www.welmes.business/",
+  "deployment": "https://welmes-llqsuo0h2-welmes0001-8815s-projects.vercel.app",
+  "deploymentId": "dpl_9a3K4Uk9uyGeqdGpWBYujfAYoVhh",
+  "status": "PROMOTED_AND_SMOKE_PASSED",
+  "databaseMigrationsApplied": 14,
+  "existingOrderFieldsPreserved": 13,
+  "http": 13,
+  "browserCases": 12,
+  "readOnlyAdminFunctions": 4,
+  "unauthorizedOperationsDenied": 9,
+  "unknownActionReturns404": true,
+  "realPaymentRefundOrCustomerNotificationTested": false,
+  "priorDeployment": "https://welmes-68siptt1d-welmes0001-8815s-projects.vercel.app",
+  "backupScope": "Protected local public schema catalog and affected members/orders/order_items data; reconstructed post-migration PGlite dump restore tested. Not a full Supabase Auth/Storage/role/platform backup. Managed backup count=0 and PITR=false at check time."
+}

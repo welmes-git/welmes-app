@@ -1,0 +1,123 @@
+{
+  "checkedAt": "2026-10-26T10:53:22.677Z",
+  "http": [
+    {
+      "path": "/products?sort=popular&country=JP&days=30",
+      "status": 200,
+      "bytes": 2983
+    },
+    {
+      "path": "/ko/products?sort=popular&country=TW&days=7",
+      "status": 200,
+      "bytes": 2983
+    },
+    {
+      "path": "/zh-TW/products?sort=popular&country=SG&days=30",
+      "status": 200,
+      "bytes": 2986
+    },
+    {
+      "path": "/products?search=Biore",
+      "status": 200,
+      "bytes": 2983
+    },
+    {
+      "path": "/api/catalog?kind=page&limit=1&offset=0",
+      "status": 200,
+      "bytes": 1280,
+      "items": 1,
+      "total": 5991,
+      "privatePriceFieldsPresent": false
+    }
+  ],
+  "rankings": [
+    {
+      "input": {
+        "p_country": "GLOBAL",
+        "p_days": 30
+      },
+      "httpStatus": 200,
+      "latencyMs": 154,
+      "status": "insufficient",
+      "country": "GLOBAL",
+      "days": 30,
+      "total": 0,
+      "itemCount": 0,
+      "countryCount": 15,
+      "categoryCount": 17,
+      "generatedAt": "2026-10-26T10:52:21.976401+00:00",
+      "until": "2026-10-26T10:00:00+00:00"
+    },
+    {
+      "input": {
+        "p_country": "JP",
+        "p_days": 30
+      },
+      "httpStatus": 200,
+      "latencyMs": 77,
+      "status": "insufficient",
+      "country": "JP",
+      "days": 30,
+      "total": 0,
+      "itemCount": 0,
+      "countryCount": 15,
+      "categoryCount": 17,
+      "generatedAt": "2026-10-26T10:52:21.976401+00:00",
+      "until": "2026-10-26T10:00:00+00:00"
+    },
+    {
+      "input": {
+        "p_country": "TW",
+        "p_days": 7
+      },
+      "httpStatus": 200,
+      "latencyMs": 69,
+      "status": "insufficient",
+      "country": "TW",
+      "days": 7,
+      "total": 0,
+      "itemCount": 0,
+      "countryCount": 15,
+      "categoryCount": 17,
+      "generatedAt": "2026-10-26T10:52:21.976401+00:00",
+      "until": "2026-10-26T10:00:00+00:00"
+    },
+    {
+      "input": {
+        "p_country": "SG",
+        "p_days": 30,
+        "p_category": "Skincare"
+      },
+      "httpStatus": 200,
+      "latencyMs": 44,
+      "status": "insufficient",
+      "country": "SG",
+      "days": 30,
+      "total": 0,
+      "itemCount": 0,
+      "countryCount": 15,
+      "categoryCount": 17,
+      "generatedAt": "2026-10-26T10:52:21.976401+00:00",
+      "until": "2026-10-26T10:00:00+00:00"
+    }
+  ],
+  "permissions": [
+    {
+      "table": "ranking_scores",
+      "status": 401
+    },
+    {
+      "table": "ranking_generation",
+      "status": 401
+    },
+    {
+      "table": "ranking_markets",
+      "status": 401
+    }
+  ],
+  "failures": [],
+  "invalidQuery": {
+    "status": 400,
+    "code": "22023"
+  }
+}

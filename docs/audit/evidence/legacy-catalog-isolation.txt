@@ -1,0 +1,10 @@
+✔ missing RPC and empty legacy catalogue never replace production data with demo offers or reviews (30.52925ms)
+✔ development retains its demo catalogue and real rows win in every environment (7.676583ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 279.026542

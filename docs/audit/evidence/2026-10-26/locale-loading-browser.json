@@ -1,0 +1,133 @@
+{
+  "scope": "Local fixture, all external requests blocked",
+  "observations": [
+    {
+      "locale": "en",
+      "loaded": [
+        "en"
+      ],
+      "errors": []
+    },
+    {
+      "locale": "ja",
+      "loaded": [
+        "en",
+        "ja"
+      ],
+      "errors": []
+    },
+    {
+      "locale": "zh",
+      "loaded": [
+        "en",
+        "zh"
+      ],
+      "errors": []
+    },
+    {
+      "locale": "zh-TW",
+      "loaded": [
+        "en",
+        "zh-TW",
+        "zh"
+      ],
+      "errors": []
+    },
+    {
+      "locale": "ko",
+      "loaded": [
+        "en",
+        "ko"
+      ],
+      "errors": []
+    },
+    {
+      "locale": "es",
+      "loaded": [
+        "en",
+        "es"
+      ],
+      "errors": []
+    },
+    {
+      "locale": "fr",
+      "loaded": [
+        "en",
+        "fr"
+      ],
+      "errors": []
+    },
+    {
+      "locale": "de",
+      "loaded": [
+        "en",
+        "de"
+      ],
+      "errors": []
+    },
+    {
+      "locale": "vi",
+      "loaded": [
+        "en",
+        "vi"
+      ],
+      "errors": []
+    },
+    {
+      "locale": "th",
+      "loaded": [
+        "en",
+        "th"
+      ],
+      "errors": []
+    },
+    {
+      "locale": "id",
+      "loaded": [
+        "en",
+        "id"
+      ],
+      "errors": []
+    },
+    {
+      "locale": "fil",
+      "loaded": [
+        "en",
+        "fil"
+      ],
+      "errors": []
+    },
+    {
+      "locale": "ru",
+      "loaded": [
+        "en",
+        "ru"
+      ],
+      "errors": []
+    },
+    {
+      "failure": "ko locale chunk blocked",
+      "fallback": "en",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "footer": "locale + FAQ anchors PASS"
+    },
+    {
+      "width": 1440,
+      "footer": "locale + FAQ anchors PASS"
+    },
+    {
+      "width": 390,
+      "notFound": "SPA localized recovery + HTTP404 PASS"
+    },
+    {
+      "width": 1440,
+      "notFound": "SPA localized recovery + HTTP404 PASS"
+    },
+    {
+      "supply": "Product notice + contextual support without sending PASS"
+    }
+  ]
+}

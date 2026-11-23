@@ -1,0 +1,96 @@
+{
+  "doseCatch": "{total}mg of NMN per bottle · {per}mg per capsule × {count} capsules",
+  "overviewTitle": "What is {product}?",
+  "overview60000": "TTF NMN60000 contains 250mg of NMN per capsule. With 240 capsules, each bottle provides 60,000mg of NMN. This flagship formulation is designed for those choosing by quantity and is recommended for those seeking the highest tier.",
+  "overview36000": "TTF NMN36000 contains 200mg of NMN per capsule. With 180 capsules, each bottle provides 36,000mg of NMN. Instead of combining NMN with a complex mix of other ingredients, its formulation focuses simply on NMN itself. This high-NMN supplement is recommended both for those who care about their NMN intake and those who value a daily health routine.",
+  "catch12000": "NMN × Yeast extract × L-cystine × Vitamin C",
+  "title12000": "Supporting youthfulness and addressing oxidation from within",
+  "overview12000": "NMN12000 has a unique combined formulation of NMN, yeast extract powder, L-cystine and vitamin C. NMN focuses on the body's energy production, while L-cystine and vitamin C address oxidative stress. Yeast extract supplies necessary nutrients. This NMN supplement considers how to produce, protect and replenish.",
+  "amountTitle": "NMN content",
+  "amount12000": "TTF NMN12000 contains 100.1mg of NMN per capsule. With 120 capsules, each bottle provides 12,000mg of NMN.",
+  "increaseTitle": "In response to your requests, we have increased the quantity to 180 capsules!",
+  "increase": "In response to customer requests, the quantity has increased from 150 to 180 capsules at the same price! Total NMN content per bottle has also increased from 30,000mg to 36,000mg.",
+  "warningTitle": "Important: Beware of counterfeit products",
+  "warning": "We have confirmed that counterfeit versions of this product are circulating. Authentic products are available only through the official store and authorized retailers. Please see {link} for details.",
+  "linkLabel": "here",
+  "commitmentsTitle": "{product}: Our 3 commitments",
+  "commitmentsIntro": "We focus on manufacturing methods, ingredients and quality so you can confidently incorporate this product into your daily routine.",
+  "manufacturingTitle": "High-quality NMN made by the enzymatic method",
+  "manufacturing": "NMN can be produced by chemical synthesis, fermentation or enzymatic methods.\nThe NMN raw material used in {product} is produced using the enzymatic method, which harnesses the action of enzymes.\n\nChemical synthesis may require multiple chemical reaction steps and organic solvents. In contrast, enzymes selectively advance the intended reaction, allowing production under relatively mild conditions and helping limit unwanted by-products and isomers.\nBecause you consume it daily, TTF values not only the amount of NMN but also how it is made.",
+  "manufacturing36000": "NMN can be produced by chemical synthesis, fermentation or enzymatic methods.\nWe use NMN raw material produced by the enzymatic method, which can selectively advance specific reactions.\n\nUsing enzymes helps limit unwanted side reactions and by-products and efficiently produces the desired NMN. Thorough purification and quality control then yield a high-purity NMN raw material.",
+  "methodsTitle": "Characteristics of each manufacturing method",
+  "methods": [
+    {
+      "title": "Chemical synthesis",
+      "text": "NMN is synthesized through chemical reactions. Although suitable for mass production, some manufacturing processes require organic solvents and multiple reaction and purification steps."
+    },
+    {
+      "title": "Fermentation",
+      "text": "NMN is produced using the metabolic functions of microorganisms. Research and development are advancing this method as a way to reduce environmental impact."
+    },
+    {
+      "title": "Enzymatic method — adopted by TTF",
+      "text": "NMN is synthesized using the high reaction selectivity of enzymes. Reactions can proceed under relatively mild conditions, selectively producing the desired β-NMN and helping limit by-products."
+    }
+  ],
+  "ingredientsTitle": "Our commitment to ingredients",
+  "ingredientsIntro": "People around the world have different food cultures, religions, lifestyles and values.\n{product} aims to be a product that more people can choose.",
+  "freeTitle": "No animal-derived ingredients or alcohol",
+  "free": [
+    "✔︎No animal-derived ingredients",
+    "✔︎Alcohol-free",
+    "✔︎Plant-based capsule"
+  ],
+  "capsule": "The hard capsules also use plant-derived HPMC (hydroxypropyl methylcellulose).\nBeyond ingredient quality, we also care about ingredient origins so you can choose confidently every day.",
+  "qualityTitle": "Our commitment to quality",
+  "purityTitle": "Japan-made NMN with 99.9% purity",
+  "purity": "{product} uses only raw materials manufactured in Japan with strict attention to quality.",
+  "high60000": "A high-content formulation with 250mg of NMN per capsule and 60000mg per bottle. This flagship formulation is designed for those choosing by quantity and is recommended for those seeking the highest tier.",
+  "high36000": "Each capsule contains 200mg of NMN and is recommended for those wishing to consume more NMN.",
+  "gmpTitle": "Manufactured in a GMP-certified factory in Japan",
+  "gmp": "{product} is manufactured in a GMP-certified factory using only carefully selected Japanese raw materials, ensuring safety. Since you take it into your body every day, production follows strict hygiene and quality controls so you can consume it with confidence.",
+  "testTitle": "Quality tested by a third-party institution",
+  "test": "Purity, content and radioactivity tests have been completed. Quality and safety are guaranteed.\n\n[Test certificate]\n\nJapan Food Inspection (Nippon Shokuhin Kensa), a general incorporated association registered as a testing institution with Japan's Ministry of Health, Labour and Welfare\n\nTest report number: 323G026368-001",
+  "infoTitles": [
+    "Product information",
+    "Ingredients",
+    "Directions",
+    "Recommended timing",
+    "Recommended for"
+  ],
+  "nameLabel": "Product name",
+  "capacityLabel": "Contents",
+  "weight36000": "56.34g〈313mg per capsule (250mg contents per capsule) × 180 capsules〉",
+  "ingredients60000": "β-Nicotinamide mononucleotide (NMN) (manufactured in Japan) / crystalline cellulose, HPMC, calcium stearate, gelling agent (gellan gum), silicon dioxide",
+  "ingredients36000": "β-Nicotinamide mononucleotide (NMN / manufactured in Japan) / HPMC, cellulose, calcium stearate\n*Nicotinamide mononucleotide (200mg/capsule), purity of at least 99.9% / hard capsule (plant-derived HPMC)",
+  "ingredients12000": "β-Nicotinamide mononucleotide (NMN) (manufactured in Japan), yeast extract powder / crystalline cellulose, L-cystine, HPMC, vitamin C, calcium stearate, gelling agent (gellan gum), silicon dioxide",
+  "capsules": "capsules",
+  "usage": "Take {dose} capsules daily with water or lukewarm water as a guide.",
+  "timing": "For those seeking a source of energy, taking it before activity (in the morning) is recommended. Taking it when tired, after overeating or drinking too much, or 1 hour before bedtime is also recommended.",
+  "recommend": "• You increasingly notice changes in your body as you age\n• You want to keep living each day energetically and in your own way\n• You want to care for your health amid a busy daily life\n• You want to start doing something for your health now\n• You care about NMN content and quality when choosing a product",
+  "recommend12000": "In addition to NMN, the formulation contains vitamin C, L-cystine and yeast extract powder to support daily beauty and health. This supplement is recommended for those who value both beauty and health.",
+  "blendTitle": "NMN × Beauty ingredients",
+  "blendIntro": "TTF NMN12000 combines ingredients with youthfulness, radiance and antioxidant support in mind.",
+  "blendCards": [
+    {
+      "title": "NMN",
+      "subtitle": "Supporting youthfulness",
+      "text": "A precursor of NAD⁺. Involved in energy metabolism and other processes, it supports physical condition and youthfulness from within as the body changes with age."
+    },
+    {
+      "title": "Yeast extract powder",
+      "subtitle": "Supplying nutrients that form the foundation of beauty",
+      "text": "Contains amino acids, peptides and nucleic-acid-related components to supply nutrients that form the foundation of beauty. Supports healthy skin from within."
+    },
+    {
+      "title": "L-cystine",
+      "subtitle": "Supporting radiance",
+      "text": "An amino acid long used in beauty care. The body uses it as cysteine, and it is closely related to glutathione, which is important for antioxidant activity. An ingredient of interest to those seeking a radiant appearance."
+    },
+    {
+      "title": "Vitamin C",
+      "subtitle": "Supporting antioxidant activity and beauty",
+      "text": "A leading antioxidant vitamin. It helps protect cells from reactive oxygen species and is also necessary for collagen formation. An important ingredient for beauty, radiance and antioxidant support."
+    }
+  ]
+}

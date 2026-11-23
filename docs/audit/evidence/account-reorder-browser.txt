@@ -1,0 +1,15 @@
+✔ overview, order filters, frozen currency, expansion and mobile layouts work (14271.396042ms)
+✔ profile validates international phone, preserves changes on failure and excludes review fields (2004.647458ms)
+✔ order errors have a retry state rather than a false empty history; all languages render (2967.248208ms)
+✔ submitted accounts cannot edit contact, and correction requests open the application flow (2542.826333ms)
+✔ wishlist changes are confirmed by the server, failures do not show false state, and another browser reloads them (2728.033792ms)
+✔ ordering again revalidates current catalogue and server quote before adding current prices (1778.038542ms)
+✔ a changed or unavailable reordered product leaves the existing cart intact (1838.279375ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28729.059792

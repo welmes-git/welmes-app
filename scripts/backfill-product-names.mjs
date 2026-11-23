@@ -28,7 +28,7 @@
  *   --ids=1,2       restrict to these product ids
  *   --after=ID      resume: skip ids <= ID (exclusive cursor)
  *   --active-only   only active products (default processes active first, then all)
- *   --provider=...  gemini|openai|anthropic|qwen|deepseek (default gemini)
+ *   --provider=...  openai|anthropic|qwen|deepseek (default openai)
  *   --model=...     pin an exact model id
  *   --no-grounding  disable official-domain grounding
  */
@@ -74,7 +74,7 @@ export function parseBackfillArgs(argv) {
   const leaseSeconds = Number(values.lease || 300);
   if (!Number.isInteger(leaseSeconds) || leaseSeconds < 30 || leaseSeconds > 1800) throw new Error('--lease must be between 30 and 1800 seconds');
   return {
-    provider: values.provider || 'gemini',
+    provider: values.provider || 'openai',
     model: values.model || '',
     ids,
     limit,

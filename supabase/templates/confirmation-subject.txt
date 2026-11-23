@@ -1,0 +1,1 @@
+[WELMES] {{ if eq .Data.language "ko" }}이메일을 인증해 주세요{{ else if eq .Data.language "ja" }}メールアドレスをご確認ください{{ else if eq .Data.language "zh" }}请验证您的电子邮箱{{ else if eq .Data.language "fil" }}Kumpirmahin ang iyong email address{{ else }}Confirm your email address{{ end }}

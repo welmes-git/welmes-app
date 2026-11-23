@@ -1,3 +1,4 @@
+import { toTraditionalChinese } from './traditionalChinese.ts';
 // WELMES — Per-language product name selection.
 //
 // products.name holds the Japanese supplier name and products.name_en is only
@@ -24,9 +25,11 @@ export function localizedName(
   product: { name: string; nameEn?: string; nameI18n?: NameI18n },
   language: string,
 ): string {
+  if(language==='ja')return product.name.trim();
   const i18n = product.nameI18n || {};
   const exact = i18n[language];
   if (exact && exact.trim()) return exact.trim();
+  if (language === 'zh-TW' && i18n.zh?.trim()) return toTraditionalChinese(i18n.zh.trim());
 
   // Japanese UI wants the original, not an English stand-in.
   if (language !== 'ja') {

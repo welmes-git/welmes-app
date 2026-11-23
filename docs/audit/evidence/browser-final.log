@@ -1,0 +1,45 @@
+
+> my-app@0.0.0 test:browser:audit
+> node --test --test-concurrency=1 tests/member-registration.browser.mjs tests/auth-recovery.browser.mjs tests/account.browser.mjs tests/brands.browser.mjs tests/traffic-consent.browser.mjs tests/order-print.browser.mjs tests/cart-dialog.browser.mjs
+
+✔ overview, order filters, frozen currency, expansion and mobile layouts work (4106.82425ms)
+✔ profile validates international phone, preserves changes on failure and excludes review fields (969.870625ms)
+✔ order errors have a retry state rather than a false empty history; all languages render (1256.642125ms)
+✔ submitted accounts cannot edit contact, and correction requests open the application flow (888.042875ms)
+✔ wishlist changes are confirmed by the server, failures do not show false state, and another browser reloads them (902.014167ms)
+✔ invalid reset access and expired callbacks show a request form, and invalid emails never call recovery (5603.56375ms)
+✔ recovery callback navigates from login, rejects mismatches, saves once and globally signs out (871.895292ms)
+✔ approved login restores the requested internal page and trims email; backend errors allow retry (834.60075ms)
+✔ a normal signed-in session cannot use the recovery form; delayed auth restore cannot undo logout (482.814667ms)
+✔ membership states route to their own workflows; unconfirmed emails can be resent (4117.283792ms)
+✔ desktop menu is clickable; directory groups aliases, filters, and loads all raw brands on its shop (2911.833375ms)
+✔ brand load errors can be retried and remain distinct from empty search results (550.574958ms)
+✔ mobile brand menu has search, counts and a brand page destination without horizontal overflow (709.396792ms)
+✔ SMILY METHOD exists before products arrive, with an honest upcoming state and no empty product filters (718.294041ms)
+✔ SMILY METHOD automatically uses its real catalog when products are available (494.83475ms)
+✔ SMILY METHOD slides support desktop images, manual controls, keyboard and dedicated mobile images (539.0985ms)
+✔ SMILY METHOD series buttons preserve selection and show honest availability on mobile (942.961542ms)
+✔ international brand directory searches English and Japanese while querying the original brand (799.316958ms)
+✔ cart dialog keyboard and focus lifecycle works at 390px with empty cart (2680.40475ms)
+✔ cart dialog keyboard and focus lifecycle works at 390px with items (618.397583ms)
+✔ cart dialog keyboard and focus lifecycle works at 1440px with empty cart (534.009625ms)
+✔ cart dialog keyboard and focus lifecycle works at 1440px with items (682.514417ms)
+✔ email confirmation can be resumed without storing a password or submitting a business application (3946.9635ms)
+✔ saved draft resumes; failed certificate upload never submits; retry submits the stored certificate and consents (1804.919833ms)
+✔ signup stores the selected email language for all four supported email translations (4451.180542ms)
+✔ product options hidden by membership approval never appear as genuinely missing options (2585.784125ms)
+✔ print uses frozen export amounts and actual due date; fabricated company and terms are absent (3293.458666ms)
+✔ domestic and legacy orders retain recorded tax, without inventing missing due dates or freight (1199.213875ms)
+✔ a failed order read offers retry and an inaccessible order never renders a document (2310.289375ms)
+✔ no tracking before consent, rejection keeps browsing and signup working, and settings can reopen (3624.575125ms)
+✔ allowed navigation retains acquisition, removes secrets, renews idle sessions and withdrawal stops collection (2111.815334ms)
+✔ GPC overrides prior approval; private routes and collection errors never block core forms (1543.113417ms)
+﹣ enabled analytics hydrates SSR without mismatch for saved choices and shows language suggestion before consent (0.202583ms) # SKIP
+ℹ tests 33
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 61033.308542

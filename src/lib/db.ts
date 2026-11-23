@@ -1,14 +1,18 @@
+import {trackTraffic} from './trafficClient';
 /**
  * Data access layer — all Supabase queries go here.
  * Components/store import from this file, never directly from supabase.ts.
  */
 import { supabase } from './supabase';
+import i18n from '../i18n';
+import { validateCertificate, type BusinessApplication } from './memberRegistration';
 import { fetchAllRows } from './fetchAllRows';
 import {
   ADMIN_PAGE_SIZE, STORE_PAGE_SIZE, facetsLocally, queryAdminLocally, queryCatalogLocally,
 } from './catalogQuery';
 import type { AdminProductQuery, CatalogFacets, CatalogPage, CatalogQuery } from './catalogQuery';
 import { initialProducts } from '../data/products';
+import { fetchPublicCatalog, shouldUseSharedPublicCatalog } from './publicCatalogClient';
 export { supabase };
 import type { Product, Member, Order, CartItem, ShippingAddress, AppNotification } from '../store/useStore';
 
@@ -18,8 +22,8 @@ export async function signIn(email: string, password: string) {
   return supabase.auth.signInWithPassword({ email, password });
 }
 
-export async function signOut() {
-  return supabase.auth.signOut();
+export async function signOut(scope: 'local' | 'global' = 'local') {
+  return supabase.auth.signOut({ scope });
 }
 
 export async function signUp(
@@ -36,8 +40,34 @@ export async function signUp(
   return supabase.auth.signUp({
     email,
     password,
-    options: { data: { company_name: meta.companyName } },
+    options: { emailRedirectTo: `${window.location.origin}/register`, data: {
+      company_name: meta.companyName,
+      language: ['en', 'ko', 'ja', 'zh', 'es', 'fr', 'de', 'vi', 'th', 'id', 'fil', 'ru'].includes(i18n.language.split('-')[0]) ? i18n.language.startsWith('zh-TW') ? 'zh-TW' : i18n.language.split('-')[0] : 'en',
+    } },
   });
+}
+
+export async function resendSignupEmail(email: string) {
+  return supabase.auth.resend({ type: 'signup', email, options: { emailRedirectTo: `${window.location.origin}/register` } });
+}
+
+export async function saveBusinessApplication(fields: BusinessApplication & { certificatePath?: string }, submit = false,
+  consents?: { terms: boolean; privacy: boolean; marketing: boolean; version: string }) {
+  const { data, error } = await supabase.rpc('save_member_application', { p_fields: fields, p_submit: submit, p_consents: consents ?? null }).single();
+  if(submit && !error && data)void trackTraffic('application_submitted',{page:'/register'});
+  return { member: data ? rowToMember(data as Record<string, unknown>) : null, error };
+}
+
+export async function requestMemberChanges(id: string, reason: string) {
+  return supabase.rpc('request_member_changes', { p_member_id: id, p_reason: reason });
+}
+
+export async function fetchMemberMailFailures() {
+  return supabase.from('member_mail_outbox').select('id,event,audience,attempts,last_error,created_at,member_id,members(company_name)').eq('status', 'failed').order('created_at', { ascending: false }).limit(50);
+}
+
+export async function certificateSignedUrl(path: string) {
+  return supabase.storage.from('business-certificates').createSignedUrl(path, 300);
 }
 
 export async function getSession() {
@@ -51,7 +81,7 @@ export async function getSession() {
  */
 export async function sendPasswordReset(email: string) {
   return supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${window.location.origin}${window.location.pathname}`,
+    redirectTo: `${window.location.origin}/reset-password`,
   });
 }
 
@@ -100,7 +130,8 @@ export async function upsertMember(authId: string, fields: Partial<Member>) {
  * admins generate a signed URL to view it. Best-effort — returns null on failure.
  */
 export async function uploadCertificate(authId: string, file: File): Promise<string | null> {
-  const ext = (file.name.split('.').pop() || 'pdf').toLowerCase();
+  if (validateCertificate(file)) return null;
+  const ext = ({ 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' } as Record<string, string>)[file.type];
   const path = `${authId}/certificate-${Date.now()}.${ext}`;
   const { error } = await supabase.storage
     .from('business-certificates')
@@ -119,7 +150,7 @@ export async function updateMemberById(id: string, fields: Partial<Member>) {
   if (fields.phone          !== undefined) row.phone           = fields.phone;
   if (fields.address        !== undefined) row.address         = fields.address;
   if (fields.status         !== undefined) row.status          = fields.status;
-  return supabase.from('members').update(row).eq('id', id);
+  return supabase.from('members').update(row).eq('id', id).select('*').single();
 }
 
 // ── Products ─────────────────────────────────────────────────────
@@ -150,8 +181,8 @@ async function legacyCatalogFor(): Promise<{ products: Product[]; canSeePrices: 
       const member = session?.user ? await fetchMemberByAuthId(session.user.id) : null;
       const products = await fetchAllProducts();
       return {
-        // Local dev without a database: keep showing the demo catalogue.
-        products: products.length ? products : initialProducts,
+        // Demo prices, stock and reviews are never a production fallback.
+        products: products.length || import.meta.env?.DEV !== true ? products : initialProducts,
         canSeePrices: !!member && (member.isAdmin || member.status === 'approved'),
       };
     })();
@@ -171,8 +202,15 @@ const toPage = (data: { total?: number; items?: Record<string, unknown>[] } | nu
   items: (data?.items ?? []).map(rowToProduct),
 });
 
+async function sharedPublicCatalogAvailable(): Promise<boolean> {
+  if (typeof window === 'undefined') return false;
+  const { data, error } = await supabase.auth.getSession();
+  return !error && shouldUseSharedPublicCatalog(window.location.hostname, Boolean(data.session));
+}
+
 /** One storefront page. Prices are included only for approved members/admins. */
 export async function fetchCatalogPage(query: CatalogQuery): Promise<CatalogPage> {
+  if (await sharedPublicCatalogAvailable()) return fetchPublicCatalog('page', query);
   const { data, error } = await supabase.rpc('catalog_list', {
     p_search: query.search?.trim() || null,
     p_category: query.category || null,
@@ -191,6 +229,7 @@ export async function fetchCatalogPage(query: CatalogQuery): Promise<CatalogPage
 
 /** Brand counts and price bounds for the filter sidebar and brand menus. */
 export async function fetchCatalogFacets(): Promise<CatalogFacets> {
+  if (await sharedPublicCatalogAvailable()) return fetchPublicCatalog('facets');
   const { data, error } = await supabase.rpc('catalog_facets');
   if (!error) {
     return {
@@ -209,6 +248,11 @@ export async function fetchCatalogFacets(): Promise<CatalogFacets> {
 export async function fetchProductsByIds(ids: number[]): Promise<Product[]> {
   const unique = [...new Set(ids.filter((id) => Number.isSafeInteger(id) && id > 0))];
   if (!unique.length) return [];
+  if (await sharedPublicCatalogAvailable()) {
+    const products: Product[] = [];
+    for (let offset = 0; offset < unique.length; offset += 100) products.push(...await fetchPublicCatalog('ids', unique.slice(offset, offset + 100)));
+    return products;
+  }
   const chunks: number[][] = [];
   for (let i = 0; i < unique.length; i += 200) chunks.push(unique.slice(i, i + 200));
   const results = await Promise.all(chunks.map((chunk) => supabase.rpc('catalog_by_ids', { p_ids: chunk })));
@@ -259,13 +303,23 @@ async function adminLocally(query: AdminProductQuery) {
   return queryAdminLocally(products, query, { externalSupplyIds: query.ownStockOnly ? await externalSupplyIds() : undefined });
 }
 
-/** One admin page of full product rows (products_admin), newest first. */
+/** Admin list without long descriptions; full detail is fetched before editing. */
 export async function fetchAdminProductPage(query: AdminProductQuery): Promise<CatalogPage> {
-  const { data, error } = await supabase.rpc('admin_product_page', adminRpcParams(query, false));
+  const { data, error } = await supabase.rpc('admin_product_summary_page', adminRpcParams(query, false));
   if (!error) return toPage(data);
   if (!isMissingRpc(error)) throw new Error(error.message);
+  const legacy = await supabase.rpc('admin_product_page', adminRpcParams(query, false));
+  if (!legacy.error) return toPage(legacy.data);
+  if (!isMissingRpc(legacy.error)) throw new Error(legacy.error.message);
   const { total, items } = await adminLocally(query);
   return { total, items };
+}
+
+/** Never seed an editor from a summary row: omitted fields must not be saved empty. */
+export async function fetchAdminProductDetail(id: number): Promise<Product> {
+  const { data, error } = await supabase.from('products_admin').select('*').eq('id', id).single();
+  if (error || !data) throw new Error(error?.message || 'Product not found');
+  return rowToProduct(data);
 }
 
 /** Every id matching an admin query — for "select all filtered" bulk actions. */
@@ -512,12 +566,13 @@ export async function quoteOrder(
   };
 }
 
-export async function fetchOrderById(id: string): Promise<Order | null> {
+export async function fetchOrderById(id: string,strict=false): Promise<Order | null> {
   const { data, error } = await supabase
     .from('orders')
     .select('*, order_items(*)')
     .eq('id', id)
     .maybeSingle();
+  if(error && strict)throw error;
   if (error || !data) return null;
   return rowToOrder(data as Record<string, unknown>);
 }
@@ -574,7 +629,7 @@ export async function recordWirePayment(input: {
 }
 
 /** Wire orders still awaiting payment, soonest deadline first. */
-export async function fetchUnpaidWireOrders(): Promise<Order[]> {
+export async function fetchUnpaidWireOrders(strict=false): Promise<Order[]> {
   const { data, error } = await supabase
     .from('orders')
     .select('*, order_items(*)')
@@ -582,6 +637,7 @@ export async function fetchUnpaidWireOrders(): Promise<Order[]> {
     .eq('payment_status', 'unpaid')
     .neq('status', 'cancelled')
     .order('payment_due_at', { ascending: true, nullsFirst: false });
+  if(error && strict)throw error;
   if (error || !data) return [];
   return (data as Record<string, unknown>[]).map(rowToOrder);
 }
@@ -594,12 +650,13 @@ export async function fetchOrders(): Promise<Order[]> {
   return orderRows.map(rowToOrder);
 }
 
-export async function fetchOrdersByMemberId(memberId: string): Promise<Order[]> {
+export async function fetchOrdersByMemberId(memberId: string, strict = false): Promise<Order[]> {
   const { data: orderRows, error } = await supabase
     .from('orders')
     .select('*, order_items(*)')
     .eq('member_id', memberId)
     .order('created_at', { ascending: false });
+  if (error && strict) throw error;
   if (error || !orderRows) return [];
   return orderRows.map(rowToOrder);
 }
@@ -607,22 +664,15 @@ export async function fetchOrdersByMemberId(memberId: string): Promise<Order[]> 
 // `insertOrder` is gone: INSERT on orders/order_items is revoked for
 // `authenticated`, so `placeOrder` (the `place_order` RPC) is the only way in.
 
-export async function updateOrderStatusById(id: string, status: Order['status']) {
-  return supabase.from('orders').update({ status }).eq('id', id);
+export async function updateOrderStatusById(id: string, status: Order['status'], expectedStatus: string) {
+  return supabase.rpc('admin_update_order',{p_id:id,p_status:status,p_expected_status:expectedStatus});
 }
-
-export async function updateOrderShippingById(
-  id: string,
-  carrier: string,
-  trackingNumber: string,
-  shippedAt: string,
-) {
-  return supabase.from('orders').update({
-    status: 'shipped',
-    tracking_carrier: carrier,
-    tracking_number: trackingNumber,
-    tracking_shipped_at: shippedAt,
-  }).eq('id', id);
+export async function updateOrderShippingById(id:string,carrier:string,trackingNumber:string,expectedStatus:string) {
+  return supabase.rpc('admin_update_order',{p_id:id,p_status:'shipped',p_expected_status:expectedStatus,p_carrier:carrier,p_tracking:trackingNumber});
+}
+export async function fetchAdminMember(id:string):Promise<Member|null> {
+ const {data,error}=await supabase.from('members').select('*').eq('id',id).single();
+ return error||!data?null:rowToMember(data);
 }
 
 // ── Cart sync ────────────────────────────────────────────────────
@@ -633,7 +683,8 @@ export async function fetchServerCart(memberId: string): Promise<CartItem[]> {
     .select('*')
     .eq('member_id', memberId)
     .order('updated_at', { ascending: true });
-  if (error || !data) return [];
+  if (error) throw error;
+  if (!data) throw new Error('CART_UNAVAILABLE');
   return data.map((row) => ({
     product:   row.product_snapshot as CartItem['product'],
     quantity:  Number(row.quantity),
@@ -645,7 +696,7 @@ export async function upsertCartItem(
   memberId: string,
   item: CartItem,
 ) {
-  return supabase.from('cart_items').upsert({
+  const result = await supabase.from('cart_items').upsert({
     member_id:        memberId,
     product_id:       item.product.id,
     set_option_id:    item.setOption?.id ?? '',
@@ -654,6 +705,8 @@ export async function upsertCartItem(
     quantity:         item.quantity,
     updated_at:       new Date().toISOString(),
   }, { onConflict: 'member_id,product_id,set_option_id' });
+  if (result.error) throw result.error;
+  return result;
 }
 
 export async function deleteCartItem(
@@ -661,32 +714,20 @@ export async function deleteCartItem(
   productId: number,
   setOptionId?: string,
 ) {
-  return supabase
+  const result = await supabase
     .from('cart_items')
     .delete()
     .eq('member_id', memberId)
     .eq('product_id', productId)
     .eq('set_option_id', setOptionId ?? '');
+  if (result.error) throw result.error;
+  return result;
 }
 
 export async function clearServerCart(memberId: string) {
-  return supabase.from('cart_items').delete().eq('member_id', memberId);
-}
-
-export async function replaceServerCart(memberId: string, items: CartItem[]) {
-  await clearServerCart(memberId);
-  if (items.length === 0) return;
-  return supabase.from('cart_items').insert(
-    items.map((item) => ({
-      member_id:        memberId,
-      product_id:       item.product.id,
-      set_option_id:    item.setOption?.id ?? '',
-      product_snapshot: item.product,
-      set_option:       item.setOption ?? null,
-      quantity:         item.quantity,
-      updated_at:       new Date().toISOString(),
-    }))
-  );
+  const result = await supabase.from('cart_items').delete().eq('member_id', memberId);
+  if (result.error) throw result.error;
+  return result;
 }
 
 // ── Notifications (server-backed so they reach the target member) ─
@@ -881,7 +922,7 @@ export async function hasReviewedProduct(memberId: string, productId: number): P
 
 // ── Type converters ──────────────────────────────────────────────
 
-function rowToMember(row: Record<string, unknown>): Member {
+export function rowToMember(row: Record<string, unknown>): Member {
   return {
     id:             row.id as string,
     authId:         row.auth_id as string,
@@ -892,9 +933,16 @@ function rowToMember(row: Record<string, unknown>): Member {
     phone:          row.phone as string,
     address:        row.address as string,
     status:         row.status as Member['status'],
+    accessRevision: Number(row.access_revision??0),
+    suspendedPreviousStatus: (row.suspended_previous_status as Member['suspendedPreviousStatus']) || undefined,
+    suspendedAt: (row.suspended_at as string) || undefined,
+    suspensionReason: (row.suspension_reason as string) || undefined,
     isAdmin:        row.is_admin as boolean,
     registeredDate: row.registered_date as string,
     certificatePath: (row.certificate_url as string) || undefined,
+    businessCountry: (row.business_country as Member['businessCountry']) || 'OTHER',
+    applicationState: (row.application_state as Member['applicationState']) || 'draft',
+    reviewReason: (row.review_reason as string) || undefined,
     passwordHash:   '',
   };
 }
@@ -931,6 +979,9 @@ function rowToProduct(row: Record<string, unknown>): Product {
     reviews:        Number(row.reviews),
     description:    (row.description as string) || '',
     descriptionI18n: (row.description_i18n as Product['descriptionI18n']) || undefined,
+    descriptionI18nStatus: row.description_i18n_status as string | undefined,
+    seoLanguages: row.seo_languages as string[] | undefined,
+    seoReadinessVersion: row.seo_readiness_version as number | undefined,
     stock:          Number(row.stock),
     status:         (row.status as 'active' | 'inactive') || 'active',
     setOptions:     (row.set_options as Product['setOptions']) ?? [],
@@ -989,6 +1040,7 @@ function rowToOrder(row: Record<string, unknown>): Order {
     subtotal:        Number(row.subtotal),
     vat:             Number(row.vat),
     total:           Number(row.total),
+    shippingFee: row.shipping_fee==null?undefined:Number(row.shipping_fee),
     status:          row.status as Order['status'],
     date:            row.date as string,
     poNumber:           row.po_number as string | undefined,
@@ -1010,6 +1062,10 @@ function rowToOrder(row: Record<string, unknown>): Order {
     paymentError:       (row.payment_error as string) || undefined,
     paymentDueAt:       (row.payment_due_at as string) || undefined,
     paymentShortfall:   row.payment_shortfall == null ? undefined : Number(row.payment_shortfall),
+    paymentReviewRequired: row.payment_review_required === true,
+    refundedAmount: row.refunded_amount == null ? undefined : Number(row.refunded_amount),
+    refundCurrency: (row.refund_currency as string) || undefined,
+    disputeStatus: (row.dispute_status as string) || undefined,
   };
 }
 
@@ -1057,12 +1113,13 @@ export async function getOrCreateRoom(memberId: string, memberName: string, memb
   return rowToRoom(data);
 }
 
-export async function fetchMessages(roomId: string): Promise<SupportMessage[]> {
+export async function fetchMessages(roomId: string, strict=false): Promise<SupportMessage[]> {
   const { data, error } = await supabase
     .from('support_messages')
     .select('*')
     .eq('room_id', roomId)
     .order('created_at', { ascending: true });
+  if(error && strict)throw error;
   if (error || !data) return [];
   return data.map(rowToMessage);
 }
@@ -1083,17 +1140,20 @@ export async function sendMessage(roomId: string, senderId: string, senderName: 
   if (roomErr) console.error('[sendMessage] room update failed:', roomErr);
 
   if (role === 'member') {
+    void trackTraffic('inquiry_submitted',{page:'/support'});
     const { error: rpcErr } = await supabase.rpc('increment_room_unread', { room: roomId });
     if (rpcErr) console.error('[sendMessage] unread increment failed:', rpcErr);
   }
   return rowToMessage(data);
 }
 
-export async function fetchAllRooms(): Promise<SupportRoom[]> {
+export async function fetchAllRooms(strict=false): Promise<SupportRoom[]> {
   const { data, error } = await supabase
     .from('support_rooms')
     .select('*')
+    .order('unread_admin', { ascending: false })
     .order('last_message_at', { ascending: false });
+  if(error && strict)throw error;
   if (error || !data) return [];
   return data.map(rowToRoom);
 }
@@ -1311,4 +1371,74 @@ export async function regenerateProductName(
     p_expected_generated_at: concurrency.expectedGeneratedAt,
   });
   return { data, error };
+}
+
+// Account writes return the actual saved row; a missing row is an error.
+export async function updateMyContact(phone: string, address: string) {
+ const {data,error}=await supabase.rpc('update_my_contact',{p_phone:phone,p_address:address}).single();
+ if(error || !data)throw error || new Error('CONTACT_NOT_SAVED');
+ return rowToMember(data as Record<string,unknown>);
+}
+export async function loadMyWishlist(legacyIds: number[] = []) {
+ const {data,error}=await supabase.rpc('merge_my_wishlist',{p_product_ids:legacyIds});
+ if(error)throw error;
+ return (data || []).map(Number) as number[];
+}
+export async function saveWishlistItem(productId: number, saved: boolean) {
+ const {error}=await supabase.rpc('set_my_wishlist',{p_product_id:productId,p_saved:saved});if(error)throw error;
+}
+export async function clearMyWishlist() {
+ const {error}=await supabase.rpc('clear_my_wishlist');if(error)throw error;
+}
+
+export async function fetchGrowthQueue(offset=0,filter='active',search=''):Promise<import('./catalogGrowth').GrowthQueue>{
+ const {data,error}=await supabase.rpc('admin_growth_queue',{p_offset:offset,p_limit:25,p_filter:filter,p_search:search});if(error)throw error;
+ if(!data||!Array.isArray(data.items))throw new Error('GROWTH_QUEUE_INVALID');
+ return {total:Number(data.total),summary:data.summary,items:data.items.map((row:Record<string,unknown>)=>({product:rowToProduct(row),candidate:String(row.candidate_name||''),blockers:row.blockers as string[],paidUnits:Number(row.paid_units_90d),paidOrders:Number(row.paid_orders_90d),score:Number(row.priority_score),published:Boolean(row.published),fingerprint:String(row.fingerprint)}))};
+}
+export async function launchGrowthProduct(item:import('./catalogGrowth').GrowthItem,input:{name:string;title:string;description:string;slug:string},supply:boolean,content:boolean){
+ const {data,error}=await supabase.rpc('admin_launch_product',{p_product_id:item.product.id,p_fingerprint:item.fingerprint,p_name:input.name,p_slug:input.slug,p_title:input.title,p_description:input.description,p_supply_confirmed:supply,p_content_confirmed:content});if(error)throw error;if(!data?.id)throw new Error('PRODUCT_NOT_SAVED');return rowToProduct(data);
+}
+
+// Executive console: aggregate across all rows and page operational lists in SQL.
+export async function fetchConsoleSnapshot(days: number): Promise<import('./adminConsole').ConsoleSnapshot> {
+  const {data,error}=await supabase.rpc('admin_console_snapshot',{p_days:days});
+  if(error)throw error;
+  if(!data || !data.queues || !data.catalogue)throw new Error('INVALID_CONSOLE_DATA');
+  return data as import('./adminConsole').ConsoleSnapshot;
+}
+export async function fetchConsolePage(kind: 'members'|'orders',page: number,filter: string,search: string) {
+  const {data,error}=await supabase.rpc('admin_console_page',{p_kind:kind,p_offset:(page-1)*25,p_limit:25,p_filter:filter,p_search:search});
+  if(error)throw error;
+  if(!data || !Array.isArray(data.items))throw new Error('INVALID_CONSOLE_PAGE');
+  return {total:Number(data.total),members:kind==='members'?(data.items as Record<string,unknown>[]).map(rowToMember):[],orders:kind==='orders'?(data.items as Record<string,unknown>[]).map(rowToOrder):[]};
+}
+export async function fetchAdminOrderEvents(orderId:string) {
+ const {data,error}=await supabase.from('admin_order_events').select('id,actor_id,previous_status,next_status,tracking_carrier,tracking_number,created_at').eq('order_id',orderId).order('created_at',{ascending:false}).limit(20);
+ if(error)throw error;
+ return (data||[]) as {id:number;actor_id:string;previous_status:string;next_status:string;tracking_carrier?:string;tracking_number?:string;created_at:string}[];
+}
+
+// Acquisition analytics: only guarded aggregate RPCs reach the admin UI.
+export async function fetchTrafficSnapshot(days:number,country:string,channel:string,language:string):Promise<import('./trafficReporting').TrafficSnapshot>{
+ const {data,error}=await supabase.rpc('admin_traffic_snapshot',{p_days:days,p_country:country,p_channel:channel,p_language:language});
+ if(error)throw Error(['PGRST202','42883'].includes(error.code)?'TRAFFIC_NOT_CONNECTED':'TRAFFIC_QUERY_FAILED');
+ if(!data||!data.summary||!Number.isFinite(data.summary.sessions)||!['daily','countries','channels','sources','landings','languages','devices','campaigns','funnel','search_imports'].every(k=>Array.isArray(data[k])))throw Error('TRAFFIC_QUERY_FAILED');
+ return data;
+}
+export async function importSearchConsoleReport(start:string,end:string,dimension:string,rows:import('./trafficReporting').SearchRow[]){
+ const {error}=await supabase.rpc('admin_import_search_console',{p_start:start,p_end:end,p_dimension:dimension,p_rows:rows});if(error)throw error;
+}
+export async function fetchTrafficCollectionHealth(){
+ const {data}=await supabase.auth.getSession();
+ const response=await fetch('/api/traffic',{headers:{Authorization:'Bearer '+(data.session?.access_token||'')},signal:AbortSignal.timeout(4000)});
+ if(!response.ok)throw Error('TRAFFIC_HEALTH_UNAVAILABLE');
+ const result=await response.json();if(typeof result.enabled!=='boolean')throw Error('TRAFFIC_HEALTH_UNAVAILABLE');return result.enabled as boolean;
+}
+
+/** Public SMILY catalogue, with wholesale fields gated by the existing server membership check. */
+export async function fetchSmilyCatalog(): Promise<Product[]> {
+ const {data,error}=await supabase.rpc("smily_catalog");
+ if(error)throw new Error(error.message);
+ return ((data??[]) as Record<string,unknown>[]).map(rowToProduct);
 }

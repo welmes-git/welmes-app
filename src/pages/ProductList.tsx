@@ -1,3 +1,5 @@
+import {categoryTranslationKey} from '../lib/searchTaxonomy';
+import { brandDisplayName, brandSearchMatches } from '../lib/brandDisplay';
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useStore } from '../store/useStore';
@@ -8,20 +10,27 @@ import { useCatalogFacets, useCatalogPage, useDebounced } from '../hooks/useCata
 import { STORE_PAGE_SIZE } from '../lib/catalogQuery';
 import type { CatalogQuery } from '../lib/catalogQuery';
 import ProductCard from '../components/ProductCard';
+import MarketRanking from '../components/MarketRanking';
 import ProductGridSkeleton from '../components/ProductGridSkeleton';
+import CatalogSnapshotNotice from '../components/CatalogSnapshotNotice';
 import SignUpBanner from '../components/SignUpBanner';
 import * as db from '../lib/db';
 import { Check, ChevronLeft, ChevronRight, ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-type SortOption = 'popular' | 'price-low' | 'price-high' | 'newest' | 'discount';
+type SortOption = 'relevance' | 'recent' | 'popular' | 'price-low' | 'price-high' | 'newest' | 'discount';
 
 export default function ProductList() {
+  const [params] = useSearchParams();
+  return params.get('sort') === 'popular' ? <MarketRanking /> : <CatalogProductList />;
+}
+
+function CatalogProductList() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const { isAuthenticated } = useStore();
   const { formatPrice } = useCurrency();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // Brand list (most products first) and price bounds come from one small
   // aggregate query; the product grid is fetched a page at a time below.
@@ -29,12 +38,13 @@ export default function ProductList() {
   const brands = useMemo(() => (facets?.brands ?? []).map(([brand]) => brand), [facets]);
 
   const categoryFilter = searchParams.get('category') || 'All';
-  const brandFilter    = searchParams.get('brand')    || '';
+  const brandFilters = useMemo(() => searchParams.getAll('brand'), [searchParams]);
   const searchQuery    = searchParams.get('search')   || '';
-  const sortParam      = searchParams.get('sort')     || 'popular';
+  const requestedSort = searchParams.get('sort');
+  const sortParam = requestedSort && ['relevance','recent','popular','price-low','price-high','newest','discount'].includes(requestedSort) ? requestedSort : searchQuery ? 'relevance' : 'recent';
 
   const [sortBy, setSortBy]               = useState<SortOption>(sortParam as SortOption);
-  const [selectedBrands, setSelectedBrands] = useState<string[]>(brandFilter ? [brandFilter] : []);
+  const [selectedBrands, setSelectedBrands] = useState<string[]>(brandFilters);
   const [selectedCategory, setSelectedCategory] = useState(categoryFilter);
   const [currentPage, setCurrentPage]     = useState(1);
   const [showFilters, setShowFilters]     = useState(false);
@@ -47,22 +57,19 @@ export default function ProductList() {
   // Sync URL → local state; reset page whenever any URL param changes
   useEffect(() => {
     queueMicrotask(() => {
-      setSelectedBrands(brandFilter ? [brandFilter] : []);
+      setSelectedBrands(brandFilters);
       setSelectedCategory(categoryFilter);
       setSortBy(sortParam as SortOption);
       setCurrentPage(1);
     });
-  }, [brandFilter, categoryFilter, sortParam]);
+  }, [brandFilters, categoryFilter, sortParam]);
 
   // Separate effect for searchQuery so page resets when search changes
   useEffect(() => {
     queueMicrotask(() => {
       setInlineSearch(searchQuery);
       setCurrentPage(1);
-      if (searchQuery) {
-        setSelectedBrands([]);
-        setSelectedCategory('All');
-      }
+
     });
   }, [searchQuery]);
 
@@ -84,12 +91,12 @@ export default function ProductList() {
   const debouncedPrice = useDebounced(priceRange, 300);
 
   // One page, searched/filtered/sorted in the database (catalog_list). Search
-  // mode ignores the sidebar category/brand filters, as before; the price
+  // remains compatible with the sidebar category/brand and price filters. The price
   // range always applies (the server ignores it for visitors without prices).
   const query = useMemo<CatalogQuery>(() => ({
     search: searchQuery || undefined,
-    category: !searchQuery && selectedCategory !== 'All' ? selectedCategory : null,
-    brands: !searchQuery && selectedBrands.length > 0 ? selectedBrands : null,
+    category: selectedCategory !== 'All' ? selectedCategory : null,
+    brands: selectedBrands.length > 0 ? selectedBrands : null,
     priceMin: debouncedPrice[0] > 0 ? debouncedPrice[0] : null,
     priceMax: debouncedPrice[1] === Infinity ? null : debouncedPrice[1],
     sort: sortBy,
@@ -97,7 +104,7 @@ export default function ProductList() {
     offset: (currentPage - 1) * itemsPerPage,
   }), [searchQuery, selectedCategory, selectedBrands, debouncedPrice, sortBy, currentPage, itemsPerPage]);
   // keepPrevious: paging/filtering swaps the grid in place instead of flashing a skeleton.
-  const { data: page, loading: pageLoading, error: pageError } = useCatalogPage(query, { keepPrevious: true });
+  const { data: page, loading: pageLoading, error: pageError, retry } = useCatalogPage(query, { keepPrevious: true });
   const productsLoading = !page && pageLoading;
   const totalProducts = page?.total ?? 0;
   const paginatedProducts = page?.items ?? [];
@@ -156,12 +163,13 @@ export default function ProductList() {
   const visibleCategories = categories
     .filter((c) => c !== 'All')
     .filter((c, i) => showAllCategories || i < FILTER_PREVIEW || c === selectedCategory);
-  const matchingBrands = brands.filter((b) => b.toLowerCase().includes(brandQuery.trim().toLowerCase()));
+  const matchingBrands = brands.filter((b) => brandSearchMatches(b, brandQuery));
   const visibleBrands = matchingBrands.filter((b, i) => showAllBrands || i < FILTER_PREVIEW || selectedBrands.includes(b));
 
   return (
     <div className="min-h-screen bg-white tracking-[0.15px]">
       <div className="page-container pb-16">
+        <CatalogSnapshotNotice generatedAt={page?.snapshotGeneratedAt || facets?.snapshotGeneratedAt} />
 
         {/* Inline Search Bar — mobile only (the header search is hidden below md) */}
         <form onSubmit={handleInlineSearch} className="pt-4 md:hidden">
@@ -172,6 +180,7 @@ export default function ProductList() {
               value={inlineSearch}
               onChange={(e) => setInlineSearch(e.target.value)}
               placeholder={t('nav.searchPlaceholderFull')}
+              maxLength={200}
               className="h-10 w-full rounded-full border border-line-control bg-canvas pl-10 pr-10 text-[14px] leading-5 text-ink-700 placeholder:text-ink-500 focus:border-ink-700 focus:outline-none"
             />
             {inlineSearch && (
@@ -205,12 +214,11 @@ export default function ProductList() {
                 {visibleCategories.map((cat) => (
                   <FilterCheckbox
                     key={cat}
-                    label={cat}
+                    label={categoryTranslationKey(cat) ? t(categoryTranslationKey(cat)!) : cat}
                     checked={selectedCategory === cat}
                     onChange={() => {
                       setSelectedCategory(selectedCategory === cat ? 'All' : cat);
                       setCurrentPage(1);
-                      if (searchQuery) clearSearch();
                     }}
                   />
                 ))}
@@ -235,11 +243,10 @@ export default function ProductList() {
                 {visibleBrands.map((brand) => (
                   <FilterCheckbox
                     key={brand}
-                    label={brand}
+                    label={brandDisplayName(brand, i18n.language)}
                     checked={selectedBrands.includes(brand)}
                     onChange={() => {
                       toggleBrand(brand);
-                      if (searchQuery) clearSearch();
                     }}
                   />
                 ))}
@@ -324,10 +331,22 @@ export default function ProductList() {
               <div className="relative ml-auto shrink-0">
                 <select
                   value={sortBy}
-                  onChange={(e) => { setSortBy(e.target.value as SortOption); setCurrentPage(1); }}
+                  onChange={(e) => {
+                    const next = new URLSearchParams(searchParams);
+                    next.set('sort', e.target.value);
+                    next.delete('page');
+                    if (selectedCategory !== 'All') next.set('category', selectedCategory); else next.delete('category');
+                    next.delete('brand');
+                    for (const brand of selectedBrands) next.append('brand', brand);
+                    setSearchParams(next);
+                    setSortBy(e.target.value as SortOption);
+                    setCurrentPage(1);
+                  }}
                   aria-label={t('products.sortBy')}
                   className={`${PILL} cursor-pointer appearance-none pr-10 focus:outline-none`}
                 >
+                  <option value="relevance">{t('products.relevance')}</option>
+                  <option value="recent">{t('products.recent')}</option>
                   <option value="popular">{t('products.popular')}</option>
                   <option value="price-low">{t('products.priceLow')}</option>
                   <option value="price-high">{t('products.priceHigh')}</option>
@@ -343,8 +362,8 @@ export default function ProductList() {
               <ProductGridSkeleton count={10} className={gridCls} />
             ) : (
               <>
-                {pageError && !page && (
-                  <p role="alert" className="py-16 text-center text-[14px] leading-5 text-ink-500">{t('common.error')}</p>
+                {pageError && (
+                  <div role="alert" className="py-6 text-center text-[14px] leading-5 text-ink-500"><p>{t('common.error')}</p><button onClick={retry} className="mt-2 underline">{t('home.retryProducts')}</button></div>
                 )}
                 {page && totalProducts === 0 && (
                   <div className="py-16 text-center">

@@ -1,7 +1,6 @@
 /**
- * Hand-translated product descriptions, through the SAME validation and write
- * path as `translate-product-descriptions.mjs` — only the translator differs
- * (no AI API call).
+ * Hand-translated product descriptions using the validation and queue write
+ * path. Translation is supplied by local files; no translation API is used.
  *
  * Descriptions are highly templated, so they are split into reusable segments
  * (category tags, brands, sellers, countries, ingredients, free-text lines) and
@@ -28,19 +27,23 @@ import { parseStoredDescription } from './lib/sd-core.mjs';
 import {
   buildTranslationJob, checkSectionGuards, isDescriptionBackfillTarget, validateTranslations, DEFAULT_TARGET_LANGS,
 } from './lib/product-description-i18n.mjs';
-import { fetchAllRows } from '../src/lib/fetchAllRows.ts';
+import { descriptionTargets } from './lib/translation-read.mjs';
 
 const DIR = 'scripts/.i18n/desc';
-const TM_FILE = path.join(DIR, 'tm.json');
-const SEG_FILE = path.join(DIR, 'segments.json');
-const LANGS = DEFAULT_TARGET_LANGS;
-const PROVIDER = 'anthropic';
-const MODEL = 'manual-kiro-v1';
-const WORKER = 'manual-desc-i18n';
-
 const [cmd, ...args] = process.argv.slice(2);
 const flag = (n) => args.includes(`--${n}`);
 const opt = (n, d) => { const m = args.find((a) => a.startsWith(`--${n}=`)); return m ? m.slice(n.length + 3) : d; };
+const USAGE = `usage: export | import <file.json> | apply [--ids=1,2] [--limit=N] [--dry-run] [--provider=NAME] [--model=NAME] | status [--list=<file.tsv>] [--list-ready=<file.json>]`;
+if (cmd === '--help' || cmd === '-h' || args.includes('--help') || args.includes('-h')) {
+  console.log(USAGE);
+  process.exit(0);
+}
+const TM_FILE = path.join(DIR, 'tm.json');
+const SEG_FILE = path.join(DIR, 'segments.json');
+const LANGS = DEFAULT_TARGET_LANGS;
+const PROVIDER = opt('provider', 'openai');
+const MODEL = opt('model', 'manual-gpt-6-luna');
+const WORKER = 'manual-desc-i18n';
 
 const readJson = (f, d) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : d);
 const segId = (type, ja) => `${type[0]}${createHash('sha1').update(`${type}\u0000${ja}`).digest('hex').slice(0, 9)}`;
@@ -175,12 +178,10 @@ async function db() {
   if (error) throw new Error(`admin login failed: ${error.message}`);
   return sb;
 }
-const COLS = 'id,status,name,brand,name_i18n,description,description_i18n_status,description_i18n_manual_locked,sd_product_id';
 async function loadTargets(sb) {
-  const { data, error } = await fetchAllRows((f, t) => sb.from('products_admin')
-    .select(COLS, { count: f === 0 ? 'exact' : undefined }).order('id').range(f, t));
-  if (error) throw new Error(error.message);
-  return data.filter(isDescriptionBackfillTarget);
+  const rows = [];
+  for await (const row of descriptionTargets(sb)) if (isDescriptionBackfillTarget(row)) rows.push(row);
+  return rows;
 }
 
 // ── Commands ─────────────────────────────────────────────────────────
@@ -200,7 +201,8 @@ if (cmd === 'export') {
     for (const [id, s] of need) { meta[id] = s; if (!rank.has(id)) rank.set(id, i); }
   });
   fs.writeFileSync(SEG_FILE, JSON.stringify(meta));
-  for (const f of fs.readdirSync(DIR)) if (f.endsWith('.src.tsv')) fs.unlinkSync(path.join(DIR, f));
+  // Keep exported source batches as audit artifacts. A fresh export may
+  // replace a same-named batch, but must never clear completed segment files.
   const groups = {};
   for (const [id, r] of rank) {
     if (tm[id]) continue;
@@ -244,15 +246,20 @@ if (cmd === 'export') {
   for (const b of bad) console.log(`  ⚠ ${b}`);
 } else if (cmd === 'apply' || cmd === 'status') {
   const sb = await db();
-  let targets = await loadTargets(sb);
-  const ids = opt('ids', '') ? new Set(opt('ids').split(',').map(Number)) : null;
-  if (ids) targets = targets.filter((p) => ids.has(p.id));
+  const ids = opt('ids', '') ? opt('ids').split(',').map(Number) : null;
+  const limit = cmd === 'apply' ? Number(opt('limit', flag('show') ? 1 : Infinity)) : Infinity;
+  if (!(limit >= 0) || (Number.isFinite(limit) && !Number.isInteger(limit))) throw new Error('invalid limit');
   const render = makeRenderer(tm, new Map());
   const ready = []; const missing = new Map(); const blockedRows = []; let blocked = 0;
-  for (const p of targets) {
+  let scanned = 0; let scanComplete = true;
+  for await (const p of descriptionTargets(sb, { ids: limit === 0 ? [] : ids, pageSize: Number.isFinite(limit) ? Math.max(1, Math.min(100, limit || 1)) : 100 })) {
+    if (ready.length >= limit) { scanComplete = false; break; }
+    if (!isDescriptionBackfillTarget(p)) continue;
+    scanned++;
     try {
       const translations = Object.fromEntries(LANGS.map((l) => [l, render(p, l)]));
       ready.push({ p, translations });
+      if (ready.length >= limit) { scanComplete = false; break; }
     } catch (e) {
       if (!(e instanceof MissingSegment)) throw e;
       blocked++;
@@ -260,7 +267,7 @@ if (cmd === 'export') {
       blockedRows.push([p.id, p.sd_product_id ?? '', p.status ?? '', p.description_i18n_status ?? '', p.brand ?? '', String(p.name ?? '').replace(/\s+/g, ' '), e.id]);
     }
   }
-  const summary = { targets: targets.length, ready: ready.length, blocked, published: 0, reviewRequired: 0, skipped: 0, errors: 0 };
+  const summary = { targets: scanned, scanned, scanComplete, ready: ready.length, blocked, published: 0, reviewRequired: 0, skipped: 0, errors: 0 };
   if (cmd === 'status') {
     // --list=<file>: read-only TSV of products still waiting for translation (first missing segment per product).
     const listFile = opt('list', '');
@@ -268,12 +275,14 @@ if (cmd === 'export') {
       const head = ['id', 'sd_product_id', 'status', 'description_i18n_status', 'brand', 'name', 'first_missing_segment'];
       fs.writeFileSync(listFile, `${[head, ...blockedRows].map((r) => r.join('\t')).join('\n')}\n`);
     }
+    // --list-ready=<file>: read-only JSON list of currently renderable pending product IDs.
+    const readyFile = opt('list-ready', '');
+    if (readyFile) fs.writeFileSync(readyFile, `${JSON.stringify(ready.map(({ p }) => p.id), null, 2)}\n`);
     console.log(JSON.stringify(summary));
     process.exit(0);
   }
   if (flag('show')) for (const { p, translations } of ready.filter((r) => Object.keys(r.translations.en).length).slice(0, Number(opt('limit', 1)))) console.log(`#${p.id}`, JSON.stringify(translations, null, 1));
   if (flag('show')) process.exit(0);
-  const limit = Number(opt('limit', Infinity));
   for (const { p, translations } of ready.slice(0, limit)) {
     const job = buildTranslationJob(
       { id: p.id, sd_product_id: p.sd_product_id, descriptionSections: parseStoredDescription(p.description || '') },
@@ -309,5 +318,5 @@ if (cmd === 'export') {
   }
   console.log(`${flag('dry-run') ? '(dry-run) ' : ''}${JSON.stringify(summary)}`);
 } else {
-  console.log('usage: export | import <file.json> | apply [--ids=] [--limit=] [--dry-run] | status [--list=<file>]');
+  console.log(USAGE);
 }

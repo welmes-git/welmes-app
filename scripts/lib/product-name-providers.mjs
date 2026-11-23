@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 
-export const PROVIDER_NAMES = ['gemini', 'openai', 'anthropic', 'qwen', 'deepseek'];
+export const PROVIDER_NAMES = ['openai', 'anthropic', 'qwen', 'deepseek'];
 export const PROMPT_VERSION = 'product-name-v1';
 
 export const PRODUCT_NAME_RESPONSE_SCHEMA = {
@@ -17,10 +17,6 @@ export const PRODUCT_NAME_RESPONSE_SCHEMA = {
 };
 
 const CONFIG = {
-  gemini: {
-    envKey: 'GEMINI_API_KEY', modelEnv: 'GEMINI_MODEL', model: 'gemini-3.8-flash',
-    inputRate: 0.75, outputRate: 3.75, currency: 'USD', supportsGrounding: true,
-  },
   openai: {
     envKey: 'OPENAI_API_KEY', modelEnv: 'OPENAI_NAME_MODEL', model: 'gpt-5.6-luna',
     inputRate: 0.20, outputRate: 1.20, currency: 'USD', supportsGrounding: true,
@@ -98,37 +94,10 @@ export function buildProviderRequest(provider, input, options = {}) {
     error.code = 'MISSING_API_KEY';
     throw error;
   }
-  if (provider === 'gemini') {
-    const trimmedKey = String(apiKey).trim();
-    // Reject real OAuth 2.0 access tokens (ya29.) and login/refresh tokens.
-    // Accept AI Studio Developer API keys: legacy `AIza…` and newer `AQ.…` formats.
-    if (!trimmedKey || trimmedKey.startsWith('ya29.')) {
-      const error = new Error('GEMINI_API_KEY must be a Google AI Studio Developer API key (AIza… or AQ.…), not an OAuth or subscription token');
-      error.code = 'INVALID_API_KEY_TYPE';
-      throw error;
-    }
-  }
   const model = options.model || config.model;
   const grounding = Boolean(options.grounding && config.supportsGrounding);
   const prompt = buildProductNamePrompt(input);
 
-  if (provider === 'gemini') {
-    return {
-      url: `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-      headers: { 'content-type': 'application/json' },
-      body: {
-        systemInstruction: { parts: [{ text: systemInstruction() }] },
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.1,
-          responseMimeType: 'application/json',
-          responseJsonSchema: PRODUCT_NAME_RESPONSE_SCHEMA,
-        },
-        ...(grounding ? { tools: [{ google_search: {} }] } : {}),
-      },
-      model,
-    };
-  }
 
   if (provider === 'openai') {
     return {
@@ -205,11 +174,7 @@ export function extractProviderCitations(provider, data) {
     if (url) urls.add(url);
   };
 
-  if (provider === 'gemini') {
-    for (const candidate of data.candidates || []) {
-      for (const chunk of candidate.groundingMetadata?.groundingChunks || []) add(chunk.web?.uri);
-    }
-  } else if (provider === 'openai') {
+  if (provider === 'openai') {
     for (const item of data.output || []) {
       for (const content of item.content || []) {
         for (const annotation of content.annotations || []) {
@@ -270,11 +235,7 @@ export function parseProviderResponse(provider, data) {
   let text = '';
   let inputTokens = 0;
   let outputTokens = 0;
-  if (provider === 'gemini') {
-    text = data.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('') || '';
-    inputTokens = Number(data.usageMetadata?.promptTokenCount || 0);
-    outputTokens = Number(data.usageMetadata?.candidatesTokenCount || 0);
-  } else if (provider === 'openai') {
+  if (provider === 'openai') {
     text = openAiText(data);
     inputTokens = Number(data.usage?.input_tokens || 0);
     outputTokens = Number(data.usage?.output_tokens || 0);
@@ -295,12 +256,7 @@ export function parseProviderResponse(provider, data) {
 /**
  * Estimate provider cost.
  *
- * `thinkingTokens` (Gemini `usageMetadata.thoughtsTokenCount`) MUST be included:
- * reasoning models bill them, but they are reported separately from
- * candidatesTokenCount. Omitting them underestimated real spend by roughly 2x on
- * gemini-3.8-flash (observed: prompt 10 + candidates 27 + thoughts 220 = total 257),
- * so estimates disagreed with the AI Studio billing page. They are charged at the
- * output rate.
+ * Separate reasoning-token counts are included when a provider reports them.
  */
 export function estimateProviderCost(provider, usage, env = process.env) {
   const config = getProviderConfig(provider, env);

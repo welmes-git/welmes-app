@@ -225,7 +225,7 @@ async function main() {
     console.log('Re-run without --dry-run to apply, THEN re-run the translation backfill.');
   } else if (applied) {
     console.log(`${applied} description(s) rewritten and their translations invalidated (status → pending).`);
-    console.log('Next: npm run backfill:desc -- --limit=N --lease=1800 --batch-size=10');
+    console.log('Next: prepare manual translations and apply with scripts/manual-desc-i18n.mjs.');
   }
   const cursor = nextDescriptionRefreshCursor(processed, options.afterId);
   console.log(`Resume the next batch with --after=${cursor}.`);

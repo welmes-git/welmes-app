@@ -114,7 +114,7 @@ export const categoryMenuColumns: CategoryMenuGroup[][] = [
   [
     {
       key: 'hairCare',
-      link: category('Body/Hair'),
+      link: category('Hair Care'),
       subs: [
         { key: 'shampoo', link: search('Shampoo') },
         { key: 'treatment', link: search('Treatment') },
@@ -127,7 +127,7 @@ export const categoryMenuColumns: CategoryMenuGroup[][] = [
     },
     {
       key: 'bodyCare',
-      link: category('Body/Hair'),
+      link: category('Body Care'),
       subs: [
         { key: 'showerBath', link: search('Shower') },
         { key: 'bodyLotion', link: search('Body Lotion') },

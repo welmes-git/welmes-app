@@ -1,0 +1,11 @@
+✔ Vercel rewrites preserve route queries and accept absolute original URLs (0.563833ms)
+✔ crawl rewrite supports GET and HEAD with the configured canonical host (11.666875ms)
+✔ SSR failures keep internal diagnostics out of both public response adapters (0.421542ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.063208

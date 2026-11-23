@@ -39,7 +39,7 @@ const IDS = IDS_ARG ? IDS_ARG.split('=')[1].split(',').map(Number).filter(Boolea
 // 재입고 자동등록 시 AI 번역 큐잉은 기본 OFF. 필요할 때만 --enrich / --translate 로 opt-in.
 const NO_ENRICH = !args.includes('--enrich') || args.includes('--no-enrich');          // 영문명 큐잉
 const NO_TRANSLATE = !args.includes('--translate') || args.includes('--no-translate'); // 설명 번역 큐잉
-const ENRICH_PROVIDER = args.find(a => a.startsWith('--provider=')) ? args.find(a => a.startsWith('--provider=')).split('=')[1] : 'gemini';
+const ENRICH_PROVIDER = args.find(a => a.startsWith('--provider=')) ? args.find(a => a.startsWith('--provider=')).split('=')[1] : 'openai';
 
 const supabase = createSupabase(createClient);
 

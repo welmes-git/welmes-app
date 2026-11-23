@@ -1,0 +1,9 @@
+{
+  "sameBytes": true,
+  "beforeBytes": 159232,
+  "afterBytes": 159232,
+  "beforeSha256": "1fd0300874fe7213a2bc8bd9f505229cdbc19edfef1889f2ba261e2d0e569030",
+  "afterSha256": "1fd0300874fe7213a2bc8bd9f505229cdbc19edfef1889f2ba261e2d0e569030",
+  "tailwindVersion": "3.4.19",
+  "selectorParserVersion": "7.1.6"
+}

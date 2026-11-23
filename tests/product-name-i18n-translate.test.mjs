@@ -11,7 +11,7 @@ import {
   buildNameUpdatePatch,
   DEFAULT_TARGET_LANGS,
 } from '../scripts/lib/product-name-i18n.mjs';
-import { parseArgs, buildBatchPrompt } from '../scripts/translate-product-names.mjs';
+import { parseManualNameArgs, manualNameExportLine } from '../scripts/lib/manual-name-options.mjs';
 
 test('hasKana detects untranslated Japanese but ignores shared kanji', () => {
   assert.equal(hasKana('ビオレ'), true);      // katakana
@@ -134,24 +134,20 @@ test('buildNameUpdatePatch refuses to write an empty translation', () => {
   assert.ok(patch.name_i18n_generated_at);
 });
 
-test('buildBatchPrompt includes every id and pins brand conventions', () => {
-  const prompt = buildBatchPrompt([{ id: 7, source: 'ビオレ 200ml' }, { id: 8, source: 'キュレル 150ml' }], ['en', 'zh', 'ko']);
-  assert.match(prompt, /"id": "7"/);
-  assert.match(prompt, /"id": "8"/);
-  assert.match(prompt, /碧柔/);        // established Chinese brand name is taught
-  assert.match(prompt, /Simplified Chinese/);
-  assert.match(prompt, /numeral must stay identical/);
+test('manual handoff preserves the exact product identity and three TSV columns', () => {
+  const line = manualNameExportLine({ id: 7, brand: ' Biore\t\nBrand ', name: '【洗顔】ビオレ　200ml' });
+  assert.deepEqual(line.split('\t'), ['7', 'Biore Brand', 'ビオレ 200ml']);
 });
 
-test('parseArgs validates bounds', () => {
-  const p = parseArgs(['--dry-run', '--limit=60', '--batch-size=20', '--ids=222,233', '--after=10']);
-  assert.equal(p.dryRun, true);
-  assert.equal(p.limit, 60);
-  assert.equal(p.batchSize, 20);
-  assert.deepEqual(p.ids, [222, 233]);
-  assert.equal(p.afterId, 10);
-  assert.deepEqual(parseArgs([]).langs, DEFAULT_TARGET_LANGS);
-  assert.throws(() => parseArgs(['--limit=0']), /limit/);
-  assert.throws(() => parseArgs(['--batch-size=51']), /batch-size/);
-  assert.throws(() => parseArgs(['--ids=abc']), /valid positive/);
+test('manual export rejects invalid batch sizes before any authentication or catalogue reads', () => {
+  assert.equal(parseManualNameArgs(['export']).size, 200);
+  assert.equal(parseManualNameArgs(['export', '--size=60']).size, 60);
+  for (const size of ['0', '-1', '1.5', 'NaN', 'Infinity', '1001'])
+    assert.throws(() => parseManualNameArgs(['export', `--size=${size}`]), /size/);
+  assert.deepEqual(parseManualNameArgs(['apply', 'names.json', '--dry-run']), {
+    command: 'apply', file: 'names.json', dryRun: true, size: 200,
+  });
+  assert.equal(parseManualNameArgs([]).command, 'help');
+  assert.throws(() => parseManualNameArgs(['apply']), /requires/);
+  assert.throws(() => parseManualNameArgs(['export', '--unknown']), /Unknown/);
 });

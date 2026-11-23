@@ -1,0 +1,5 @@
+{
+  "scope": "Frozen local JSX/TS source corpus and index.css compiled before and after the selector-parser override. Full corpus kept in a local temporary file for this run only, not exported as an audit artifact.",
+  "rawContentSha256": "a4fec8c9b1752ccd381827055feeb6a583e785e860ccf65ac8d59716d2d5a18a",
+  "indexCssSha256": "4e02b8daa7d31e00abd14f13a458638f69170635e3935ce1a923f1b331a772d6"
+}

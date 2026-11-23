@@ -1,0 +1,11 @@
+✔ print uses frozen export amounts and actual due date; fabricated company and terms are absent (5182.166541ms)
+✔ domestic and legacy orders retain recorded tax, without inventing missing due dates or freight (1794.115875ms)
+✔ a failed order read offers retry and an inaccessible order never renders a document (2693.313708ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10112.358833

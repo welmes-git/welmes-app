@@ -1,0 +1,12 @@
+{
+  "preparedAt": "2026-10-26T15:09:51.728Z",
+  "productionBefore": "dpl_5oPPdLHR8PFLHibU5Vtq1zFUB7FC",
+  "verifiedSourceFiles": 542,
+  "changedFiles": [
+    "src/pages/Home.tsx",
+    "public/banners/brand-statement-basket.webp"
+  ],
+  "releaseDirectory": "/private/tmp/welmes-brand-basket-release-gEWrYT",
+  "newDependencies": 0,
+  "databaseChanges": 0
+}

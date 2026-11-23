@@ -1,0 +1,2323 @@
+{
+  "auditVersion": 1,
+  "mode": "OFFLINE_READ_ONLY_DRY_RUN",
+  "generatedAt": "2026-10-19T07:10:32.120Z",
+  "safeguards": {
+    "networkRequests": 0,
+    "credentialsLoaded": false,
+    "liveDbRead": false,
+    "liveDbWrites": false,
+    "productFilesWritten": false
+  },
+  "snapshot": {
+    "file": "server/data/public-catalog-snapshot.json.gz",
+    "sha256": "12fc670a6c4f51ebefe52b732fc699b91df3eefd3a0c8316a109c88978f948a0",
+    "bytes": 9335889,
+    "schemaVersion": 1,
+    "rowCount": 5990,
+    "uniqueIdCount": 5990,
+    "coverage": {
+      "scope": "All rows in supplied local snapshot; live database coverage UNKNOWN",
+      "publicProjection": true,
+      "generatedAt": "2026-10-12T09:57:30.254Z",
+      "auditDate": "2026-10-19T07:10:32.120Z",
+      "snapshotAgeHours": 165.22,
+      "prices": {
+        "status": "UNKNOWN",
+        "reason": "Public projection is not authoritative commercial data. Prices/set options may be omitted or masked; stock may be substituted, stale or supplier availability.",
+        "pricesChecked": 0,
+        "originalPriceDefects": null,
+        "stockDefects": null,
+        "supplierCostDefects": null
+      },
+      "stock": {
+        "status": "UNKNOWN",
+        "exposedValueDistribution": {
+          "0": 5,
+          "1": 409,
+          "2": 48,
+          "3": 56,
+          "10": 4,
+          "50": 5452,
+          "100": 12,
+          "500": 4
+        },
+        "livePhysicalOrReservableUnitsVerified": 0
+      },
+      "sku": {
+        "status": "UNKNOWN",
+        "reason": "Internal products.id is a database ID, not a verified supplier/manufacturer SKU. No SKU field in this projection."
+      },
+      "weight": {
+        "status": "UNKNOWN",
+        "structuredFieldPresentCount": 0,
+        "reason": "No structured per-unit shipping-weight field in public projection; description text is not verified gross weight."
+      },
+      "suppliers": {
+        "status": "UNKNOWN",
+        "reason": "Supplier, offer, cost, settlement and freshness data are not in this public snapshot."
+      },
+      "imageReachability": "UNKNOWN: syntax/local-file checks only; no HTTP requests",
+      "janIdentity": "Checksum validity proves digit integrity only; manufacturer assignment and package identity UNKNOWN"
+    },
+    "metrics": {
+      "requiredMissing": {
+        "name": 0,
+        "name_en": 0,
+        "brand": 0,
+        "category": 0,
+        "image": 0,
+        "description": 23
+      },
+      "missingSubcategory": 5990,
+      "statuses": {
+        "active": 5986,
+        "inactive": 4
+      },
+      "nameApprovalStatuses": {
+        "human_approved": 22,
+        "pending": 5967,
+        "review_required": 1
+      },
+      "categories": {
+        "Beauty Tools": 371,
+        "Body Care": 619,
+        "Cleansing": 415,
+        "Fashion": 6,
+        "Food": 2,
+        "Fragrance": 43,
+        "Hair Care": 1159,
+        "Health · Wellness Goods": 50,
+        "Health Food": 697,
+        "Hobby · Fancy": 1,
+        "Home Living · Appliances": 13,
+        "Makeup": 106,
+        "Mask Pack": 121,
+        "Nail": 291,
+        "Oral Care": 1089,
+        "Skincare": 922,
+        "Sun Care": 85
+      },
+      "brandLabelCount": 159,
+      "jan": {
+        "missing": 229,
+        "valid_checksum": 5761
+      },
+      "duplicateJanGroups": 17,
+      "duplicateNormalizedNameGroups": 201,
+      "brandNormalizationGroups": 1,
+      "activeWithExposedZeroStock": 1,
+      "images": {
+        "primaryKinds": {
+          "https": 5968,
+          "local": 22
+        },
+        "remotePrimaryHosts": {
+          "c.superdelivery.com": 32,
+          "thookpcnwjbtjoiyzesh.supabase.co": 5935,
+          "tshop.r10s.jp": 1
+        }
+      },
+      "nameLanguageCoverage": {
+        "de": 22,
+        "en": 5989,
+        "es": 22,
+        "fil": 5990,
+        "fr": 22,
+        "id": 5990,
+        "ja": 22,
+        "ko": 5990,
+        "ru": 22,
+        "th": 5990,
+        "vi": 5990,
+        "zh": 5989
+      },
+      "contentQuality": "UNKNOWN: field presence is not semantic, legal, translation or manufacturer verification"
+    },
+    "issues": [
+      {
+        "id": "DATA-003",
+        "severity": "REVIEW",
+        "title": "Missing public content fields",
+        "count": 23,
+        "productIds": [
+          2,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          28,
+          29
+        ],
+        "missingByField": {
+          "name": 0,
+          "name_en": 0,
+          "brand": 0,
+          "category": 0,
+          "image": 0,
+          "description": 23
+        }
+      },
+      {
+        "id": "DATA-004",
+        "severity": "REVIEW",
+        "title": "JAN/GTIN is missing; supplier confirmation required",
+        "count": 229,
+        "productIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          36,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233
+        ]
+      },
+      {
+        "id": "DATA-006",
+        "severity": "REVIEW",
+        "title": "Repeated JAN/GTIN: confirm offer, packaging and variant before merging",
+        "count": 17,
+        "groups": [
+          {
+            "value": "4971710310115",
+            "productIds": [
+              389,
+              4409
+            ]
+          },
+          {
+            "value": "4987072011508",
+            "productIds": [
+              478,
+              1699
+            ]
+          },
+          {
+            "value": "4971710384444",
+            "productIds": [
+              560,
+              1927
+            ]
+          },
+          {
+            "value": "4901616007550",
+            "productIds": [
+              1108,
+              1498
+            ]
+          },
+          {
+            "value": "4902806438093",
+            "productIds": [
+              1474,
+              1674
+            ]
+          },
+          {
+            "value": "4987067208401",
+            "productIds": [
+              1698,
+              3443
+            ]
+          },
+          {
+            "value": "4987234361571",
+            "productIds": [
+              1838,
+              1842
+            ]
+          },
+          {
+            "value": "4903301276357",
+            "productIds": [
+              1941,
+              1988
+            ]
+          },
+          {
+            "value": "4901080517517",
+            "productIds": [
+              2003,
+              2004
+            ]
+          },
+          {
+            "value": "4972422030025",
+            "productIds": [
+              2145,
+              2541
+            ]
+          },
+          {
+            "value": "4972422030384",
+            "productIds": [
+              2146,
+              2542
+            ]
+          },
+          {
+            "value": "4972422030391",
+            "productIds": [
+              2147,
+              2543
+            ]
+          },
+          {
+            "value": "4972422030414",
+            "productIds": [
+              2148,
+              2544
+            ]
+          },
+          {
+            "value": "4964596700439",
+            "productIds": [
+              2257,
+              2302
+            ]
+          },
+          {
+            "value": "4903301311539",
+            "productIds": [
+              2294,
+              2298
+            ]
+          },
+          {
+            "value": "4571537796507",
+            "productIds": [
+              3205,
+              3251
+            ]
+          },
+          {
+            "value": "4902806470642",
+            "productIds": [
+              5649,
+              5711
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DATA-007",
+        "severity": "REVIEW",
+        "title": "Repeated normalized product names; not proof of duplicate SKU",
+        "count": 201,
+        "groups": [
+          {
+            "productIds": [
+              1,
+              1159
+            ]
+          },
+          {
+            "productIds": [
+              13,
+              14
+            ]
+          },
+          {
+            "productIds": [
+              264,
+              265,
+              266
+            ]
+          },
+          {
+            "productIds": [
+              270,
+              271
+            ]
+          },
+          {
+            "productIds": [
+              272,
+              273
+            ]
+          },
+          {
+            "productIds": [
+              301,
+              302
+            ]
+          },
+          {
+            "productIds": [
+              325,
+              3563
+            ]
+          },
+          {
+            "productIds": [
+              326,
+              3562
+            ]
+          },
+          {
+            "productIds": [
+              336,
+              337
+            ]
+          },
+          {
+            "productIds": [
+              365,
+              366
+            ]
+          },
+          {
+            "productIds": [
+              389,
+              4409
+            ]
+          },
+          {
+            "productIds": [
+              418,
+              419,
+              420
+            ]
+          },
+          {
+            "productIds": [
+              478,
+              1699
+            ]
+          },
+          {
+            "productIds": [
+              543,
+              547
+            ]
+          },
+          {
+            "productIds": [
+              544,
+              549
+            ]
+          },
+          {
+            "productIds": [
+              559,
+              563
+            ]
+          },
+          {
+            "productIds": [
+              560,
+              564,
+              1927
+            ]
+          },
+          {
+            "productIds": [
+              583,
+              3761
+            ]
+          },
+          {
+            "productIds": [
+              584,
+              3760
+            ]
+          },
+          {
+            "productIds": [
+              880,
+              881,
+              882
+            ]
+          },
+          {
+            "productIds": [
+              899,
+              900
+            ]
+          },
+          {
+            "productIds": [
+              942,
+              943
+            ]
+          },
+          {
+            "productIds": [
+              944,
+              945
+            ]
+          },
+          {
+            "productIds": [
+              956,
+              957
+            ]
+          },
+          {
+            "productIds": [
+              1062,
+              1339
+            ]
+          },
+          {
+            "productIds": [
+              1065,
+              2176
+            ]
+          },
+          {
+            "productIds": [
+              1101,
+              1102
+            ]
+          },
+          {
+            "productIds": [
+              1108,
+              1498
+            ]
+          },
+          {
+            "productIds": [
+              1146,
+              1148,
+              1149
+            ]
+          },
+          {
+            "productIds": [
+              1147,
+              1150,
+              1151
+            ]
+          },
+          {
+            "productIds": [
+              1164,
+              1169
+            ]
+          },
+          {
+            "productIds": [
+              1168,
+              1191
+            ]
+          },
+          {
+            "productIds": [
+              1323,
+              5783
+            ]
+          },
+          {
+            "productIds": [
+              1402,
+              1403
+            ]
+          },
+          {
+            "productIds": [
+              1462,
+              1463
+            ]
+          },
+          {
+            "productIds": [
+              1469,
+              1470
+            ]
+          },
+          {
+            "productIds": [
+              1474,
+              1674
+            ]
+          },
+          {
+            "productIds": [
+              1484,
+              1485,
+              1486
+            ]
+          },
+          {
+            "productIds": [
+              1505,
+              1506
+            ]
+          },
+          {
+            "productIds": [
+              1528,
+              1529
+            ]
+          },
+          {
+            "productIds": [
+              1562,
+              1563
+            ]
+          },
+          {
+            "productIds": [
+              1576,
+              4800
+            ]
+          },
+          {
+            "productIds": [
+              1616,
+              1617
+            ]
+          },
+          {
+            "productIds": [
+              1618,
+              1619
+            ]
+          },
+          {
+            "productIds": [
+              1622,
+              1623
+            ]
+          },
+          {
+            "productIds": [
+              1637,
+              1638
+            ]
+          },
+          {
+            "productIds": [
+              1640,
+              1643
+            ]
+          },
+          {
+            "productIds": [
+              1641,
+              1645,
+              5773
+            ]
+          },
+          {
+            "productIds": [
+              1642,
+              5780
+            ]
+          },
+          {
+            "productIds": [
+              1646,
+              5771
+            ]
+          },
+          {
+            "productIds": [
+              1647,
+              5779
+            ]
+          },
+          {
+            "productIds": [
+              1667,
+              2458
+            ]
+          },
+          {
+            "productIds": [
+              1668,
+              2459
+            ]
+          },
+          {
+            "productIds": [
+              1675,
+              1677
+            ]
+          },
+          {
+            "productIds": [
+              1676,
+              1678
+            ]
+          },
+          {
+            "productIds": [
+              1698,
+              3443
+            ]
+          },
+          {
+            "productIds": [
+              1717,
+              4667
+            ]
+          },
+          {
+            "productIds": [
+              1763,
+              2015
+            ]
+          },
+          {
+            "productIds": [
+              1766,
+              4557
+            ]
+          },
+          {
+            "productIds": [
+              1768,
+              4556
+            ]
+          },
+          {
+            "productIds": [
+              1775,
+              1826
+            ]
+          },
+          {
+            "productIds": [
+              1838,
+              1842
+            ]
+          },
+          {
+            "productIds": [
+              1900,
+              2646
+            ]
+          },
+          {
+            "productIds": [
+              1926,
+              1940
+            ]
+          },
+          {
+            "productIds": [
+              1928,
+              1931
+            ]
+          },
+          {
+            "productIds": [
+              1929,
+              4565
+            ]
+          },
+          {
+            "productIds": [
+              1930,
+              1932
+            ]
+          },
+          {
+            "productIds": [
+              1938,
+              1939
+            ]
+          },
+          {
+            "productIds": [
+              1941,
+              1988
+            ]
+          },
+          {
+            "productIds": [
+              1977,
+              1978
+            ]
+          },
+          {
+            "productIds": [
+              1986,
+              1987
+            ]
+          },
+          {
+            "productIds": [
+              2003,
+              2004
+            ]
+          },
+          {
+            "productIds": [
+              2016,
+              2159
+            ]
+          },
+          {
+            "productIds": [
+              2075,
+              2756
+            ]
+          },
+          {
+            "productIds": [
+              2145,
+              2541
+            ]
+          },
+          {
+            "productIds": [
+              2146,
+              2542
+            ]
+          },
+          {
+            "productIds": [
+              2147,
+              2543
+            ]
+          },
+          {
+            "productIds": [
+              2148,
+              2544
+            ]
+          },
+          {
+            "productIds": [
+              2158,
+              2674
+            ]
+          },
+          {
+            "productIds": [
+              2257,
+              2302
+            ]
+          },
+          {
+            "productIds": [
+              2284,
+              2285
+            ]
+          },
+          {
+            "productIds": [
+              2294,
+              2298
+            ]
+          },
+          {
+            "productIds": [
+              2318,
+              2319
+            ]
+          },
+          {
+            "productIds": [
+              2323,
+              2324
+            ]
+          },
+          {
+            "productIds": [
+              2328,
+              2329
+            ]
+          },
+          {
+            "productIds": [
+              2415,
+              2416
+            ]
+          },
+          {
+            "productIds": [
+              2417,
+              2418
+            ]
+          },
+          {
+            "productIds": [
+              2419,
+              2420
+            ]
+          },
+          {
+            "productIds": [
+              2425,
+              2426
+            ]
+          },
+          {
+            "productIds": [
+              2427,
+              2428
+            ]
+          },
+          {
+            "productIds": [
+              2446,
+              2572
+            ]
+          },
+          {
+            "productIds": [
+              2447,
+              2451
+            ]
+          },
+          {
+            "productIds": [
+              2448,
+              2452
+            ]
+          },
+          {
+            "productIds": [
+              2518,
+              2519
+            ]
+          },
+          {
+            "productIds": [
+              2520,
+              2521
+            ]
+          },
+          {
+            "productIds": [
+              2554,
+              5851
+            ]
+          },
+          {
+            "productIds": [
+              2568,
+              3349
+            ]
+          },
+          {
+            "productIds": [
+              2573,
+              2577,
+              2586
+            ]
+          },
+          {
+            "productIds": [
+              2593,
+              2620
+            ]
+          },
+          {
+            "productIds": [
+              2626,
+              2644
+            ]
+          },
+          {
+            "productIds": [
+              2642,
+              2695
+            ]
+          },
+          {
+            "productIds": [
+              2661,
+              2683
+            ]
+          },
+          {
+            "productIds": [
+              2680,
+              4292
+            ]
+          },
+          {
+            "productIds": [
+              2692,
+              2722
+            ]
+          },
+          {
+            "productIds": [
+              2696,
+              2701
+            ]
+          },
+          {
+            "productIds": [
+              2780,
+              2781
+            ]
+          },
+          {
+            "productIds": [
+              2795,
+              2800
+            ]
+          },
+          {
+            "productIds": [
+              2809,
+              2810
+            ]
+          },
+          {
+            "productIds": [
+              2823,
+              2824
+            ]
+          },
+          {
+            "productIds": [
+              2868,
+              2874
+            ]
+          },
+          {
+            "productIds": [
+              2869,
+              2870
+            ]
+          },
+          {
+            "productIds": [
+              2871,
+              2872
+            ]
+          },
+          {
+            "productIds": [
+              3065,
+              3511
+            ]
+          },
+          {
+            "productIds": [
+              3066,
+              3067
+            ]
+          },
+          {
+            "productIds": [
+              3126,
+              3127
+            ]
+          },
+          {
+            "productIds": [
+              3150,
+              3151
+            ]
+          },
+          {
+            "productIds": [
+              3153,
+              3154
+            ]
+          },
+          {
+            "productIds": [
+              3169,
+              3170
+            ]
+          },
+          {
+            "productIds": [
+              3171,
+              3172
+            ]
+          },
+          {
+            "productIds": [
+              3173,
+              3174
+            ]
+          },
+          {
+            "productIds": [
+              3175,
+              3176
+            ]
+          },
+          {
+            "productIds": [
+              3177,
+              3178
+            ]
+          },
+          {
+            "productIds": [
+              3205,
+              3251
+            ]
+          },
+          {
+            "productIds": [
+              3261,
+              5934
+            ]
+          },
+          {
+            "productIds": [
+              3314,
+              3315
+            ]
+          },
+          {
+            "productIds": [
+              3342,
+              3345
+            ]
+          },
+          {
+            "productIds": [
+              3346,
+              3350
+            ]
+          },
+          {
+            "productIds": [
+              3426,
+              3427,
+              4307
+            ]
+          },
+          {
+            "productIds": [
+              3438,
+              3439
+            ]
+          },
+          {
+            "productIds": [
+              3448,
+              3449
+            ]
+          },
+          {
+            "productIds": [
+              3481,
+              3482
+            ]
+          },
+          {
+            "productIds": [
+              3517,
+              3518
+            ]
+          },
+          {
+            "productIds": [
+              3549,
+              3550
+            ]
+          },
+          {
+            "productIds": [
+              3558,
+              3559
+            ]
+          },
+          {
+            "productIds": [
+              3560,
+              3561
+            ]
+          },
+          {
+            "productIds": [
+              3593,
+              3594
+            ]
+          },
+          {
+            "productIds": [
+              3596,
+              3597
+            ]
+          },
+          {
+            "productIds": [
+              3609,
+              3611,
+              5901,
+              5902
+            ]
+          },
+          {
+            "productIds": [
+              3615,
+              3616,
+              5893,
+              5894,
+              5895
+            ]
+          },
+          {
+            "productIds": [
+              3620,
+              5897
+            ]
+          },
+          {
+            "productIds": [
+              3621,
+              3622,
+              5898,
+              5899,
+              5900
+            ]
+          },
+          {
+            "productIds": [
+              3623,
+              5905
+            ]
+          },
+          {
+            "productIds": [
+              3624,
+              3625,
+              5906,
+              5907,
+              5908
+            ]
+          },
+          {
+            "productIds": [
+              3627,
+              3628,
+              5910
+            ]
+          },
+          {
+            "productIds": [
+              3676,
+              3677
+            ]
+          },
+          {
+            "productIds": [
+              3683,
+              3727
+            ]
+          },
+          {
+            "productIds": [
+              3696,
+              3697
+            ]
+          },
+          {
+            "productIds": [
+              3704,
+              3707
+            ]
+          },
+          {
+            "productIds": [
+              3877,
+              4849
+            ]
+          },
+          {
+            "productIds": [
+              3884,
+              3885
+            ]
+          },
+          {
+            "productIds": [
+              3899,
+              3900
+            ]
+          },
+          {
+            "productIds": [
+              3978,
+              3982
+            ]
+          },
+          {
+            "productIds": [
+              3992,
+              4007
+            ]
+          },
+          {
+            "productIds": [
+              4006,
+              4013
+            ]
+          },
+          {
+            "productIds": [
+              4018,
+              4055
+            ]
+          },
+          {
+            "productIds": [
+              4064,
+              4065
+            ]
+          },
+          {
+            "productIds": [
+              4083,
+              5917
+            ]
+          },
+          {
+            "productIds": [
+              4107,
+              5916
+            ]
+          },
+          {
+            "productIds": [
+              4114,
+              5915
+            ]
+          },
+          {
+            "productIds": [
+              4187,
+              4188
+            ]
+          },
+          {
+            "productIds": [
+              4190,
+              4191
+            ]
+          },
+          {
+            "productIds": [
+              4195,
+              4196
+            ]
+          },
+          {
+            "productIds": [
+              4327,
+              4328
+            ]
+          },
+          {
+            "productIds": [
+              4584,
+              4585
+            ]
+          },
+          {
+            "productIds": [
+              4586,
+              4587
+            ]
+          },
+          {
+            "productIds": [
+              4739,
+              4829,
+              4830
+            ]
+          },
+          {
+            "productIds": [
+              4741,
+              4831
+            ]
+          },
+          {
+            "productIds": [
+              4766,
+              4767,
+              4768
+            ]
+          },
+          {
+            "productIds": [
+              4776,
+              4802
+            ]
+          },
+          {
+            "productIds": [
+              4850,
+              4851
+            ]
+          },
+          {
+            "productIds": [
+              4895,
+              4899
+            ]
+          },
+          {
+            "productIds": [
+              4901,
+              4903
+            ]
+          },
+          {
+            "productIds": [
+              4906,
+              4907,
+              4909
+            ]
+          },
+          {
+            "productIds": [
+              4910,
+              4911
+            ]
+          },
+          {
+            "productIds": [
+              4912,
+              4913
+            ]
+          },
+          {
+            "productIds": [
+              4916,
+              4917,
+              4918
+            ]
+          },
+          {
+            "productIds": [
+              5094,
+              5095
+            ]
+          },
+          {
+            "productIds": [
+              5104,
+              5105
+            ]
+          },
+          {
+            "productIds": [
+              5147,
+              5148,
+              5166
+            ]
+          },
+          {
+            "productIds": [
+              5335,
+              5880
+            ]
+          },
+          {
+            "productIds": [
+              5336,
+              5337
+            ]
+          },
+          {
+            "productIds": [
+              5450,
+              5453
+            ]
+          },
+          {
+            "productIds": [
+              5451,
+              5452
+            ]
+          },
+          {
+            "productIds": [
+              5481,
+              5482
+            ]
+          },
+          {
+            "productIds": [
+              5485,
+              5486
+            ]
+          },
+          {
+            "productIds": [
+              5492,
+              5493
+            ]
+          },
+          {
+            "productIds": [
+              5508,
+              5509,
+              5510
+            ]
+          },
+          {
+            "productIds": [
+              5514,
+              5515,
+              5516
+            ]
+          },
+          {
+            "productIds": [
+              5521,
+              5522,
+              5523
+            ]
+          },
+          {
+            "productIds": [
+              5526,
+              5527,
+              5528
+            ]
+          },
+          {
+            "productIds": [
+              5530,
+              5531
+            ]
+          },
+          {
+            "productIds": [
+              5533,
+              5534
+            ]
+          },
+          {
+            "productIds": [
+              5611,
+              5612
+            ]
+          },
+          {
+            "productIds": [
+              5649,
+              5711
+            ]
+          },
+          {
+            "productIds": [
+              5744,
+              5745
+            ]
+          },
+          {
+            "productIds": [
+              5797,
+              5798
+            ]
+          },
+          {
+            "productIds": [
+              5812,
+              5813
+            ]
+          },
+          {
+            "productIds": [
+              5858,
+              5859,
+              5860
+            ]
+          },
+          {
+            "productIds": [
+              5890,
+              5891
+            ]
+          },
+          {
+            "productIds": [
+              5903,
+              5904
+            ]
+          },
+          {
+            "productIds": [
+              5909,
+              5911
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DATA-011",
+        "severity": "REVIEW",
+        "title": "Brand label normalization candidates; verify identity before mapping",
+        "count": 1,
+        "groups": [
+          {
+            "labels": [
+              "P＆G",
+              "P&G"
+            ],
+            "productIds": [
+              424,
+              425,
+              510,
+              511,
+              512,
+              513,
+              1829,
+              1830,
+              2077,
+              2078,
+              2079,
+              2217,
+              2545,
+              2546,
+              2547,
+              2548,
+              2549,
+              2550,
+              2551,
+              2552,
+              2651,
+              2652,
+              2656,
+              2670,
+              2741,
+              2752,
+              2762,
+              2763,
+              2769,
+              2774,
+              2790,
+              2801,
+              2904,
+              2905,
+              2906,
+              2907,
+              2908,
+              2909,
+              2910,
+              2911,
+              2912,
+              2913,
+              2914,
+              2915,
+              2916,
+              2917,
+              2918,
+              2919,
+              2920,
+              2921,
+              2922,
+              2956,
+              2957,
+              2958,
+              2959,
+              2960,
+              2961,
+              2962,
+              2963,
+              2964,
+              2965,
+              2966,
+              2967,
+              3249,
+              3306,
+              3307,
+              3413,
+              3414,
+              3491,
+              3492,
+              3493,
+              3494,
+              3495,
+              3496,
+              3548,
+              3638,
+              3639,
+              3640,
+              3641,
+              3643,
+              3644,
+              3645,
+              3646,
+              3647,
+              3648,
+              3649,
+              3852,
+              3853,
+              3854,
+              3923,
+              3924,
+              4142,
+              4143,
+              4144,
+              4145,
+              4146,
+              4419,
+              5382,
+              5383,
+              5384,
+              5385,
+              5386,
+              5387,
+              5388,
+              5389,
+              5498,
+              5499,
+              5500,
+              5501,
+              5555,
+              5556,
+              5557,
+              5558,
+              5559,
+              5560,
+              5561,
+              5562,
+              5563,
+              5564,
+              5565,
+              5566,
+              5567,
+              5568,
+              5569,
+              5570,
+              5571,
+              5572,
+              5573,
+              5574,
+              5575,
+              5576,
+              5577,
+              5578,
+              5579,
+              5580,
+              5581,
+              5582,
+              5583,
+              5584,
+              5585,
+              5586,
+              5587,
+              5588,
+              5589,
+              5590,
+              5591,
+              5592,
+              5670,
+              5673,
+              5674,
+              5675,
+              5676
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DATA-012",
+        "severity": "LIMITATION",
+        "title": "Saved catalogue cannot establish current availability or price",
+        "count": 5990,
+        "generatedAt": "2026-10-12T09:57:30.254Z"
+      }
+    ]
+  },
+  "sourceCache": {
+    "fileCount": 60,
+    "rowCount": 5990,
+    "uniqueIdCount": 5990,
+    "generatedAt": null,
+    "dateReason": "No embedded timestamp; derived from snapshot by server/build-seo-assets.mjs, not independent supplier evidence",
+    "missingSnapshotIds": [],
+    "extraSourceIds": [],
+    "duplicateIds": [],
+    "hashMismatchIds": [],
+    "wrongBucketIds": [],
+    "sourceDiffIds": [],
+    "files": [
+      {
+        "file": "server/data/product-source-0.json.gz",
+        "sha256": "10d7d4b75f9479977a7c067edbd8b8cda54d4906310f7613c37ac275e6d5f2f5",
+        "rowCount": 95
+      },
+      {
+        "file": "server/data/product-source-1.json.gz",
+        "sha256": "6e97baee61578d45152552c421253127f52ea77cec886a1f31501c216e89f357",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-10.json.gz",
+        "sha256": "ad677f1dab194320796fb5e7a41992d56c9dc878a421f69df98d239ca15c39ae",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-11.json.gz",
+        "sha256": "ed90417c5c4df99101f5e5ee99be7fb62227482a91d3128f32efa927438b1005",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-12.json.gz",
+        "sha256": "68474670089857e9d3330615eec4712044e7e0da3a575a741ba4836b9fa3acba",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-13.json.gz",
+        "sha256": "f920f4d659b314ac02dd172906d13312a1ad50e77b813badcf69dbf416090ee4",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-14.json.gz",
+        "sha256": "a8faa9e78d6859be321604c220fd4bd267437d05a70e66758e5842126d5831e7",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-15.json.gz",
+        "sha256": "f3bc8b128275cc2ef74cba75b3712095fb1235de9eb63652c165f2da301e6b40",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-16.json.gz",
+        "sha256": "c6ccb9dfecaccafc3ae810d14642c52c599cca851a33b675445cf63d08f7f44a",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-17.json.gz",
+        "sha256": "9d3c42813c1df423d4bc3630b620f0be17f85697a8e921ab5a17c9f0d334b8da",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-18.json.gz",
+        "sha256": "e873e16019bc68d15fefb563c98851580f652842b4e33475dc683604bea97a5b",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-19.json.gz",
+        "sha256": "d535b75544b712e52d60a89c32538d4e00021738a919a04250bdf70864094855",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-2.json.gz",
+        "sha256": "1fbc7a30051c7dc86511c9b03d96cc62a7de09c7a4a16938f696f4bfd03cf379",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-20.json.gz",
+        "sha256": "092ea0cf1df8afea4b105a8c1632fa63b3222acd2f3afeb4c048ab06177cd792",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-21.json.gz",
+        "sha256": "288cfdc5e1447d8173ce10e77c25cf20b8085875920948e1edc704bd8895cb11",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-22.json.gz",
+        "sha256": "0530efc92b27f3c061144a5f81220336ee5a1995a7f18bd6fc9fb300157d638a",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-23.json.gz",
+        "sha256": "26c62fe46aaf10cdb0fa5c77041698615866bcf1f43e6f5e9de8373f97e73032",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-24.json.gz",
+        "sha256": "41e3257c915c8d2b1365d4bf2ab264b8abef76f0399f8abc4ec6402ec971be5a",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-25.json.gz",
+        "sha256": "49e1ebf11f1d5645a1797b47e217005acd7a3c8a32aafb32fe9d0f2e582b4564",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-26.json.gz",
+        "sha256": "a2a85f062e534d286f7c66ee9ae24071a88d6151bb0e2747a0e678c27c56cd6d",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-27.json.gz",
+        "sha256": "8987074f3d8f9412350dc596a3218a86a4c8098071107d699ed73e5f6d447148",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-28.json.gz",
+        "sha256": "e4f31a1991837a1ddd1358e099ec444e66867e7f1f72eef444c91fe6e54cab03",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-29.json.gz",
+        "sha256": "ec79d27c142bc042ea80d24e2ef46fedaa44a25dca35cc90533c9739237fc3da",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-3.json.gz",
+        "sha256": "50cb3167875bb435561baac970225edbf87a2fa739c08ceec311adae355807a1",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-30.json.gz",
+        "sha256": "28a412fb1f6f857fed9298891192fe2e604269e2554198bffacf5059be38078a",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-31.json.gz",
+        "sha256": "bb38a3b11e0f437761dc3bb5cf60a5c63d17b29a5b34520eaaca3c33c4632116",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-32.json.gz",
+        "sha256": "886f8e18fe45eaef129ac8eb837c8a7dfd5080f2b769b5a9cb8137e5804fdb37",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-33.json.gz",
+        "sha256": "22f080f92f4db64d2b2ef1e1429bc1bf9fcea57be99d1fd6edb857b8070c6deb",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-34.json.gz",
+        "sha256": "e604e509059d7e8f574841fd98f6e744f1a9e2e1530e1065babdc79e181d243d",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-35.json.gz",
+        "sha256": "e494f85d9c16f635f1da42264c4c995cf440f5cf2d355bf17326217a04a764de",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-36.json.gz",
+        "sha256": "d8c9497bd7faebf917f9b38941eb96c54dde97ca0a648e989d9379fe6d64d34a",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-37.json.gz",
+        "sha256": "c2533f2ec40487d0165463fad633007105c3eb44b58d09b987f1319f3153618c",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-38.json.gz",
+        "sha256": "31c134fa4b8687d4391dedf273f3c405dad3797a441e936512d5c3a3abb3040d",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-39.json.gz",
+        "sha256": "cf0f92f3964710342b1289c0d39dd03a30dc62fd8abe6bbed738401810ca66d4",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-4.json.gz",
+        "sha256": "b31dc4d939ac9a785bfcafcab6c064f1a6815baa0a4faeb7efed7fbac97cf3c8",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-40.json.gz",
+        "sha256": "d8e63539e8f461e205c3e93bee7da1145cde6cd85b84f1f294eb4cd2c0f3af22",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-41.json.gz",
+        "sha256": "32fafd228813f0ed59f72aba63cff50848754ac7e41d78188545c0e741e22c3e",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-42.json.gz",
+        "sha256": "e4e3d346c22e55031522ea0cdd239226dad0f707ddc766e37fdd2ae169cae7a1",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-43.json.gz",
+        "sha256": "d8c110d8e4bcb4bc8ac3523b936672f5aa76ef288086ccc83548ab852e7b201d",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-44.json.gz",
+        "sha256": "ff3cc6b0af3205e038dc1671b26a9558cc23bf0c93cfd8e171e7bd388f54820a",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-45.json.gz",
+        "sha256": "0765c17f6b3cefa61c47b936fddd55f0e09a05908d56f87bfe3fc7e7b2a07055",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-46.json.gz",
+        "sha256": "b97113d69f5632806cfdefd86c47d8518a950273b9a658c364f2a11c52ce20fa",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-47.json.gz",
+        "sha256": "da85029259b032f682b04248ec33ce28fb4a211fecf1676fc309bb160d40fa6f",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-48.json.gz",
+        "sha256": "fe23c756e78b45ff85adc6ac0a117e38194338f1f78d51bf755973f24c16555d",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-49.json.gz",
+        "sha256": "f0ed2c2fb37cac20cf2c8ed1366d3e51f7c989d90f64c7980649b22d035760b2",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-5.json.gz",
+        "sha256": "af42523c482f988d9656c5a2bd3de8daf3ed6771f02800dfd0ede6a022a08001",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-50.json.gz",
+        "sha256": "eac3fc14d9b318d8242e375cfe09c4aa31e35328d9f5987542dc117ad2df7894",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-51.json.gz",
+        "sha256": "44ae042fefbd00df2282f2d6d1220bc1dc23c557b8f4f6ecd933791532fa50da",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-52.json.gz",
+        "sha256": "2404503d6b289c8883c8965a6ba1d6a69effd66a5c8b12f30b21467d57083c9f",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-53.json.gz",
+        "sha256": "8b61d9fc2db430b140c4edf51191027fa925acf38dafe9c4d977bc97e6aa6763",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-54.json.gz",
+        "sha256": "bd03d0768ff498899b77490084f1388ed53d7b157b247f9ee66c33ac5778a876",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-55.json.gz",
+        "sha256": "c1d0c25fdaf192be3baa384ecaa3e2c281b4a7ce2b147dfbea9bdfe375f59170",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-56.json.gz",
+        "sha256": "236f66e9846ad7e7367277c0bba5d696f036adcd44cecb6812543f8b6dc0589e",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-57.json.gz",
+        "sha256": "d0c65331d1ccf5ddb058d45de0c08b39ba0b1ba508d1fba083c9bac757de85de",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-58.json.gz",
+        "sha256": "4f22e774e5f7aac90b6b9968f7716ad208d0fb1d448304578dd26d4e4641f67a",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-59.json.gz",
+        "sha256": "355491d6aff7222d266418a9a52d10db04a863ecd5b38546ffa104d7e0f577fb",
+        "rowCount": 95
+      },
+      {
+        "file": "server/data/product-source-6.json.gz",
+        "sha256": "869d87d0429451f3b13a42163d07c9f418ee409ab73c675ba46410bf39fcfa50",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-7.json.gz",
+        "sha256": "d5b6470e57c8fc1295d4a3c58eaf0e5353ac64b2b56afc5d0bd5631a0a41fa41",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-8.json.gz",
+        "sha256": "7723f394c29eeac91df6a2b07ab4eeca660c088b20472282934bf3a6f92ea581",
+        "rowCount": 100
+      },
+      {
+        "file": "server/data/product-source-9.json.gz",
+        "sha256": "c614abea2148cb459777a79b2e86b1660035d0057eba6d3aeb1acbc378bbb9e3",
+        "rowCount": 100
+      }
+    ]
+  },
+  "seoManifest": {
+    "file": "server/data/product-seo-manifest.json.gz",
+    "sha256": "3d70aaf498249ac9f57336cda122195b8f4d52444315bb3a05cb8536ce3e2b94",
+    "generatedAt": "2026-10-19T05:27:06.234Z",
+    "rowCount": 5990,
+    "statuses": {
+      "active": 5986,
+      "inactive": 4
+    },
+    "reason": "SEO metadata date does not update the commercial/content snapshot date"
+  },
+  "localImageFiles": {
+    "uniqueReferences": 43,
+    "missingCount": 0,
+    "missingReferences": []
+  },
+  "smilyDrafts": {
+    "file": "src/data/smily-method/drafts.json",
+    "sha256": "7c604f1ee40c2518b661ec333bb86d3131265287332e6862ef392692d9300a77",
+    "rowCount": 22,
+    "status": {
+      "draft": 22
+    },
+    "orderingEnabledCount": 0,
+    "janChecksum": {
+      "valid_checksum": 22
+    },
+    "matchingCatalogJanCount": 22,
+    "supplierCostMissing": 22,
+    "stockMissing": 22,
+    "reviewFlags": {
+      "shared_variant_image": 6,
+      "missing_weight": 12,
+      "packaging_mismatch": 1,
+      "pre_renewal": 1,
+      "brand_sales_name_difference": 1
+    },
+    "interpretation": "Draft PDF-derived source; same JAN match does not mean its stale price/stock is live commerce data"
+  },
+  "demoFixture": {
+    "file": "src/data/products.ts",
+    "detectedNumericProductIds": 12,
+    "interpretation": "Development fallback fixture, excluded from production snapshot data-quality totals"
+  }
+}

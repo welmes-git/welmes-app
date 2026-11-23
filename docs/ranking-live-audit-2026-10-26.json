@@ -1,0 +1,68 @@
+{
+  "checkedAt": "2026-10-26T07:30:58.943Z",
+  "scope": "read-only aggregate counts; no customer records or prices",
+  "data": [
+    {
+      "country": "JP",
+      "sessions": 25
+    },
+    {
+      "country": "SG",
+      "sessions": 9
+    },
+    {
+      "country": "MY",
+      "sessions": 9
+    },
+    {
+      "country": "AU",
+      "sessions": 7
+    },
+    {
+      "country": "KH",
+      "sessions": 6
+    },
+    {
+      "country": "PH",
+      "sessions": 5
+    },
+    {
+      "country": "TW",
+      "sessions": 5
+    },
+    {
+      "country": "PK",
+      "sessions": 2
+    },
+    {
+      "country": "US",
+      "sessions": 1
+    },
+    {
+      "country": "RO",
+      "sessions": 1
+    },
+    {
+      "country": "GB",
+      "sessions": 1
+    }
+  ],
+  "counts": [
+    {
+      "audit": {
+        "rfqRows": 0,
+        "cartRows": 3,
+        "products": 5991,
+        "lineItems": 13,
+        "orderRows": 13,
+        "trafficEvents": 421,
+        "activeProducts": 5986,
+        "productPageViews": 58,
+        "paidOrdersLast30Days": 0,
+        "paidOrdersWithCountry": 0,
+        "lineItemsWithProductId": 13,
+        "paidOrdersWithTimestamp": 0
+      }
+    }
+  ]
+}

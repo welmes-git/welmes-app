@@ -105,7 +105,8 @@
   }
   body {
     @apply bg-background text-foreground;
-    overflow-x: hidden;
+    /* Clip horizontal overflow without creating a scroll container that breaks sticky headers. */
+    overflow-x: clip;
     max-width: 100vw;
   }
 }
@@ -263,3 +264,42 @@ html:lang(ko) .font-serif {
 @keyframes signup-slide { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 .signup-slide { animation: signup-slide 0.35s ease-out; }
 @media (prefers-reduced-motion: reduce) { .signup-slide { animation: none; } }
+
+/* Share the safe bottom gap between support and its language suggestion. */
+.support-launcher, .language-recommendation {
+  --support-bottom-gap: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+@supports (height: 1dvh) {
+  .support-launcher, .language-recommendation {
+    --support-bottom-gap: calc(clamp(12px, 2.5dvh, 20px) + env(safe-area-inset-bottom, 0px));
+  }
+}
+.support-launcher {
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: var(--support-bottom-gap);
+}
+@media (min-width: 640px) {
+  .support-launcher, .language-recommendation {
+    --support-bottom-gap: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.support-launcher-label { white-space: nowrap; }
+@media (max-width: 639px) {
+  .support-launcher {
+    min-width: 48px;
+    min-height: 48px;
+    transition: padding 240ms ease, gap 240ms ease, border-radius 240ms ease;
+  }
+  .support-launcher-label {
+    overflow: hidden;
+    max-width: 320px;
+    opacity: 1;
+    transition: max-width 240ms ease, opacity 180ms ease;
+  }
+  .support-launcher--compact { padding-inline: 14px; gap: 0; border-radius: 9999px; }
+  .support-launcher--compact .support-launcher-label { max-width: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .support-launcher, .support-launcher-label { transition: none; }
+}

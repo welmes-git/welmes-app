@@ -1,0 +1,24 @@
+{
+  "completedAt": "2026-10-26T11:09:26.891Z",
+  "deploymentId": "dpl_76aqf73QkGq6cUzLXYMziR1SnDDd",
+  "production": "https://www.welmes.business",
+  "allProducts": "https://www.welmes.business/products?sort=recent",
+  "changedFiles": [
+    "src/components/Header.tsx"
+  ],
+  "databaseChanges": 0,
+  "newDependencies": 0,
+  "tests": {
+    "headerLint": true,
+    "build": true,
+    "ssrHttpPassed": 13
+  },
+  "status": "PROMOTED_AND_VERIFIED",
+  "browser": {
+    "brandShopAdjacentAllTab": true,
+    "clickNavigatesToExistingAllProductsPage": true,
+    "allProductsCount": 5991,
+    "sort": "recent",
+    "newOrdersOrPayments": 0
+  }
+}

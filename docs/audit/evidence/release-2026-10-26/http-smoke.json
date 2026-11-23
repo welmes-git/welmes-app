@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-10-26T04:54:49.437Z",
+  "expectedEntry": "/assets/index-C-HoyJno.js",
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "entry": "/assets/index-C-HoyJno.js",
+      "sameRelease": true,
+      "serverError": false,
+      "privateCache": "public, max-age=0"
+    },
+    {
+      "path": "/brands",
+      "status": 200,
+      "serverError": false,
+      "privateCache": "public, max-age=0"
+    },
+    {
+      "path": "/products/167",
+      "status": 200,
+      "serverError": false,
+      "privateCache": "private, no-store"
+    },
+    {
+      "path": "/ko/buying-guide",
+      "status": 200,
+      "serverError": false,
+      "privateCache": "public, max-age=0"
+    },
+    {
+      "path": "/quotations",
+      "status": 200,
+      "serverError": false,
+      "privateCache": "private, no-store"
+    },
+    {
+      "path": "/trade-documents",
+      "status": 200,
+      "serverError": false,
+      "privateCache": "private, no-store"
+    },
+    {
+      "path": "/supply-availability",
+      "status": 200,
+      "serverError": false,
+      "privateCache": "private, no-store"
+    },
+    {
+      "path": "/product-reviews",
+      "status": 200,
+      "serverError": false,
+      "privateCache": "private, no-store"
+    },
+    {
+      "path": "/fulfilments",
+      "status": 200,
+      "serverError": false,
+      "privateCache": "private, no-store"
+    },
+    {
+      "path": "/admin/operations",
+      "status": 200,
+      "serverError": false,
+      "privateCache": "private, no-store"
+    },
+    {
+      "path": "/admin/product-reviews",
+      "status": 200,
+      "serverError": false,
+      "privateCache": "private, no-store"
+    },
+    {
+      "path": "/admin/commerce-metrics",
+      "status": 200,
+      "serverError": false,
+      "privateCache": "private, no-store"
+    },
+    {
+      "path": "/api/paypal-webhook",
+      "status": 405,
+      "serverError": false,
+      "privateCache": "no-store"
+    }
+  ]
+}

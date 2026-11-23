@@ -1,0 +1,46 @@
+✔ legacy unread and message identities are scoped, and only admins send immutable notices (2358.856ms)
+Installed baseline, foundation and 65 migrations; exercised RLS, RFQ/wire shipping, separate PayPal capture/refund, and restored replay/IDOR in a fresh local database.
+✔ baseline, fresh-install foundation and every migration install in order with final security contracts (4139.321583ms)
+✔ partial refunds record exact provider amounts, preserve fulfilment/stock and block shipping (2381.380875ms)
+✔ currency mismatch, excess totals, missing reference/status and refund identity conflicts roll back atomically (773.550333ms)
+✔ pending refunds do not count as refunded; completion by a new event counts once (680.60425ms)
+✔ dispute delivery ordering cannot reopen a resolved dispute and independent disputes remain held (688.702125ms)
+✔ incomplete legacy claim recovers in one transaction and a failure after order mutation rolls back (650.102209ms)
+✔ durable capture reservation prevents cancellation and late settlement of cancelled/refunded orders (617.548625ms)
+✔ capture completed webhook reconciles response loss; legacy unsafe refund/dispute RPCs fail closed (604.751459ms)
+✔ administrator reconciliation requires matching provider evidence, writes audit, and cannot release refund/dispute/cancel holds (639.081083ms)
+✔ capture response loss is recovered by provider GET without releasing stock or recapturing (189.6265ms)
+✔ unknown provider result stays pending with durable reservation and no failure/cancellation/refund calls (143.258ms)
+✔ retry queries provider before attempting capture and never repeats a completed capture (47.674083ms)
+✔ missing migration/invalid binding fail closed before any provider capture (77.357208ms)
+✔ verified capture settlement failure and amount mismatch persist manual review without releasing stock (86.491875ms)
+✔ administrator reconciliation verifies provider data and records evidence; a buyer cannot invoke it (94.155083ms)
+✔ a concurrent already-paid capture returns the full frozen checkout summary (17.75775ms)
+✔ raw Node and Web webhook streams preserve whitespace and split UTF-8 through verification (240.708041ms)
+✔ forged webhook signatures never claim an event or mutate an order (74.118083ms)
+✔ unsupported webhook methods return 405 without consuming a Node stream (37.738084ms)
+✔ a failed atomic refund transaction returns 503 and remains retryable (23.079583ms)
+✔ a failed atomic outcome commit returns 503 so PayPal retries (47.5835ms)
+✔ atomic dispute transport forwards provider identity/time and missing migration fails closed (43.712334ms)
+✔ oversized declared Node body returns 413 before reading or verifying any bytes (16.024917ms)
+✔ undeclared Node body stops reading as soon as streamed bytes cross the limit (34.530375ms)
+✔ Web webhook enforces declared and actual streamed size before signature verification (44.472167ms)
+✔ exact limit is accepted and already parsed Node bodies are bounded by UTF-8 bytes (30.126542ms)
+✔ only the events we act on are handled (1.559791ms)
+✔ unrelated events are acknowledged, not acted on (0.227375ms)
+✔ a refund resolves the capture from links[rel=up], not the refund id (0.171375ms)
+✔ a refund without its capture link must not be matched using its refund id (0.107583ms)
+✔ reversed and denied captures use the resource id directly (0.102208ms)
+✔ a dispute is read from disputed_transactions, not custom_id (0.090458ms)
+✔ a resolved dispute is only "won" when the outcome says so (0.078625ms)
+✔ an updated dispute stays open until the lifecycle finishes (0.06825ms)
+✔ a dispute never triggers a refund action (0.100625ms)
+✔ event ids are required, because PayPal retries every delivery (0.126792ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7152.675209

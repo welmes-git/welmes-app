@@ -28,7 +28,6 @@ const outputText = JSON.stringify(output);
 
 function envWithKeys() {
   return {
-    GEMINI_API_KEY: 'AIza-test',
     OPENAI_API_KEY: 'openai-test',
     ANTHROPIC_API_KEY: 'anthropic-test',
     QWEN_API_KEY: 'qwen-test',
@@ -36,8 +35,8 @@ function envWithKeys() {
   };
 }
 
-test('provider registry contains all five requested providers', () => {
-  assert.deepEqual(PROVIDER_NAMES, ['gemini', 'openai', 'anthropic', 'qwen', 'deepseek']);
+test('provider registry contains only supported providers', () => {
+  assert.deepEqual(PROVIDER_NAMES, ['openai', 'anthropic', 'qwen', 'deepseek']);
 });
 
 test('prompt treats scraped source as untrusted delimited data', () => {
@@ -50,11 +49,6 @@ test('prompt treats scraped source as untrusted delimited data', () => {
 
 test('builds provider-specific endpoints and structured output requests', () => {
   const env = envWithKeys();
-  const gemini = buildProviderRequest('gemini', input, { env, grounding: true });
-  assert.match(gemini.url, /generativelanguage\.googleapis\.com/);
-  assert.deepEqual(gemini.body.tools, [{ google_search: {} }]);
-  assert.equal(gemini.body.generationConfig.responseMimeType, 'application/json');
-
   const openai = buildProviderRequest('openai', input, { env, grounding: true });
   assert.equal(openai.url, 'https://api.openai.com/v1/responses');
   assert.equal(openai.body.text.format.type, 'json_schema');
@@ -75,42 +69,10 @@ test('builds provider-specific endpoints and structured output requests', () => 
   assert.equal(deepseek.body.response_format.type, 'json_object');
 });
 
-test('Gemini rejects OAuth/subscription tokens before any network request', () => {
-  assert.throws(
-    () => buildProviderRequest('gemini', input, { env: { GEMINI_API_KEY: 'ya29.oauth-token' } }),
-    (error) => error.code === 'INVALID_API_KEY_TYPE' && /AI Studio Developer API key/.test(error.message),
-  );
-});
-
-test('Gemini accepts AI Studio Developer API keys (AIza and AQ. formats)', () => {
-  const aiza = buildProviderRequest('gemini', input, { env: { GEMINI_API_KEY: 'AIzaSyExampleKey' } });
-  assert.match(aiza.url, /\?key=AIzaSyExampleKey$/);
-  const aq = buildProviderRequest('gemini', input, { env: { GEMINI_API_KEY: 'AQ.Ab8ExampleKey' } });
-  assert.match(aq.url, /\?key=AQ\.Ab8ExampleKey$/);
-});
-
-test('missing credentials fail before any network request', () => {
-  assert.throws(
-    () => buildProviderRequest('gemini', input, { env: {} }),
-    (error) => error.code === 'MISSING_API_KEY' && /GEMINI_API_KEY/.test(error.message),
-  );
-});
-
 test('normalizer never trusts model-declared official status without citations', () => {
   const normalized = normalizeProviderOutput({ ...output, sourceType: 'official', evidenceUrls: ['https://invented.example'] });
   assert.equal(normalized.sourceType, 'generated');
   assert.deepEqual(normalized.evidenceUrls, []);
-});
-
-test('parses Gemini JSON and grounding citations', () => {
-  const parsed = parseProviderResponse('gemini', {
-    candidates: [{ content: { parts: [{ text: outputText }] }, groundingMetadata: { groundingChunks: [{ web: { uri: 'https://www.kao.com/biore' } }] } }],
-    usageMetadata: { promptTokenCount: 100, candidatesTokenCount: 50 },
-  });
-  assert.equal(parsed.output.candidateName, output.candidateName);
-  assert.equal(parsed.output.sourceType, 'grounded');
-  assert.deepEqual(parsed.output.evidenceUrls, ['https://www.kao.com/biore']);
-  assert.deepEqual(parsed.usage, { inputTokens: 100, outputTokens: 50 });
 });
 
 test('parses OpenAI, Anthropic, Qwen and DeepSeek response envelopes', () => {
@@ -162,7 +124,7 @@ test('call wrapper supports injected fetch and returns normalized metrics', asyn
 });
 
 
-test('evaluation orchestrator scores all five providers with one contract', async () => {
+test('evaluation orchestrator scores every supported provider with one contract', async () => {
   const { runProviderEvaluation } = await import('../scripts/evaluate-name-providers.mjs');
   const fixture = {
     id: 'one', brand: 'Biore', sourceName: 'ビオレ 洗顔料 120g',
@@ -188,7 +150,7 @@ test('evaluation orchestrator scores all five providers with one contract', asyn
       fixtures: [fixture], providers: PROVIDER_NAMES, env: envWithKeys(), fetchImpl, delayMs: 0,
     });
     assert.equal(evaluation.failures.length, 0);
-    assert.equal(evaluation.results.length, 5);
+    assert.deepEqual(evaluation.results.map(result => result.provider), PROVIDER_NAMES);
     for (const provider of PROVIDER_NAMES) {
       assert.equal(evaluation.reports[provider].summary.completed, 1, provider);
       assert.equal(evaluation.reports[provider].summary.qualityPassed, 1, provider);

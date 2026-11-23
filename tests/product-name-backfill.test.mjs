@@ -48,9 +48,9 @@ test('explicit --ids allowlist narrows the target set', () => {
 });
 
 test('cost estimate scales with count and reports provider currency', () => {
-  const zero = estimateBackfillCost(0, { provider: 'gemini', env: {} });
+  const zero = estimateBackfillCost(0, { provider: 'openai', env: {} });
   assert.equal(zero.total, 0);
-  const ten = estimateBackfillCost(10, { provider: 'gemini', env: {} });
+  const ten = estimateBackfillCost(10, { provider: 'openai', env: {} });
   assert.equal(ten.count, 10);
   assert.equal(ten.currency, 'USD');
   assert.ok(ten.total > zero.total);

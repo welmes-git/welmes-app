@@ -1,0 +1,39 @@
+✔ auth inputs preserve passwords and reject invalid emails and unsafe return destinations (0.715042ms)
+✔ auth errors have actionable localized categories without exposing server strings (0.091959ms)
+✔ recovery email uses the confirmation design and preserves the actual auth link (0.69025ms)
+✔ all buyer languages render selected requests, localized links and safe branded HTML (1.770458ms)
+✔ hasKana detects untranslated Japanese but ignores shared kanji (0.760583ms)
+✔ normalizeSourceName drops bracketed regulatory prefixes and width noise (0.312375ms)
+✔ checkNameGuards preserves numbers and units (SKU identity) (1.889625ms)
+✔ checkNameGuards rejects untranslated output (0.161583ms)
+✔ Japanese counters may be translated; only the numeral is protected (0.157792ms)
+✔ checkNameGuards flags empty and absurd lengths (0.239333ms)
+✔ validateBatch publishes passing languages and flags the rest (0.218583ms)
+✔ validateBatch marks products the model omitted (0.159667ms)
+✔ chunkForTranslation batches and clamps size (0.142959ms)
+✔ isNameTranslationTarget respects admin locks (0.123834ms)
+✔ selectNameTargets skips empty names and honors cursor/limit (0.31375ms)
+✔ buildNameUpdatePatch refuses to write an empty translation (1.129209ms)
+✔ manual handoff preserves the exact product identity and three TSV columns (0.141334ms)
+✔ manual export rejects invalid batch sizes before any authentication or catalogue reads (0.697583ms)
+✔ provider registry contains only supported providers (1.064541ms)
+✔ prompt treats scraped source as untrusted delimited data (0.181083ms)
+✔ builds provider-specific endpoints and structured output requests (0.353459ms)
+✔ normalizer never trusts model-declared official status without citations (0.362667ms)
+✔ parses OpenAI, Anthropic, Qwen and DeepSeek response envelopes (0.998375ms)
+✔ empty or malformed structured output is rejected (0.682208ms)
+✔ cost estimator uses provider currency and optional CNY conversion (0.282125ms)
+✔ call wrapper supports injected fetch and returns normalized metrics (21.211541ms)
+✔ evaluation orchestrator scores every supported provider with one contract (6.9775ms)
+✔ provider catalog records official sources and pricing for all candidates (0.48325ms)
+✔ model-authored URLs never count as grounding evidence (0.114208ms)
+✔ OpenAI only trusts url_citation annotations (0.14475ms)
+✔ Anthropic only trusts structured web-search citations (0.071125ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.460458

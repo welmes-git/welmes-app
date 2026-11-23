@@ -1,0 +1,56 @@
+[
+  {
+    "image": 1,
+    "originalBytes": 1103882,
+    "bytes": 262650,
+    "width": 1254,
+    "height": 1254,
+    "originalSha256": "a76592076841129e567dddfa4ffbe181f9d7a79d36535b479267884bfaaaa2ac",
+    "publicUrl": "https://www.welmes.business/brands/sun-flore/shampoo-280ml-1.webp"
+  },
+  {
+    "image": 2,
+    "originalBytes": 170750,
+    "bytes": 26688,
+    "width": 628,
+    "height": 628,
+    "originalSha256": "0683119ab486e968cba9869cc4a941f179d8f37573625b45a7e80b00ab6a161e",
+    "publicUrl": "https://www.welmes.business/brands/sun-flore/shampoo-280ml-2.webp"
+  },
+  {
+    "image": 3,
+    "originalBytes": 235042,
+    "bytes": 55248,
+    "width": 623,
+    "height": 623,
+    "originalSha256": "1443f6d49f1fbb8a10e33db5826c48850248a8be83b2c152422fa6efc5bc94df",
+    "publicUrl": "https://www.welmes.business/brands/sun-flore/shampoo-280ml-3.webp"
+  },
+  {
+    "image": 4,
+    "originalBytes": 224816,
+    "bytes": 53280,
+    "width": 628,
+    "height": 628,
+    "originalSha256": "750346095a2f6e6b98ae11c420164ac488f02a3df0955b72bfb71645dfa035f7",
+    "publicUrl": "https://www.welmes.business/brands/sun-flore/shampoo-280ml-4.webp"
+  },
+  {
+    "image": 5,
+    "originalBytes": 197735,
+    "bytes": 41972,
+    "width": 623,
+    "height": 623,
+    "originalSha256": "eee3e99019cac6f9e7a48a0731389fe4db39c1ca01ea1bd0ec08b2d4aabac674",
+    "publicUrl": "https://www.welmes.business/brands/sun-flore/shampoo-280ml-5.webp"
+  },
+  {
+    "image": 6,
+    "originalBytes": 241211,
+    "bytes": 50792,
+    "width": 628,
+    "height": 628,
+    "originalSha256": "e6b459a46d77cc9f92877ae51f88f00a7dfb83e0b21007c444adde0909d32510",
+    "publicUrl": "https://www.welmes.business/brands/sun-flore/shampoo-280ml-6.webp"
+  }
+]

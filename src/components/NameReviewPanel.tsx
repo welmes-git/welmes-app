@@ -1,3 +1,4 @@
+import {useAdminLanguage} from '../context/AdminLanguageContext';
 /**
  * NameReviewPanel — Task 7 admin English-name review UI.
  *
@@ -11,6 +12,7 @@ import { useEffect, useState } from 'react';
 import { CheckCircle2, AlertTriangle, RefreshCw, PauseCircle, ExternalLink, ShieldCheck, ShieldAlert, Loader2 } from 'lucide-react';
 import * as db from '../lib/db';
 import { slugifyProductName, resolveApprovalSource, validateApprovalName } from '../lib/nameReview';
+import { buildSeoReviewSeed } from '../lib/seoReviewSeed';
 import type { Product, ProductNameSource } from '../store/useStore';
 
 type ToastKind = 'success' | 'error' | 'info';
@@ -40,6 +42,8 @@ function confidenceTone(c?: number): string {
 }
 
 export default function NameReviewPanel({ product, reviewerId, showToast, onApplied }: Props) {
+ const {a} = useAdminLanguage();
+
   const [run, setRun] = useState<db.NameEnrichmentRun | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
@@ -62,12 +66,10 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
       // freshest proposal, so prefer it as the editable value; otherwise trust
       // the product's already-stored English name and fall back to the run.
       const reviewing = product.nameEnStatus === 'review_required';
-      const candidate = reviewing
-        ? (r?.candidateName || product.nameEn || '')
-        : (product.nameEn || r?.candidateName || '');
-      setNameEn(candidate);
-      setSeoTitle((reviewing ? (r?.seoTitle ?? product.seoTitle) : (product.seoTitle ?? r?.seoTitle)) ?? '');
-      setSeoDescription((reviewing ? (r?.seoDescription ?? product.seoDescription) : (product.seoDescription ?? r?.seoDescription)) ?? '');
+      const seed = buildSeoReviewSeed(product, r);
+      setNameEn(seed.candidate);
+      setSeoTitle(seed.seoTitle);
+      setSeoDescription(seed.seoDescription);
       const aliasSource = reviewing
         ? (r?.searchAliases?.length ? r.searchAliases : product.searchAliases ?? [])
         : (product.searchAliases?.length ? product.searchAliases : r?.searchAliases ?? []);
@@ -75,7 +77,7 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
       setLoading(false);
     })();
     return () => { cancelled = true; };
-  }, [product.id, product.nameEn, product.nameEnStatus, product.seoTitle, product.seoDescription, product.searchAliases]);
+  }, [product]);
 
   const aliases = () => aliasesText.split(',').map((s) => s.trim()).filter(Boolean);
   const edited = nameEn.trim() !== (run?.candidateName ?? product.nameEn).trim();
@@ -89,8 +91,8 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
 
   async function doApprove(source: ProductNameSource) {
     const check = validateApprovalName(nameEn);
-    if (!check.ok) { showToast(check.message, 'error'); return; }
-    if (!reviewerId) { showToast('No reviewer identity found', 'error'); return; }
+    if (!check.ok) { showToast(a(check.message), 'error'); return; }
+    if (!reviewerId) { showToast(a('No reviewer identity found'), 'error'); return; }
     setBusy(source === 'manual' ? 'edit' : 'approve');
     const { error } = await db.approveProductName(
       product.id,
@@ -106,8 +108,8 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
       concurrency(),
     );
     setBusy(null);
-    if (error) { showToast(`Approve failed: ${error.message}`, 'error'); return; }
-    showToast('English name approved', 'success');
+    if (error) { showToast(a("Approve failed: {0}", error.message), 'error'); return; }
+    showToast(a('English name approved'), 'success');
     onApplied();
   }
 
@@ -115,8 +117,8 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
     setBusy('regen');
     const { error } = await db.regenerateProductName(product.id, concurrency());
     setBusy(null);
-    if (error) { showToast(`Regenerate failed: ${error.message}`, 'error'); return; }
-    showToast('A fresh enrichment job was queued for regeneration', 'success');
+    if (error) { showToast(a("Regenerate failed: {0}", error.message), 'error'); return; }
+    showToast(a('A fresh enrichment job was queued for regeneration'), 'success');
     onApplied();
   }
 
@@ -124,16 +126,15 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
     setBusy('hold');
     const { error } = await db.holdProductNameReview(product.id);
     setBusy(null);
-    if (error) { showToast(`Hold failed: ${error.message}`, 'error'); return; }
-    showToast('Kept in the review queue', 'info');
+    if (error) { showToast(a("Hold failed: {0}", error.message), 'error'); return; }
+    showToast(a('Kept in the review queue'), 'info');
     onApplied();
   }
 
   if (loading) {
     return (
       <div className="flex items-center gap-2 text-[13px] text-[#888] py-6 justify-center">
-        <Loader2 size={16} className="animate-spin" /> Loading review data…
-      </div>
+        <Loader2 size={16} className="animate-spin" />{a("Loading review data…")}</div>
     );
   }
 
@@ -143,18 +144,17 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
   return (
     <div className="border border-[#e5e5e5] rounded-lg overflow-hidden">
       <div className="flex flex-wrap items-center gap-2 bg-[#f8f8fa] px-4 py-2.5 border-b border-[#eee]">
-        <span className="text-[13px] font-semibold text-[#333]">English name review</span>
+        <span className="text-[13px] font-semibold text-[#333]">{a("English name review")}</span>
         <span className={`px-2 py-0.5 rounded-full text-[11px] font-medium ${confidenceTone(product.nameEnConfidence)}`}>
-          {STATUS_LABEL[product.nameEnStatus ?? 'pending'] ?? product.nameEnStatus}
+          {a(STATUS_LABEL[product.nameEnStatus ?? 'pending'] ?? product.nameEnStatus ?? 'Pending')}
         </span>
         {product.nameEnConfidence != null && (
           <span className={`px-2 py-0.5 rounded-full text-[11px] font-medium ${confidenceTone(product.nameEnConfidence)}`}>
-            {(product.nameEnConfidence * 100).toFixed(0)}% confidence
-          </span>
+            {(product.nameEnConfidence * 100).toFixed(0)}{a("% confidence")}</span>
         )}
         {product.nameEnSource && (
           <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#eef] text-[#446]">
-            {product.nameEnSource}
+            {a(product.nameEnSource)}
           </span>
         )}
         {run && (
@@ -163,29 +163,30 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
       </div>
 
       <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+        {buildSeoReviewSeed(product, run).fromTranslation && <p className="md:col-span-2 rounded-sm bg-sand p-3 text-sm">{a("The existing English translation is proposed below. Check it against the source before approving; approval assigns the stable SEO URL.")}</p>}
         {/* Left: source + extracted facts */}
         <div className="space-y-3">
           <div>
-            <p className="text-[11px] font-medium text-[#999] mb-1">Japanese source</p>
+            <p className="text-[11px] font-medium text-[#999] mb-1">{a("Japanese source")}</p>
             <p className="text-[13px] text-[#333] leading-relaxed" lang="ja">{product.name}</p>
           </div>
           <div>
-            <p className="text-[11px] font-medium text-[#999] mb-1">Extracted brand / facts</p>
+            <p className="text-[11px] font-medium text-[#999] mb-1">{a("Extracted brand / facts")}</p>
             <div className="flex flex-wrap gap-1">
               {run?.extracted.brand && (
-                <span className="px-2 py-0.5 rounded bg-[#f0f0f0] text-[11px] text-[#555]">brand: {run.extracted.brand}</span>
+                <span className="px-2 py-0.5 rounded bg-[#f0f0f0] text-[11px] text-[#555]">{a("brand:")}{run.extracted.brand}</span>
               )}
               {sourceFacts.map((f, i) => (
                 <span key={i} className="px-2 py-0.5 rounded bg-[#f0f0f0] text-[11px] text-[#555]">{f.type}: {f.raw}</span>
               ))}
               {!run?.extracted.brand && sourceFacts.length === 0 && (
-                <span className="text-[12px] text-[#bbb]">No deterministic facts extracted</span>
+                <span className="text-[12px] text-[#bbb]">{a("No deterministic facts extracted")}</span>
               )}
             </div>
           </div>
           {run?.candidateName && (
             <div>
-              <p className="text-[11px] font-medium text-[#999] mb-1">AI candidate</p>
+              <p className="text-[11px] font-medium text-[#999] mb-1">{a("AI candidate")}</p>
               <p className="text-[13px] text-[#333]">{run.candidateName}</p>
             </div>
           )}
@@ -194,7 +195,7 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
         {/* Right: evidence + warnings + errors */}
         <div className="space-y-3">
           <div>
-            <p className="text-[11px] font-medium text-[#999] mb-1">Evidence URLs</p>
+            <p className="text-[11px] font-medium text-[#999] mb-1">{a("Evidence URLs")}</p>
             {run && run.evidence.length > 0 ? (
               <ul className="space-y-1">
                 {run.evidence.map((e, i) => (
@@ -218,15 +219,14 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
                 ))}
               </ul>
             ) : (
-              <p className="text-[12px] text-[#bbb]">No verified evidence — treat as generated.</p>
+              <p className="text-[12px] text-[#bbb]">{a("No verified evidence — treat as generated.")}</p>
             )}
           </div>
 
           {run && run.warnings.length > 0 && (
             <div>
               <p className="text-[11px] font-medium text-[#999] mb-1 flex items-center gap-1">
-                <AlertTriangle size={12} className="text-[#c99a00]" /> Warnings
-              </p>
+                <AlertTriangle size={12} className="text-[#c99a00]" />{a("Warnings")}</p>
               <ul className="list-disc list-inside space-y-0.5">
                 {run.warnings.map((w, i) => (
                   <li key={i} className="text-[12px] text-[#8a6d00]">{w}</li>
@@ -237,7 +237,7 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
 
           {run && run.errors.length > 0 && (
             <div>
-              <p className="text-[11px] font-medium text-red-600 mb-1">Validation errors</p>
+              <p className="text-[11px] font-medium text-red-600 mb-1">{a("Validation errors")}</p>
               <ul className="list-disc list-inside space-y-0.5">
                 {run.errors.map((e, i) => (
                   <li key={i} className="text-[12px] text-red-600">{e.message}</li>
@@ -251,7 +251,7 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
       {/* Editable approval fields */}
       <div className="px-4 pb-4 space-y-3 border-t border-[#f0f0f0] pt-3">
         <div>
-          <label className="text-[11px] font-medium text-[#999] mb-1 block">English name {edited && <span className="text-[#4a90e2]">(edited)</span>}</label>
+          <label className="text-[11px] font-medium text-[#999] mb-1 block">{a("English name")}{edited && <span className="text-[#4a90e2]">{a("(edited)")}</span>}</label>
           <input
             value={nameEn}
             onChange={(e) => setNameEn(e.target.value)}
@@ -260,7 +260,7 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-[11px] font-medium text-[#999] mb-1 block">SEO title</label>
+            <label className="text-[11px] font-medium text-[#999] mb-1 block">{a("SEO title")}</label>
             <input
               value={seoTitle}
               onChange={(e) => setSeoTitle(e.target.value)}
@@ -269,7 +269,7 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
             />
           </div>
           <div>
-            <label className="text-[11px] font-medium text-[#999] mb-1 block">Search aliases (comma-separated)</label>
+            <label className="text-[11px] font-medium text-[#999] mb-1 block">{a("Search aliases (comma-separated)")}</label>
             <input
               value={aliasesText}
               onChange={(e) => setAliasesText(e.target.value)}
@@ -278,7 +278,7 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
           </div>
         </div>
         <div>
-          <label className="text-[11px] font-medium text-[#999] mb-1 block">SEO description</label>
+          <label className="text-[11px] font-medium text-[#999] mb-1 block">{a("SEO description")}</label>
           <textarea
             value={seoDescription}
             onChange={(e) => setSeoDescription(e.target.value)}
@@ -297,29 +297,24 @@ export default function NameReviewPanel({ product, reviewerId, showToast, onAppl
             {busy === 'approve' || busy === 'edit'
               ? <Loader2 size={15} className="animate-spin" />
               : <CheckCircle2 size={15} />}
-            {edited ? 'Approve edited' : 'Approve'}
+            {edited ? a('Approve edited') : a('Approve')}
           </button>
           <button
             onClick={doRegenerate}
             disabled={busy != null}
             className="h-9 px-4 border border-[#ddd] text-[#333] rounded-lg text-[13px] font-medium flex items-center gap-1.5 hover:bg-[#f5f5f5] disabled:opacity-50"
           >
-            {busy === 'regen' ? <Loader2 size={15} className="animate-spin" /> : <RefreshCw size={15} />}
-            Regenerate
-          </button>
+            {busy === 'regen' ? <Loader2 size={15} className="animate-spin" /> : <RefreshCw size={15} />}{a("Regenerate")}</button>
           <button
             onClick={doHold}
             disabled={busy != null}
             className="h-9 px-4 border border-[#ddd] text-[#666] rounded-lg text-[13px] font-medium flex items-center gap-1.5 hover:bg-[#f5f5f5] disabled:opacity-50"
           >
-            {busy === 'hold' ? <Loader2 size={15} className="animate-spin" /> : <PauseCircle size={15} />}
-            Hold
-          </button>
+            {busy === 'hold' ? <Loader2 size={15} className="animate-spin" /> : <PauseCircle size={15} />}{a("Hold")}</button>
         </div>
         {product.nameEnStatus === 'human_approved' && product.nameEnApprovedAt && (
-          <p className="text-[11px] text-[#999]">
-            Human-approved on {new Date(product.nameEnApprovedAt).toLocaleString()}
-            {product.nameEnApprovedBy ? ` · reviewer ${product.nameEnApprovedBy.slice(0, 8)}` : ''}
+          <p className="text-[11px] text-[#999]">{a("Human-approved on")}{new Date(product.nameEnApprovedAt).toLocaleString()}
+            {product.nameEnApprovedBy ? a(" · 검수자 {0}",product.nameEnApprovedBy.slice(0,8)) : ''}
           </p>
         )}
       </div>

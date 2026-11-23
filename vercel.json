@@ -3,21 +3,72 @@
   "outputDirectory": "dist/client",
   "functions": {
     "api/ssr.ts": {
-      "includeFiles": "dist/**"
+      "includeFiles": "{dist/{server,catalog}/**,server/data/**,node_modules/{@paypal/react-paypal-js,@radix-ui/react-dialog,@supabase/supabase-js,clsx,i18next,libphonenumber-js,lucide-react,opencc-js,react*,recharts,tailwind-merge,zod,zustand}/**}",
+      "excludeFiles": "{dist/client/**,public/**,src/**,output/**,docs/**,scripts/**,tests/**,supabase/**,node_modules/@electric-sql/**,node_modules/playwright*/**,node_modules/typescript/**}"
+    },
+    "api/catalog.ts": {
+      "includeFiles": "{dist/catalog/**,server/data/**}",
+      "excludeFiles": "{dist/client/**,dist/server/**,public/**,src/**,output/**,docs/**,scripts/**,tests/**,supabase/**,node_modules/@electric-sql/**,node_modules/playwright*/**,node_modules/typescript/**}"
     }
   },
   "headers": [
     {
-      "source": "/assets/(.*)",
+      "source": "/media/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "rewrites": [
-    { "source": "/products/:id/:slug", "destination": "/api/ssr?path=/products/:id/:slug" },
-    { "source": "/products/:id", "destination": "/api/ssr?path=/products/:id" },
-    { "source": "/product/:id", "destination": "/api/ssr?path=/product/:id" },
-    { "source": "/sitemap.xml", "destination": "/api/ssr?path=/sitemap.xml" },
-    { "source": "/robots.txt", "destination": "/api/ssr?path=/robots.txt" },
-    { "source": "/((?!api/|assets/).*)", "destination": "/index.html" }
+    {
+      "source": "/llms.txt",
+      "destination": "/api/crawl?path=/llms.txt"
+    },
+    {
+      "source": "/sitemap-index.xml",
+      "destination": "/api/crawl?path=/sitemap-index.xml"
+    },
+    {
+      "source": "/",
+      "destination": "/api/ssr?path=/"
+    },
+    {
+      "source": "/products/:id/:slug",
+      "destination": "/api/ssr?path=/products/:id/:slug"
+    },
+    {
+      "source": "/products/:id",
+      "destination": "/api/ssr?path=/products/:id"
+    },
+    {
+      "source": "/product/:id",
+      "destination": "/api/ssr?path=/product/:id"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/ssr?path=/sitemap.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/crawl?path=/robots.txt"
+    },
+    {
+      "source": "/:path((?!api/|assets/).*)",
+      "destination": "/api/ssr?path=/:path"
+    }
+  ],
+  "buildCommand": "npm run build && mv dist/client/index.html dist/server/template.html",
+  "crons": [
+    {
+      "path": "/api/search-console?cron=1",
+      "schedule": "0 19 * * *"
+    }
   ]
 }

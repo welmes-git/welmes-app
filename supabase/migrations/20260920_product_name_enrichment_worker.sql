@@ -118,7 +118,7 @@ begin
   if not public.is_admin() then
     raise exception 'admin required' using errcode = '42501';
   end if;
-  if p_provider not in ('gemini', 'openai', 'anthropic', 'qwen', 'deepseek') then
+  if p_provider not in ('openai', 'anthropic', 'qwen', 'deepseek') then
     raise exception 'unsupported provider: %', p_provider using errcode = '22023';
   end if;
   if nullif(trim(p_model), '') is null or nullif(trim(p_input_hash), '') is null then
