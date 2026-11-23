@@ -283,7 +283,7 @@
     "returnPolicyDesc1": "Chấp nhận đổi trả trong vòng 7 ngày kể từ khi giao hàng",
     "returnPolicyDesc2": "Sản phẩm phải chưa mở và còn nguyên bao bì gốc",
     "chooseSet": "Chọn tùy chọn",
-    "notEnoughStock": "Chỉ còn {{stock}} sản phẩm trong kho",
+    "notEnoughStock": "Số lượng yêu cầu vượt quá lượng hiện có thể cung cấp",
     "buyerRegister": "Đăng ký doanh nghiệp để xem giá bán buôn",
     "buyerGuide": "Hướng dẫn mua hàng bán buôn"
   },

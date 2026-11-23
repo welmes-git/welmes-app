@@ -283,7 +283,7 @@
     "returnPolicyDesc1": "Retours acceptés dans les 7 jours suivant la livraison",
     "returnPolicyDesc2": "Les articles doivent être non ouverts et dans leur emballage d'origine",
     "chooseSet": "Choisir les options",
-    "notEnoughStock": "Il ne reste que {{stock}} unités en stock",
+    "notEnoughStock": "La quantité demandée dépasse la disponibilité actuellement indiquée",
     "buyerRegister": "Inscrivez votre entreprise pour consulter les tarifs de gros",
     "buyerGuide": "Guide d’achat en gros"
   },

@@ -283,7 +283,7 @@
     "returnPolicyDesc1": "Rückgaben innerhalb von 7 Tagen nach Lieferung möglich",
     "returnPolicyDesc2": "Artikel müssen ungeöffnet und in Originalverpackung sein",
     "chooseSet": "Optionen wählen",
-    "notEnoughStock": "Nur noch {{stock}} Stück auf Lager",
+    "notEnoughStock": "Die angeforderte Menge übersteigt die derzeit angegebene Verfügbarkeit",
     "buyerRegister": "Unternehmen registrieren und Großhandelspreise ansehen",
     "buyerGuide": "Leitfaden zum Großhandelseinkauf"
   },

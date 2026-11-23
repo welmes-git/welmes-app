@@ -168,7 +168,7 @@
     "returnPolicyDesc1": "Tumatanggap ng pagbabalik sa loob ng 7 araw mula nang matanggap ang order.",
     "returnPolicyDesc2": "Dapat hindi pa nabubuksan at nasa orihinal na balot ang mga item.",
     "chooseSet": "Pumili ng opsyon",
-    "notEnoughStock": "{{stock}} piraso na lang ang natitira sa stock",
+    "notEnoughStock": "Ang hinihinging dami ay lumampas sa kasalukuyang nakasaad na availability",
     "approvalToViewOptions": "Makikita ang wholesale na presyo at mga opsyon sa set kapag nasuri at naaprubahan ang iyong aplikasyon.",
     "viewApplicationStatus": "Tingnan ang status ng aplikasyon →",
     "buyerRegister": "Magparehistro upang makita ang wholesale na presyo",

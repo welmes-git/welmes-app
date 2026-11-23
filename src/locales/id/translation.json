@@ -283,7 +283,7 @@
     "returnPolicyDesc1": "Pengembalian diterima dalam 7 hari setelah pengiriman",
     "returnPolicyDesc2": "Produk harus belum dibuka dan dalam kemasan asli",
     "chooseSet": "Pilih Opsi",
-    "notEnoughStock": "Hanya tersisa {{stock}} unit",
+    "notEnoughStock": "Jumlah yang diminta melebihi ketersediaan yang tercantum saat ini",
     "buyerRegister": "Daftarkan bisnis untuk melihat harga grosir",
     "buyerGuide": "Panduan pembelian grosir"
   },

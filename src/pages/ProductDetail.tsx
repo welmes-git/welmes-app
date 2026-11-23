@@ -177,7 +177,7 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
       0,
     );
     if (requestedUnits > product.stock) {
-      showToast(t('productDetail.notEnoughStock', { stock: product.stock }), 'error');
+      showToast(t('productDetail.notEnoughStock'), 'error');
       return;
     }
     for (const opt of selectedSets) {
@@ -393,8 +393,10 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
                   {tag}
                 </span>
               ))}
-              <span className="text-[11.5px] tabular-nums text-ink-500" hidden={quoteOnly}>
-                {t('productDetail.stock')}: {product.stock}
+              <span className="text-[11.5px] tabular-nums text-ink-500">
+                {product.stock <= 0 && !quoteOnly
+                  ? t('productDetail.outOfStock')
+                  : quoteCopy.availability}
               </span>
             </div>
 
@@ -702,19 +704,19 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
                     <tr className="border-b border-line">
                       <td className="py-2.5 text-ink-500">{t('productDetail.stock')}</td>
                       <td className="py-2.5 text-ink-700">
-                        {quoteOnly ? quoteCopy.availability : previewProduct ? t('brands.drafts.unknown') : t('cart.units', { count: product.stock })}
+                        {quoteOnly ? quoteCopy.availability : previewProduct ? t('brands.drafts.unknown') : product.stock <= 0 ? t('productDetail.outOfStock') : quoteCopy.availability}
                       </td>
                     </tr>
                     <tr>
                       <td className="py-2.5 text-ink-500">{t('productDetail.status')}</td>
                       <td className="py-2.5">
                         <span className="inline-flex items-center gap-1.5 text-[12px] text-ink-700">
-                          <span className={`h-1.5 w-1.5 rounded-full ${quoteOnly ? 'bg-ink-300' : product.stock <= 0 ? 'bg-signal-error' : product.status === 'active' ? 'bg-signal-ok' : 'bg-ink-300'}`} />
-                          {/* Availability follows stock; imported-but-unreviewed
-                              (inactive, in stock) products show as coming soon */}
+                          <span className={`h-1.5 w-1.5 rounded-full ${quoteOnly ? 'bg-ink-300' : product.stock <= 0 ? 'bg-signal-error' : 'bg-ink-300'}`} />
+                          {/* The displayed quantity is not audited physical stock, so
+                              "in stock" is only claimed for confirmed availability. */}
                           {quoteOnly ? quoteCopy.availability : previewProduct ? t('productDetail.comingSoon') : product.stock <= 0
                             ? t('productDetail.outOfStock')
-                            : product.status === 'active' ? t('productDetail.inStock') : t('productDetail.comingSoon')}
+                            : quoteCopy.availability}
                         </span>
                       </td>
                     </tr>

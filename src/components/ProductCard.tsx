@@ -191,7 +191,7 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
           <span className={`py-2 text-[12px] leading-4 ${outOfStock ? 'font-medium text-signal-error' : 'text-ink-500'}`}>
             {outOfStock
               ? t('productDetail.outOfStock')
-              : `${t('productDetail.stock')} ${product.stock.toLocaleString()}`}
+              : quoteCopy.availability}
           </span>
         )}
       </div>

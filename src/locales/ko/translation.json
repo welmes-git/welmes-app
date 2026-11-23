@@ -284,7 +284,7 @@
     "returnPolicyDesc1": "배송 완료 후 7일 이내 반품 가능",
     "returnPolicyDesc2": "미개봉·원래 포장 상태인 상품만 가능",
     "chooseSet": "옵션 선택",
-    "notEnoughStock": "재고가 {{stock}}개 남았어요",
+    "notEnoughStock": "요청 수량이 현재 표시된 공급 가능 수량을 초과합니다",
     "approvalToViewOptions": "심사가 완료되어 승인되면 도매가와 세트 옵션을 확인할 수 있어요.",
     "viewApplicationStatus": "가입 진행 상태 확인 →",
     "buyerRegister": "사업자 가입 후 도매가 확인",

@@ -284,7 +284,7 @@
     "returnPolicyDesc1": "收貨後7天內可申請退貨",
     "returnPolicyDesc2": "商品須未開封且保持原包裝",
     "chooseSet": "選擇規格",
-    "notEnoughStock": "庫存僅剩 {{stock}} 件",
+    "notEnoughStock": "請求數量超過目前顯示的可供數量",
     "approvalToViewOptions": "會員申請審核通過後，您即可查看批發價格和套裝選項。",
     "viewApplicationStatus": "查看申請狀態 →",
     "buyerRegister": "註冊企業賬號以查看批發價",

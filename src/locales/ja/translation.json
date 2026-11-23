@@ -283,7 +283,7 @@
     "returnPolicyDesc1": "お届けから7日以内に返品を承ります",
     "returnPolicyDesc2": "未開封・元の梱包状態のものに限ります",
     "chooseSet": "オプションを選択",
-    "notEnoughStock": "在庫は残り{{stock}}個です",
+    "notEnoughStock": "ご希望の数量が現在の供給可能数量を超えています",
     "approvalToViewOptions": "会員登録の審査が完了し承認されると、卸価格とセットオプションをご確認いただけます。",
     "viewApplicationStatus": "申請状況を確認 →",
     "buyerRegister": "事業者登録して卸価格を確認",

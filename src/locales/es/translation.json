@@ -283,7 +283,7 @@
     "returnPolicyDesc1": "Se aceptan devoluciones dentro de los 7 días posteriores a la entrega",
     "returnPolicyDesc2": "Los artículos deben estar sin abrir y en su embalaje original",
     "chooseSet": "Elegir opciones",
-    "notEnoughStock": "Solo quedan {{stock}} unidades en stock",
+    "notEnoughStock": "La cantidad solicitada supera la disponibilidad indicada actualmente",
     "buyerRegister": "Regístrate para acceder a precios mayoristas",
     "buyerGuide": "Guía de compra mayorista"
   },

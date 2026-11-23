@@ -284,7 +284,7 @@
     "returnPolicyDesc1": "Returns accepted within 7 days of delivery",
     "returnPolicyDesc2": "Items must be unopened and in original packaging",
     "chooseSet": "Select Options",
-    "notEnoughStock": "Only {{stock}} units left in stock",
+    "notEnoughStock": "The requested quantity exceeds the currently listed availability",
     "approvalToViewOptions": "Wholesale prices and set options will be available once your application is reviewed and approved.",
     "viewApplicationStatus": "View application status →",
     "buyerRegister": "Register to access wholesale pricing",
