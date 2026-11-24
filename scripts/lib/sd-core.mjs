@@ -296,10 +296,15 @@ async function getScraperContext(chromium) {
  *   const sd = await createSdSession(chromium);
  *   await sd.page().goto(...);  await sd.ensure();  await sd.close();
  */
-export async function createSdSession(chromium) {
+export async function createSdSession(chromium, { unattended = false } = {}) {
   let browser, ctx, page;
   const openContext = async () => {
-    ({ browser, ctx } = await getScraperContext(chromium));
+    if (unattended) {
+      browser = await chromium.launch();
+      ctx = await browser.newContext({ storageState: fs.existsSync(SESSION_FILE) ? SESSION_FILE : undefined });
+    } else {
+      ({ browser, ctx } = await getScraperContext(chromium));
+    }
     page = await ctx.newPage();
   };
   await openContext();
@@ -309,6 +314,25 @@ export async function createSdSession(chromium) {
     async ensure() {
       await page.goto(`${BASE}/p/do/shoppingCart`, { waitUntil: 'domcontentloaded', timeout: 60_000 }).catch(() => {});
       if (String(page.url()).includes('login') || !(await isLoggedInPage(page))) {
+        if (unattended) {
+          try {
+            await page.goto(BASE + '/p/do/clickMemberLogin', { waitUntil: 'domcontentloaded' });
+            if (new URL(page.url()).origin !== BASE) throw new Error('unexpected login origin');
+            await page.locator('input[name="identification"]').fill(process.env.SD_EMAIL, { timeout: 10000 });
+            await page.locator('input[name="password"]').fill(process.env.SD_PASSWORD);
+            await page.locator('.turnstile-form input[type="submit"]').click();
+            await page.locator('a[href*="/logout.do"], a[href*="memberManage"]').first()
+              .waitFor({ state: 'attached', timeout: 15000 });
+            if (!await isLoggedInPage(page)) throw new Error('sign-in not confirmed');
+            const temp = SESSION_FILE + '.refresh-' + process.pid;
+            fs.writeFileSync(temp, JSON.stringify(await ctx.storageState()), { flag: 'wx', mode: 0o600 });
+            fs.renameSync(temp, SESSION_FILE);
+            return;
+          } catch {
+            await browser.close();
+            throw new Error('공급사 로그인 미확인 — 계정 또는 수동 인증 확인 필요');
+          }
+        }
         await loginHeadful(chromium);
         await browser.close();
         await openContext();
@@ -649,7 +673,8 @@ export async function parseProductPage(page, productUrl) {
     }
 
     const isNotTrading = !!document.querySelector('.product-information-box.not-trading');
-    return { name, setBlocks, brandLink, dealerFallback, dealerUrl, genres, imageCandidates, overviewRaw, descSections, isNotTrading };
+    const orderableInputs = tableEl?.querySelectorAll('td.td-quantities input[name="quantities[]"]:enabled:not([readonly])').length ?? 0;
+    return { name, setBlocks, orderableInputs, brandLink, dealerFallback, dealerUrl, genres, imageCandidates, overviewRaw, descSections, isNotTrading };
   });
 
   // 이미지 필터·정규화·중복 제거 (브라우저 밖 순수 로직, 단위 테스트 대상)
@@ -663,6 +688,7 @@ export async function parseProductPage(page, productUrl) {
   // 세트 블록 텍스트 → SetOption 변환 (라벨·콜론·금액 사이에 개행/탭이 끼므로 \s 허용)
   const setOptions = [];
   let stock = DEFAULT_STOCK, jan = null;
+  const observedCounts = [];
   for (const block of data.setBlocks) {
     const id = block.match(/^S\d+/)?.[0];
     if (!id) continue;
@@ -692,6 +718,8 @@ export async function parseProductPage(page, productUrl) {
     });
     jan ??= block.match(/JAN\s*[：:]\s*(\d{8,13})/)?.[1] ?? null;
     const rest = block.match(/残り\s*(\d+)/);
+    const soldOut = /\bSOLD\s*OUT\b|在庫\s*[：:]?\s*(?:なし|無し|切れ)|売り切れ|完売/i.test(block);
+    observedCounts.push(soldOut ? 0 : rest ? Number(rest[1]) : null);
     if (/(なし|切れ)/.test(block)) stock = Math.min(stock, 0);
     else if (rest) stock = Math.min(stock, Number(rest[1]));
   }
@@ -718,6 +746,12 @@ export async function parseProductPage(page, productUrl) {
     sdId,
     name: data.name,
     setOptions,
+    completeSets: setOptions.length === data.setBlocks.length
+      && data.setBlocks.every(block => /卸単価[\s\S]*¥\s*[\d,]+/.test(block)),
+    allOptionsOrderable: data.orderableInputs === data.setBlocks.length && !observedCounts.includes(0),
+    soldOutOptions: setOptions.filter((_, index) => observedCounts[index] === 0).map(option => option.id),
+    observedStock: observedCounts.length === data.setBlocks.length && observedCounts.every(n => n === 0) ? 0
+      : setOptions.length === 1 && data.setBlocks.length === 1 && setOptions[0].unitsPerSet === 1 ? observedCounts[0] : null,
     stock,
     jan,
     images: data.images,

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  슈퍼딜리버리 상품 모니터링 매일 오전 실행 (매일 10:00)
+  슈퍼딜리버리 상품 모니터링 등록 상품을 매시 10분에 최대 40개 점검
 
   설치 (1회):
     cp scripts/com.welmes.sd-monitor.plist ~/Library/LaunchAgents/
@@ -23,14 +23,12 @@
   <array>
     <string>/bin/zsh</string>
     <string>-lc</string>
-    <string>cd /Users/kimmingyu/Developer/WELMES/app &amp;&amp; npm run monitor:sd -- --limit=80 &gt;&gt; scripts/.sd-monitor.log 2&gt;&amp;1</string>
+    <string>cd /Users/kimmingyu/Developer/WELMES/app &amp;&amp; npm run monitor:sd -- --registered-only --limit=40 &gt;&gt; scripts/.sd-monitor.log 2&gt;&amp;1</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict>
-    <key>Hour</key>
-    <integer>10</integer>
     <key>Minute</key>
-    <integer>0</integer>
+    <integer>10</integer>
   </dict>
 </dict>
 </plist>
