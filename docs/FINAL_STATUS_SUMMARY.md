@@ -21,12 +21,14 @@
 - ✅ Created `admin_close_fulfilment_review` RPC
 - ✅ Added Fulfilments tab UI to Admin Affiliate Center
 - ✅ Implemented Close Review button with disposition logic
+- ✅ **Created `affiliate_fulfilment_reviews` view** (missing, discovered 2026-12-07)
 - ✅ Full audit trail and maker-checker logging
 - ✅ Operations runbook documented
 - ✅ 9/9 integration tests pass
 
 **Files:**
-- `api/admin.ts` — RPC implementation
+- `supabase/migrations/20261227_affiliate_fulfilment_review.sql` — RPC implementation
+- `supabase/migrations/20261228_affiliate_fulfilment_view.sql` — View definition
 - `src/components/admin/AffiliateCenter.tsx` — UI
 - `docs/FULFILMENT_REVIEW_RUNBOOK.md` — Operations guide
 
