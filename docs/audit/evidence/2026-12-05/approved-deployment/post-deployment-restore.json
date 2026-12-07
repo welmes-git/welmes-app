@@ -1,0 +1,16 @@
+{
+  "postgresVersion": "17.6",
+  "localeProvider": "i",
+  "snapshotAt": "2026-12-05T14:31:33.452Z",
+  "globallyStable": true,
+  "tablesCompared": 133,
+  "restoredRows": 83436,
+  "restoreAndReconcileSeconds": 50.204,
+  "extensionsDisabled": [
+    "pg_net",
+    "pg_cron",
+    "supabase_vault"
+  ],
+  "network": "unix socket only",
+  "authServicesStarted": false
+}

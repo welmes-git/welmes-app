@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-10-18T14:43:07.729Z",
+  "scope": "read-only stored reports; no fresh Google sync or configuration changes",
+  "checks": [
+    {
+      "index": 0,
+      "status": "fulfilled",
+      "value": [
+        {
+          "days": 7,
+          "last_attempt": "2026-10-17 19:37:49.422393+00",
+          "last_success": "2026-10-17 19:37:49.586+00",
+          "last_error": null,
+          "period_start": "2026-10-08",
+          "period_end": "2026-10-14",
+          "totals": {
+            "clicks": 13,
+            "position": 6.503597122302159,
+            "impressions": 139
+          }
+        },
+        {
+          "days": 30,
+          "last_attempt": "2026-10-17 19:37:51.261657+00",
+          "last_success": "2026-10-17 19:37:51.401+00",
+          "last_error": null,
+          "period_start": "2026-09-15",
+          "period_end": "2026-10-14",
+          "totals": {
+            "clicks": 25,
+            "position": 6.256410256410256,
+            "impressions": 234
+          }
+        },
+        {
+          "days": 90,
+          "last_attempt": "2026-10-17 19:37:52.810024+00",
+          "last_success": "2026-10-17 19:37:52.954+00",
+          "last_error": null,
+          "period_start": "2026-07-17",
+          "period_end": "2026-10-14",
+          "totals": {
+            "clicks": 25,
+            "position": 6.256410256410256,
+            "impressions": 234
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "status": "fulfilled",
+      "value": [
+        {
+          "consented_sessions": 25,
+          "first_session": "2026-10-03 11:22:15.489783+00",
+          "latest_session": "2026-10-18 10:18:57.709078+00",
+          "organic_sessions": 1,
+          "ai_sessions": 0,
+          "application_sessions": 0,
+          "inquiry_sessions": 0
+        }
+      ]
+    }
+  ]
+}

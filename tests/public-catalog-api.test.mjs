@@ -45,3 +45,22 @@ test('signed-in users always use the authenticated catalogue for current prices'
   assert.equal(shouldUseSharedPublicCatalog('welmes.business', true), false);
   assert.equal(shouldUseSharedPublicCatalog('untrusted.example', false), false);
 });
+
+test('saved public pages revalidate promptly after upstream recovery', async () => {
+  const timestamp = '2026-10-12T09:00:00.000Z';
+  const handler = createCatalogHandler({
+    page: async () => ({ total: 0, items: [], snapshotGeneratedAt: timestamp }),
+    product: async id => id === 1 ? { id: 1, snapshotGeneratedAt: timestamp } : null,
+    facets: async () => ({ total: 0, brands: [], priceMin: 0, priceMax: 0 }),
+  });
+  for (const query of ['kind=ids&ids=1', 'kind=page']) {
+    const response = await handler(request(query));
+    assert.equal(response.headers.get('x-welmes-catalogue-source'), 'saved-public-catalogue');
+    assert.equal(response.headers.get('cache-control'), 'public, max-age=0, s-maxage=30, must-revalidate');
+  }
+  const empty = await handler(request('kind=ids&ids=2'));
+  assert.equal(empty.headers.get('x-welmes-catalogue-source'), 'unconfirmed-empty');
+  assert.equal(empty.headers.get('cache-control'), 'public, max-age=0, s-maxage=30, must-revalidate');
+  const live = await handler(request('kind=facets'));
+  assert.match(live.headers.get('cache-control'), /s-maxage=300,/);
+});

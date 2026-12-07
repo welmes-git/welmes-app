@@ -44,7 +44,7 @@ const available = inbox?.availability === 'observed';
 const lines = [
   `# WELMES 시간당 운영 집계 · 運営集計\n\n${jst} JST`,
   '## 바이어 문의 · 問い合わせ',
-  available ? `전체(휴지통 제외) ${inbox.inquiries}건 · 미배정 ${inbox.unassigned}건 · 미읽은 미해결 문의 ${inbox.unread}건\n\n24시간 초과 첫 답변 지연 ${inbox.overdue}건 · 24시간 초과 후속 지연 ${inbox.followupOverdue}건 · 최근 30일 접수 중 첫 답변 미기록 ${inbox.awaitingFirstReply}건. 지표에는 같은 문의가 포함될 수 있다.\n\n未割当 ${inbox.unassigned}件、初回返信が24時間超過 ${inbox.overdue}件、後続返信が24時間超過 ${inbox.followupOverdue}件。各集計には重複があります。` : '문의함 조회 미확인 / 取得未確認',
+  available ? `전환 이후 신규·바이어 회신이 있는 미해결 문의 ${inbox.inquiries}건 · 미배정 ${inbox.unassigned}건 · 미읽은 미해결 문의 ${inbox.unread}건\n\n24시간 초과 첫 답변 지연 ${inbox.overdue}건 · 24시간 초과 후속 지연 ${inbox.followupOverdue}건 · 대상 중 첫 답변 미기록 ${inbox.awaitingFirstReply}건. 지표에는 같은 문의가 포함될 수 있다.\n\n切替後の新規・新着返信のみ。未割当 ${inbox.unassigned}件、初回返信が24時間超過 ${inbox.overdue}件、後続返信が24時間超過 ${inbox.followupOverdue}件。各集計には重複があります。` : '문의함 조회 미확인 / 取得未確認',
   '## 거래 · 取引',
   `은행송금 기한 경과 미결제 / 銀行振込期限超過 ${operations?.sections?.payments?.bankUnpaidPastDueCount ?? '미확인'} · 결제 검토 필요 / 要確認 ${operations?.sections?.payments?.reviewRequiredCount ?? '미확인'} · 진행 분쟁 / 未解決の異議申立て ${operations?.sections?.disputes?.openCount ?? '미확인'}`,
   '## 공급 · 仕入先',

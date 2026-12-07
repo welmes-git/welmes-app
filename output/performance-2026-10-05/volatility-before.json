@@ -1,0 +1,10 @@
+[
+  {
+    "proname": "catalog_can_see_prices",
+    "provolatile": "s"
+  },
+  {
+    "proname": "is_admin",
+    "provolatile": "v"
+  }
+]

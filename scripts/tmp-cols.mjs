@@ -1,0 +1,10 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+process.chdir('/Users/kimmingyu/Developer/WELMES/app');
+loadEnvFiles();
+const db = createSupabase(createClient);
+const auth = await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+if (auth.error) throw new Error('login fail');
+const { data, error } = await db.from('products_admin').select('*').limit(1);
+if (error) throw new Error(error.message);
+console.log(Object.keys(data[0]).join('\n'));

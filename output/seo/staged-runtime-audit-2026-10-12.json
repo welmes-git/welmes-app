@@ -1,0 +1,79 @@
+{
+  "deployment": "https://welmes-1qw4pbbg9-welmes0001-8815s-projects.vercel.app",
+  "checkedAt": "2026-10-12T13:50:51.070Z",
+  "checks": [
+    {
+      "path": "/",
+      "status": "200",
+      "canonical": "https://www.welmes.business/",
+      "h1s": 1,
+      "urls": 0,
+      "total": "5990",
+      "privateFields": false
+    },
+    {
+      "path": "/wholesale/skincare",
+      "status": "200",
+      "canonical": "https://www.welmes.business/wholesale/skincare",
+      "h1s": 1,
+      "urls": 0,
+      "total": "0",
+      "privateFields": false
+    },
+    {
+      "path": "/zh-TW/wholesale/haircare",
+      "status": "200",
+      "canonical": "https://www.welmes.business/zh-TW/wholesale/haircare",
+      "h1s": 1,
+      "urls": 0,
+      "total": "0",
+      "privateFields": false
+    },
+    {
+      "path": "/sitemaps/en.xml",
+      "status": "200",
+      "h1s": 0,
+      "urls": 188,
+      "privateFields": false
+    },
+    {
+      "path": "/sitemaps/ko.xml",
+      "status": "200",
+      "h1s": 0,
+      "urls": 166,
+      "privateFields": false
+    },
+    {
+      "path": "/api/catalog?kind=facets",
+      "status": "200",
+      "h1s": 0,
+      "urls": 0,
+      "total": "5990",
+      "privateFields": false
+    },
+    {
+      "path": "/api/catalog?kind=page&category=Skincare&limit=3",
+      "status": "200",
+      "h1s": 0,
+      "urls": 0,
+      "total": "922",
+      "privateFields": false
+    },
+    {
+      "path": "/products/5975/original-facial-mask-5-sheets-5975",
+      "status": "200",
+      "canonical": "https://www.welmes.business/products/5975/original-facial-mask-5-sheets-5975",
+      "h1s": 1,
+      "urls": 0,
+      "privateFields": false
+    },
+    {
+      "path": "/ja/products/5995/nattokinase-ex-5995",
+      "status": "200",
+      "canonical": "https://www.welmes.business/ja/products/5995/nattokinase-ex-5995",
+      "h1s": 1,
+      "urls": 0,
+      "privateFields": false
+    }
+  ]
+}

@@ -18,6 +18,7 @@ export function crawlFile(path,origin='https://www.welmes.business'){
    `- [Japanese beauty wholesale](${base}/wholesale): Product categories and business buying guidance.`,
    ...WHOLESALE_CATEGORIES.map(category=>`- [${category.replaceAll('-',' ')} wholesale](${base}/wholesale/${category})`),
    `- [Buying guide](${base}/buying-guide): Registration, membership review, pricing access and order conditions.`,
+   `- [WELMES Partners](${base}/partners): Affiliate program overview and application information.`,
    `- [Brands](${base}/brands): Public brand collections.`,
    `- [Catalogue](${base}/products): Product browsing; prices and ordering are subject to account approval.`,
    `- [Contact and buyer support](${base}/support)`,
@@ -34,6 +35,7 @@ export function crawlFile(path,origin='https://www.welmes.business'){
   const xml=`<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${CRAWL_LANGUAGES.map(l=>`<sitemap><loc>${base}/sitemaps/${l}.xml</loc></sitemap>`).join('')}</sitemapindex>`;
   return new Response(xml,{headers:{...headers,'content-type':'application/xml; charset=utf-8'}});
  }
- const rules=['User-agent: *','Allow: /','Disallow: /admin','Disallow: /account','Disallow: /checkout','Disallow: /order/','Disallow: /wishlist','Disallow: /pending','Disallow: /reset-password',...CRAWL_LANGUAGES.filter(l=>l!=='en').flatMap(l=>['admin','account','checkout','order/','wishlist','pending','reset-password','login','register'].map(p=>`Disallow: /${l}/${p}`)),`Sitemap: ${base}/sitemap-index.xml`,''];
+ const privatePaths=['admin','account','checkout','order/','wishlist','pending','reset-password','partners/apply','partners/dashboard','partners/products','partners/links','partners/earnings','partners/analytics','partners/payouts','partners/resources'];
+ const rules=['User-agent: *','Allow: /',...privatePaths.map(p=>`Disallow: /${p}`),...CRAWL_LANGUAGES.filter(l=>l!=='en').flatMap(l=>privatePaths.map(p=>`Disallow: /${l}/${p}`)),`Sitemap: ${base}/sitemap-index.xml`,''];
  return new Response(rules.join('\n'),{headers:{...headers,'content-type':'text/plain; charset=utf-8'}});
 }

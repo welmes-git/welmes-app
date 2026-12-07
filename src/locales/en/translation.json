@@ -1,4 +1,42 @@
 {
+  "supply": {
+    "payNow": "PayPal charges you when you complete payment. We then confirm supply and will ask you to approve any revised terms.",
+    "paymentHeld": "We will confirm availability for your entire order before payment. Please wait for transfer instructions in your order history.",
+    "wireReview": "We confirm your transfer and product availability separately. We will ask you to approve any revised terms.",
+    "response": {
+      "notice": "We will confirm any revised quantities, prices and freight with you before shipment.",
+      "quote": "Request revised quotation",
+      "wait": "Wait for full supply",
+      "cancel": "Request cancellation",
+      "saved": "Response recorded",
+      "terms": "Review quotation terms"
+    },
+    "noticeTemplates": {
+      "received": "Order request received.",
+      "checking": "We are checking availability.",
+      "confirmed": "Supply has been confirmed.",
+      "partial": "Only part of the quantity is available. Please review the proposed terms.",
+      "delayed": "Confirmation is taking longer than expected.",
+      "failed": "Supply could not be confirmed.",
+      "payment": "Please review the payment request.",
+      "ordered": "Your order has been confirmed.",
+      "cancellation": "Please review your cancellation and refund status."
+    },
+    "progress": {"pending": "Awaiting supply confirmation", "partial": "Partially confirmed", "confirmed": "Supply confirmed", "failed": "Supply unavailable", "released": "Allocation released"},
+    "stock": "In stock",
+    "order": "Available to order",
+    "request": "Available on request",
+    "temporary": "Temporarily unavailable",
+    "out": "Out of stock",
+    "discontinued": "Discontinued",
+    "note": "Availability and lead time are subject to confirmation. For bulk quantities, select your sets and choose Inquiry.",
+    "limit": "This quantity needs confirmation. Send your selected sets through Inquiry.",
+    "sets": "Sets",
+    "startDate": "From",
+    "endDate": "To",
+    "previous": "Previous",
+    "next": "Next"
+  },
   "common": {
     "login": "Login",
     "logout": "Logout",
@@ -408,7 +446,7 @@
     "taxDomestic": "Consumption tax ({{rate}}%)",
     "shipping": "Shipping",
     "shippingQuoted": "Quoted separately",
-    "dutiesNote": "Incoterms: DAP. The total covers goods and international freight only. Import duties, VAT and customs clearance fees are payable by the recipient.",
+    "dutiesNote": "Incoterms: DAP. Import duties, VAT and customs clearance fees are payable by the recipient.",
     "selectCountry": "Select a country",
     "errCountry": "Select the destination country",
     "wise": {

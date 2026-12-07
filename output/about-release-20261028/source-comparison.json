@@ -1,0 +1,150 @@
+{
+  "files": 553,
+  "matches": 517,
+  "differences": [
+    {
+      "path": "package.json",
+      "uid": "75ce0bd59c09d585dab623fbe6e8fee807b46621"
+    },
+    {
+      "path": "server/runtime.mjs",
+      "uid": "3796101c4ebef3fe7de1e118ad0056ccc845f7c6"
+    },
+    {
+      "path": "server/traffic-attribution.mjs",
+      "uid": "5f890e70ac0bc52c8cc6979a94fabd4d5da5f875"
+    },
+    {
+      "path": "src/App.tsx",
+      "uid": "788c1fc2968a9b47a58b53ec0e49f0664a061b1f"
+    },
+    {
+      "path": "src/components/Footer.tsx",
+      "uid": "b8f62edee67f3429ce94af681b82bf009209c145"
+    },
+    {
+      "path": "src/components/Header.tsx",
+      "uid": "38654d1f91d2079c09553a08c48952bab3c62798"
+    },
+    {
+      "path": "src/content/publicSeoCopy.ts",
+      "uid": "9bbe133cc7faeca33b96bdeee8311e392900187c"
+    },
+    {
+      "path": "src/context/PublicRouteComponents.ts",
+      "uid": "41780149f91708ea5940dbee6098af17a193c19f"
+    },
+    {
+      "path": "src/entry-client.tsx",
+      "uid": "7c0721522ce2360f8ebcae8cff791b8397d86cd6"
+    },
+    {
+      "path": "src/entry-server.tsx",
+      "uid": "c824bd2a8512a2016a6fdd5af803829a3d4f96cb"
+    },
+    {
+      "path": "src/lib/localeRouting.ts",
+      "uid": "bca38aa91192689af683c3b155546e1539f8466c"
+    },
+    {
+      "path": "src/lib/publicPageSeo.ts",
+      "uid": "8e389dfc22c32d2eac2f0fc20cbb901c307d9df0"
+    },
+    {
+      "path": "src/locales/de/translation.json",
+      "uid": "889f467258d51340fbb59feb3f61bb4fc27b627f"
+    },
+    {
+      "path": "src/locales/en/translation.json",
+      "uid": "3c6e00ac3848794a7f3a4e282a2b928ceceb2d00"
+    },
+    {
+      "path": "src/locales/es/translation.json",
+      "uid": "805f4d1f9e009aa5f75d7dc894672ca7bbaa0e37"
+    },
+    {
+      "path": "src/locales/fil/translation.json",
+      "uid": "ed33b7c629193cb831d0fd43d03dcd167afda17c"
+    },
+    {
+      "path": "src/locales/fr/translation.json",
+      "uid": "948a6e2bb9680e963af2a1bdbbff477355b3ec10"
+    },
+    {
+      "path": "src/locales/id/translation.json",
+      "uid": "8a8b36936be23de10211ebab480eedc2f2ab1c3d"
+    },
+    {
+      "path": "src/locales/ja/translation.json",
+      "uid": "beded438a2a99641f529c22a8ea7b42af15d26ae"
+    },
+    {
+      "path": "src/locales/ko/translation.json",
+      "uid": "ee99d94b21017bfad0d5cb01a8c46348872be820"
+    },
+    {
+      "path": "src/locales/ru/translation.json",
+      "uid": "a4a4678482d7d5486430db935259811d6373c31e"
+    },
+    {
+      "path": "src/locales/th/translation.json",
+      "uid": "1a260835c30f8e9081414a332c76068af4c34e06"
+    },
+    {
+      "path": "src/locales/vi/translation.json",
+      "uid": "22db7ed5ede359226132a948d389b085ac9f7a12"
+    },
+    {
+      "path": "src/locales/zh-TW/translation.json",
+      "uid": "c63659595722bd75d79dcd752f113a5b4bd95d17"
+    },
+    {
+      "path": "src/locales/zh/translation.json",
+      "uid": "aa0352f6a8148da461d1e6be60c176583c018ae6"
+    },
+    {
+      "path": "src/pages/Home.tsx",
+      "uid": "7fad95000fd578a575c4868cf6d0ed154ad8a0b5"
+    },
+    {
+      "path": "out/api/catalog",
+      "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-117bb9cbe909b9e68c88e6e4898ffbb77f"
+    },
+    {
+      "path": "out/api/crawl",
+      "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-1a3e8938b8828af0cd5e697d0e71f49f24"
+    },
+    {
+      "path": "out/api/fx",
+      "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-6ff09482b79713278a02ede7bbbcd758ea"
+    },
+    {
+      "path": "out/api/locale",
+      "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-2ff8ed7393e8b925c6e9eb931b16c45d25"
+    },
+    {
+      "path": "out/api/paypal",
+      "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-70eda70edb8c56135b041bc09fa8941fa7"
+    },
+    {
+      "path": "out/api/paypal-webhook",
+      "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-f5ebc1adcc55bfbbe2e92844f55698e1dc"
+    },
+    {
+      "path": "out/api/search-console",
+      "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-975eaa280bfe0591d0da79dc0284f5c2bd"
+    },
+    {
+      "path": "out/api/ssr",
+      "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-932f4e4e6055bdd17f80bb91202553bd5e"
+    },
+    {
+      "path": "out/api/support",
+      "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-47136d3becba4b3939093766ef20eae8df"
+    },
+    {
+      "path": "out/api/traffic",
+      "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-887ee77a5e607b082bccd44fe834583793"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema": {
+    "read_only": true,
+    "version": "170006",
+    "policies": false,
+    "allocations": false,
+    "enrollments": false
+  },
+  "policy": {
+    "source": "proposal",
+    "order": "conditional",
+    "pieces": 100,
+    "reviewDays": 2
+  },
+  "measured_at": "2026-12-05 03:19:32.391255+00",
+  "catalog": 5991,
+  "zero_stock": 273,
+  "legacy_50": 5213,
+  "classification": {
+    "eligible": 5060,
+    "unavailable": 130,
+    "named_program": 22,
+    "open_commitment": 1
+  },
+  "unassigned_candidates": 5060,
+  "sun_flore_rows": 1,
+  "eligible_null_brand": 0,
+  "eligible_without_options": 0,
+  "at_least_one_online_pack_or_single": 5025,
+  "orders_without_status": 0,
+  "members_without_status": 0,
+  "order_lines_without_quantity": 0,
+  "eligible_with_case_over_limit": 849,
+  "eligible_with_only_cases_over_limit": 35,
+  "catalogRls": [
+    {
+      "relation": "order_items",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "relation": "orders",
+      "rls": true,
+      "policies": 2
+    },
+    {
+      "relation": "product_supply",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "relation": "products",
+      "rls": true,
+      "policies": 4
+    },
+    {
+      "relation": "suppliers",
+      "rls": true,
+      "policies": 1
+    }
+  ],
+  "access": {
+    "private_products_base": true,
+    "cart_batch_unique_key": true,
+    "supplier_staff_policies": 2,
+    "legacy_owner_cart_policies": 4
+  },
+  "backup": {
+    "observable": true,
+    "records": 0,
+    "latest_completed": null,
+    "pitr": false
+  }
+}

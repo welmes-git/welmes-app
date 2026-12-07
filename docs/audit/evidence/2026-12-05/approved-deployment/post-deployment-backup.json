@@ -1,0 +1,13 @@
+{
+  "encryption": "AES-256-GCM",
+  "decryptionVerified": true,
+  "keychainService": "Welmes Predeploy Recovery 2026-12-05",
+  "keychainAccount": "local-backup",
+  "archive": "/Users/kimmingyu/.codex/backups/welmes-postdeploy-20261205/recovery.tar.aes256gcm",
+  "bytes": 434739241,
+  "sha256": "5fd4f910ffd684502505c0b3b62d37c2ecf79d1e255e2d5ebe2b619c34e67ea4",
+  "offDeviceCopy": true,
+  "remoteUploadVerified": true,
+  "cloudFolder": "/Users/kimmingyu/Library/Mobile Documents/com~apple~CloudDocs/Welmes/Backups/2026-12-05/post-deployment",
+  "verifiedAt": "2026-12-05T14:40:32.998399+00:00"
+}

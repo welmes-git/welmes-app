@@ -1,0 +1,128 @@
+# WELMES Partners Phase II production readiness
+
+## Final staging acceptance, 2026-12-07
+
+Hosted Sandbox capture and partial refund passed on the corrected staging deployment. DA041 allocation review is cleared. The separate fulfilment hold still blocks November reservations. Both readiness decisions are NO GO. See the latest [verification evidence](VERIFICATION.md).
+
+## Sandbox partial refund and hosted administrator review, 2026-12-07
+
+Chrome Sandbox wallet approval for attributed staging order ORD-20261207-8BFFD (JPY 10,000) succeeded. The capture endpoint returned 409 with ORDER_MISMATCH:MISSING_CUSTOM_ID. Authenticated administrator reconciliation read the provider order and returned HTTP 200. Sandbox returned 201 COMPLETED for the JPY 3,000 partial refund. Hosted paypal_refunds recorded COMPLETED. Admin A submitted the product principal allocation for affiliate line 7 in the browser and its self-approval was rejected. Admin B approved in a separate browser context. A repeated approval RPC returned duplicate=true. Hosted ledger contains one +200 accrual and one -60 adjustment, net JPY 140. The review has one submission and one approval audit entry. The local capture handler now reads the bound provider order when the capture response omits custom_id. Repeating this change in a deployed Sandbox checkout remains open. The November payout hold and launch NO GO remain open.
+
+## November staging settlement checkpoint
+
+The hosted November request is under review, with a zero-item draft and no reservation. A browser retry rejected the outstanding refund/fulfilment hold. Empty-batch recovery was tested locally and applied to staging. Temporary payout and return-hold settings were restored to false and NULL. See the latest staging settlement entry in [VERIFICATION.md](VERIFICATION.md) for identifiers, role checks and resumption conditions. Release remains NO GO.
+
+
+## Staging administrator finance checkpoint — 2026-12-07
+
+The buyer Golden Path was not rerun. In the authenticated isolated staging admin UI, `ORD-20261206-C58FA` was already paid and in transit, while the wire reconciliation queue was empty. The order was marked shipment complete using the normal admin status control and the refreshed UI showed completion. The database shipment row, confirmation outbox processing, ledger confirmation and audit record were not queried, so this does not close the delivery-to-finance verification gate.
+
+The staging settings screen displayed a ¥1,000 minimum payout, payout requests enabled, and a zero-day return hold. The hold was not changed in this run. Earlier documents describe the return hold as NULL, so the discrepancy is a release blocker. The Affiliate Center currently has no payout batch. The handoff-reported ¥1,000 confirmed partner balance was not independently re-read, and this browser session had neither the partner nor a distinct second-admin role. No payout request, reservation, batch, payout evidence, or reconciliation was created.
+
+The complete admin finance gate remains open. Required evidence is a partner-authenticated payout request for the closed Tokyo month, a batch reserved from that request, a different administrator approving and starting it, synthetic manual transfer evidence and reconciliation, and DB comparison of ledger, reservation, statuses and audit events. First reconcile the staging zero-day policy value and keep the operational hold NULL until written approval. The focused affiliate integration suite was re-run after this checkpoint and passed 9/9 across 99 migrations. The earlier exited-session outbox status failure did not reproduce.
+
+Audit date: 2026-12-06. Source of truth: `welmes-partners-phase-ii-master-prompt.md`. Evidence covers the local working tree, synthetic PGlite and intercepted Playwright fixtures. It does not certify staging or production.
+
+## Phase III release-hardening reassessment — 2026-12-06
+
+**NO GO.** Prior sections are historical checkpoints. Current staging and local evidence is summarized in the 2026-12-07 reassessment below. Remaining release blockers include authenticated browser checkout/admin-finance completion, hosted installation and concurrency of migration `20261223`, hosted cron/outbox and storage verification, representative production-like service performance, full lint baseline and written operating/legal approvals.
+
+The authenticated PayPal Developer Dashboard was checked on 2026-12-06. A `WELMES` Sandbox app and associated test account exist, but the app has no Sandbox webhook events configured. Its secret remained masked and was not copied. The verification preflight still fails closed before network because `WELMES_ENVIRONMENT` and the isolated staging allowlist/secret-store configuration are not present in the local runner. This is partial account-setup evidence, not provider verification.
+
+## 2026-12-07 staging handoff reassessment
+
+Staging access is now partially verified. The supplied Supabase staging ref differs from production, Vercel staging configuration matches the supplied staging URL/ref and Sandbox mode, Auth and public affiliate status respond, RLS and anonymous denial checks pass, and the isolated Edge Function rejects unsigned webhook delivery. Hosted evidence also records a Sandbox wallet capture/refund and signed webhook transition. The deployment remains protected by Vercel SSO, so the full DB-backed browser checkout and administrator finance UI could not be replayed in this session. A new local migration aligns payment-review/dispute row locking with payout start and passes independent-session PostgreSQL tests.
+
+The protected staging HTTP route itself is verified for the consent boundary. A real synthetic `/r/:code` response was no-store, granted consent recorded a qualified click and secure opaque cookie, and denied consent skipped tracking while preserving the validated product path. The login, cart and checkout browser sequence still needs an authenticated staging session.
+
+Hosted staging still lacks the new payment-review/dispute lock migration because no remote migration was run in this checkpoint. Local PostgreSQL evidence therefore cannot be promoted to hosted race evidence yet.
+
+The final local suite passed 675/675 with 0 skipped after the disposable database was recreated. Affiliate concurrency integration passed 9/9 and buyer-support PostgreSQL concurrency passed 13/13. Build, TypeScript, SSR 13/13 and fixture browser 3/3 passed. Full lint remains a technical release gate with 42 React hooks errors. The launch verdict stays **NO GO**.
+
+The user later supplied screenshots that visibly included Sandbox and Live credentials. No values were retained or used. Treat them as historical disclosure and rotate before future provider validation. Staging runtime variables are now available through Vercel's isolated `staging` environment, so the previous missing-`WELMES_ENVIRONMENT` preflight result is historical and must not be presented as the current environment status.
+
+## Historical Phase II gate
+
+**NO GO.** Local financial functions now connect payment, pending commission, delivery evidence, policy-gated confirmation, product refund adjustment, monthly JPY reservation, manual payout proof, ambiguity reconciliation and post-payout negative adjustment. The required technical Golden Path is not fully verified end to end. Supabase staging, PayPal sandbox, edge/concurrency scenarios and financial admin UI integration remain outstanding. The return-hold duration and legal/tax/privacy/payout policies are unapproved.
+
+## Phase III isolated PostgreSQL retest — 2026-12-06
+
+The disposable local PostgreSQL 17.12 run closes several concurrency gaps that were previously PGlite-only. Independent connections demonstrated partner-row lock waits for payout start and high-severity risk insertion in both commit orders. Concurrent payout requests and batch creation converged on the partner/month singleton. Concurrent approval produced a single audit transition and idempotent duplicate response. Two outbox workers did not claim the same event. The same full install passed against PGlite and PostgreSQL with migration 94.
+
+Current local checks include 675 full-suite tests with no skip, affiliate integration 9/9, support PostgreSQL concurrency 13/13, partner/admin fixture browser 3/3, SSR 13/13, TypeScript and production build. The fixture browser traverses keyboard focus and clicks the actual CSV download button, then checks the downloaded output. Formula/control-prefix values are tested against the production CSV serializer. Full repository lint still reports 42 React hooks errors outside the changed files.
+
+The release gate remains **NO GO**. The browser tests still intercept Supabase. The local Supabase CLI start attempt exited because neither Docker nor Podman is installed. There is no isolated Supabase Auth/PostgREST/Storage/Cron runtime, DB-backed browser flow or PayPal Sandbox configuration. Payment preflight exited before network because WELMES_ENVIRONMENT was absent. Payment review, webhook refund/dispute and refund allocation are separate from the risk-flag insert lock, so their races against payout start remain unverified. The post-start hold/manual-transfer procedure needs an explicit operating decision. Payout-in-flight refund, failed delivery, partial cancellation and open-return state are also not covered by the new PostgreSQL test. Performance service thresholds and measurements remain incomplete. Return duration, advertising, privacy, tax/withholding and payout-country approvals remain outstanding. Operational return hold is still NULL and program activation flags remain closed.
+
+## Readiness assessment
+
+| Area | Status | Evidence and release condition |
+|---|---|---|
+| Product completeness | Partial | Applications, marketplace, links, portal pages and admin center are connected. Core finance functions exist, with remaining UI workflow verification and lifecycle/state coverage. |
+| UI and UX | Partial | Partner routes render at five target widths and browser fixture exercises report period, product search/link copy, payout request, keyboard focus traversal and the actual CSV download. Admin fixture exercises application approval. Financial admin actions, non-admin denial, full WCAG/modal/form-error audit and local Supabase-backed browser flow remain. |
+| Attribution accuracy | Partial | Repeat click, consent revocation, revoked-order exclusion, order snapshot and replay are exercised in PGlite. Full browser HTTP redirect/cookie, A/B/direct, expiration, bots and login continuity remain. |
+| Financial correctness | Partial, local only | PGlite verifies JPY line accrual, two-shipment delivery gate, policy gate, ¥200 to ¥140 partial-refund result, payout reservation/evidence, ambiguous reconciliation and post-payout -¥60 adjustment. Failed delivery, partial cancellation, open-return hold, refund/event ordering, disputes after settlement and parallel batch/approval races remain. |
+| Payment regression safety | Partial | Full local test suite passes and PayPal capture/webhook fixture plus bank reconciliation use existing DB payment paths. No PayPal sandbox affiliate transaction or provider HTTP signature E2E. |
+| Security and privacy | Partial | PGlite checks grants/RLS-like role boundaries and IDOR. No hosted Auth/RLS/Storage validation, comprehensive rate limiting/CSRF/retention review or financial admin role-denial browser test. |
+| Scalability | Unverified | 5,192-SKU synthetic catalog simulation passes, but no production-like query plan, latency, click throughput, queue delay or settlement concurrency measurement exists. |
+| Operational readiness | Partial | Authenticated outbox worker has bounded claims, retries, stale-claim recovery and confirmation reevaluation. Hosted Cron, alerting, queue replay operations and payout runbook rehearsal are unverified. |
+| Tests and evidence | Historical baseline | At the previous checkpoint, `npm test` reported 670 passed and 1 skipped. Current Phase III counts and checks are recorded below. |
+
+## Phase III evidence update
+
+| Area | Status | Evidence and release condition |
+|---|---|---|
+| Payout processing hold recheck | Resolved in local PGlite | `20261220_affiliate_payout_start_revalidation.sql` locks request and active partner rows, then rechecks request state, partner status, high/critical risk flags, payment/dispute holds and negative balance. Regression proves an added hold blocks start, preserves approved status/reservation, and allows start after independent risk clearance. This does not prove independent PostgreSQL session concurrency. |
+| Test environment isolation | Implemented, local checks pass | Safe runner strips inherited service credentials and blocks non-loopback network from tests. Payment verifier rejects missing or mismatched allowlist and PayPal Live before requests. No staging target was configured, so external preflight was not run. |
+| Full test suite | Pass, scope incomplete | `npm test`: 673 passed, 1 skipped, 0 failed. The skipped test is actual PostgreSQL support-reply/concurrent-submission locking, skipped because `SUPPORT_TEST_DATABASE_URL` is absent. |
+| Static checks and build | Pass | Lint, API and project TypeScript checks, production build, and `npm run test:ssr` (13 passed). Build retains existing dependency annotation/dynamic import and large bundle warnings. |
+| PostgreSQL and hosted Supabase | Blocked externally | `docker`, `postgres`, `psql` and `pg_isready` are unavailable. No isolated Supabase project is configured. PGlite evidence is explicitly separate from PostgreSQL locking, hosted Auth/RLS/PostgREST/RPC/Cron/Storage evidence. |
+| Local synthetic performance | Measured, not release evidence | `output/affiliate-phase-iii/local-performance.json` records 100,000 PGlite rows and bundle sizes. Report aggregation p50/p95 21.50/21.57 ms and partner-row lookup 0.42/0.46 ms across 5 measured iterations after 2 warmups. No PostgreSQL/API/outbox/settlement threshold or latency is established. |
+| Risk-hold serialization | Implemented, PGlite migration verified | Risk insert and payout-start paths share an affiliate partner row lock. This is a serialization design point, not independently verified concurrent PostgreSQL evidence. |
+| Accessibility, CSV, alerts and rollback | Partial | Local fixture verifies keyboard movement and CSV hardening/download. WCAG contrast/screen-reader/modal/form-error states, deployed alert routing and feature-flag rollback rehearsal lack evidence. Keep as release gaps. |
+
+## Required before reconsidering the gate
+
+The staging profile permission defect is resolved in `VERIFICATION.md`. The additive SELECT grant is applied only to the isolated staging project, while row visibility remains governed by the existing own-row/admin RLS policy. Partner/admin synthetic profile loads, partner product link creation, list rendering and DB-row matching are verified in the real staging browser. These results do not establish the complete checkout or financial administration Golden Path.
+
+The 2026-12-07 DB-backed browser checkpoint completed referral consent through checkout and verified the order attribution/policy snapshot. It stopped before payment, refund approval and payout operations because the selected synthetic data has no eligible payable balance, the sole refund review is already approved, payout requests are disabled, and the return-hold policy is NULL. See `VERIFICATION.md` for exact staging records and the no-mutation boundary.
+
+1. Run independent-session settlement, reservation, approval/refund, payout-start/hold, outbox, duplicate/reverse-event and rollback/retry races against isolated PostgreSQL.
+2. Verify `/r/:code` successful HTTP and consent/cookie/login/cart/order snapshot through a local or isolated DB-backed browser path, then exercise the Vercel rewrite compatibility.
+3. Verify Admin Affiliate Center financial actions and role boundaries through a browser against the same isolated database and inspect resulting audit/ledger rows.
+4. Complete PayPal Sandbox and isolated bank fixture Golden Paths. Keep provider Sandbox results distinct from local fixture results.
+5. Measure endpoint latency, query plans, worker throughput/delay, settlement duration and relevant JavaScript bundle sizes using representative synthetic volume.
+6. Obtain return-window, advertising, privacy, tax and international payout approvals before activating the program.
+
+## External and policy conditions
+
+- Isolated Supabase staging credentials/environment are unavailable. Docker is not installed, so local Supabase cannot be started. Staging is `BLOCKED_EXTERNALLY` and production must not be substituted.
+- PayPal sandbox credentials and an isolated sandbox endpoint are not configured. The current capture/webhook evidence is a local fixture.
+- Written return/claim-period approval is required before configuring a live hold duration. Database default is null and blocks commission confirmation.
+- Country-specific privacy, advertising disclosure, tax/withholding and payout eligibility review is required before international partner enrollment/payout.
+- Actual transfer API, production migration and deployment are outside the authorized scope.
+
+## Required before reconsidering the gate
+
+1. Add incomplete/failed delivery, partial cancellation, open-return, refund ordering, chargeback and payout-in-flight refund cases.
+2. Add concurrent payout request/batch/approval and worker-claim tests against PostgreSQL, then repeat in isolated Supabase staging.
+3. Run a browser-to-order Golden Path against a local/isolated Supabase stack and PayPal sandbox, including `/r/:code`, consent, login, checkout, verified webhook and partner reporting.
+4. Exercise Admin Affiliate Center financial operations and denied-role controls through the browser against the same test data.
+5. Complete accessibility, CSV security, query-plan/load, cron, alert and rollback evidence.
+6. Obtain written return-period, legal, tax, privacy, advertising and payout-country approvals.
+7. Review staged migration/rollout and rollback evidence. Do not deploy production without separate authorization.
+
+## Verification record
+
+- `npm run test:affiliate:integration`: passed, 8 tests. Fresh PGlite installed the baseline and all 94 migrations, including the payout-start hold revalidation regression.
+- `npm test`: 673 passed, 1 skipped, 0 failed. The skip requires `SUPPORT_TEST_DATABASE_URL` for actual PostgreSQL locking coverage.
+- `npm run test:ssr`: passed, 13 tests.
+- `npm run lint`, `npm run typecheck:api && npx tsc -b --pretty false`, and `npm run build`: passed. Build emitted existing dependency annotation, dynamic import and bundle-size warnings.
+- `node --test tests/partners-portal.browser.mjs tests/affiliate-admin.browser.mjs`: 2 passed across the documented partner viewport set; API calls use fixtures.
+- `npm test`: 670 passed, 1 skipped, 0 failed.
+- `npm run lint`: passed.
+- `npm run typecheck:api && npx tsc -b --pretty false`: passed.
+- `npm run build`: passed with existing bundle-size and import-analysis warnings.
+- No production DB change, deployment, actual payment, refund, transfer or customer notification was performed.
+- No live Supabase or PayPal request was made in this Phase III run. `npm run verify:payments` was not run because no explicit isolated staging/Sandbox target was configured.
+
+See `GAP_MATRIX.md`, `VERIFICATION.md`, `AFFILIATE_OPERATIONS_RUNBOOK.md` and `EXECUTION_PLAN.md` for requirement-level status and operator procedures.

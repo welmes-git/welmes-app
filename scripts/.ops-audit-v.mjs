@@ -1,0 +1,26 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+process.chdir(new URL('../', import.meta.url).pathname);
+loadEnvFiles();
+const db = createSupabase(createClient);
+const a = await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+if (a.error) throw new Error('login fail');
+const { data: band } = await db.from('products_admin').select('id,sd_last_checked_at,stock,status').gte('id',4423).lte('id',4462).order('id');
+const now = band.filter(r=>r.sd_last_checked_at && r.sd_last_checked_at>='2026-11-28T18:10' && r.sd_last_checked_at<'2026-11-28T18:20');
+const old = band.filter(r=>!(r.sd_last_checked_at && r.sd_last_checked_at>='2026-11-28T18:10' && r.sd_last_checked_at<'2026-11-28T18:20'));
+console.log('band',band.length,'checkedThisRun',now.length,'not',old.length);
+console.log('not-this-run ids', old.map(r=>`${r.id}:${r.sd_last_checked_at?r.sd_last_checked_at.slice(5,19):'NULL'}`).join(' '));
+async function cnt(f){ let q=db.from('products_admin').select('id',{count:'exact',head:true}); q=f(q); const {count,error}=await q; if(error)throw new Error(error.message); return count; }
+const total=await cnt(q=>q);
+const cov=await cnt(q=>q.not('sd_last_checked_at','is',null));
+const nulls=await cnt(q=>q.is('sd_last_checked_at',null));
+const inactive=await cnt(q=>q.eq('status','inactive'));
+const active=await cnt(q=>q.eq('status','active'));
+const stock0=await cnt(q=>q.eq('stock',0));
+const activeStock0=await cnt(q=>q.eq('stock',0).eq('status','active'));
+const hyouji=await cnt(q=>q.like('name','%【販売終了】%'));
+const hyoujiActive=await cnt(q=>q.like('name','%【販売終了】%').eq('status','active'));
+const reg=await cnt(q=>q.not('sd_product_id','is',null));
+const regNull=await cnt(q=>q.not('sd_product_id','is',null).is('sd_last_checked_at',null));
+console.log(JSON.stringify({total,cov,nulls,inactive,active,stock0,activeStock0,hyouji,hyoujiActive,reg,regNull,regCov:reg-regNull,pct:+(((reg-regNull)/reg)*100).toFixed(2)}));
+process.exit(0);

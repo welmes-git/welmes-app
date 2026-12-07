@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-10-12T13:53:44.744Z",
+  "checks": [
+    {
+      "page": "home",
+      "cards": 24,
+      "h1s": 1,
+      "canonical": "https://www.welmes.business/"
+    },
+    {
+      "page": "guest-product-click",
+      "target": "/products/5996/collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+      "url": "https://www.welmes.business/products/5996/collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+      "h1s": 1,
+      "signUpGate": 0,
+      "canonical": "https://www.welmes.business/products/5996/collagen-and-japanese-chinese-herbal-collagen-powder-5996"
+    },
+    {
+      "page": "public-catalogue",
+      "cards": 60,
+      "url": "https://www.welmes.business/products?category=Skincare"
+    },
+    {
+      "page": "traditional-chinese-guide",
+      "h1": "日本保養品批發採購",
+      "lang": "zh-TW",
+      "canonical": "https://www.welmes.business/zh-TW/wholesale/skincare",
+      "faq": "zh-TW"
+    },
+    {
+      "page": "mobile-guide",
+      "overflow": false
+    }
+  ],
+  "publicRequests": [
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=facets"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=facets"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=page&sort=newest&limit=12"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=page&sort=newest&limit=12"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=page&sort=recent&limit=12"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=page&sort=recent&limit=12"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=facets"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=ids&ids=5996"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=ids&ids=5996"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=page&category=Health+Food&sort=recent&limit=7"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=facets"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=page&category=Skincare&sort=recent&limit=60&offset=0"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=facets"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=facets"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=facets"
+    },
+    {
+      "status": 200,
+      "path": "/api/catalog?kind=facets"
+    }
+  ],
+  "errors": []
+}

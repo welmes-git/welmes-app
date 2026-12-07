@@ -9,6 +9,7 @@ import { ChevronLeft, ChevronRight as ChevronRightIcon } from 'lucide-react';
 import { homeHero } from '../config/banners';
 import { categoryMenuColumns } from '../config/categoryMenu';
 import { useTranslation } from 'react-i18next';
+import { wholesaleCopy, type WholesaleLocale } from '../content/wholesale';
 import { wholesaleCategoryPath } from '../lib/wholesale';
 
 
@@ -16,7 +17,8 @@ const WEEKLY_BEST_QUERY = { sort: 'recent', limit: 12 } as const;
 const NEW_ARRIVALS_QUERY = { sort: 'newest', limit: 12 } as const;
 
 export default function Home() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const guideLabel = (wholesaleCopy[i18n.language as WholesaleLocale] || wholesaleCopy.en).nav;
   const { isAuthenticated, currentUser } = useStore();
   // Featured products use recent registration; arrivals use the highest ID.
   // Each is one 12-item query instead of sorting the whole catalogue here.
@@ -73,7 +75,7 @@ export default function Home() {
       {/* Hero — measured on faire.com (1440px): full-bleed 1:0.38 media (9:10 on mobile),
           copy bottom-left on mobile and vertically centred 48px in on desktop;
           52/64 title, 22/32 medium subtitle, 20px gaps (8px mobile), 48px white button. */}
-      <section className="relative aspect-[9/10] w-full overflow-hidden md:aspect-[1/0.38]">
+      <section className="relative flex min-h-[111.111vw] w-full overflow-hidden md:min-h-[38vw]">
         <div className="absolute inset-0">
           {homeHero.video ? (
             <video
@@ -95,7 +97,7 @@ export default function Home() {
           )}
           {homeHero.scrim > 0 && <div className="absolute inset-0 bg-black" style={{ opacity: homeHero.scrim }} />}
         </div>
-        <div className="absolute inset-0 z-10 flex h-full items-end px-4 pb-6 md:items-center md:px-0 md:pb-0 md:pl-12">
+        <div className="relative z-10 flex w-full min-w-0 items-end px-4 py-6 md:items-center md:px-12">
           <div className="flex w-full flex-col items-start gap-2 text-left tracking-[0.15px] text-white md:gap-5">
             <h1 className="font-serif text-[30px] font-normal leading-[38px] tracking-normal md:text-[52px] md:leading-[64px]">
               {t('homeHero.title')}
@@ -103,12 +105,19 @@ export default function Home() {
             <p className="text-[14px] font-medium leading-5 md:text-[22px] md:leading-8">
               {t(isAuthenticated ? 'homeHero.subtitleMember' : 'homeHero.subtitle')}
             </p>
-            <Link
-              to={isAuthenticated ? '/products' : '/register'}
-              className="inline-flex h-12 items-center rounded-sm border border-line-control bg-white px-5 text-center text-[14px] leading-5 text-ink-700 transition-colors hover:bg-sunken"
-            >
-              {t(isAuthenticated ? 'homeHero.ctaMember' : 'homeHero.cta')}
-            </Link>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+              <Link
+                to={isAuthenticated ? '/products' : '/register'}
+                className="inline-flex h-12 items-center rounded-sm border border-line-control bg-white px-5 text-center text-[14px] leading-5 text-ink-700 transition-colors hover:bg-sunken"
+              >
+                {t(isAuthenticated ? 'homeHero.ctaMember' : 'homeHero.cta')}
+              </Link>
+              {!isAuthenticated && (
+                <Link to="/wholesale" className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">
+                  {guideLabel}
+                </Link>
+              )}
+            </div>
             {!isAuthenticated && (
               <p className="text-[14px] leading-5">
                 {t('homeHero.brandQuestion')}{' '}
@@ -311,12 +320,12 @@ export default function Home() {
             <h2 className="max-w-[230px] font-serif text-[38px] font-normal leading-[50px] text-ink-700 lg:max-w-none lg:text-[52px] lg:leading-[64px]">
               <span className="flex flex-col items-center min-[1440px]:flex-row min-[1440px]:justify-center min-[1440px]:gap-3">
                 <span>{t('bottomBanner.lead')}</span>
-                <span className="grid">
+                <span className="grid max-w-full">
                   {bannerScenes.map((scene, i) => (
                     <Link
                       key={scene.key}
                       to={groupLink(scene.key)}
-                      className="bottom-banner-cycle col-start-1 row-start-1 whitespace-nowrap underline decoration-[1.4px]"
+                      className="bottom-banner-cycle col-start-1 row-start-1 min-w-0 [overflow-wrap:anywhere] underline decoration-[1.4px]"
                       style={{ animationDelay: `${i * 5}s` }}
                     >
                       {t(`categoryMenu.${scene.key}`)}
@@ -338,7 +347,7 @@ export default function Home() {
           </div>
         </div>
         <div className="flex w-full items-center pl-6">
-          <p className="whitespace-nowrap pr-4 text-[14px] font-medium leading-5 text-ink-700">{t('bottomBanner.moreToExplore')}</p>
+          <p className="max-w-[50%] shrink-0 break-words pr-4 text-[14px] font-medium leading-5 text-ink-700">{t('bottomBanner.moreToExplore')}</p>
           <div className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {explorePills.map((sub) => (
               <Link

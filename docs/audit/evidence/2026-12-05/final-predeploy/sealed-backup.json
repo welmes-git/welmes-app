@@ -1,0 +1,11 @@
+{
+  "encryption": "AES-256-GCM",
+  "decryptionVerified": true,
+  "keychainService": "Welmes Predeploy Recovery 2026-12-05",
+  "keychainAccount": "local-backup",
+  "archive": "/Users/kimmingyu/.codex/backups/welmes-predeploy-20261205/recovery.tar.aes256gcm",
+  "bytes": 435609641,
+  "sha256": "d8fc7517d843a9eb7f94d74f0e3caec21a0a722b0af1a9445fa2758d87320164",
+  "offDeviceCopy": false,
+  "plainWorkingCopiesRemoved": true
+}

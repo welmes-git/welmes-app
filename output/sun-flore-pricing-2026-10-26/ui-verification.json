@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-10-26T06:12:26.707Z",
+  "viewer": "Authenticated approved admin account",
+  "productId": 5997,
+  "memberUnitPrices": [
+    8800,
+    8500,
+    8200,
+    8000
+  ],
+  "memberSetTotals": [
+    8800,
+    25500,
+    49200,
+    96000
+  ],
+  "mobileCardsVisible": true,
+  "recommendedUnits": 6,
+  "initialQuantities": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "mixedSelection": {
+    "options": [
+      "SUN_FLORE_3",
+      "SUN_FLORE_6"
+    ],
+    "setQuantities": [
+      1,
+      1
+    ],
+    "displayedSubtotalJPY": 74700
+  },
+  "selectionReset": true,
+  "cartWrites": 0,
+  "ordersCreated": 0,
+  "finalDeploymentCheckedAt": "2026-10-26T06:13:39.026Z",
+  "localizedSelectionNamesVerified": true,
+  "screenshot": "production-member-prices.png"
+}

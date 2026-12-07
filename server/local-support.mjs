@@ -1,3 +1,4 @@
+import { inquiryPack } from './inquiry-pack.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { randomBytes, randomUUID, createHash } from 'node:crypto';
@@ -228,7 +229,7 @@ export function createLocalSupport({ root, env = {}, resolveActor } = {}) {
         if(!room) {
           if(admin)throw fault(400,'invalid');rate(req.socket?.remoteAddress || 'local',8,3600000);
           const email=actor?.email || text(body.email,254);if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw fault(400,'email');
-          const raw=body.context || {}, items=Array.isArray(raw.items)?raw.items.slice(0,50).filter(item=>Number.isSafeInteger(item.id) && (item.id>0 || item.id<0 && /^\d{8,14}$/.test(item.jan || ''))).map(item=>({id:item.id,label:text(item.label,200),quantity:Number.isFinite(item.quantity) && item.quantity>0?Math.min(1000000,Math.floor(item.quantity)):undefined,brand:text(item.brand,120),variant:text(item.variant,120),jan:/^\d{8,14}$/.test(item.jan || '')?item.jan:undefined})):[];
+          const raw=body.context || {}, items=Array.isArray(raw.items)?raw.items.slice(0,50).filter(item=>Number.isSafeInteger(item.id) && (item.id>0 || item.id<0 && /^\d{8,14}$/.test(item.jan || ''))).map(item=>({id:item.id,label:text(item.label,200),quantity:Number.isFinite(item.quantity) && item.quantity>0?Math.min(1000000,Math.floor(item.quantity)):undefined,brand:text(item.brand,120),variant:text(item.variant,120),...inquiryPack(item),jan:/^\d{8,14}$/.test(item.jan || '')?item.jan:undefined})):[];
           let orderId=null;if(raw.orderId){if(!actor)throw fault(403,'forbidden');const check=await actor.client.from('orders').select('id').eq('id',raw.orderId).maybeSingle();if(check.error || !check.data)throw fault(403,'forbidden');orderId=check.data.id;}
           room={id:randomUUID(),number:`W-${String(data.nextNumber || Math.max(0,...data.rooms.map(r=>Number(r.number.slice(2)) || 0),...data.audit.map(a=>Number(a.number?.slice(2)) || 0))+1).padStart(5,'0')}`,guest,memberId:actor?.id,email,name:actor?.name || text(body.name,100) || email,language:languages.includes(body.language)?body.language:'en',topic:topics.includes(body.topic)?body.topic:'other',context:{items,orderId,country:text(raw.country,100),deadline:text(raw.deadline,100)},status:'unassigned',createdAt:now(),updatedAt:now(),unreadAdmin:0,unreadBuyer:0};data.nextNumber=Number(room.number.slice(2))+1;data.rooms.push(room);notification(data,room,'receipt');
           data.events.push({type:'inquiry_saved',roomId:room.id,language:room.language,topic:room.topic,createdAt:now()});

@@ -70,6 +70,15 @@ if (qErr) { console.error(`❌ 상품 조회 실패: ${qErr.message} — 2026091
 const products = LIMIT === Infinity ? rows : rows.slice(0, LIMIT);
 console.log(`🎯 대상 상품 ${products.length}개${DRY_RUN ? ' (dry-run — DB 미변경)' : ''}`);
 
+// Individually managed pools and new unclassified drafts never inherit a supplier's balance.
+const managed = new Set();
+for (let start=0; start<products.length; start+=100) {
+  const ids=products.slice(start,start+100).map(row=>row.id);
+  const {data,error}=await supabase.from('product_supply_policies').select('product_id').eq('option_key','').in('product_id',ids);
+  if(error)throw new Error('Supply policy lookup failed before monitoring');
+  for(const row of data)managed.add(row.product_id);
+}
+
 // ── 스크래퍼 세션 ────────────────────────────────────────────────────
 const sd = await createSdSession(chromium, { unattended: true });
 let page = sd.page();
@@ -158,16 +167,16 @@ for (const row of products) {
     if (matched && parsed.soldOutOptions.length && parsed.observedStock !== 0) {
       console.log(`⚠ [${row.id}] 일부 옵션 품절 — ${parsed.soldOutOptions.join(', ')}. 대표 재고 유지, 옵션별 판매 확인 필요`);
     }
-    // 수량이 확인된 단품 또는 전체 옵션 품절만 상품 단위로 반영한다.
-    if (matched && parsed.observedStock === 0 && (row.stock !== 0 || row.status === 'active')) {
+    const legacyStock = row.stock != null && !managed.has(row.id);
+    if (legacyStock && matched && parsed.observedStock === 0 && (row.stock !== 0 || row.status === 'active')) {
       changes.push({ type: 'sold_out', old: { stock: row.stock }, new: { stock: 0 } });
       updates.status = 'inactive';
-    } else if (matched && row.stock === 0 && parsed.observedStock > 0) {
+    } else if (legacyStock && matched && row.stock === 0 && parsed.observedStock > 0) {
       changes.push({ type: 'restock', old: { stock: 0, status: row.status }, new: { stock: parsed.observedStock, status: row.status } });
       // Never override an administrator's inactive choice. A restock notification
       // is created below; activation remains an explicit admin action.
     }
-    if (matched && row.stock === 0 && parsed.observedStock == null && parsed.allOptionsOrderable) {
+    if (legacyStock && matched && row.stock === 0 && parsed.observedStock == null && parsed.allOptionsOrderable) {
       const { data: last, error } = await supabase.from('sd_product_changes').select('change_type')
         .eq('product_id', row.id).in('change_type', ['sold_out', 'restock'])
         .order('created_at', { ascending: false }).limit(1).maybeSingle();
@@ -176,7 +185,7 @@ for (const row of products) {
         changes.push({ type: 'restock', old: { stock: 0 }, new: { stock: null, status: row.status, orderable: true } });
       }
     }
-    if (matched && Number.isInteger(parsed.observedStock) && row.stock !== parsed.observedStock) updates.stock = parsed.observedStock;
+    if (legacyStock && matched && Number.isInteger(parsed.observedStock) && row.stock !== parsed.observedStock) updates.stock = parsed.observedStock;
   }
 
   const hasChange = changes.length > 0;

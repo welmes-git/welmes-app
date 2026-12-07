@@ -1,0 +1,11 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+process.chdir('/Users/kimmingyu/Developer/WELMES/app');
+loadEnvFiles();
+const db = createSupabase(createClient);
+await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+const {data:hy}=await db.from('products_admin').select('id,name,status,stock,updated_at').like('name','%【販売終了】%').order('id');
+console.log('total',hy.length,'active',hy.filter(x=>x.status==='active').length,'inactive',hy.filter(x=>x.status==='inactive').length);
+const recent=hy.filter(x=>x.updated_at>='2026-11-27T07:00:00Z').sort((a,b)=>a.updated_at<b.updated_at?1:-1);
+console.log('updated after 16:00JST:',recent.length);
+recent.forEach(x=>console.log('  ',x.id,x.status,'st='+x.stock,x.updated_at.slice(11,19)+'Z'));

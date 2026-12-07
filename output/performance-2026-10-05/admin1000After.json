@@ -1,0 +1,104 @@
+[
+  {
+    "QUERY PLAN": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.28,
+          "Total Cost": 35.21,
+          "Plan Rows": 1000,
+          "Plan Width": 8,
+          "Actual Startup Time": 2.177,
+          "Actual Total Time": 22.979,
+          "Actual Rows": 1000,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 112,
+          "Shared Read Blocks": 58,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Result",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 0.28,
+              "Total Cost": 209.49,
+              "Plan Rows": 5990,
+              "Plan Width": 8,
+              "Actual Startup Time": 2.175,
+              "Actual Total Time": 22.848,
+              "Actual Rows": 1000,
+              "Actual Loops": 1,
+              "One-Time Filter": "is_admin()",
+              "Shared Hit Blocks": 112,
+              "Shared Read Blocks": 58,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Index Only Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "products_pkey",
+                  "Relation Name": "products",
+                  "Alias": "products",
+                  "Startup Cost": 0.28,
+                  "Total Cost": 209.49,
+                  "Plan Rows": 5990,
+                  "Plan Width": 8,
+                  "Actual Startup Time": 1.359,
+                  "Actual Total Time": 21.916,
+                  "Actual Rows": 1000,
+                  "Actual Loops": 1,
+                  "Heap Fetches": 88,
+                  "Shared Hit Blocks": 27,
+                  "Shared Read Blocks": 58,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 284,
+          "Shared Read Blocks": 18,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 16.435,
+        "Triggers": [],
+        "Execution Time": 23.086
+      }
+    ]
+  }
+]

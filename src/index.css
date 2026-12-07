@@ -284,6 +284,15 @@ html:lang(ko) .font-serif {
   }
 }
 
+/* Keep the optional consent controls and the buyer enquiry button independently reachable. */
+@media (max-width: 1199px) {
+  body:has([data-support-launcher]) .traffic-preferences {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 100px - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+  }
+}
+
 .support-launcher-label { white-space: nowrap; }
 @media (max-width: 639px) {
   .support-launcher {

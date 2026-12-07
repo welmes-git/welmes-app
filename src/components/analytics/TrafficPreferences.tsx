@@ -76,7 +76,9 @@ export default function TrafficPreferences() {
   return (
     <aside
       aria-label={t("analytics.title")}
-      className="fixed bottom-4 inset-x-4 z-[60] mx-auto max-w-3xl rounded-md border border-line bg-[#FAFAF8] p-5 shadow-lg"
+      className={`mx-auto max-w-3xl rounded-md border border-line bg-[#FAFAF8] p-5 shadow-lg ${location.pathname === "/register"
+        ? "order-last my-4 w-[calc(100%-2rem)]"
+        : "traffic-preferences fixed inset-x-4 bottom-4 z-[60]"}`}
     >
       <h2 className="text-sm font-semibold">{t("analytics.title")}</h2>
       <p className="mt-2 text-xs leading-5 text-ink-500">

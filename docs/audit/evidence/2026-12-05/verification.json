@@ -1,0 +1,131 @@
+{
+  "dateJST": "2026-12-05",
+  "environment": "Isolated local app, synthetic transactions, PostgreSQL 16.16 and PGlite; no production DB writes or deployment",
+  "npmVerify": {
+    "lint": "pass",
+    "tscClientAndApi": "pass",
+    "clientSSRBuild": "pass",
+    "unitAndDatabase": {
+      "tests": 664,
+      "passed": 663,
+      "failed": 0,
+      "skipped": 1
+    },
+    "ssrHTTP": {
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "fullBrowserRegression": {
+    "tests": 125,
+    "passed": 125,
+    "failed": 0,
+    "skipped": 0
+  },
+  "finalFocusedBrowserRegression": {
+    "tests": 41,
+    "passed": 41,
+    "failed": 0,
+    "skipped": 0
+  },
+  "nativeSupportIncludingNormallySkippedCase": {
+    "tests": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+  },
+  "procurementScenarios": {
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "nativeRecovery": {
+    "procurementConcurrentOrders": 2,
+    "procurementAccepted": 1,
+    "supplierConfirmedUnits": 30,
+    "restoredAllocatedUnits": 30,
+    "procurementRestoreAndCheckSeconds": 0.32,
+    "postgres": "16.16",
+    "migrations": 83,
+    "legacyDumpRecoveredWithReviewedToc": true,
+    "concurrentOrders": 2,
+    "accepted": 1,
+    "rejected": 1,
+    "sameKeyCartRequests": 2,
+    "cartSets": 1,
+    "restoreAndCheckSeconds": 0.28,
+    "syntheticMemberOrders": 1201,
+    "archiveQueryMs": 2.833,
+    "dumpBytes": 959596
+  },
+  "pilot": {
+    "identified": 23,
+    "localSKUCount": 12,
+    "overLimitCasePieces": 192,
+    "selectedPiecesAccepted": 59,
+    "selectedPiecesBlockedOnline": 108,
+    "quotationRequestPieces": 1080,
+    "combinedDemand": 180,
+    "supplierConfirmed": 100,
+    "allocatedOnce": [
+      30,
+      70
+    ],
+    "failureWithoutSupply": 50,
+    "revisedQuoteOriginalPieces": 100,
+    "revisedQuantity": 70,
+    "originalCancelledBeforeReplacement": true,
+    "fullShipmentPieces": 30,
+    "heldPartialShipmentPieces": 70
+  },
+  "productionVerification": {
+    "productionAppliedSKUCount": 0,
+    "productionRecoveryTime": "unverified",
+    "providerSandboxNetwork": "not run; isolated sandbox credentials not established",
+    "externalEmailOrPurchasing": false,
+    "conversionOrRevenueUplift": "unmeasured"
+  },
+  "publicSnapshotSHA256": "0af39a2276db5fdab93e62c878a10f55618bff550376b00f816c61635eb88b2e",
+  "verifiedSourceSHA256": {
+    "supabase/migrations/20261209_procurement_policies.sql": "41bc951aedd680021b3fc4d9bd17cbe6704f6c8daeedf60b06bc29590b56c84b",
+    "supabase/migrations/20261210_procurement_workflow.sql": "428b3f325e7a9283d4e15dd31f1b783c81f2014613da77b7adb22d2ba879838d",
+    "src/components/admin/ProcurementPolicies.tsx": "633293d1b586cb0c804c602e0b8874fe5a06c9c92e5932b3a0f53a506d13a1ff",
+    "src/components/admin/ProcurementTasks.tsx": "7493cf9d1de5e16cb4715c2c2d2902da38abc76fb8226faceccfea913a0f07c2",
+    "src/components/admin/SupplyPolicyEditor.tsx": "99a4f04a7fe206d443e5d03d9fe7e7886c5264c155452b10e05f6e3f2b872ad5",
+    "src/pages/AdminSupply.tsx": "bd922e89dfa6da4f200130322f935b3af2c745372c6239143de634a024280faa",
+    "src/pages/MyAccount.tsx": "ab8d3e1e6ace10c95e158830ab06cf0402838e65a3da03ae85b235b7ee5459b9",
+    "src/pages/Checkout.tsx": "64c5204ff9844b56a502d7ea6ec30bb7bdc4314ea44b7f59ac95719fb16a9413",
+    "src/store/useStore.ts": "4cc56bc402cbd721580ee465fc547016ccfb50897fb82274cc02f02d4280c445",
+    "src/lib/db.ts": "9641768bced1351a8877e594c2c4a276e88b410be0567073471c2dc506cdf9c9",
+    "src/lib/supply.ts": "ce46bfe4c3720d4a790acf4a840e2828bf0bd3863ba9404c8ab1824f38a26384",
+    "src/lib/supplyPolicy.ts": "3081532f3af417af30761eb15e47e916e6a1064678652412dc839130547ee6c2",
+    "src/locales/admin/ja.json": "8825468c829c4d475296550cee6321507e8faa8643abc21a328354edee6d7cf2",
+    "scripts/apply-sun-flore-pricing.mjs": "1d1d6433d6009b5219395bc63948d8ae6138eaf2d4caffeb1a533cd7f31870a4",
+    "docs/sun-flore/wholesale-options.json": "4730b797e718d4bd398c1ff2aa855f611183e3ec93e349aef6c22d24c6cf7d90",
+    "scripts/check-recovery-evidence.mjs": "19aef55ca1ea20c0c64bbf0252c3e732fe41d1b6d7633f5fc1cad594d0a143f0",
+    "scripts/verify-hybrid-recovery.py": "9ac397ac908c4bb09152cbd0ba79c96d6af73a2dceb30c0f7763b66ca14c701d",
+    "scripts/preview-procurement-pilot.mjs": "5fc2191df517acc3dbcfdb02d4dfe41cb4e5d4a2d38486da6a0893202909a010",
+    "tests/full-schema-install.test.mjs": "9e89c09074a08c0d870bd18b80b5d0950c09aa694a1559a1412be45bfb367e09",
+    "tests/helpers/procurement-pilot.mjs": "35894f1c0a1fc78c4bd677509ac454961b6ae0d47d6b86a9fa515c643e26d163",
+    "tests/account.browser.mjs": "817551a30d4eb3e49d9abb6c71cd723516c31cd2f98d61f0bd6aad5c5f1a6cba",
+    "tests/supply-evidence.browser.mjs": "ead1fd22965b0a6bed12007447062c49c999ffb46ecff54c352dfd0c213313f2",
+    "tests/recovery-evidence.test.mjs": "ea97171c8a7be9a1fcaf776452f336dfacb35290ba8b6275a66ab93ab0d467e0",
+    "docs/audit/evidence/2026-12-05/pilot-settings.json": "50cd86b94e4323dccc47b7946f8b1bddf7d9a8f69b61ec880252c823cfdb3a22",
+    "src/locales/de/translation.json": "b8d47af121244bb913e39edb2d443f10dfbff84a8d0a67666e30090642646f66",
+    "src/locales/en/translation.json": "a3bcc2e4bf8eba5bf83ae35559af0010a9bedfb7c96510fcf90366f277a4a52d",
+    "src/locales/es/translation.json": "9e223e597e5570ed771e12fcc43f3e6f8be20c8945dcf9b455fa8373b9837329",
+    "src/locales/fil/translation.json": "e5136d4c5f0da66a829abe1597f41dec3bb052696107825192861473e8ebf571",
+    "src/locales/fr/translation.json": "81d8750ba53f4035eef4d95f236d8d9b8b41640154e241aa08c45d014dd0d713",
+    "src/locales/id/translation.json": "31deba9fab5dbbb54289f0a8b32a412f82b927998ac06b264ede9aa79b58ae28",
+    "src/locales/ja/translation.json": "9978e8823ed61d2bf2715fb6b2430259741dd5d7899cc11d7878ef3312c761ae",
+    "src/locales/ko/translation.json": "03a914b2e44b2ecbec8d612155d4933489ef0c97cb28004a78ce0f3c9b4f7f98",
+    "src/locales/ru/translation.json": "367612811cef2cf571160393aa005c05190979c010e8591ceafa840eba816ce4",
+    "src/locales/th/translation.json": "f87ae9d7729be6563a685c27bbd626cf12f72bebdfa6dc5867d3678cd153ea99",
+    "src/locales/vi/translation.json": "3698eb099577de725f58cdcda37938dcb246db81b56506e734dad649d6ee678c",
+    "src/locales/zh-TW/translation.json": "ad59679e3cb2c452781a6918962757bbf407d637626158a6ea81f2a1a4985c65",
+    "src/locales/zh/translation.json": "5fab312f996f31ab871ac0084bcfbdc75238f2056fe2d3e5838cd31dbe95bcf6"
+  }
+}

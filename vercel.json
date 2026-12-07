@@ -69,6 +69,10 @@
     {
       "path": "/api/search-console?cron=1",
       "schedule": "0 19 * * *"
+    },
+    {
+      "path": "/api/affiliate-outbox",
+      "schedule": "15 20 * * *"
     }
   ]
 }

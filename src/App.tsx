@@ -1,7 +1,7 @@
 import BuyerSupportWidget from './components/support/BuyerSupport';
 import TrafficPreferences from './components/analytics/TrafficPreferences';
-import { useEffect, lazy, Suspense } from 'react';
-import { Routes, Route, Navigate, useParams, useNavigate } from 'react-router-dom';
+import { useEffect, useEffectEvent, useRef, lazy, Suspense } from 'react';
+import { Routes, Route, Navigate, useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useStore } from './store/useStore';
 import { supabase } from './lib/supabase';
 import { productPath } from './lib/productUrl';
@@ -18,6 +18,7 @@ import NotFound from './pages/NotFound';
 
 const Legal = lazy(() => import('./pages/Legal'));
 import Home from './pages/Home';
+import Partners from './pages/Partners';
 import PublicPageSeo from './components/PublicPageSeo';
 const ProductList = lazy(() => import('./pages/ProductList'));
 const Login = lazy(() => import('./pages/Login'));
@@ -56,13 +57,19 @@ function LegacyProductRedirect() {
 
 function App() {
   const {ProductDetail,SmilyProductDetail,Brands,BrandShop,BuyingGuide,Wholesale,About}=usePublicRouteComponents();
-  const { initAuth } = useStore();
+  const initAuth = useStore(state => state.initAuth);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    // Restore session on mount
-    initAuth();
+  const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
+  const openRecovery = useEffectEvent(() => navigate('/reset-password', { replace: true }));
 
+  useEffect(() => {
+    void initAuth(previousPath.current === pathname ? undefined : 'navigation');
+    previousPath.current = pathname;
+  }, [initAuth, pathname]);
+
+  useEffect(() => {
     // Keep auth state in sync with Supabase session changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_IN') {
@@ -77,12 +84,12 @@ function App() {
         // Supabase has consumed the recovery token from the URL and given us a
         // session — send the user somewhere they can actually set a password.
         if (session) markRecovery(session.user.id, session.expires_at || Math.floor(Date.now() / 1000) + 3600);
-        navigate('/reset-password', { replace: true });
+        openRecovery();
       }
     });
 
     return () => subscription.unsubscribe();
-  }, [initAuth, navigate]);
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -115,6 +122,16 @@ function App() {
                   <Route path="/" element={<Home />} />
                   <Route path="/products" element={<ProductList />} />
                   <Route path="/about" element={<About />} />
+                  <Route path="/partners" element={<Partners />} />
+                  <Route path="/partners/apply" element={<Partners />} />
+                  <Route path="/partners/dashboard" element={<Partners />} />
+                  <Route path="/partners/products" element={<Partners />} />
+                  <Route path="/partners/links" element={<Partners />} />
+                  <Route path="/partners/earnings" element={<Partners />} />
+                  <Route path="/partners/analytics" element={<Partners />} />
+                  <Route path="/partners/payouts" element={<Partners />} />
+                  <Route path="/partners/resources" element={<Partners />} />
+                  <Route path="/partners/settings" element={<Partners />} />
                   <Route path="/buying-guide" element={<BuyingGuide />} />
                   <Route path="/wholesale" element={<Wholesale />} />
                   <Route path="/wholesale/:category" element={<Wholesale />} />

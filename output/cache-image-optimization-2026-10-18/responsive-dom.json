@@ -1,0 +1,45 @@
+{
+  "desktop": [
+    {
+      "currentSrc": "http://127.0.0.1:4179/media/d44c3fddb6fff69168c5921b/1280.webp",
+      "loading": "eager",
+      "naturalWidth": 599,
+      "src": "/media/d44c3fddb6fff69168c5921b/960.webp",
+      "width": 559
+    },
+    {
+      "currentSrc": "http://127.0.0.1:4179/media/a8f54fbd6c12af0033b43448/160.webp",
+      "loading": "lazy",
+      "naturalWidth": 69,
+      "src": "/media/a8f54fbd6c12af0033b43448/160.webp",
+      "width": 60
+    },
+    {
+      "currentSrc": "http://127.0.0.1:4179/media/d44c3fddb6fff69168c5921b/160.webp",
+      "loading": "lazy",
+      "naturalWidth": 69,
+      "src": "/media/d44c3fddb6fff69168c5921b/160.webp",
+      "width": 60
+    }
+  ],
+  "mobile": [
+    {
+      "currentSrc": "http://127.0.0.1:4179/media/d44c3fddb6fff69168c5921b/640.webp",
+      "naturalWidth": 358,
+      "src": "/media/d44c3fddb6fff69168c5921b/960.webp",
+      "width": 341
+    },
+    {
+      "currentSrc": "http://127.0.0.1:4179/media/a8f54fbd6c12af0033b43448/160.webp",
+      "naturalWidth": 69,
+      "src": "/media/a8f54fbd6c12af0033b43448/160.webp",
+      "width": 60
+    },
+    {
+      "currentSrc": "http://127.0.0.1:4179/media/d44c3fddb6fff69168c5921b/160.webp",
+      "naturalWidth": 69,
+      "src": "/media/d44c3fddb6fff69168c5921b/160.webp",
+      "width": 60
+    }
+  ]
+}

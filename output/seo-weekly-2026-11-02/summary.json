@@ -1,0 +1,599 @@
+{
+  "checkedAt": "2026-11-02T06:45:03.242Z",
+  "sourceFiles": {
+    "growth": "output/seo-growth-2026-10-18/review-2026-11-02T06-39-50-293Z.json",
+    "global": "output/seo-global-2026-10-19/monitor-2026-11-02T06-42-07-698Z.json",
+    "previous": "output/seo-weekly-2026-10-26/summary.json"
+  },
+  "googlePeriods": [
+    {
+      "start": "2026-10-23",
+      "end": "2026-10-29",
+      "totals": {
+        "clicks": 10,
+        "impressions": 280,
+        "position": 8.857142857142858
+      },
+      "visibleQueryClicks": 4,
+      "clicksNotAttributedToVisibleQueries": 6,
+      "nonbrandB2B": [
+        {
+          "label": "japanese beauty products wholesale",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 98.5,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese cosmetics wholesale",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 72,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese skincare wholesale",
+          "clicks": 0,
+          "impressions": 6,
+          "position": 24.333333333333332,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "歯間ブラシ 卸",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 24.5,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        }
+      ]
+    },
+    {
+      "start": "2026-09-30",
+      "end": "2026-10-29",
+      "totals": {
+        "clicks": 50,
+        "impressions": 758,
+        "position": 7.366754617414248
+      },
+      "visibleQueryClicks": 19,
+      "clicksNotAttributedToVisibleQueries": 31,
+      "nonbrandB2B": [
+        {
+          "label": "japanese beauty products wholesale",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 87.66666666666667,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese cosmetics wholesale",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 75,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese skincare wholesale",
+          "clicks": 0,
+          "impressions": 6,
+          "position": 24.333333333333332,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "歯間ブラシ 卸",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 24.5,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        }
+      ]
+    }
+  ],
+  "weeklyComparison": {
+    "previous": {
+      "clicks": 13,
+      "impressions": 218,
+      "position": 7.169724770642202
+    },
+    "current": {
+      "clicks": 10,
+      "impressions": 280,
+      "position": 8.857142857142858
+    },
+    "nonOverlapping": true
+  },
+  "inspections": {
+    "sampleSize": 22,
+    "baselineIndexed": 2,
+    "previousIndexed": 6,
+    "currentIndexed": 9,
+    "originalIndexed": 5,
+    "additionalIndexed": 4,
+    "newlyIndexed": [
+      "https://www.welmes.business/wholesale/haircare",
+      "https://www.welmes.business/fr/products/5984/ttf-moisturizing-cream-5984",
+      "https://www.welmes.business/wholesale/oral-care"
+    ],
+    "noLongerIndexed": [],
+    "stillExcluded": [
+      {
+        "url": "https://www.welmes.business/brands/smily-method",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Crawled - currently not indexed",
+        "lastCrawlTime": "2026-10-23T15:39:21Z",
+        "googleCanonical": "https://www.welmes.business/brands/smily-method"
+      },
+      {
+        "url": "https://www.welmes.business/products/5996/collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/products/5989/ttf-nmn60000-5989",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/products/5983/ttf-eye-cream-5983",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google"
+      },
+      {
+        "url": "https://www.welmes.business/products/5979/cica-facial-mask-5-sheets-5979",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/products/5975/original-facial-mask-5-sheets-5975",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/ko/products/5984/ttf-moisturizing-cream-5984",
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/zh-TW/products/5984/ttf-moisturizing-cream-5984",
+        "verdict": "NEUTRAL",
+        "coverageState": "Excluded by ‘noindex’ tag",
+        "lastCrawlTime": "2026-10-19T07:23:57Z",
+        "googleCanonical": "https://www.welmes.business/zh-TW/products/5984/ttf-moisturizing-cream-5984"
+      },
+      {
+        "url": "https://www.welmes.business/fil/products/5984/ttf-moisturizing-cream-5984",
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/es/products/5984/ttf-moisturizing-cream-5984",
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/de/products/5984/ttf-moisturizing-cream-5984",
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/ru/products/5984/ttf-moisturizing-cream-5984",
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google"
+      },
+      {
+        "url": "https://www.welmes.business/wholesale/health-food",
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      }
+    ]
+  },
+  "nativeProductClicks": [
+    {
+      "label": "https://www.welmes.business/vi/products/3453/sg03-3453",
+      "clicks": 1,
+      "impressions": 1,
+      "position": 1
+    },
+    {
+      "label": "https://www.welmes.business/zh-TW/products/1263/5a-1263",
+      "clicks": 1,
+      "impressions": 1,
+      "position": 11
+    }
+  ],
+  "publication": {
+    "active": 5986,
+    "missingSource": 23,
+    "productLanguageUrls": 47278,
+    "counts": {
+      "de": 23,
+      "en": 5118,
+      "es": 23,
+      "fr": 23,
+      "id": 4642,
+      "ja": 5963,
+      "ko": 5696,
+      "ru": 23,
+      "th": 4668,
+      "vi": 4759,
+      "zh": 5652,
+      "fil": 5036,
+      "zh-TW": 5652
+    },
+    "delta": {
+      "checkedAt": "2026-11-02T06:44:21.536Z",
+      "since": "2026-10-26T02:17:50.363Z",
+      "limit": 100,
+      "rows": [
+        {
+          "id": 5997,
+          "status": "active",
+          "seo_slug": "sun-flore-natural-treatment-shampoo-280ml",
+          "seo_languages": [
+            "en",
+            "ja",
+            "ko",
+            "zh",
+            "zh-TW",
+            "vi",
+            "th",
+            "id",
+            "fil",
+            "es",
+            "fr",
+            "de",
+            "ru"
+          ],
+          "changed_at": "2026-10-26 06:03:36.070054+00"
+        }
+      ]
+    }
+  },
+  "trafficMeasurementVersion": 2,
+  "originalCohortTraffic": {
+    "consented_sessions": 111,
+    "cohort_sessions": 18,
+    "cohort_organic_sessions": 3,
+    "inquiry_sessions": 3,
+    "application_sessions": 0,
+    "confirmed_ai_referral_sessions": 0,
+    "cohort_markets": [
+      {
+        "country": "JP",
+        "language": "ja",
+        "sessions": 4,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "SG",
+        "language": "en",
+        "sessions": 3,
+        "inquiry_sessions": 2,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "SG",
+        "language": "zh",
+        "sessions": 3,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "AU",
+        "language": "en",
+        "sessions": 2,
+        "inquiry_sessions": 0,
+        "organic_sessions": 2,
+        "application_sessions": 0
+      },
+      {
+        "country": "GB",
+        "language": "zh-TW",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "HK",
+        "language": "zh",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "JP",
+        "language": "en",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "KH",
+        "language": "zh",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "MY",
+        "language": "en",
+        "sessions": 1,
+        "inquiry_sessions": 1,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "PL",
+        "language": "en",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 1,
+        "application_sessions": 0
+      }
+    ],
+    "latest_collection": "2026-10-30 16:32:34.283517+00"
+  },
+  "allBuyerPageTraffic": [
+    {
+      "country": "JP",
+      "language": "ja",
+      "consented_sessions": 8,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "SG",
+      "language": "zh",
+      "consented_sessions": 4,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 1,
+      "application_sessions": 0
+    },
+    {
+      "country": "KH",
+      "language": "en",
+      "consented_sessions": 3,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "SG",
+      "language": "en",
+      "consented_sessions": 3,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 2,
+      "application_sessions": 0
+    },
+    {
+      "country": "AU",
+      "language": "en",
+      "consented_sessions": 2,
+      "organic_sessions": 2,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "PK",
+      "language": "en",
+      "consented_sessions": 2,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "GB",
+      "language": "zh-TW",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "HK",
+      "language": "zh",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "JP",
+      "language": "en",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "KH",
+      "language": "zh",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "MY",
+      "language": "en",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 1,
+      "application_sessions": 0
+    },
+    {
+      "country": "PL",
+      "language": "en",
+      "consented_sessions": 1,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    }
+  ],
+  "allBuyerPageTrafficTotals": {
+    "consented_sessions": 28,
+    "organic_sessions": 4,
+    "confirmed_ai_referral_sessions": 0,
+    "inquiry_sessions": 4,
+    "application_sessions": 0
+  },
+  "postPublicationTraffic": {
+    "checkedAt": "2026-11-02T06:43:17.711Z",
+    "since": "2026-10-19T05:45:14.748Z",
+    "scope": "All product/wholesale pages; consented last-30-day sessions with a qualifying page view after publication; conversion follows first qualifying view",
+    "trafficMeasurementVersion": 2,
+    "rows": [
+      {
+        "channel": "campaign",
+        "sessions": 2,
+        "inquiry_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "channel": "direct_unknown",
+        "sessions": 22,
+        "inquiry_sessions": 4,
+        "application_sessions": 0
+      },
+      {
+        "channel": "organic_search",
+        "sessions": 4,
+        "inquiry_sessions": 0,
+        "application_sessions": 0
+      }
+    ]
+  },
+  "searchByContentLanguage": {
+    "en": {
+      "observedPages": 28,
+      "clicks": 27,
+      "impressions": 584
+    },
+    "ja": {
+      "observedPages": 22,
+      "clicks": 16,
+      "impressions": 73
+    },
+    "ko": {
+      "observedPages": 28,
+      "clicks": 3,
+      "impressions": 41
+    },
+    "fil": {
+      "observedPages": 13,
+      "clicks": 2,
+      "impressions": 46
+    },
+    "id": {
+      "observedPages": 30,
+      "clicks": 1,
+      "impressions": 89
+    },
+    "th": {
+      "observedPages": 44,
+      "clicks": 1,
+      "impressions": 73
+    },
+    "vi": {
+      "observedPages": 10,
+      "clicks": 1,
+      "impressions": 13
+    },
+    "zh": {
+      "observedPages": 26,
+      "clicks": 1,
+      "impressions": 39
+    },
+    "zh-TW": {
+      "observedPages": 48,
+      "clicks": 2,
+      "impressions": 101
+    },
+    "de": {
+      "observedPages": 13,
+      "clicks": 0,
+      "impressions": 19
+    },
+    "es": {
+      "observedPages": 2,
+      "clicks": 0,
+      "impressions": 2
+    },
+    "fr": {
+      "observedPages": 9,
+      "clicks": 0,
+      "impressions": 20
+    },
+    "ru": {
+      "observedPages": 2,
+      "clicks": 0,
+      "impressions": 2
+    }
+  },
+  "decision": {
+    "stage": "improve_discovery",
+    "fullDays": 11,
+    "expand": false
+  },
+  "actions": {
+    "websiteChanged": false,
+    "businessDataChanged": false,
+    "paidServicesAdded": false,
+    "relatedTestsPassed": 7,
+    "baselineHashesUnchanged": true,
+    "expand": false
+  },
+  "notificationDecision": "NOTIFY",
+  "notificationReason": "Three additional fixed representative URLs are indexed, including the first inspected French product; newly observed Vietnamese and Traditional Chinese product search clicks. Generic B2B impressions remain small with zero disclosed clicks; no expansion or revenue claims."
+}

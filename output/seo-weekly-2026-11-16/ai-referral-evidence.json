@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-11-16T11:10:39.942Z",
+  "scope": "Aggregate allowlisted platform and evidence for consented product/wholesale sessions after release",
+  "rows": [
+    {
+      "platform": "Gemini",
+      "evidence": "referrer",
+      "sessions": 1
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import {
   MessageCircle,
   TrendingUp,
   Truck,
+  WalletCards,
   ArrowUpRight,
   LogOut,
   RefreshCw,
@@ -31,6 +32,7 @@ const icons = {
   support: MessageCircle,
   growth: TrendingUp,
   traffic: TrendingUp,
+  affiliates: WalletCards,
 };
 export default function AdminShell({
   active,

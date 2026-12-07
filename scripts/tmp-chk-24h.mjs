@@ -1,0 +1,21 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+process.chdir('/Users/kimmingyu/Developer/WELMES/app');
+loadEnvFiles();
+const db = createSupabase(createClient);
+const auth = await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+if (auth.error) throw new Error('login fail');
+const since=new Date(Date.now()-86400000).toISOString();
+let rows=[],from=0;
+while(true){const {data}=await db.from('sd_product_changes').select('product_id,change_type,old_value,new_value,created_at').gte('created_at',since).order('created_at').range(from,from+999);rows=rows.concat(data);if(data.length<1000)break;from+=1000;}
+const pu=rows.filter(r=>r.change_type==='price_up');
+const ratios=pu.map(r=>({id:r.product_id,ratio:r.new_value.source/r.old_value.source,at:r.created_at,o:r.old_value.source,n:r.new_value.source,opt:r.new_value.option}));
+ratios.sort((a,b)=>b.ratio-a.ratio);
+console.log('window rows',rows.length,'price_up',pu.length);
+console.log('top ratios:');ratios.slice(0,14).forEach(r=>console.log('  ',r.id,r.opt,r.o,'->',r.n,(r.ratio*100-100).toFixed(2)+'%',r.at.slice(11,19)));
+const hi=ratios.filter(r=>r.ratio>=1.10);
+console.log('10%+ rows',hi.length,'products',new Set(hi.map(r=>r.id)).size);
+const band=ratios.filter(r=>r.ratio>=1.05&&r.ratio<1.07);
+console.log('5-7% band',band.length,(band.length/pu.length*100).toFixed(1)+'%');
+const med=ratios.map(r=>r.ratio).sort((a,b)=>a-b)[Math.floor(ratios.length/2)];
+console.log('median',med.toFixed(6));

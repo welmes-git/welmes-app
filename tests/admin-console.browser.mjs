@@ -158,8 +158,9 @@ async function setup(
         });
       }
       body = { ...snapshot, days: route.request().postDataJSON().p_days };
-    } else if (u.includes("admin_console_page")) {
+    } else if ((u.includes("admin_console_page") || u.includes("admin_order_page"))) {
       const args = route.request().postDataJSON();
+      if (u.includes("admin_order_page")) args.p_kind="orders";
       calls.push(args);
       if (failPage)
         return route.fulfill({
@@ -356,13 +357,14 @@ test('Japanese staff can use every admin area, preserve drafts while switching a
  assert.equal(await page.evaluate(()=>localStorage.getItem('welmes-lang')),'en');
  await page.screenshot({path:'docs/admin-previews/overview-ja-desktop.png',fullPage:true});
  await page.getByRole('button',{name:'事業者審査',exact:false}).click();await page.getByRole('button',{name:'Test Buyer の詳細を見る'}).click();const buyerDialog=page.getByRole('dialog',{name:'バイヤー詳細'});await buyerDialog.waitFor();
- await buyerDialog.locator('#member-change-reason').fill('書類の住所をご確認ください。');
- await buyerDialog.getByLabel('管理画面の言語').selectOption('ko');assert.equal(await page.getByRole('dialog',{name:'바이어 상세'}).locator('#member-change-reason').inputValue(),'書類の住所をご確認ください。');
+ await buyerDialog.getByRole('button',{name:'事業者情報の補足・修正を依頼'}).click();
+ await buyerDialog.getByLabel('追加の案内（選択した送信言語で入力）').fill('書類の住所をご確認ください。');
+ await buyerDialog.getByLabel('管理画面の言語').selectOption('ko');assert.equal(await page.getByRole('dialog',{name:'바이어 상세'}).getByLabel('추가 안내 (선택한 발송 언어로 입력)').inputValue(),'書類の住所をご確認ください。');
  await page.keyboard.press('Escape');await page.getByLabel('관리자 언어').selectOption('ja');
  await page.getByRole('button',{name:'受注・出荷',exact:true}).click();await page.getByLabel('注文 TEST-ORDER-1 の出荷状況').waitFor();const statusOptions=await page.getByLabel('注文 TEST-ORDER-1 の出荷状況').locator('option').allTextContents();assert.deepEqual(statusOptions.map(t=>t.trim()),['出荷準備','配送中']);await page.getByRole('button',{name:'注文 TEST-ORDER-1 の詳細'}).click();await page.getByRole('dialog',{name:'注文 TEST-ORDER-1'}).waitFor();await page.keyboard.press('Escape');
  await page.getByRole('button',{name:'商品・在庫',exact:true}).click();await page.getByRole('button',{name:'商品を追加',exact:true}).click();await page.getByRole('dialog',{name:'商品を編集'}).waitFor();await page.getByText('商品名（英語）*',{exact:false}).waitFor();await page.keyboard.press('Escape');
  await page.getByRole('button',{name:'入金確認',exact:true}).click();await page.getByRole('heading',{name:'銀行振込・入金照合'}).waitFor();
- await page.getByRole('button',{name:'お問い合わせ',exact:true}).click();await page.getByRole('heading',{name:'お問い合わせ一覧'}).waitFor();
+ await page.getByRole('button',{name:'お問い合わせ',exact:true}).click();await page.getByRole('searchbox',{name:'お問い合わせ検索'}).waitFor();
  await page.getByRole('link',{name:'仕入先・発注・精算',exact:true}).click();await page.getByRole('button',{name:'仕入先を追加',exact:true}).click();await page.getByText('ブランド名・会社名 *',{exact:true}).waitFor();
  assert.equal(await page.locator('.admin-console').innerText().then(t=>/[가-힣]/u.test(t.replaceAll('한국어','').replaceAll(profile.representative,''))),false);
  await page.reload();await page.getByLabel('管理画面の言語').waitFor();assert.equal(await page.getByLabel('管理画面の言語').inputValue(),'ja');

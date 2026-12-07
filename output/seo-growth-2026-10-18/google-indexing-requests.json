@@ -1,0 +1,28 @@
+{
+  "recordedAt": "2026-10-19T01:53:04.527Z",
+  "requestedOn": "2026-10-19",
+  "timeZone": "Asia/Tokyo",
+  "requests": [
+    {
+      "url": "https://www.welmes.business/wholesale",
+      "status": "accepted_priority_crawl_queue",
+      "evidence": "google-wholesale-index-request.png"
+    },
+    {
+      "url": "https://www.welmes.business/wholesale/skincare",
+      "status": "accepted_priority_crawl_queue",
+      "evidence": "google-skincare-index-request.png"
+    },
+    {
+      "url": "https://www.welmes.business/wholesale/haircare",
+      "status": "accepted_priority_crawl_queue",
+      "evidence": "google-haircare-index-request.png"
+    },
+    {
+      "url": "https://www.welmes.business/products/5984/ttf-moisturizing-cream-5984",
+      "status": "accepted_priority_crawl_queue",
+      "evidence": "google-product-5984-index-request.png"
+    }
+  ],
+  "limit": "Requests accepted in Search Console UI; Google indexing and ranking are not confirmed."
+}

@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-10-18T14:26:27.380Z",
+  "catalog": [
+    {
+      "status": 200,
+      "cacheControl": "public, max-age=60",
+      "cache": "HIT",
+      "source": "live",
+      "items": 1,
+      "total": 5990
+    },
+    {
+      "status": 200,
+      "cacheControl": "public, max-age=60",
+      "cache": "HIT",
+      "source": "live",
+      "items": 1,
+      "total": 5990
+    }
+  ],
+  "media": [
+    {
+      "url": "https://www.welmes.business/media/d44c3fddb6fff69168c5921b/1280.webp",
+      "status": 200,
+      "bytes": 148238,
+      "cacheControl": "public, max-age=31536000, immutable",
+      "cache": "HIT",
+      "conditionalStatus": 304,
+      "checksumMatches": true
+    },
+    {
+      "url": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/c9ae83d4d16e5f916a2b7a97/600.webp",
+      "status": 200,
+      "bytes": 24592,
+      "cacheControl": "public, max-age=31536000",
+      "cache": "HIT",
+      "conditionalStatus": 304,
+      "checksumMatches": true
+    }
+  ],
+  "storageUsage": {
+    "objects": 8968,
+    "bytes": "344371569"
+  },
+  "pass": true
+}

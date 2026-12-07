@@ -20,6 +20,7 @@
 // Diagnostics belong in server logs; public error bodies must not disclose
 // filesystem paths or dependency internals.
 import { handleSsrRequest } from '../server/runtime.mjs';
+import { handleAffiliateClickRequest } from '../server/affiliate-click.mjs';
 
 type NodeLikeRequest = {
   url?: string;
@@ -55,6 +56,20 @@ function headerValue(headers: NodeLikeRequest['headers'], key: string): string |
 }
 
 async function render(origin: string, path: string, method: string): Promise<Response> {
+  const affiliatePath = path.match(/^\/r\/([A-Za-z0-9_-]{12,32})\/?$/);
+  if (affiliatePath) {
+    const lookup = await handleAffiliateClickRequest(new Request(`${origin}/api/affiliate-click?code=${encodeURIComponent(affiliatePath[1])}`));
+    if (!lookup.ok) return new Response('Affiliate link is temporarily unavailable.', { status: 503, headers: { 'cache-control': 'no-store' } });
+    const decision = await lookup.json() as { valid?: boolean; trackable?: boolean; destination?: string };
+    const safeDestination = typeof decision.destination === 'string' && /^\/products(?:\/\d+)?$/.test(decision.destination) ? decision.destination : '/products';
+    if (decision.valid && !decision.trackable) {
+      return new Response(null,{status:302,headers:{location:safeDestination,'cache-control':'no-store','referrer-policy':'strict-origin-when-cross-origin'}});
+    }
+    const body = decision.valid && decision.trackable
+      ? `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Continue to WELMES</title></head><body><main><p>WELMES Partners</p><h1>Continue to this product?</h1><p>With your permission, WELMES will use a first-party cookie to remember this partner referral for up to 24 hours. You can continue without affiliate tracking.</p><button type="button" id="allow">Continue with referral</button> <button type="button" id="deny">Continue without tracking</button><p id="status" role="status"></p></main><script>const code=${JSON.stringify(affiliatePath[1])};const destination=${JSON.stringify(safeDestination)};async function go(consent){const status=document.getElementById('status');status.textContent='Opening product…';try{const response=await fetch('/api/affiliate-click',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,consent})});if(!response.ok)throw new Error();const result=await response.json();location.replace(result.valid?result.destination:destination)}catch{location.replace(destination)}}document.getElementById('allow').addEventListener('click',()=>go('granted'));document.getElementById('deny').addEventListener('click',()=>go('denied'));</script></body></html>`
+      : `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Continue to WELMES</title></head><body><main><p>WELMES Partners</p><h1>This link is no longer active</h1><p>Continue to the WELMES product catalogue.</p><a href="${safeDestination}">Continue to WELMES</a></main></body></html>`;
+    return new Response(method === 'HEAD' ? null : body, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' } });
+  }
   const request = new Request(`${origin}${path}`, { method: method === 'HEAD' ? 'GET' : method });
   const response = await handleSsrRequest(request);
   if (method !== 'HEAD') return response;

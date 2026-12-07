@@ -1,0 +1,13 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+process.chdir('/Users/kimmingyu/Developer/WELMES/app');
+loadEnvFiles();
+const db = createSupabase(createClient);
+const auth = await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+if (auth.error) throw new Error('login fail');
+const { data } = await db.from('products_admin').select('id,status,stock,sd_last_checked_at').not('sd_product_id','is',null).not('sd_last_checked_at','is',null).order('sd_last_checked_at',{ascending:true}).limit(42);
+const ids=data.map(r=>r.id);
+console.log('oldest-checked 42 ids:', ids.join(','));
+console.log('oldest ts', data[0].sd_last_checked_at, 'last ts', data[41].sd_last_checked_at);
+const g=[];for(let i=Math.min(...ids);i<=Math.max(...ids);i++)if(!ids.includes(i))g.push(i);
+console.log('range',Math.min(...ids),Math.max(...ids),'gaps',g.join(',')||'none');

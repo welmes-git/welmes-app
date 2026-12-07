@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-28",
+  "scope": "Local implementation only; no production deployment or database mutations",
+  "languages": 13,
+  "sections": 7,
+  "checks": {
+    "fullUnit": {
+      "passed": 630,
+      "failed": 0
+    },
+    "additionalTaiwanPreservation": "passed",
+    "finalAboutHttpSsrPackaging": {
+      "passed": 22,
+      "failed": 0
+    },
+    "aboutBrowser": {
+      "passed": 22,
+      "failed": 0
+    },
+    "existingBrowserRegression": {
+      "passed": 47,
+      "skipped": 1,
+      "failed": 0
+    },
+    "lint": "passed",
+    "apiTypes": "passed",
+    "typescript": "passed",
+    "clientServerCatalogBuilds": "passed",
+    "diffCheck": "passed"
+  },
+  "conditionalSkip": "Analytics-enabled SSR test requires TEST_TRAFFIC_SSR_ENABLED=1 and analytics-enabled build",
+  "preview": "http://127.0.0.1:4238/ko/about",
+  "screenshots": [
+    "about-ko-desktop.png",
+    "en-390.png",
+    "ko-390.png",
+    "en-1440-ssr.png"
+  ]
+}

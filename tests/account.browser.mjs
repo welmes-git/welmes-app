@@ -12,7 +12,7 @@ let server,browser;
 before(async()=>{server=spawn(process.execPath,['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','4203','--strictPort'],{stdio:['ignore','pipe','pipe']});await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Startup timeout')),15000);server.stdout.on('data',b=>{if(String(b).includes('127.0.0.1:4203')){clearTimeout(timer);resolve();}});});browser=await chromium.launch();});
 after(async()=>{await browser?.close();server?.kill('SIGTERM');});
 async function setup(page,{failOrders=false,failSave=false,language='en'}={}){
- const result={patch:null,failOrders,failSave};
+ const result={patch:null,failOrders,failSave,orders,cart:[]};
  await page.addInitScript(({key,session,language})=>{localStorage.setItem(key,JSON.stringify(session));localStorage.setItem('welmes-lang',language);},{key,session,language});
  await page.route('**/*.supabase.co/**',async route=>{
   const url=route.request().url();let body=[];
@@ -26,6 +26,17 @@ async function setup(page,{failOrders=false,failSave=false,language='en'}={}){
     result.patch=route.request().postDataJSON();
     if(result.failSave){result.failSave=false;return route.fulfill({status:400,contentType:'application/json',body:JSON.stringify({message:'Test failure'})});}body=[];
    }else body=member;
+   }else if(url.includes('/rest/v1/rpc/member_order_page')){
+   if(result.failOrders)return route.fulfill({status:400,json:{message:'Test failure'}});
+   const {p_status,p_search}=route.request().postDataJSON();
+   const owned=result.orders.filter(o=>o.member_id===member.id);
+   const matches=owned.filter(o=>(p_status==='all'||p_status===o.status||(p_status==='unpaid'&&o.payment_status==='unpaid')||(p_status==='active'&&['pending','processing','shipped'].includes(o.status))) && JSON.stringify(o).toLowerCase().includes(p_search.toLowerCase()));
+   body={items:matches,more:false,counts:{all:owned.length,unpaid:owned.filter(o=>o.payment_status==='unpaid').length,active:owned.filter(o=>['pending','processing','shipped'].includes(o.status)).length}};
+  }else if(url.includes('/rest/v1/rpc/add_cart_batch')){
+   const {p_items}=route.request().postDataJSON();
+   result.cart=p_items.map(i=>({product_snapshot:{id:i.product_id,name:'Current face mask',brand:'Sample',wholesalePrice:1500,tags:[],stock:20},quantity:i.quantity,set_option:null}));
+   return route.fulfill({json:result.cart});
+  }else if(url.includes('/rest/v1/cart_items')){body=result.cart;
   }else if(url.includes('/rest/v1/orders')){
    if(result.failOrders)return route.fulfill({status:400,contentType:'application/json',body:JSON.stringify({message:'Test failure'})});body=orders;
   }else if(url.includes('catalog_facets'))body={total:0,brands:[],price_min:0,price_max:0};
@@ -137,12 +148,14 @@ test('a changed or unavailable reordered product leaves the existing cart intact
 test('buyers see recorded partial refunds and payment review instead of an unqualified paid label',async()=>{
  const page=await browser.newPage();
  try{
-  await setup(page);
-  await page.route('**/rest/v1/orders*',route=>route.fulfill({json:[{...orders[0],payment_review_required:true,refunded_amount:5,refund_currency:'USD',dispute_status:'open'}]}));
+  const setupState=await setup(page);
+  setupState.orders=[{...orders[0],order_items:orders[0].order_items.map(line=>({...line,supply_confirmation:{state:'partial',confirmed:1,requested:2}})),payment_review_required:true,refunded_amount:5,refund_currency:'USD',dispute_status:'open'}];
   await page.goto(base+'/account?tab=orders');await page.getByText('WM-20261002-001',{exact:true}).waitFor();
   await page.getByText('Payment review required',{exact:true}).waitFor();
   await page.getByText('Refunded amount (recorded): $5.00',{exact:true}).waitFor();
   await page.getByText('Payment dispute: open',{exact:true}).waitFor();
+  await page.getByText('WM-20261002-001',{exact:true}).click();
+  await page.getByText('Partially confirmed · 1/2',{exact:true}).waitFor();
  }finally{await page.close();}
 });
 
@@ -158,5 +171,77 @@ test('a suspended buyer retains order history and support while registration and
   await page.goto(base+'/checkout');await page.waitForURL('**/pending');await page.getByRole('heading',{name:'Trading access suspended',exact:true}).waitFor();
   assert.ok(await page.getByRole('link',{name:'Support',exact:true}).count());
   await page.goto(base+'/register');await page.waitForURL('**/pending');assert.equal(await page.getByRole('button',{name:'Create Account',exact:true}).count(),0);
+ }finally{await page.close();}
+});
+
+test('internal navigation keeps the restored member session and cart', async () => {
+  const page = await browser.newPage();
+  try {
+    await setup(page);
+    let profileReads = 0;
+    let cartReads = 0;
+    page.on('request', request => {
+      const path = new URL(request.url()).pathname;
+      if (path === '/rest/v1/members') profileReads++;
+      if (path === '/rest/v1/cart_items') cartReads++;
+    });
+    await page.goto(base + '/account');
+    await page.getByText('Recent orders', { exact: true }).waitFor();
+    await page.waitForFunction(async () => {
+      const state = (await import('/src/store/useStore.ts')).useStore.getState();
+      return !state.authLoading && !state.cartLoading && state.wishlistOwner !== null;
+    });
+    const before = { profileReads, cartReads };
+    assert.ok(before.profileReads > 0 && before.cartReads > 0);
+    await page.getByRole('link', { name: 'Quotations', exact: true }).click();
+    await page.waitForURL('**/quotations');
+    await page.getByRole('heading', { name: 'Quotations', exact: true }).first().waitFor();
+    // The fixture returns an invalid RFQ envelope. The page must remain recoverable.
+    await page.getByRole('alert').filter({ hasText: 'Quotations could not be loaded' }).waitFor();
+    assert.ok(profileReads > before.profileReads, 'navigation rechecks trading privileges');
+    assert.equal(cartReads, before.cartReads);
+  } finally { await page.close(); }
+});
+
+for(const width of [390,1440]) test('hybrid pack selection, full set totals and large inquiry at '+width+'px',async()=>{
+ const page=await browser.newPage({viewport:{width,height:900}});
+ try{
+  await setup(page);
+  const options=[{id:'S1',description:'1 unit/set',unitsPerSet:1,wholesalePrice:944,originalPrice:1416},{id:'S2',description:'27 units/set',unitsPerSet:27,wholesalePrice:24098,originalPrice:36147},{id:'S3',description:'54 units/set',unitsPerSet:54,wholesalePrice:46901,originalPrice:70000}];
+  const row={id:900011,name:'Pack fixture',name_en:'Pack fixture',name_en_status:'human_approved',brand:'Fixture',category:'Skincare',tags:[],status:'active',stock:null,wholesale_price:944,original_price:1416,set_options:options,supply_choices:{'':{status:'order',limit:500}},image:'/hero/hero-poster.jpg'};
+  await page.route('**/rest/v1/rpc/catalog_by_ids',route=>route.fulfill({json:[row]}));
+  const batches=[];
+  await page.route('**/rest/v1/rpc/add_cart_batch',route=>{
+   const {p_items}=route.request().postDataJSON();batches.push(p_items);
+   return route.fulfill({json:p_items.map(i=>({product_snapshot:{...row,catalog_schema:1},quantity:i.quantity,set_option:options.find(o=>o.id===i.set_option_id)}))});
+  });
+  await page.goto(base+'/products/900011');
+  const qty=id=>page.getByRole('textbox',{name:id+' · Sets',exact:true});
+  await qty('S1').fill('5');await qty('S2').fill('2');assert.ok(await qty('S3').isVisible());
+  await page.getByText('Available to order',{exact:true}).first().waitFor();
+  await page.getByRole('button',{name:'Add to Cart',exact:true}).last().click();
+  await page.waitForFunction(async()=>{const s=(await import('/src/store/useStore.ts')).useStore.getState();return s.cart.length===2&&!s.cartLoading;});
+  assert.deepEqual(batches,[[{product_id:900011,set_option_id:'S1',quantity:5},{product_id:900011,set_option_id:'S2',quantity:2}]]);
+  const total=await page.evaluate(async()=>(await import('/src/store/useStore.ts')).useStore.getState().cart.reduce((a,l)=>a+l.quantity*l.setOption.wholesalePrice,0));
+  assert.equal(total,52916);
+  await qty('S2').fill('40');
+  await page.getByRole('button',{name:'Inquiry',exact:true}).last().click();
+  const context=await page.evaluate(async()=>(await import('/src/lib/buyerSupport.ts')).useBuyerSupport.getState().context);
+  assert.equal(context.items[0].optionId,'S2');assert.equal(context.items[0].totalUnits,1080);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ }finally{await page.close();}
+});
+
+test('buyer requests revised terms for a partial order without altering its quantity',async()=>{
+ const page=await browser.newPage({viewport:{width:390,height:844}});
+ try{
+  const state=await setup(page),response={item:77,revision:2,state:'partial',confirmed:1,requested:2,choice:null};
+  state.orders=[{...orders[0],status:'processing',order_items:[{product_snapshot:product,quantity:2,supply_confirmation:response}]}];
+  const decisions=[];
+  await page.route('**/rest/v1/rpc/member_procurement_decision',route=>{const body=route.request().postDataJSON();decisions.push(body);response.choice=body.decision;response.rfq='isolated-requote';return route.fulfill({json:null});});
+  await page.goto(base+'/account?tab=orders');await page.getByText(orders[0].id,{exact:true}).click();
+  await page.getByRole('button',{name:'Request revised quotation'}).click();
+  await page.getByRole('link',{name:'Review quotation terms'}).waitFor();
+  assert.deepEqual(decisions,[{item:77,expected:2,decision:'quote'}]);await page.getByText('×2',{exact:true}).waitFor();
  }finally{await page.close();}
 });

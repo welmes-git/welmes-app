@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-10-26T06:08:53.466Z",
+  "pages": [
+    {
+      "locale": "ko",
+      "url": "https://www.welmes.business/ko/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+      "status": 200,
+      "referenceRetailShown": true,
+      "memberPricesPubliclyExposed": false
+    },
+    {
+      "locale": "zh-TW",
+      "url": "https://www.welmes.business/zh-TW/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+      "status": 200,
+      "referenceRetailShown": true,
+      "memberPricesPubliclyExposed": false
+    },
+    {
+      "locale": "en",
+      "url": "https://www.welmes.business/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+      "status": 200,
+      "referenceRetailShown": true,
+      "memberPricesPubliclyExposed": false
+    },
+    {
+      "locale": "ja",
+      "url": "https://www.welmes.business/ja/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+      "status": 200,
+      "referenceRetailShown": true,
+      "memberPricesPubliclyExposed": false
+    }
+  ],
+  "publicApi": {
+    "status": 200,
+    "stock": 1000,
+    "quoteOnly": false,
+    "pricesExposed": false
+  },
+  "deploymentId": "dpl_BoxRyDFfUjURB1JQvNrbUPKwo7dV",
+  "finalDeploymentRecheckedAt": "2026-10-26T06:12:54.823Z"
+}

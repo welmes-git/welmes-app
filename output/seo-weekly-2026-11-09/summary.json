@@ -1,0 +1,555 @@
+{
+  "checkedAt": "2026-11-09T05:07:01.292Z",
+  "sourceFiles": {
+    "growth": "output/seo-growth-2026-10-18/review-2026-11-09T05-03-17-555Z.json",
+    "global": "output/seo-global-2026-10-19/monitor-2026-11-09T05-04-39-439Z.json",
+    "previous": "output/seo-weekly-2026-11-02/summary.json"
+  },
+  "googlePeriods": [
+    {
+      "start": "2026-10-30",
+      "end": "2026-11-05",
+      "totals": {
+        "clicks": 24,
+        "impressions": 696,
+        "position": 8.614942528735632
+      },
+      "visibleQueryClicks": 5,
+      "clicksNotAttributedToVisibleQueries": 19,
+      "nonbrandB2B": [
+        {
+          "label": "japanese beauty products wholesale",
+          "clicks": 0,
+          "impressions": 7,
+          "position": 63,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese cosmetics wholesale",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 78,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese makeup wholesale",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 8,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese skincare wholesale",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 10.5,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "歯間ブラシ 卸",
+          "clicks": 0,
+          "impressions": 5,
+          "position": 24.6,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "面膜批發",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 29,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        }
+      ],
+      "visibleNonbrandImpressions": 18,
+      "visibleNonbrandClicks": 0
+    },
+    {
+      "start": "2026-10-07",
+      "end": "2026-11-05",
+      "totals": {
+        "clicks": 62,
+        "impressions": 1372,
+        "position": 8.127551020408163
+      },
+      "visibleQueryClicks": 17,
+      "clicksNotAttributedToVisibleQueries": 45,
+      "nonbrandB2B": [
+        {
+          "label": "japanese beauty products wholesale",
+          "clicks": 0,
+          "impressions": 10,
+          "position": 70.4,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese cosmetics wholesale",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 76.5,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese makeup wholesale",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 8,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese skincare wholesale",
+          "clicks": 0,
+          "impressions": 8,
+          "position": 20.875,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "歯間ブラシ 卸",
+          "clicks": 0,
+          "impressions": 7,
+          "position": 24.571428571428573,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "面膜批發",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 29,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        }
+      ],
+      "visibleNonbrandImpressions": 31,
+      "visibleNonbrandClicks": 0
+    }
+  ],
+  "weeklyComparison": {
+    "previous": {
+      "clicks": 10,
+      "impressions": 280,
+      "position": 8.857142857142858
+    },
+    "current": {
+      "clicks": 24,
+      "impressions": 696,
+      "position": 8.614942528735632
+    },
+    "nonOverlapping": true
+  },
+  "inspections": {
+    "sampleSize": 22,
+    "baselineIndexed": 2,
+    "previousIndexed": 9,
+    "currentIndexed": 9,
+    "originalIndexed": 5,
+    "additionalIndexed": 4,
+    "statusesChanged": [
+      {
+        "url": "https://www.welmes.business/products/5979/cica-facial-mask-5-sheets-5979",
+        "previous": "Discovered - currently not indexed",
+        "current": "URL is unknown to Google"
+      },
+      {
+        "url": "https://www.welmes.business/ko/products/5984/ttf-moisturizing-cream-5984",
+        "previous": "Discovered - currently not indexed",
+        "current": "URL is unknown to Google"
+      },
+      {
+        "url": "https://www.welmes.business/fil/products/5984/ttf-moisturizing-cream-5984",
+        "previous": "Discovered - currently not indexed",
+        "current": "URL is unknown to Google"
+      }
+    ]
+  },
+  "europeanProductClicks": [
+    {
+      "label": "https://www.welmes.business/de/products/5986/ttf-eye-sheets-2-sheets-5986",
+      "clicks": 1,
+      "impressions": 1,
+      "position": 2
+    },
+    {
+      "label": "https://www.welmes.business/es/products/5996/collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+      "clicks": 1,
+      "impressions": 1,
+      "position": 1
+    },
+    {
+      "label": "https://www.welmes.business/ru/products/5991/diamond-lychee-5991",
+      "clicks": 1,
+      "impressions": 2,
+      "position": 2
+    }
+  ],
+  "publication": {
+    "active": 5986,
+    "missingSource": 23,
+    "productLanguageUrls": 47278,
+    "counts": {
+      "de": 23,
+      "en": 5118,
+      "es": 23,
+      "fr": 23,
+      "id": 4642,
+      "ja": 5963,
+      "ko": 5696,
+      "ru": 23,
+      "th": 4668,
+      "vi": 4759,
+      "zh": 5652,
+      "fil": 5036,
+      "zh-TW": 5652
+    }
+  },
+  "trafficMeasurementVersion": 2,
+  "originalCohortTraffic": {
+    "consented_sessions": 100,
+    "cohort_sessions": 20,
+    "cohort_organic_sessions": 3,
+    "inquiry_sessions": 3,
+    "application_sessions": 0,
+    "confirmed_ai_referral_sessions": 0,
+    "cohort_markets": [
+      {
+        "country": "JP",
+        "language": "ja",
+        "sessions": 6,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "SG",
+        "language": "en",
+        "sessions": 3,
+        "inquiry_sessions": 2,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "SG",
+        "language": "zh",
+        "sessions": 3,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "AU",
+        "language": "en",
+        "sessions": 2,
+        "inquiry_sessions": 0,
+        "organic_sessions": 2,
+        "application_sessions": 0
+      },
+      {
+        "country": "GB",
+        "language": "zh-TW",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "HK",
+        "language": "zh",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "JP",
+        "language": "en",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "KH",
+        "language": "zh",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "MY",
+        "language": "en",
+        "sessions": 1,
+        "inquiry_sessions": 1,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "PL",
+        "language": "en",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 1,
+        "application_sessions": 0
+      }
+    ],
+    "latest_collection": "2026-11-09 00:51:37.239253+00"
+  },
+  "allBuyerPageTraffic": [
+    {
+      "country": "JP",
+      "language": "ja",
+      "consented_sessions": 10,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "SG",
+      "language": "zh",
+      "consented_sessions": 4,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 1,
+      "application_sessions": 0
+    },
+    {
+      "country": "KH",
+      "language": "en",
+      "consented_sessions": 3,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "SG",
+      "language": "en",
+      "consented_sessions": 3,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 2,
+      "application_sessions": 0
+    },
+    {
+      "country": "AU",
+      "language": "en",
+      "consented_sessions": 2,
+      "organic_sessions": 2,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "HK",
+      "language": "zh",
+      "consented_sessions": 2,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "PK",
+      "language": "en",
+      "consented_sessions": 2,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "GB",
+      "language": "zh-TW",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "JP",
+      "language": "en",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "KH",
+      "language": "zh",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "MY",
+      "language": "en",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 1,
+      "application_sessions": 0
+    },
+    {
+      "country": "PL",
+      "language": "en",
+      "consented_sessions": 1,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    }
+  ],
+  "allBuyerPageTrafficTotals": {
+    "consented_sessions": 31,
+    "organic_sessions": 5,
+    "inquiry_sessions": 4,
+    "application_sessions": 0,
+    "confirmed_ai_referral_sessions": 0
+  },
+  "postPublicationTraffic": {
+    "checkedAt": "2026-11-09T05:04:06.423Z",
+    "since": "2026-10-19T05:45:14.748Z",
+    "scope": "Consented last-30-day product/wholesale sessions with a qualifying page view after publication; conversion follows first qualifying view",
+    "trafficMeasurementVersion": 2,
+    "rows": [
+      {
+        "channel": "campaign",
+        "sessions": 2,
+        "inquiry_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "channel": "direct_unknown",
+        "sessions": 24,
+        "inquiry_sessions": 4,
+        "application_sessions": 0
+      },
+      {
+        "channel": "organic_search",
+        "sessions": 5,
+        "inquiry_sessions": 0,
+        "application_sessions": 0
+      }
+    ]
+  },
+  "searchByContentLanguage": {
+    "en": {
+      "observedPages": 69,
+      "clicks": 32,
+      "impressions": 704
+    },
+    "ja": {
+      "observedPages": 50,
+      "clicks": 14,
+      "impressions": 106
+    },
+    "ko": {
+      "observedPages": 106,
+      "clicks": 4,
+      "impressions": 157
+    },
+    "de": {
+      "observedPages": 15,
+      "clicks": 2,
+      "impressions": 24
+    },
+    "es": {
+      "observedPages": 3,
+      "clicks": 1,
+      "impressions": 3
+    },
+    "fil": {
+      "observedPages": 24,
+      "clicks": 2,
+      "impressions": 62
+    },
+    "id": {
+      "observedPages": 74,
+      "clicks": 1,
+      "impressions": 149
+    },
+    "ru": {
+      "observedPages": 2,
+      "clicks": 1,
+      "impressions": 4
+    },
+    "th": {
+      "observedPages": 83,
+      "clicks": 1,
+      "impressions": 116
+    },
+    "vi": {
+      "observedPages": 35,
+      "clicks": 3,
+      "impressions": 41
+    },
+    "zh-TW": {
+      "observedPages": 179,
+      "clicks": 7,
+      "impressions": 314
+    },
+    "fr": {
+      "observedPages": 13,
+      "clicks": 0,
+      "impressions": 26
+    },
+    "zh": {
+      "observedPages": 35,
+      "clicks": 0,
+      "impressions": 57
+    }
+  },
+  "decision": {
+    "stage": "improve_discovery",
+    "fullDays": 18,
+    "expand": false
+  },
+  "actions": {
+    "websiteChanged": false,
+    "businessDataChanged": false,
+    "paidServicesAdded": false,
+    "relatedTestsPassed": 7,
+    "baselineHashesUnchanged": true,
+    "expand": false
+  },
+  "notificationDecision": "NOTIFY",
+  "notificationReason": "Final 7-day property search clicks increased from 10 to 24 and new clicks were observed on German, Spanish and Russian product pages. Visible nonbrand B2B clicks and consented post-visit organic conversions were zero."
+}

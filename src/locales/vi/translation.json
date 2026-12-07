@@ -1,4 +1,42 @@
 {
+  "supply": {
+    "payNow": "PayPal thu tiền khi bạn hoàn tất thanh toán. Sau đó chúng tôi kiểm tra nguồn cung và xin ý kiến nếu điều kiện thay đổi.",
+    "paymentHeld": "Chúng tôi sẽ xác nhận khả năng cung ứng toàn bộ đơn hàng trước khi thanh toán. Vui lòng chờ hướng dẫn chuyển khoản trong lịch sử đơn hàng.",
+    "wireReview": "Chúng tôi xác nhận chuyển khoản và nguồn cung riêng biệt. Mọi thay đổi điều kiện đều cần bạn đồng ý.",
+    "response": {
+      "notice": "Chúng tôi sẽ xin xác nhận mọi thay đổi về số lượng, giá và cước trước khi giao.",
+      "quote": "Yêu cầu báo giá mới",
+      "wait": "Chờ đủ hàng",
+      "cancel": "Yêu cầu hủy",
+      "saved": "Đã ghi nhận phản hồi",
+      "terms": "Xem điều kiện báo giá"
+    },
+    "noticeTemplates": {
+      "received": "Đã nhận yêu cầu đặt hàng.",
+      "checking": "Đang kiểm tra khả năng cung ứng.",
+      "confirmed": "Đã xác nhận nguồn cung.",
+      "partial": "Chỉ có một phần số lượng. Vui lòng xem điều kiện mới.",
+      "delayed": "Việc xác nhận kéo dài hơn dự kiến.",
+      "failed": "Chưa thể xác nhận nguồn cung.",
+      "payment": "Vui lòng xem yêu cầu thanh toán.",
+      "ordered": "Đơn hàng đã được xác nhận.",
+      "cancellation": "Vui lòng xem trạng thái hủy và hoàn tiền."
+    },
+    "progress": {"pending": "Chờ xác nhận nguồn cung", "partial": "Đã xác nhận một phần", "confirmed": "Đã xác nhận nguồn cung", "failed": "Không thể cung ứng", "released": "Đã giải phóng phân bổ"},
+    "stock": "Có sẵn trong kho",
+    "order": "Có thể đặt hàng",
+    "request": "Liên hệ đặt hàng",
+    "temporary": "Tạm ngừng cung ứng",
+    "out": "Hết hàng",
+    "discontinued": "Ngừng cung ứng",
+    "note": "Số lượng và thời gian cung ứng cần được xác nhận. Với đơn lớn, hãy chọn số bộ và gửi yêu cầu.",
+    "limit": "Số lượng này cần xác nhận. Hãy gửi yêu cầu với số bộ đã chọn.",
+    "sets": "Số bộ",
+    "startDate": "Từ",
+    "endDate": "Đến",
+    "previous": "Trước",
+    "next": "Sau"
+  },
   "common": {
     "login": "Đăng nhập",
     "logout": "Đăng xuất",
@@ -403,7 +441,7 @@
     "taxDomestic": "Thuế tiêu dùng ({{rate}}%)",
     "shipping": "Phí vận chuyển",
     "shippingQuoted": "Báo giá riêng",
-    "dutiesNote": "Incoterms: DAP. Tổng tiền chỉ gồm hàng hóa và phí vận chuyển quốc tế. Thuế nhập khẩu, VAT và phí thông quan do người nhận thanh toán.",
+    "dutiesNote": "Incoterms: DAP. Thuế nhập khẩu, VAT và phí thông quan do người nhận thanh toán.",
     "selectCountry": "Chọn quốc gia",
     "errCountry": "Vui lòng chọn quốc gia nhận hàng"
   },

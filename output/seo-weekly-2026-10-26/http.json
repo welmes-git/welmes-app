@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-10-26T02:06:43.126Z",
+  "results": [
+    {
+      "path": "/wholesale/skincare",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robots": "index,follow",
+      "canonical": "https://www.welmes.business/wholesale/skincare",
+      "h1": true,
+      "menuWholesaleRemoved": true,
+      "asset": "/assets/index-Eo-gxDIN.js"
+    },
+    {
+      "path": "/products/5972/product-5972",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robots": "index,follow",
+      "canonical": "https://www.welmes.business/products/5972/product-5972",
+      "h1": true,
+      "menuWholesaleRemoved": true,
+      "asset": "/assets/index-Eo-gxDIN.js"
+    },
+    {
+      "path": "/ko/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robots": "index,follow",
+      "canonical": "https://www.welmes.business/ko/products/5984/ttf-moisturizing-cream-5984",
+      "h1": true,
+      "menuWholesaleRemoved": true,
+      "asset": "/assets/index-Eo-gxDIN.js"
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "publicAllowed": true,
+      "sitemap": true
+    },
+    {
+      "path": "/api/catalog?kind=page&search=%EC%84%A0%EC%BC%80%EC%96%B4&sort=relevance&limit=1",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "total": 85,
+      "items": 1,
+      "snapshot": false
+    }
+  ]
+}

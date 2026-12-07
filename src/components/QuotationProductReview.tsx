@@ -8,13 +8,14 @@ import type { QuotationReview } from '../lib/productReviews';
 export default function QuotationProductReview({ quotationId, status, admin, productIds }: { quotationId: string; status: string; admin: boolean; productIds: number[] }) {
   const {r} = useProductReviewCopy();
   const identity = useStore(state => state.currentUser?.id);
-  const owner = useRef({ identity, quotationId }); owner.current = { identity, quotationId };
+  const owner = useRef({ identity, quotationId });
   const sequence = useRef(0);
   const [state, setState] = useState<{ owner?: string; quotationId?: string; review?: QuotationReview }>({});
   const [busy, setBusy] = useState(false); const [error, setError] = useState('');
   const [mode, setMode] = useState(''); const [carrier, setCarrier] = useState('');
   const review = state.owner === identity && state.quotationId === quotationId ? state.review : undefined;
   const current = () => owner.current.identity === identity && owner.current.quotationId === quotationId;
+  useEffect(() => { owner.current = { identity, quotationId }; }, [identity, quotationId]);
   const load = useCallback(async () => {
     const request = ++sequence.current;
     const valid = () => owner.current.identity === identity && owner.current.quotationId === quotationId && request === sequence.current;

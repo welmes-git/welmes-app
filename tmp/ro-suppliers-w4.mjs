@@ -1,0 +1,11 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from '../scripts/lib/sd-core.mjs';
+loadEnvFiles();
+const db = createSupabase(createClient);
+const auth = await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+if (auth.error) throw new Error('login failed');
+const sup = await db.from('suppliers').select('id,name,is_internal,status,contact_name,email,created_at').order('created_at');
+console.log(JSON.stringify({observedAt:new Date().toISOString(), suppliers:sup.data, error:sup.error?.message??null}));
+const ids=[607,625,632,740,808,860,862,941,951];
+const pr = await db.from('products_admin').select('id,name,sd_product_id,status,stock,sd_last_checked_at').in('id',ids);
+console.log(JSON.stringify({products:pr.data, error:pr.error?.message??null}));

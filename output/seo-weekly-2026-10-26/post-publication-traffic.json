@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-10-26T02:09:31.652Z",
+  "start": "2026-10-19T05:45:14.748Z",
+  "cohort": "Original 29 page cohort; normalized product IDs",
+  "rows": [
+    {
+      "channel": "campaign",
+      "sessions": 1,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "channel": "direct_unknown",
+      "sessions": 7,
+      "inquiry_sessions": 3,
+      "application_sessions": 0
+    },
+    {
+      "channel": "organic_search",
+      "sessions": 2,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    }
+  ],
+  "limits": [
+    "Only consented sessions starting after deployment; conversion event must follow the first cohort page view.",
+    "A verified event is not a qualified lead, paid order or causal proof of SEO impact.",
+    "No personal identifiers or message content are queried or exported."
+  ]
+}

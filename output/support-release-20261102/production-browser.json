@@ -1,0 +1,26 @@
+{
+  "at": "2026-11-02T10:24:31.199Z",
+  "anonymous": [
+    {
+      "language": "ko",
+      "overflow": false
+    },
+    {
+      "language": "ru",
+      "overflow": false
+    },
+    {
+      "language": "zh-TW",
+      "overflow": false
+    }
+  ],
+  "admin": {
+    "productionBundle": true,
+    "isolatedSqlFixture": true,
+    "deleteButton": true,
+    "localNotice": 0,
+    "confirmationDialog": true
+  },
+  "errors": [],
+  "pass": true
+}

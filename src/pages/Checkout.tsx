@@ -1,5 +1,6 @@
 import {smilyCartPricing} from '../lib/smilyPricing';
 import WiseTransferInstructions from '../components/WiseTransferInstructions';
+import { supplyStatus } from '../lib/supplyPolicy';
 import SupplyConfirmationNotice from '../components/SupplyConfirmationNotice';
 import { cartQuoteMatches, requestCartQuote } from '../lib/cartQuote';
 import { buyerSupportEnabled, useBuyerSupport } from '../lib/buyerSupport';
@@ -101,6 +102,7 @@ function CheckoutContent() {
     total: 0,
     chargeCurrency: CHARGE_CURRENCY as string,
     chargeAmount: 0,
+    held: false,
     paymentDueAt: null as string | null,
   });
   const [paymentMethod, setPaymentMethod] = useState<'paypal' | 'bank_transfer'>(
@@ -204,6 +206,7 @@ function CheckoutContent() {
   const [quoteResult, setQuoteResult] = useState<{memberId:string;quote:db.OrderQuote} | null>(null);
   const quote = isAuthenticated&&(currentUser?.status==='approved'||currentUser?.isAdmin)&&quoteResult?.memberId===currentUser?.id ? quoteResult.quote : null;
   const quoteReady=cartQuoteMatches(quote,cart)&&(quote.shipTo??'')===(shipping.countryCode||shipping.country||'').toUpperCase();
+  const confirmBeforePayment = quoteReady && quote.confirmBeforePayment === true;
   const vat = quoteReady ? quote.tax : 0;
   const shippingFee = quoteReady?quote.shippingFee:0;
   const total = quoteReady?quote.total:subtotal;
@@ -301,7 +304,7 @@ function CheckoutContent() {
   async function handlePlaceOrder() {
     const pending=currentUser?.id?readPayPalAttempt(currentUser.id):null;
     if(pending){attemptRef.current=pending;setPaymentPending(pending);setPaymentMethod('paypal');return;}
-    if (placing || !bankConfigured || !quoteReady || paymentPending) return;
+    if (placing || (!confirmBeforePayment && !bankConfigured) || !quoteReady || paymentPending) return;
     if (!validateShipping()) {
       showToast(t('checkout.fixShippingFirst'), 'error');
       return;
@@ -310,7 +313,7 @@ function CheckoutContent() {
     const { order, error } = await placeOrder({
       items: cart,
       shipping,
-      paymentMethod: 'bank_transfer',
+      paymentMethod: confirmBeforePayment ? 'supply_request' : 'bank_transfer',
       poNumber,
       notes,
       chargeCurrency: BANK_ACCOUNT.currency,
@@ -321,6 +324,7 @@ function CheckoutContent() {
     if (error || !order) {
       // Keep the cart and stay on this step so the buyer can retry
       const message = error ?? '';
+      if (message.includes('SUPPLY_PAYMENT_POLICY_CHANGED')) setQuoteRetry(value => value + 1);
       const soldOut = message.includes('INSUFFICIENT_STOCK')
         || message.includes('PRODUCT_NOT_FOUND')
         || message.includes('PRODUCT_INACTIVE');
@@ -347,6 +351,7 @@ function CheckoutContent() {
     total: number;
     chargeCurrency?: string;
     chargeAmount?: number;
+    sourcingPaymentState?: 'held' | 'released';
     paymentDueAt?: string | null;
   }) {
     if(useStore.getState().currentUser?.id!==currentUser?.id)return;
@@ -364,6 +369,7 @@ function CheckoutContent() {
       // converted figure here is what caused the drift in the first place.
       chargeCurrency: result.chargeCurrency ?? CHARGE_CURRENCY,
       chargeAmount: result.chargeAmount ?? result.total,
+      held: result.sourcingPaymentState === 'held',
       paymentDueAt: result.paymentDueAt ?? null,
     });
     if(!attemptSignature||attemptSignature===checkoutCartSignature(useStore.getState().cart))clearCart();
@@ -383,6 +389,7 @@ function CheckoutContent() {
      the amount itself and capture directly, so the charge was whatever the page
      said it was and nothing ever checked that the money matched the order. */
   async function createPayPalOrderHandler(): Promise<string> {
+    if (!quoteReady || confirmBeforePayment) throw new Error('SUPPLY_PAYMENT_POLICY_CHANGED');
     if (paymentPending) throw new PaymentError('PAYMENT_PENDING', 202, undefined, paymentPending.orderId);
     if (!validateShipping()) {
       showToast(t('checkout.fixShippingFirst'), 'error');
@@ -501,9 +508,18 @@ function CheckoutContent() {
     {PAYPAL_CONFIGURED&&recovery?.found&&!recovery.reviewRequired&&(['CREATED','PAYER_ACTION_REQUIRED'].includes(recovery.providerStatus||'')||(!recovery.paypalOrderId&&recovery.retryAllowed))&&<div className="mt-6"><p className="mb-3 text-sm">{t('checkout.resumeExistingApproval',{defaultValue:'Continue approval for this existing order. No new WELMES order will be created.'})}</p><PayPalButtons createOrder={resumeExistingApproval} onApprove={onPayPalApprove} onError={()=>showToast(t('checkout.paymentUnavailable'),'error')} /></div>}
   </section>;
 
+  const shippingSummary = (
+    <div className="flex justify-between text-[13px]">
+      <span className="text-ink-500">{t('checkout.shipping')}</span>
+      <span className="font-medium tabular-nums">
+        {shippingFee > 0 ? formatPrice(shippingFee) : t('checkout.shippingQuoted')}
+      </span>
+    </div>
+  );
+
   return (
     <div className="bg-canvas min-h-screen pb-16">
-      {step!=='confirmed' && <div className="max-w-[960px] mx-auto px-4 pt-4"><SupplyConfirmationNotice context={{items:cart.map(item=>({id:item.product.id,label:localizedName(item.product,i18n.language),quantity:item.quantity,variant:item.setOption?.description,jan:item.product.jan}))}} /></div>}
+      {step!=='confirmed' && <div className="max-w-[960px] mx-auto px-4 pt-4"><SupplyConfirmationNotice context={{items:cart.map(item=>({id:item.product.id,label:localizedName(item.product,i18n.language),quantity:item.quantity,variant:item.setOption?.description,optionId:item.setOption?.id,unitsPerSet:item.setOption?.unitsPerSet,jan:item.product.jan}))}} /></div>}
       {/* Page header */}
       <div className="bg-white border-b border-line">
         <div className="max-w-[960px] mx-auto px-4 py-5 flex items-center gap-3">
@@ -599,6 +615,7 @@ function CheckoutContent() {
                         <div>
                           <p className="text-[11px] text-ink-300 uppercase font-medium">{brandDisplayName(item.product.brand, i18n.language)}</p>
                           <p className="text-[13px] text-ink-900 font-medium leading-tight">{localizedName(item.product, i18n.language)}</p>
+                          <p className="text-xs text-ink-500">{t('supply.'+supplyStatus(item.product))}</p>
                           {localizedName(item.product, i18n.language) !== item.product.name && (
                             <p className="text-[11px] text-ink-300 leading-tight">{item.product.name}</p>
                           )}
@@ -668,17 +685,12 @@ function CheckoutContent() {
                       <span className="font-medium tabular-nums">{formatPrice(vat)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between text-[13px]">
-                    <span className="text-ink-500">{t('checkout.shipping')}</span>
-                    <span className="font-medium tabular-nums">
-                      {shippingFee > 0 ? formatPrice(shippingFee) : t('checkout.shippingQuoted')}
-                    </span>
-                  </div>
+                  {shippingSummary}
                   <div className="border-t border-line pt-3 flex justify-between">
                     <span className="text-[14px] font-bold text-ink-900">{t('checkout.grandTotal')}</span>
                     <span className="text-[18px] font-medium tabular-nums text-ink-700">{formatPrice(total)}</span>
                   </div>
-                  <p className="text-[10px] text-ink-300 leading-relaxed">
+                  <p className="text-xs text-ink-500 leading-relaxed">
                     {t('checkout.dutiesNote')}
                   </p>
                 </div>
@@ -864,15 +876,20 @@ function CheckoutContent() {
                       <span className="tabular-nums">{formatPrice(vat)}</span>
                     </div>
                   )}
+                  {shippingSummary}
                   <div className="flex justify-between font-bold text-[15px] pt-2 border-t border-line">
                     <span>{t('cart.total')}</span>
                     <span className="tabular-nums">{formatPrice(total)}</span>
                   </div>
-                  <p className="text-[10px] text-ink-300 leading-relaxed pt-1">
+                  <p className="text-xs text-ink-500 leading-relaxed pt-1">
                     {t('checkout.dutiesNote')}
                   </p>
                 </div>
                 <div className="px-5 pb-5 space-y-3">
+                  {confirmBeforePayment && <p className="text-sm text-ink-700" role="note">{t('supply.paymentHeld')}</p>}
+                  {quoteReady && !confirmBeforePayment && <>
+                  {((quoteReady ? quote.conditionalSupply : undefined) ?? cart.some(({product,setOption})=>(product.supplyChoices?.[setOption?.id||'']??product.supplyChoices?.[''])?.status==='order')) &&
+                    <p className="text-xs leading-relaxed text-ink-700" role="note">{t(paymentMethod==='paypal'?'supply.payNow':'supply.wireReview')}</p>}
                   {/* Payment method selector */}
                   <p className="text-[11px] font-semibold text-ink-500 uppercase tracking-wide">{t('checkout.paymentMethod')}</p>
                   <div className="space-y-2">
@@ -937,11 +954,12 @@ function CheckoutContent() {
                     </div>
                   )}
 
+                  </>}
                   {localPricing.base>0&&<p className="mb-3 text-xs leading-5 text-ink-500">{t('smilyPricing.applied',{percent:localPricing.percent})}</p>}
                   {quoteError&&<div role="alert" className="mb-3 text-sm"><p>{t('common.error')}</p><button type="button" onClick={()=>setQuoteRetry(value=>value+1)} className="mt-2 underline">{t('home.retryProducts')}</button></div>}
                   {!quoteReady&&!quoteError&&<p role="status" className="mb-3 text-sm text-ink-500">{t('common.loading')}</p>}
                   {/* PayPal buttons */}
-                  {paymentMethod === 'paypal' && (
+                  {quoteReady && !confirmBeforePayment && paymentMethod === 'paypal' && (
                     <div>
                       {paypalLoading ? (
                         <div className="w-full h-11 bg-sunken rounded-lg animate-pulse" />
@@ -964,10 +982,10 @@ function CheckoutContent() {
                   )}
 
                   {/* CTA */}
-                  {paymentMethod === 'bank_transfer' && (
+                  {(confirmBeforePayment || paymentMethod === 'bank_transfer') && (
                     <button
                       onClick={() => handlePlaceOrder()}
-                      disabled={placing || !bankConfigured || !quoteReady}
+                      disabled={placing || (!confirmBeforePayment && !bankConfigured) || !quoteReady}
                       className="w-full h-11 bg-ink-700 text-white rounded-lg text-[14px] hover:bg-ink-900 transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {placing ? t('common.loading') : t('checkout.placeOrder')}
@@ -996,7 +1014,7 @@ function CheckoutContent() {
               </div>
               <h2 className="font-serif text-[22px] font-normal leading-8 text-ink-700 mb-1">{t('checkout.orderPlaced')}</h2>
               <p className="text-[14px] text-ink-500 mb-4">
-                {t('checkout.thankYou')}
+                {t(confirmed.held ? 'supply.paymentHeld' : 'checkout.thankYou')}
               </p>
               <div className="inline-block bg-sunken border border-line rounded-lg px-6 py-3">
                 <p className="text-[11px] text-ink-300 uppercase tracking-wide mb-0.5">{t('checkout.orderNumber')}</p>
@@ -1045,7 +1063,7 @@ function CheckoutContent() {
             </div>
 
             {/* Bank transfer instructions */}
-            {paymentMethod === 'bank_transfer' && showConfirmedBankDetails && (
+            {!confirmed.held && paymentMethod === 'bank_transfer' && showConfirmedBankDetails && (
               <div className="bg-white rounded-sm border border-line overflow-hidden mb-5">
                 <div className="px-5 py-4 border-b border-line flex items-center gap-2">
                   <Building2 size={15} className="text-ink-500" />
@@ -1083,14 +1101,14 @@ function CheckoutContent() {
               </div>
             )}
 
-            {paymentMethod === 'bank_transfer' && !showConfirmedBankDetails && (
+            {!confirmed.held && paymentMethod === 'bank_transfer' && !showConfirmedBankDetails && (
               <p role="alert" className="bg-sunken border border-line rounded-sm px-5 py-4 mb-6 text-[13px] text-ink-700">
                 {t('checkout.bankTransferContact')}
               </p>
             )}
 
             {/* What's next */}
-            {(paymentMethod !== 'bank_transfer' || showConfirmedBankDetails) && <div className="bg-sunken border border-line rounded-sm px-5 py-4 mb-6 text-[13px] text-ink-500 space-y-2">
+            {!confirmed.held && (paymentMethod !== 'bank_transfer' || showConfirmedBankDetails) && <div className="bg-sunken border border-line rounded-sm px-5 py-4 mb-6 text-[13px] text-ink-500 space-y-2">
               <p className="font-semibold text-ink-700">{t('checkout.whatsNext')}</p>
               <ol className="list-decimal list-inside space-y-1 text-ink-500">
                 {paymentMethod === 'bank_transfer' ? (

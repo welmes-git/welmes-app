@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-11-09T05:05:33.218Z",
+  "results": [
+    {
+      "path": "/de/products/5986/ttf-eye-sheets-2-sheets-5986",
+      "status": 200,
+      "language": "de",
+      "robots": "index,follow",
+      "xRobots": null,
+      "canonical": "https://www.welmes.business/de/products/5986/ttf-eye-sheets-2-sheets-5986",
+      "h1": "TTF Augenpads — 2 Pads",
+      "jsonLd": true
+    },
+    {
+      "path": "/es/products/5996/collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+      "status": 200,
+      "language": "es",
+      "robots": "index,follow",
+      "xRobots": null,
+      "canonical": "https://www.welmes.business/es/products/5996/collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+      "h1": "Polvo de colágeno con hierbas japonesas y chinas",
+      "jsonLd": true
+    },
+    {
+      "path": "/ru/products/5991/diamond-lychee-5991",
+      "status": 200,
+      "language": "ru",
+      "robots": "index,follow",
+      "xRobots": null,
+      "canonical": "https://www.welmes.business/ru/products/5991/diamond-lychee-5991",
+      "h1": "Diamond Lychee",
+      "jsonLd": true
+    }
+  ]
+}

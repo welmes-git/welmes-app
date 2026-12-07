@@ -1,0 +1,8 @@
+{
+  "postgres": "17.6",
+  "ordinaryTablesCompared": 119,
+  "rows": 73222,
+  "allRowsAndGeneratedColumnsMatch": true,
+  "parseTimeDependencyTocRepair": true,
+  "restoreAndCompareSeconds": 15.299
+}

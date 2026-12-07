@@ -1,0 +1,17 @@
+HTTP/2 200 
+accept-ranges: bytes
+access-control-allow-origin: *
+age: 0
+cache-control: public, max-age=31536000, immutable
+content-disposition: inline; filename="1280.webp"
+content-type: image/webp
+date: Sun, 18 Oct 2026 14:22:02 GMT
+etag: "608e2234e6e073b34aca08b7669553d8"
+last-modified: Sun, 18 Oct 2026 14:22:02 GMT
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-robots-tag: noindex
+x-vercel-cache: MISS
+x-vercel-id: hnd1::nklmf-1792333321594-4bf0ba07afb4
+content-length: 148238
+

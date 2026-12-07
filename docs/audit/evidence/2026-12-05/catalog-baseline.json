@@ -1,0 +1,178 @@
+{
+  "differences": [
+    {
+      "field": "column cart_items.product_id",
+      "local": "bigint required",
+      "live": "integer required"
+    },
+    {
+      "field": "column cart_items.updated_at",
+      "local": "timestamp with time zone required",
+      "live": "timestamp with time zone nullable"
+    },
+    {
+      "field": "column members.address",
+      "local": "text required",
+      "live": "text nullable"
+    },
+    {
+      "field": "column members.business_number",
+      "local": "text required",
+      "live": "text nullable"
+    },
+    {
+      "field": "column members.company_name",
+      "local": "text required",
+      "live": "text nullable"
+    },
+    {
+      "field": "column members.is_admin",
+      "local": "boolean required",
+      "live": "boolean nullable"
+    },
+    {
+      "field": "column members.phone",
+      "local": "text required",
+      "live": "text nullable"
+    },
+    {
+      "field": "column members.representative",
+      "local": "text required",
+      "live": "text nullable"
+    },
+    {
+      "field": "column members.status",
+      "local": "text required",
+      "live": "text nullable"
+    },
+    {
+      "field": "column order_items.quantity",
+      "local": "integer required",
+      "live": "integer nullable"
+    },
+    {
+      "field": "column orders.status",
+      "local": "text required",
+      "live": "text nullable"
+    },
+    {
+      "field": "column orders.subtotal",
+      "local": "integer required",
+      "live": "integer nullable"
+    },
+    {
+      "field": "column orders.total",
+      "local": "integer required",
+      "live": "integer nullable"
+    },
+    {
+      "field": "column orders.vat",
+      "local": "integer required",
+      "live": "integer nullable"
+    },
+    {
+      "field": "column products.brand",
+      "local": "text required",
+      "live": "text nullable"
+    },
+    {
+      "field": "column products.category",
+      "local": "text required",
+      "live": "text nullable"
+    },
+    {
+      "field": "column products.original_price",
+      "local": "integer required",
+      "live": "integer nullable"
+    },
+    {
+      "field": "column products.wholesale_price",
+      "local": "integer required",
+      "live": "integer nullable"
+    },
+    {
+      "field": "policy members.members_insert_own",
+      "local": "present",
+      "live": null
+    },
+    {
+      "field": "policy members.members_select_own",
+      "local": "present",
+      "live": null
+    },
+    {
+      "field": "policy products.products_admin_direct_access",
+      "local": "present",
+      "live": null
+    },
+    {
+      "field": "column cart_items.id",
+      "local": null,
+      "live": "uuid required"
+    },
+    {
+      "field": "policy cart_items.cart_delete_own",
+      "local": null,
+      "live": "present"
+    },
+    {
+      "field": "policy cart_items.cart_insert_own",
+      "local": null,
+      "live": "present"
+    },
+    {
+      "field": "policy cart_items.cart_select_own",
+      "local": null,
+      "live": "present"
+    },
+    {
+      "field": "policy cart_items.cart_update_own",
+      "local": null,
+      "live": "present"
+    },
+    {
+      "field": "policy members.members_insert",
+      "local": null,
+      "live": "present"
+    },
+    {
+      "field": "policy members.members_select",
+      "local": null,
+      "live": "present"
+    },
+    {
+      "field": "policy products.products_delete",
+      "local": null,
+      "live": "present"
+    },
+    {
+      "field": "policy products.products_insert",
+      "local": null,
+      "live": "present"
+    },
+    {
+      "field": "policy products.products_select",
+      "local": null,
+      "live": "present"
+    },
+    {
+      "field": "policy products.products_update",
+      "local": null,
+      "live": "present"
+    }
+  ],
+  "baselineThrough": "20261121_buyer_support_operations.sql",
+  "local": 37,
+  "live": 37,
+  "matched": 29,
+  "different": [
+    "columns cart_items",
+    "columns members",
+    "columns order_items",
+    "columns orders",
+    "columns products",
+    "rls cart_items",
+    "rls members",
+    "rls products"
+  ]
+}

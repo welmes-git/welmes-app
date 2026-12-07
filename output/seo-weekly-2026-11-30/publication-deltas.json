@@ -1,0 +1,204 @@
+{
+  "checkedAt": "2026-11-30T10:33:30.923Z",
+  "since": "2026-11-23T01:07:38.073Z",
+  "result": {
+    "changed_rows": 230,
+    "statuses": [
+      {
+        "status": "inactive",
+        "products": 230,
+        "last_change": "2026-11-29T20:13:16.696052+00:00",
+        "first_change": "2026-11-24T07:14:56.669246+00:00"
+      }
+    ],
+    "daily": [
+      {
+        "day": "2026-11-24",
+        "status": "inactive",
+        "products": 8
+      },
+      {
+        "day": "2026-11-25",
+        "status": "inactive",
+        "products": 31
+      },
+      {
+        "day": "2026-11-26",
+        "status": "inactive",
+        "products": 44
+      },
+      {
+        "day": "2026-11-27",
+        "status": "inactive",
+        "products": 32
+      },
+      {
+        "day": "2026-11-28",
+        "status": "inactive",
+        "products": 70
+      },
+      {
+        "day": "2026-11-29",
+        "status": "inactive",
+        "products": 36
+      },
+      {
+        "day": "2026-11-30",
+        "status": "inactive",
+        "products": 9
+      }
+    ],
+    "top_groups": [
+      {
+        "brand": "ロート製薬",
+        "status": "inactive",
+        "category": "Skincare",
+        "products": 26
+      },
+      {
+        "brand": "ユニリーバ",
+        "status": "inactive",
+        "category": "Body Care",
+        "products": 23
+      },
+      {
+        "brand": "貝印",
+        "status": "inactive",
+        "category": "Health Food",
+        "products": 19
+      },
+      {
+        "brand": "ジレット",
+        "status": "inactive",
+        "category": "Beauty Tools",
+        "products": 15
+      },
+      {
+        "brand": "P＆G",
+        "status": "inactive",
+        "category": "Hair Care",
+        "products": 7
+      },
+      {
+        "brand": "コーセーコスメポート",
+        "status": "inactive",
+        "category": "Hair Care",
+        "products": 7
+      },
+      {
+        "brand": "ロート製薬",
+        "status": "inactive",
+        "category": "Sun Care",
+        "products": 7
+      },
+      {
+        "brand": "ダリヤ",
+        "status": "inactive",
+        "category": "Hair Care",
+        "products": 6
+      },
+      {
+        "brand": "ユニリーバ",
+        "status": "inactive",
+        "category": "Hair Care",
+        "products": 6
+      },
+      {
+        "brand": "ロート製薬",
+        "status": "inactive",
+        "category": "Cleansing",
+        "products": 6
+      },
+      {
+        "brand": "P&G",
+        "status": "inactive",
+        "category": "Hair Care",
+        "products": 5
+      },
+      {
+        "brand": "グリーンベル",
+        "status": "inactive",
+        "category": "Nail",
+        "products": 5
+      },
+      {
+        "brand": "コーセーコスメポート",
+        "status": "inactive",
+        "category": "Skincare",
+        "products": 5
+      },
+      {
+        "brand": "ライオン",
+        "status": "inactive",
+        "category": "Oral Care",
+        "products": 5
+      },
+      {
+        "brand": "クラシエ",
+        "status": "inactive",
+        "category": "Skincare",
+        "products": 4
+      },
+      {
+        "brand": "エビス",
+        "status": "inactive",
+        "category": "Oral Care",
+        "products": 3
+      },
+      {
+        "brand": "クラシエ",
+        "status": "inactive",
+        "category": "Mask Pack",
+        "products": 3
+      },
+      {
+        "brand": "クラシエホームプロダクツ販売",
+        "status": "inactive",
+        "category": "Body Care",
+        "products": 3
+      },
+      {
+        "brand": "サンスター",
+        "status": "inactive",
+        "category": "Oral Care",
+        "products": 3
+      },
+      {
+        "brand": "ヘンケルジャパン",
+        "status": "inactive",
+        "category": "Hair Care",
+        "products": 3
+      },
+      {
+        "brand": "マンダム",
+        "status": "inactive",
+        "category": "Health Food",
+        "products": 3
+      },
+      {
+        "brand": "レキットベンキーザー",
+        "status": "inactive",
+        "category": "Nail",
+        "products": 3
+      },
+      {
+        "brand": "グリーンベル",
+        "status": "inactive",
+        "category": "Health Food",
+        "products": 2
+      },
+      {
+        "brand": "コーセーコスメポート",
+        "status": "inactive",
+        "category": "Body Care",
+        "products": 2
+      },
+      {
+        "brand": "サンスター",
+        "status": "inactive",
+        "category": "Fragrance",
+        "products": 2
+      }
+    ]
+  }
+}

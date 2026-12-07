@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-10-18T11:38:07.658Z",
+  "origin": "https://welmes-9iw3f946a-welmes0001-8815s-projects.vercel.app",
+  "results": [
+    {
+      "path": "/ko",
+      "status": 200,
+      "pass": true,
+      "asset": "/assets/index-BqZ6HabM.js"
+    },
+    {
+      "path": "/ko/login",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/ko/register",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/ko/checkout",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/ko/support",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/api/catalog?kind=page&limit=1",
+      "status": 503,
+      "pass": false
+    },
+    {
+      "path": "/sitemaps/en.xml",
+      "status": 200,
+      "pass": true,
+      "urls": 11
+    },
+    {
+      "path": "/api/paypal",
+      "status": 405,
+      "pass": true
+    }
+  ],
+  "pass": false
+}

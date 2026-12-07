@@ -1,0 +1,13 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+process.chdir(new URL('../', import.meta.url).pathname);
+loadEnvFiles();
+const db = createSupabase(createClient);
+const a = await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+if (a.error) throw new Error('login fail');
+const q = process.argv[2];
+const { data, error } = await db.from('products_admin').select('id,name,status,stock,sd_last_checked_at,set_options').ilike('name', q).order('id');
+if (error) throw new Error(error.message);
+const act = data.filter(r=>r.status==='active');
+console.log(JSON.stringify({ q, total: data.length, active: act.length, inactive: data.length-act.length, rows: data.map(r=>({id:r.id,st:r.status,stock:r.stock,o:(r.set_options||[]).length,chk:(r.sd_last_checked_at||'').slice(0,16),n:(r.name||'').slice(0,44)})) }, null, 1));
+process.exit(0);

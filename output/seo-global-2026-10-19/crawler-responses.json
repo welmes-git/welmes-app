@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-10-19T05:46:22.608Z",
+  "results": [
+    {
+      "requestedUserAgent": "Googlebot",
+      "status": 200,
+      "robots": "index,follow",
+      "ssr": true,
+      "canonical": "https://www.welmes.business/products/5972/product-5972"
+    },
+    {
+      "requestedUserAgent": "OAI-SearchBot",
+      "status": 200,
+      "robots": "index,follow",
+      "ssr": true,
+      "canonical": "https://www.welmes.business/products/5972/product-5972"
+    },
+    {
+      "requestedUserAgent": "bingbot",
+      "status": 200,
+      "robots": "index,follow",
+      "ssr": true,
+      "canonical": "https://www.welmes.business/products/5972/product-5972"
+    }
+  ],
+  "apex": {
+    "status": 308,
+    "location": "https://www.welmes.business/ko"
+  },
+  "limits": "These are HTTP requests with named user agents, not proof that the actual crawler IP fetched or indexed the page."
+}

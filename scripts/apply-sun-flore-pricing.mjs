@@ -4,12 +4,7 @@ import { queryDatabase } from './lib/supabase-management.mjs';
 
 const directory = 'output/sun-flore-pricing-2026-10-26';
 const price = { originalPrice: 13000, wholesalePrice: 8800, confirmedSupplyMinimum: 1000, costPrice: 6000 };
-export const options = [
-  { id: 'SUN_FLORE_1', description: '1 unit - Initial evaluation', unitsPerSet: 1, wholesalePrice: 8800, originalPrice: 13000 },
-  { id: 'SUN_FLORE_3', description: '3 units - Small introduction', unitsPerSet: 3, wholesalePrice: 25500, originalPrice: 39000 },
-  { id: 'SUN_FLORE_6', description: '6 units - Recommended introduction', unitsPerSet: 6, wholesalePrice: 49200, originalPrice: 78000 },
-  { id: 'SUN_FLORE_12', description: '12 units - Repeat orders', unitsPerSet: 12, wholesalePrice: 96000, originalPrice: 156000 },
-];
+export const options = JSON.parse(await fs.readFile(new URL('../docs/sun-flore/wholesale-options.json',import.meta.url),'utf8'));
 const shipping = {
   en: 'Approved business members can view unit and set prices. Contact WELMES for orders of 24 or more units, case packing, dispatch timing and international shipping.',
   ko: '승인된 사업자 회원은 단품과 세트 가격을 확인할 수 있습니다. 24개 이상 주문, 박스 입수량, 출고일과 국제 배송비는 WELMES에 문의해 주세요.',

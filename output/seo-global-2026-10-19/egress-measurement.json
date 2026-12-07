@@ -1,0 +1,43 @@
+{
+  "checkedAt": "2026-10-19T05:32:09.679Z",
+  "productId": 5984,
+  "cachedSourceMatched": true,
+  "metadataRequests": [
+    {
+      "fields": [
+        "id",
+        "name",
+        "name_en",
+        "brand",
+        "category",
+        "subcategory",
+        "image",
+        "images",
+        "discount",
+        "tags",
+        "rating",
+        "reviews",
+        "description_i18n_status",
+        "seo_languages",
+        "stock",
+        "status",
+        "created_at",
+        "updated_at",
+        "seo_slug",
+        "seo_title",
+        "seo_description",
+        "search_aliases",
+        "name_en_status",
+        "jan",
+        "seo_readiness_version",
+        "seo_content_hash"
+      ],
+      "bytes": 1135,
+      "status": 200
+    }
+  ],
+  "priorFullResponseBytes": 16234,
+  "currentResponseBytes": 1135,
+  "reductionPercent": 93,
+  "note": "One public detail response measured uncompressed. Not total billing, total site traffic or a projection of future usage."
+}

@@ -1,0 +1,5 @@
+[
+  {
+    "definition": " SELECT id,\n    name,\n    brand,\n    category,\n    image,\n    original_price,\n    wholesale_price,\n    discount,\n    tags,\n    rating,\n    reviews,\n    description,\n    stock,\n    status,\n    set_options,\n    created_at,\n    images,\n    name_en,\n    sd_product_id,\n    sd_dealer_id,\n    sd_dealer_name,\n    sd_last_checked_at,\n    seo_slug,\n    seo_title,\n    seo_description,\n    search_aliases,\n    name_en_status,\n    name_en_confidence,\n    name_en_source,\n    name_en_generated_at,\n    name_en_approved_at,\n    name_en_approved_by,\n    jan,\n    name_en_manual_locked,\n    subcategory,\n    updated_at,\n    description_i18n,\n    description_i18n_status,\n    description_i18n_generated_at,\n    description_i18n_manual_locked,\n    name_i18n,\n    name_i18n_status,\n    name_i18n_generated_at,\n    name_i18n_manual_locked,\n    sd_wholesale_price,\n    sd_price_checked_at\n   FROM products\n  WHERE is_admin();"
+  }
+]

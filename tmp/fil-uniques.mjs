@@ -1,0 +1,6 @@
+import { createHash } from 'node:crypto'; import { loadLocalEnv } from '../scripts/lib/product-name-providers.mjs';
+const env=loadLocalEnv(); const {createClient}=await import('@supabase/supabase-js'); const sb=createClient(env.VITE_SUPABASE_URL,env.VITE_SUPABASE_ANON_KEY);const {error:auth}=await sb.auth.signInWithPassword({email:env.WELMES_ADMIN_EMAIL,password:env.WELMES_ADMIN_PASSWORD});if(auth)throw auth;
+const{languageRows}=await import('../scripts/lib/translation-read.mjs');const rows=await languageRows(sb);
+const unique=(field,needs)=>{const m=new Map;for(const p of rows){if(!needs(p))continue;const v=String(p[field]||'').trim();if(v)m.set(v,(m.get(v)||0)+1);}return [...m].sort((a,b)=>b[1]-a[1]);};
+const desc=unique('description',p=>!!p.description?.trim()&&!p.description_i18n?.fil);const names=unique('name',p=>!p.name_i18n?.fil);
+console.log(JSON.stringify({missingFilNameProducts:rows.filter(p=>!p.name_i18n?.fil).length,uniqueJapaneseNames:names.length,missingFilDescriptionProducts:rows.filter(p=>p.description?.trim()&&!p.description_i18n?.fil).length,uniqueJapaneseDescriptions:desc.length,topNames:names.slice(0,10),topDescriptions:desc.slice(0,10).map(([s,n])=>[n,s.slice(0,1000)])},null,2));

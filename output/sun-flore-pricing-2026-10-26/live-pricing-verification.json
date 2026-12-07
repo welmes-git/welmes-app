@@ -1,0 +1,99 @@
+{
+  "checkedAt": "2026-10-26T06:05:48.739Z",
+  "prices": [
+    {
+      "id": "SUN_FLORE_1",
+      "description": "1 unit - Initial evaluation",
+      "unitsPerSet": 1,
+      "originalPrice": 13000,
+      "wholesalePrice": 8800
+    },
+    {
+      "id": "SUN_FLORE_3",
+      "description": "3 units - Small introduction",
+      "unitsPerSet": 3,
+      "originalPrice": 39000,
+      "wholesalePrice": 25500
+    },
+    {
+      "id": "SUN_FLORE_6",
+      "description": "6 units - Recommended introduction",
+      "unitsPerSet": 6,
+      "originalPrice": 78000,
+      "wholesalePrice": 49200
+    },
+    {
+      "id": "SUN_FLORE_12",
+      "description": "12 units - Repeat orders",
+      "unitsPerSet": 12,
+      "originalPrice": 156000,
+      "wholesalePrice": 96000
+    }
+  ],
+  "stock": 1000,
+  "quotes": [
+    {
+      "units": 1,
+      "country": "JP",
+      "subtotal": 8800,
+      "tax": 880,
+      "total": 9680
+    },
+    {
+      "units": 1,
+      "country": "KR",
+      "subtotal": 8800,
+      "tax": 0,
+      "total": 8800
+    },
+    {
+      "units": 3,
+      "country": "JP",
+      "subtotal": 25500,
+      "tax": 2550,
+      "total": 28050
+    },
+    {
+      "units": 3,
+      "country": "KR",
+      "subtotal": 25500,
+      "tax": 0,
+      "total": 25500
+    },
+    {
+      "units": 6,
+      "country": "JP",
+      "subtotal": 49200,
+      "tax": 4920,
+      "total": 54120
+    },
+    {
+      "units": 6,
+      "country": "KR",
+      "subtotal": 49200,
+      "tax": 0,
+      "total": 49200
+    },
+    {
+      "units": 12,
+      "country": "JP",
+      "subtotal": 96000,
+      "tax": 9600,
+      "total": 105600
+    },
+    {
+      "units": 12,
+      "country": "KR",
+      "subtotal": 96000,
+      "tax": 0,
+      "total": 96000
+    }
+  ],
+  "mixedQuote": {
+    "subtotal": 205000,
+    "totalUnits": 25
+  },
+  "publicMemberPricesExposed": false,
+  "publicPurchaseCostExposed": false,
+  "ordersCreated": 0
+}

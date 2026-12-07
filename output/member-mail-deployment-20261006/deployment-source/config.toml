@@ -1,0 +1,5 @@
+project_id = "welmes-member-mail"
+[functions.member-mail-worker]
+verify_jwt = false
+[functions.send-email]
+verify_jwt = true

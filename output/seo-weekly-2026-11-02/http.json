@@ -1,0 +1,82 @@
+{
+  "checkedAt": "2026-11-02T06:40:26.081Z",
+  "results": [
+    {
+      "path": "/wholesale/skincare",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": "public, max-age=0",
+      "xRobots": null,
+      "robots": [
+        "index,follow"
+      ],
+      "canonical": "https://www.welmes.business/wholesale/skincare",
+      "h1Text": "Japanese skincare wholesale for retailers",
+      "menuWholesaleRemoved": true,
+      "asset": "/assets/index-Drb9LuRn.js",
+      "noindex": false,
+      "jsonLd": true,
+      "snapshotWarning": false
+    },
+    {
+      "path": "/brands/smily-method",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": "public, max-age=0",
+      "xRobots": null,
+      "robots": [
+        "index,follow"
+      ],
+      "canonical": "https://www.welmes.business/brands/smily-method",
+      "h1Text": "",
+      "h1ImageAlt": "SMILY METHOD",
+      "menuWholesaleRemoved": true,
+      "asset": "/assets/index-Drb9LuRn.js",
+      "noindex": false,
+      "jsonLd": true,
+      "snapshotWarning": false
+    },
+    {
+      "path": "/zh-TW/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": "public, max-age=0",
+      "xRobots": null,
+      "robots": [
+        "index,follow"
+      ],
+      "canonical": "https://www.welmes.business/zh-TW/products/5984/ttf-moisturizing-cream-5984",
+      "h1Text": "TTF保溼霜",
+      "menuWholesaleRemoved": true,
+      "asset": "/assets/index-Drb9LuRn.js",
+      "noindex": false,
+      "jsonLd": true,
+      "snapshotWarning": false
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "cacheControl": "public, max-age=0",
+      "xRobots": null,
+      "publicAllowed": true,
+      "sitemap": true,
+      "sitemapUrl": "https://www.welmes.business/sitemap-index.xml"
+    },
+    {
+      "path": "/api/catalog?kind=page&search=%EC%84%A0%EC%BC%80%EC%96%B4&sort=relevance&limit=3",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "public, max-age=60",
+      "xRobots": "noindex",
+      "total": 85,
+      "items": 3,
+      "ids": [
+        5470,
+        5356,
+        5355
+      ],
+      "snapshot": false
+    }
+  ]
+}

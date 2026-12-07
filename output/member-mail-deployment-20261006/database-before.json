@@ -1,0 +1,18 @@
+[
+  {
+    "proname": "claim_member_mail",
+    "definition": "CREATE OR REPLACE FUNCTION public.claim_member_mail(p_limit integer DEFAULT 10)\n RETURNS SETOF member_mail_outbox\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nbegin\n update public.member_mail_outbox set status='failed',locked_at=null,last_error='Delivery lease expired after maximum attempts' where status='processing' and locked_at<now()-interval '5 minutes' and attempts>=8;\n return query update public.member_mail_outbox set status='processing',locked_at=now(),attempts=attempts+1 where id in\n (select id from public.member_mail_outbox where attempts<8 and ((status in ('pending','failed') and available_at<=now()) or (status='processing' and locked_at<now()-interval '5 minutes')) order by created_at for update skip locked limit least(greatest(p_limit,1),20)) returning *;\nend $function$\n"
+  },
+  {
+    "proname": "member_application_events",
+    "definition": "CREATE OR REPLACE FUNCTION public.member_application_events()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\ndeclare event_name text; body jsonb;\nbegin\n if new.status is distinct from old.status and new.status in ('approved','rejected') then\n  if new.status='approved' and old.application_state <> 'submitted' then raise exception 'APPLICATION_NOT_SUBMITTED'; end if;\n  event_name:=new.status;\n elsif new.application_state is distinct from old.application_state and new.application_state in ('submitted','changes_requested') then event_name:=new.application_state;\n else return new; end if;\n body:=jsonb_build_object('email',new.email,'companyName',new.company_name,'reason',new.review_reason);\n insert into public.member_mail_outbox(member_id,event,audience,payload) values(new.id,event_name,'member',body);\n if event_name='submitted' then insert into public.member_mail_outbox(member_id,event,audience,payload) values(new.id,event_name,'admin',body); end if;\n return new;\nend $function$\n"
+  },
+  {
+    "proname": "retry_member_mail",
+    "definition": "CREATE OR REPLACE FUNCTION public.retry_member_mail(p_id uuid)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nbegin\n if not public.is_admin() then raise exception 'ADMIN_REQUIRED'; end if;\n update public.member_mail_outbox set status='pending',attempts=0,available_at=now(),last_error=null,locked_at=null where id=p_id and status='failed';\n if not found then raise exception 'MAIL_NOT_RETRYABLE'; end if;\nend $function$\n"
+  },
+  {
+    "proname": "admin_member_mail_language",
+    "definition": "CREATE OR REPLACE FUNCTION public.admin_member_mail_language(p_member_id uuid)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'auth'\nAS $function$\ndeclare selected_language text;\nbegin\n if not public.is_admin() then raise exception 'ADMIN_REQUIRED'; end if;\n select nullif(u.raw_user_meta_data->>'language','') into selected_language from public.members m join auth.users u on u.id=m.auth_id where m.id=p_member_id;\n return coalesce(selected_language,'en');\nend $function$\n"
+  }
+]

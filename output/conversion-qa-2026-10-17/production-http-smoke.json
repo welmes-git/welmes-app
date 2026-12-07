@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-10-17T05:55:37.733Z",
+  "deployment": "dpl_2gp2WrPXa4zj8ACd8sSTGn8fisyN",
+  "results": [
+    {
+      "path": "/ko",
+      "status": 200,
+      "source": null,
+      "pass": true,
+      "asset": "/assets/index-BtkWd785.js",
+      "matchesStagedBuild": true
+    },
+    {
+      "path": "/ko/products/5996/collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+      "status": 200,
+      "source": null,
+      "pass": true
+    },
+    {
+      "path": "/api/catalog?kind=page&limit=1",
+      "status": 200,
+      "source": "live",
+      "pass": true
+    },
+    {
+      "path": "/api/paypal",
+      "status": 405,
+      "source": null,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

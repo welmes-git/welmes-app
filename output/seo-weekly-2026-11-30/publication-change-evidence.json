@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-11-30T10:34:14.721Z",
+  "since": "2026-11-23T01:07:38.073Z",
+  "scope": "Aggregate supplier-change corroboration for inactive SEO change rows. No price values, source descriptions, contacts or customer records.",
+  "result": {
+    "inactive_changed": 230,
+    "zero_stock": 230,
+    "supplier_linked": 230,
+    "matched_sold_out_log": 230,
+    "matched_changes": [
+      {
+        "products": 228,
+        "change_type": "price_up"
+      },
+      {
+        "products": 230,
+        "change_type": "sold_out"
+      }
+    ]
+  }
+}

@@ -1,4 +1,42 @@
 {
+  "supply": {
+    "payNow": "PayPal cobra al completar el pago. Después confirmamos el suministro y solicitamos su aprobación si cambian las condiciones.",
+    "paymentHeld": "Confirmaremos la disponibilidad de todo el pedido antes del pago. Espere las instrucciones de transferencia en su historial de pedidos.",
+    "wireReview": "Verificamos la transferencia y la disponibilidad por separado. Le pediremos que apruebe cualquier cambio.",
+    "response": {
+      "notice": "Solicitaremos su conformidad con los cambios de cantidad, precio y flete antes del envío.",
+      "quote": "Solicitar cotización revisada",
+      "wait": "Esperar la cantidad completa",
+      "cancel": "Solicitar cancelación",
+      "saved": "Respuesta registrada",
+      "terms": "Revisar la cotización"
+    },
+    "noticeTemplates": {
+      "received": "Solicitud de pedido recibida.",
+      "checking": "Estamos comprobando la disponibilidad.",
+      "confirmed": "Suministro confirmado.",
+      "partial": "Solo se dispone de una parte. Revise las condiciones.",
+      "delayed": "La confirmación está tardando más de lo previsto.",
+      "failed": "No se pudo confirmar el suministro.",
+      "payment": "Revise la solicitud de pago.",
+      "ordered": "Su pedido está confirmado.",
+      "cancellation": "Revise el estado de cancelación y reembolso."
+    },
+    "progress": {"pending": "Pendiente de confirmación", "partial": "Cantidad parcialmente confirmada", "confirmed": "Suministro confirmado", "failed": "Suministro no disponible", "released": "Reserva liberada"},
+    "stock": "En stock",
+    "order": "Disponible para pedido",
+    "request": "Disponible bajo consulta",
+    "temporary": "Temporalmente no disponible",
+    "out": "Agotado",
+    "discontinued": "Descatalogado",
+    "note": "La cantidad y el plazo están sujetos a confirmación. Para pedidos grandes, seleccione los lotes y envíe una consulta.",
+    "limit": "Esta cantidad requiere confirmación. Envíe los lotes seleccionados en una consulta.",
+    "sets": "Lotes",
+    "startDate": "Desde",
+    "endDate": "Hasta",
+    "previous": "Anterior",
+    "next": "Siguiente"
+  },
   "common": {
     "login": "Iniciar sesión",
     "logout": "Cerrar sesión",
@@ -405,7 +443,7 @@
     "taxDomestic": "Impuesto al consumo ({{rate}}%)",
     "shipping": "Envío",
     "shippingQuoted": "Se cotiza aparte",
-    "dutiesNote": "Incoterms: DAP. El total cubre solo la mercancía y el flete internacional. Los aranceles de importación, el IVA y las tasas de aduana corren a cargo del destinatario.",
+    "dutiesNote": "Incoterms: DAP. Los aranceles de importación, el IVA y las tasas de aduana corren a cargo del destinatario.",
     "selectCountry": "Selecciona un país",
     "errCountry": "Selecciona el país de destino"
   },

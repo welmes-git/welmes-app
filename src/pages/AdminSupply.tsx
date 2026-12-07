@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import AdminShell from "../components/admin/AdminShell";
 import { useStore } from "../store/useStore";
 import AdminPager from "../components/AdminPager";
+import ProcurementPolicies from "../components/admin/ProcurementPolicies";
 import {
   useAdminProductPage,
   useCatalogFacets,
@@ -21,7 +22,7 @@ import { buildSettlement, toCsv } from "../lib/settlement";
 
 /**
  * Brand supply pilot (受注後仕入): suppliers, purchase prices, purchase orders, monthly settlement.
- * Admin-only, English like the rest of the admin. Products without a supplier count as WELMES stock.
+ * Admin-only, English like the rest of the admin. Unmapped products require sourcing review.
  */
 type Tab = "suppliers" | "prices" | "orders" | "settlement";
 const TABS: { id: Tab; label: string }[] = [
@@ -139,7 +140,7 @@ export default function AdminSupply() {
         ))}
       </nav>
       {tab === "suppliers" && (
-        <SuppliersTab suppliers={suppliers} report={report} />
+        <><ProcurementPolicies suppliers={suppliers}/><SuppliersTab suppliers={suppliers} report={report} /></>
       )}
       {tab === "prices" && (
         <PricesTab
@@ -183,7 +184,7 @@ const EMPTY_SUPPLIER: Omit<Supplier, "id" | "isInternal"> = {
   accountType: "普通",
   accountNumber: "",
   accountHolder: "",
-  paymentTerms: "月末締め翌月末払い",
+  paymentTerms: "",
   notes: "",
 };
 
@@ -379,7 +380,6 @@ function PricesTab({
   const [page, setPage] = useState(1);
   const [selectingAll, setSelectingAll] = useState(false);
 
-  const internalId = suppliers.find((s) => s.isInternal)?.id;
   const { data: facets } = useCatalogFacets();
   const brands = useMemo(
     () => (facets?.brands ?? []).map(([b]) => b).sort(),
@@ -438,17 +438,6 @@ function PricesTab({
       report({ message: a("Cost must be a number ≥ 0") }, "");
       return;
     }
-    // cost_price is required, so a product without one can't just switch supplier
-    if (cost === undefined && ids.some((id) => !supplyMap.has(id))) {
-      report(
-        {
-          message:
-            a("Some selected products have no cost yet — enter a cost to assign them"),
-        },
-        "",
-      );
-      return;
-    }
     const { error } = await supply.saveProductSupply(ids, bulkSupplier, cost);
     if (report(error, a("Updated {0} products", ids.length))) {
       setSelected(new Set());
@@ -462,8 +451,8 @@ function PricesTab({
       report({ message: a("Cost must be a number ≥ 0") }, "");
       return;
     }
-    const supplierId = supplyMap.get(productId)?.supplierId ?? internalId;
-    if (!supplierId) return;
+    const supplierId = supplyMap.get(productId)?.supplierId;
+    if (!supplierId) { report({message:a("공급사를 먼저 선택하세요.")},"");return; }
     const { error } = await supply.saveProductSupply(
       [productId],
       supplierId,
@@ -533,6 +522,7 @@ function PricesTab({
             value={bulkCost}
             onChange={(e) => setBulkCost(e.target.value)}
           />
+          <p className="text-xs">{a("공급처 변경 시 이전 공급처의 매입가는 이월되지 않습니다.")}</p>
           <button className={btn} disabled={!bulkSupplier} onClick={applyBulk}>{a("Apply")}</button>
           <button className={btnGhost} onClick={() => setSelected(new Set())}>{a("Clear")}</button>
         </div>
@@ -574,7 +564,7 @@ function PricesTab({
               const cost =
                 draft !== undefined ? Number(draft) : mapped?.costPrice;
               const margin =
-                cost !== undefined && p.wholesalePrice > 0
+                cost != null && p.wholesalePrice > 0
                   ? (1 - cost / p.wholesalePrice) * 100
                   : null;
               return (
@@ -598,7 +588,7 @@ function PricesTab({
                     {mapped ? (
                       supplierName(suppliers, mapped.supplierId)
                     ) : (
-                      <span className="text-[#999]">{a("WELMES stock")}</span>
+                      <span className="text-[#999]">{a("공급처 미확인")}</span>
                     )}
                   </td>
                   <td className={td}>{yen(p.wholesalePrice)}</td>
@@ -675,7 +665,7 @@ function poEmail(po: PurchaseOrder, supplier: Supplier | undefined) {
       ...lines,
       "",
       `小計(税抜): ${yen(subtotal)}`,
-      `お支払い: ${supplier?.paymentTerms ?? "月末締め翌月末払い"}`,
+      `お支払い: ${supplier?.paymentTerms || "未確認"}`,
       "",
       "出荷後、送り状番号をご返信ください。",
     ].join("\n"),

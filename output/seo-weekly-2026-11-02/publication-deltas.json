@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-11-02T06:44:21.536Z",
+  "since": "2026-10-26T02:17:50.363Z",
+  "limit": 100,
+  "rows": [
+    {
+      "id": 5997,
+      "status": "active",
+      "seo_slug": "sun-flore-natural-treatment-shampoo-280ml",
+      "seo_languages": [
+        "en",
+        "ja",
+        "ko",
+        "zh",
+        "zh-TW",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "changed_at": "2026-10-26 06:03:36.070054+00"
+    }
+  ]
+}

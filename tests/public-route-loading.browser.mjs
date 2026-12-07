@@ -28,3 +28,36 @@ for(const width of [390,1440])test(`failed public route chunk keeps localized re
   blocked=false;await Promise.all([page.waitForEvent('load'),recovery.getByRole('button',{name:ko.brands.retry,exact:true}).click()]);await page.waitForLoadState('networkidle');assert.equal(await page.locator('[data-public-route-error]').count(),0);assert.equal(await page.locator('html').getAttribute('lang'),'ko');await page.locator('h1').waitFor();assert.ok(attempts>=2);
  }finally{await context.close();}
 });
+
+test('guest wholesale guide and translated homepage fit mobile, tablet and desktop', async () => {
+  for (const locale of ['en','ko','ja','zh','zh-TW','vi','th','id','fil','de','fr','ru','es']) {
+    const context = await browser.newContext({ locale, reducedMotion: 'reduce' });
+    try {
+      await setup(context);
+      const page = await context.newPage();
+      const prefix = locale === 'en' ? '' : '/' + locale;
+      await page.goto(origin + prefix + '/', { waitUntil: 'domcontentloaded' });
+      const hero = page.locator('main section').first();
+      const guide = hero.locator('a[href="' + prefix + '/wholesale"]');
+      await guide.waitFor();
+      for (const width of [320, 390, 768, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        const fits = await hero.evaluate(section => {
+          const box = section.getBoundingClientRect();
+          return document.documentElement.scrollWidth <= innerWidth &&
+            [...section.querySelectorAll('h1, p, a')].every(el => {
+              const r = el.getBoundingClientRect();
+              return r.left >= box.left - 1 && r.right <= box.right + 1 &&
+                r.top >= box.top - 1 && r.bottom <= box.bottom + 1;
+            });
+        });
+        assert.equal(fits, true, locale + ' at ' + width);
+      }
+      if (locale === 'ko') {
+        await guide.click();
+        await page.waitForURL(origin + '/ko/wholesale');
+        await page.locator('main h1').waitFor();
+      }
+    } finally { await context.close(); }
+  }
+});

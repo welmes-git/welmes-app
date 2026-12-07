@@ -1,0 +1,604 @@
+{
+  "auditDateJST": "2026-12-03",
+  "baseCommit": "5e73f786ec37967c84c38d6ec92c96b6439dc0b5",
+  "scope": "Local working-copy audit with public production HTTP GET and approved anonymous public catalogue reads. Local SQL and browser commerce tests used synthetic records.",
+  "productionMutations": 0,
+  "deployments": 0,
+  "tests": {
+    "node": "v26.13.1",
+    "baselineUnit": {
+      "tests": 657,
+      "pass": 652,
+      "fail": 4,
+      "skipped": 1
+    },
+    "finalUnitAndSsr": [
+      {
+        "tests": 661,
+        "pass": 660,
+        "fail": 0,
+        "skipped": 1
+      },
+      {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0
+      }
+    ],
+    "verifySteps": [
+      "eslint",
+      "api TypeScript",
+      "app TypeScript build",
+      "Vite client/SSR/catalogue build",
+      "unit and SQL tests",
+      "SSR HTTP tests"
+    ],
+    "mainBrowser": {
+      "tests": 120,
+      "pass": 120,
+      "fail": 0,
+      "skipped": 0
+    },
+    "buyerSupportBrowser": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0
+    },
+    "nativePostgres16_16BuyerSupport": {
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "skipped": 0
+    },
+    "conditionallySkippedInUnit": "Native multi-connection support transaction test ran and passed in separate PostgreSQL 16.16 suite. Its other 12 tests overlap with the general suite.",
+    "homeLayout": {
+      "locales": 13,
+      "viewportWidthsPx": [
+        320,
+        390,
+        768,
+        1024,
+        1440
+      ],
+      "combinations": 65,
+      "testName": "guest wholesale guide and translated homepage fit mobile, tablet and desktop"
+    },
+    "browserFreightCasesJPY": [
+      {
+        "goods": 100,
+        "fee": 0,
+        "display": "Quoted separately",
+        "total": 100
+      },
+      {
+        "goods": 100,
+        "fee": 37,
+        "display": "quoted amount",
+        "total": 137
+      }
+    ],
+    "sourceAndDataFilesComparedToTestCopy": 37,
+    "testedFileSHA256": {
+      "api/catalog.ts": "094f85578504adfe1e05ea53ecddce17c0aabf1ce65f1cf55bc7b45317ba8e27",
+      "scripts/export-public-catalog-snapshot.mjs": "54a5dbc331693a72c6b3b4ea58810493c20dcd690a555d069ad9f8792917738b",
+      "server/data/product-seo-manifest.json.gz": "7a0e7ec6ad2e60e643c4b922528da7cc7d7f4b35ce4c04ea8d47f8b45c04a30b",
+      "server/data/product-source-59.json.gz": "f7bde961d064433e4f7ddb71943001ad0d4e01a273a20fa41b5e348fdc4d8380",
+      "server/data/public-catalog-snapshot.json.gz": "0af39a2276db5fdab93e62c878a10f55618bff550376b00f816c61635eb88b2e",
+      "src/App.tsx": "a068f01850a43a1c57c05edad1c07fb3b1f666c734dd94c432007b62373a8dd9",
+      "src/components/Footer.tsx": "f4cbc6da7cacc90dfef86d25a2b1b85f8f4259b98d135383c55e09ee427eb411",
+      "src/components/analytics/TrafficPreferences.tsx": "f8798ced43cfede2b105d7ace1d440a9101ff4178486b2e833b3bef75d3636b6",
+      "src/components/support/BuyerSupport.tsx": "e6a43af6043b1187afbb9988053d7caef9f2856656adcddb3decbe9d78abea30",
+      "src/index.css": "b2f4d2b18eb2f291989f0b6a5a19e5982004bf93987dabb1732e61e81785de08",
+      "src/lib/quotation.ts": "c4e18f6c5c49c23b4573139a04b49e48ee2002e6bd6a6433eacd85b82041c033",
+      "src/lib/reorder.ts": "b109eb1080c5d059ecf36b142ab9f7d480d82910d4b793ac66b6efb429a22efa",
+      "src/locales/de/translation.json": "e0926fed1c897c43f3c588dc423dd8af6c514dadba780b9a159aec6c9a7a4bd3",
+      "src/locales/en/translation.json": "11d0b2ee7eaf0e2ba69d558d464dbf401687c815019997b42f816c4f7db58fb0",
+      "src/locales/es/translation.json": "9c081f2645b111cc31ef178c04465646dab61d0ff08500dca96161879bd93b52",
+      "src/locales/fil/translation.json": "98aef78addc9796498d465677cc6cc25d06743e02be45c3e042e7721b1d85159",
+      "src/locales/fr/translation.json": "ec78ff14eac7b5c6972c313789320e50bbf7b7fa945e903d401c0b3e11c3c9f3",
+      "src/locales/id/translation.json": "17642011181cefc8b7a5e9b3b7cd0de043818aa514ae353eced6876ba73fe94d",
+      "src/locales/ja/translation.json": "a94a0455c02bd9658b7a9880bc3618bfb330adad86c6fb8150400f6b531437cc",
+      "src/locales/ko/translation.json": "fc632d41238226696e814c2e9316f54d502daa877f4aab375ac40e5864434ac0",
+      "src/locales/ru/translation.json": "0c5cbaff069441211d5fb11d6ddce0693b6d79b87416770ec6c54bffcb6c33d6",
+      "src/locales/th/translation.json": "dd43eb16497e343836349fef2598f57b7b392190a7998608ebc1f40b9264f02b",
+      "src/locales/vi/translation.json": "7d0d61b887da940cf2d93d1a1e16c7c369bfee099466883c3a546f6f21738c7d",
+      "src/locales/zh-TW/translation.json": "c298dec7f232586e2b156472a44682af874804bea025d0c7ce246d525b602dba",
+      "src/locales/zh/translation.json": "1dd12f84961baaa4e12eb516ba1dbfd7a9a8b9e566dd2f129e5ca846ab3b2ffe",
+      "src/pages/Checkout.tsx": "59ea60e091a5441450e63c445a1bc78a20d687e4319c68738161476805b83d45",
+      "src/pages/Home.tsx": "a836be6d0386d38b5fc8548b86a81bdba9d537f2a6b51e4e444be0efeefb83ac",
+      "src/store/useStore.ts": "43ad5f06f1a16beea46b3a3fadc3cd327e2e39d52f16590f04678a7041382278",
+      "tests/account.browser.mjs": "1e6669577feebc10e6c7cb9d4267344184d17fa12befac5f0df7a258027f7b9a",
+      "tests/cart-dialog.browser.mjs": "0531b693ef6c3994144cd4e3eef63fb868b3dedb29cfbd5c20680e79f0367e16",
+      "tests/checkout-recovery.browser.mjs": "ac18256c5b5545763555672b9cc9733ca66b2904270360540b08f318e025f8c7",
+      "tests/helpers/support-operations.mjs": "ccc7159444ecbda09949678835562d3af776d7d7eefd5d91bf7e2e246140ad00",
+      "tests/market-ranking.browser.mjs": "f59fec594a44a67a666f5521a12520a9ff686c9443b733fa91b102e5ce661712",
+      "tests/public-catalog-api.test.mjs": "f6c318c06de1516587eedee015895e6fcee0125e27d51303153cf73463bfed96",
+      "tests/public-catalog-snapshot.test.mjs": "46bf52a30822b9157979ad3f2f9934681ba423ecabcd04a0168aab421958e967",
+      "tests/public-route-loading.browser.mjs": "4be651f252161dbb74366fb52b73a69d305bb34fb1d729ae1b5236d74d591c9a",
+      "tests/reorder.test.mjs": "97c664ea8e380130aa4f3df3871af4a18f5e7c646a3bccc2ddeb37919074a64b"
+    }
+  },
+  "catalogue": {
+    "projection": "products_public",
+    "rows": 5991,
+    "uniqueIds": 5991,
+    "generatedAt": "2026-12-03T08:13:53.356Z",
+    "activeInactive": {
+      "active": 5722,
+      "inactive": 269
+    },
+    "snapshotBytes": 9354287,
+    "snapshotSHA256": "0af39a2276db5fdab93e62c878a10f55618bff550376b00f816c61635eb88b2e",
+    "manifestGeneratedAt": "2026-12-03T08:17:14.514Z",
+    "priorManifestComparedWithFreshSnapshot": {
+      "differentIds": 0,
+      "status": 264,
+      "seo_slug": 0,
+      "seo_languages": 264
+    },
+    "refreshedManifestComparedWithFreshSnapshot": {
+      "differentIds": 0,
+      "status": 0,
+      "seo_slug": 0,
+      "seo_languages": 0
+    },
+    "publishableProductLanguagePairs": 45186,
+    "offlineQualityEvidenceSHA256": "a2ff484393fc3069289a614437d70e12996785c332dca0b18cef4082444e56e0"
+  },
+  "publicHttpRecheck": {
+    "method": "One ordinary anonymous GET per route from the audit host. Times are sample TTFB and total in milliseconds, not percentiles.",
+    "responses": [
+      {
+        "path": "/",
+        "status": 200,
+        "date": "Thu, 03 Dec 2026 13:18:28 GMT",
+        "bytes": 121766,
+        "ttfbMs": 604,
+        "totalMs": 761,
+        "cache": "MISS",
+        "h1": 1,
+        "structuredDataBlocks": 3,
+        "hreflang": 14,
+        "canonical": "https://www.welmes.business/",
+        "robots": "index,follow",
+        "sitemaps": null,
+        "securityHeadersPresent": [
+          "strict-transport-security",
+          "referrer-policy",
+          "x-content-type-options"
+        ]
+      },
+      {
+        "path": "/products",
+        "status": 200,
+        "date": "Thu, 03 Dec 2026 13:18:29 GMT",
+        "bytes": 2983,
+        "ttfbMs": 205,
+        "totalMs": 208,
+        "cache": "MISS",
+        "h1": 0,
+        "structuredDataBlocks": 0,
+        "hreflang": 0,
+        "canonical": null,
+        "robots": "noindex,follow",
+        "sitemaps": null,
+        "securityHeadersPresent": [
+          "strict-transport-security",
+          "referrer-policy",
+          "x-content-type-options"
+        ]
+      },
+      {
+        "path": "/ko/wholesale",
+        "status": 200,
+        "date": "Thu, 03 Dec 2026 13:18:29 GMT",
+        "bytes": 30851,
+        "ttfbMs": 202,
+        "totalMs": 208,
+        "cache": "MISS",
+        "h1": 1,
+        "structuredDataBlocks": 4,
+        "hreflang": 14,
+        "canonical": "https://www.welmes.business/ko/wholesale",
+        "robots": "index,follow",
+        "sitemaps": null,
+        "securityHeadersPresent": [
+          "strict-transport-security",
+          "referrer-policy",
+          "x-content-type-options"
+        ]
+      },
+      {
+        "path": "/buying-guide",
+        "status": 200,
+        "date": "Thu, 03 Dec 2026 13:18:29 GMT",
+        "bytes": 28083,
+        "ttfbMs": 219,
+        "totalMs": 223,
+        "cache": "MISS",
+        "h1": 1,
+        "structuredDataBlocks": 4,
+        "hreflang": 14,
+        "canonical": "https://www.welmes.business/buying-guide",
+        "robots": "index,follow",
+        "sitemaps": null,
+        "securityHeadersPresent": [
+          "strict-transport-security",
+          "referrer-policy",
+          "x-content-type-options"
+        ]
+      },
+      {
+        "path": "/register",
+        "status": 200,
+        "date": "Thu, 03 Dec 2026 13:18:29 GMT",
+        "bytes": 2983,
+        "ttfbMs": 212,
+        "totalMs": 214,
+        "cache": "MISS",
+        "h1": 0,
+        "structuredDataBlocks": 0,
+        "hreflang": 0,
+        "canonical": null,
+        "robots": "noindex,follow",
+        "sitemaps": null,
+        "securityHeadersPresent": [
+          "strict-transport-security",
+          "referrer-policy",
+          "x-content-type-options"
+        ]
+      },
+      {
+        "path": "/support",
+        "status": 200,
+        "date": "Thu, 03 Dec 2026 13:18:30 GMT",
+        "bytes": 2983,
+        "ttfbMs": 195,
+        "totalMs": 197,
+        "cache": "MISS",
+        "h1": 0,
+        "structuredDataBlocks": 0,
+        "hreflang": 0,
+        "canonical": null,
+        "robots": "noindex,follow",
+        "sitemaps": null,
+        "securityHeadersPresent": [
+          "strict-transport-security",
+          "referrer-policy",
+          "x-content-type-options"
+        ]
+      },
+      {
+        "path": "/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+        "status": 200,
+        "date": "Thu, 03 Dec 2026 13:18:31 GMT",
+        "bytes": 61817,
+        "ttfbMs": 986,
+        "totalMs": 998,
+        "cache": "MISS",
+        "h1": 1,
+        "structuredDataBlocks": 3,
+        "hreflang": 14,
+        "canonical": "https://www.welmes.business/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+        "robots": "index,follow",
+        "sitemaps": null,
+        "securityHeadersPresent": [
+          "strict-transport-security",
+          "referrer-policy",
+          "x-content-type-options"
+        ]
+      },
+      {
+        "path": "/robots.txt",
+        "status": 200,
+        "date": "Thu, 03 Dec 2026 13:18:31 GMT",
+        "bytes": 2689,
+        "ttfbMs": 218,
+        "totalMs": 221,
+        "cache": "MISS",
+        "h1": 0,
+        "structuredDataBlocks": 0,
+        "hreflang": 0,
+        "canonical": null,
+        "robots": null,
+        "sitemaps": null,
+        "securityHeadersPresent": [
+          "strict-transport-security",
+          "x-content-type-options"
+        ]
+      },
+      {
+        "path": "/sitemap-index.xml",
+        "status": 200,
+        "date": "Thu, 03 Dec 2026 13:18:31 GMT",
+        "bytes": 1072,
+        "ttfbMs": 209,
+        "totalMs": 211,
+        "cache": "MISS",
+        "h1": 0,
+        "structuredDataBlocks": 0,
+        "hreflang": 0,
+        "canonical": null,
+        "robots": null,
+        "sitemaps": 13,
+        "securityHeadersPresent": [
+          "strict-transport-security",
+          "x-content-type-options"
+        ]
+      }
+    ]
+  },
+  "localScale": {
+    "measuredDateJST": "2026-12-03",
+    "note": "Measurement from this run over the matching snapshot. Legacy scale script hardcodes its date label. Sizes above the source size repeat rows. Timings are local fallback function medians, before the public API projection, not production latencies.",
+    "sourceGeneratedAt": "2026-12-03T08:13:53.356Z",
+    "repetitions": 5,
+    "rows": [
+      {
+        "size": 5991,
+        "medianSearchMs": 533.6832079999999,
+        "firstSearchMs": 573.829375,
+        "firstPageMedianMs": 1.1197079999999744
+      },
+      {
+        "size": 10000,
+        "medianSearchMs": 873.232583,
+        "firstSearchMs": 882.3589579999998,
+        "firstPageMedianMs": 3.4668750000000728
+      },
+      {
+        "size": 30000,
+        "medianSearchMs": 2666.8311250000006,
+        "firstSearchMs": 2630.7247499999994,
+        "firstPageMedianMs": 18.34979099999873
+      },
+      {
+        "size": 100000,
+        "medianSearchMs": 8779.142875000005,
+        "firstSearchMs": 8937.316207999997,
+        "firstPageMedianMs": 105.03100000000268
+      }
+    ]
+  },
+  "localRuntime": {
+    "checkedAt": "2026-12-03T13:19:55.444Z",
+    "mode": "local SSR fixtures; no live backend/payment/mail; synthetic observations, not field CWV",
+    "slowProfile": "390px, 150ms latency, 1.6Mbps down / 0.75Mbps up, CPU 4x; no country emulation",
+    "pageSamples": 28,
+    "statusCounts": {
+      "200": 28
+    },
+    "overflowCount": 0,
+    "pageErrorCount": 0,
+    "observations": [
+      {
+        "profile": "desktop",
+        "route": "/",
+        "lcpMs": 56,
+        "clsObserved": 0.0002708333333333334,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "desktop",
+        "route": "/products?search=Biore",
+        "lcpMs": 424,
+        "clsObserved": 0.0007822788065843621,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "desktop",
+        "route": "/products/167/biore-uv-aqua-rich-watery-essence-spf50-pa-70g-167",
+        "lcpMs": 332,
+        "clsObserved": 0.003535493827160494,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "desktop",
+        "route": "/brands",
+        "lcpMs": 96,
+        "clsObserved": 0,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "desktop",
+        "route": "/buying-guide",
+        "lcpMs": 312,
+        "clsObserved": 0,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "desktop",
+        "route": "/register",
+        "lcpMs": 44,
+        "clsObserved": 0.03896604938271605,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "desktop",
+        "route": "/login",
+        "lcpMs": 44,
+        "clsObserved": 0,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "desktop",
+        "route": "/support",
+        "lcpMs": 60,
+        "clsObserved": 0.08225949502743483,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "desktop",
+        "route": "/terms",
+        "lcpMs": 392,
+        "clsObserved": 0,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "desktop",
+        "route": "/privacy",
+        "lcpMs": 396,
+        "clsObserved": 0,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "desktop",
+        "route": "/ko/buying-guide",
+        "lcpMs": 312,
+        "clsObserved": 0,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "desktop",
+        "route": "/zh-TW/buying-guide",
+        "lcpMs": 88,
+        "clsObserved": 0,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "desktop",
+        "route": "/fil/buying-guide",
+        "lcpMs": 48,
+        "clsObserved": 0,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "mobile",
+        "route": "/",
+        "lcpMs": 52,
+        "clsObserved": 0,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "mobile",
+        "route": "/products?search=Biore",
+        "lcpMs": 412,
+        "clsObserved": 0.029974618719256083,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "mobile",
+        "route": "/products/167/biore-uv-aqua-rich-watery-essence-spf50-pa-70g-167",
+        "lcpMs": 328,
+        "clsObserved": 0.03179934101970894,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "mobile",
+        "route": "/brands",
+        "lcpMs": 68,
+        "clsObserved": 0.029974618719256083,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "mobile",
+        "route": "/buying-guide",
+        "lcpMs": 312,
+        "clsObserved": 0.029974618719256083,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "mobile",
+        "route": "/register",
+        "lcpMs": 44,
+        "clsObserved": 0.15402843601895735,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "mobile",
+        "route": "/login",
+        "lcpMs": 44,
+        "clsObserved": 0.029974618719256083,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "mobile",
+        "route": "/support",
+        "lcpMs": 60,
+        "clsObserved": 0.18047172459381022,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "mobile",
+        "route": "/terms",
+        "lcpMs": 384,
+        "clsObserved": 0.029974618719256083,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "mobile",
+        "route": "/privacy",
+        "lcpMs": 388,
+        "clsObserved": 0.029974618719256083,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "mobile",
+        "route": "/ko/buying-guide",
+        "lcpMs": 312,
+        "clsObserved": 0.028065407335863973,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "mobile",
+        "route": "/zh-TW/buying-guide",
+        "lcpMs": 48,
+        "clsObserved": 0.028065407335863973,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "mobile",
+        "route": "/fil/buying-guide",
+        "lcpMs": 312,
+        "clsObserved": 0.028638170750881608,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "slow-mobile",
+        "route": "/",
+        "lcpMs": 4180,
+        "clsObserved": 0,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "profile": "slow-mobile",
+        "route": "/products/167/biore-uv-aqua-rich-watery-essence-spf50-pa-70g-167",
+        "lcpMs": 3996,
+        "clsObserved": 0.03179934101970894,
+        "h1Count": 1,
+        "horizontalOverflow": false
+      }
+    ],
+    "fieldCWV": null,
+    "INP": null
+  }
+}

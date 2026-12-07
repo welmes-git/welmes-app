@@ -1,0 +1,81 @@
+{
+  "checkedAt": "2026-10-17T05:40:51.565Z",
+  "mode": "read-only; 1 DB id, Auth settings, 1 catalogue card, 1 sitemap; no sign-in or writes",
+  "results": [
+    {
+      "label": "Supabase public DB minimal read",
+      "status": 200,
+      "source": null,
+      "bytes": 10,
+      "quotaError": false
+    },
+    {
+      "label": "Supabase Auth settings (no login attempt)",
+      "status": 200,
+      "source": null,
+      "bytes": 611,
+      "quotaError": false
+    },
+    {
+      "label": "WELMES catalogue 1 card",
+      "status": 200,
+      "source": "live",
+      "bytes": 1138,
+      "quotaError": false,
+      "total": 5990,
+      "items": 1,
+      "snapshotGeneratedAt": null
+    },
+    {
+      "label": "English sitemap",
+      "status": 200,
+      "source": "complete",
+      "bytes": 346267,
+      "quotaError": false,
+      "urls": 188
+    }
+  ],
+  "dashboard": {
+    "source": "Authenticated Supabase Usage UI after full reload",
+    "url": "https://supabase.com/dashboard/org/oazewrqhrasmsflamvsc/usage",
+    "plan": "Free",
+    "cycle": {
+      "start": "2026-10-16",
+      "end": "2026-11-16"
+    },
+    "uncachedEgress": {
+      "usedGB": 0.003,
+      "includedGB": 5
+    },
+    "cachedEgress": {
+      "usedGB": 0,
+      "includedGB": 5
+    },
+    "database": {
+      "displayedMB": 208.57,
+      "summaryGB": 0.219,
+      "includedGBPerProject": 0.5
+    },
+    "storage": {
+      "periodAverageGB": 0.336,
+      "includedGB": 1
+    },
+    "monthlyActiveUsers": {
+      "used": 0,
+      "included": 50000,
+      "notAllVisitors": true
+    },
+    "edgeFunctions": {
+      "used": 3022,
+      "included": 500000
+    },
+    "banner": "Grace period is over; ended 2026-10-11; can be restricted if over quota",
+    "priorAllServicesRestrictedBannerPresent": false,
+    "usageRefreshMayLagHours": 1
+  },
+  "limitations": [
+    "Auth settings success is not an end-to-end account login/signup test",
+    "No account, application, order or payment was submitted",
+    "Usage is a point-in-time reading, not a guarantee of future quota"
+  ]
+}

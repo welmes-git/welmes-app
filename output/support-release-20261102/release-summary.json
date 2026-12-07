@@ -1,0 +1,49 @@
+{
+  "completedAt": "2026-11-02T10:35:57.266Z",
+  "production": "https://www.welmes.business",
+  "deploymentId": "dpl_8EhD1G2RNy4nkGjZYTgsagayapjp",
+  "deployment": "https://welmes-8f4it1cpv-welmes0001-8815s-projects.vercel.app",
+  "previousProductionDeploymentId": "dpl_8pMQvqBrCLzooieFNbsWoUPsFbfR",
+  "sourceFilesVerified": 548,
+  "sourceMismatches": 0,
+  "changedSourceFiles": [
+    "server/buyer-support.mjs",
+    "server/local-support.mjs",
+    "src/components/admin/BuyerSupportInbox.tsx",
+    "src/components/support/BuyerSupport.tsx",
+    "src/content/supportCopy.ts",
+    "src/lib/buyerSupport.ts",
+    "src/pages/AdminDashboard.tsx"
+  ],
+  "migration": "supabase/migrations/20261121_buyer_support_operations.sql",
+  "worker": {
+    "slug": "buyer-support-mail",
+    "version": 3,
+    "verify_jwt": false
+  },
+  "database": {
+    "mails": 66,
+    "rooms": 30,
+    "unsent": 0,
+    "trashed": 0,
+    "archived": 0,
+    "messages": 38,
+    "conversions": 26,
+    "permissions": 1,
+    "deletionJobs": 0,
+    "cleanupPending": 0
+  },
+  "httpPass": true,
+  "tests": {
+    "baselineUnitPassed": 642,
+    "baselineUnitFailed": 0,
+    "realPostgresPassed": 13,
+    "localSupportPassed": 14,
+    "browserPassed": 11,
+    "finalAssignmentBrowserPassed": 1
+  },
+  "realCustomerInquiriesCreated": 0,
+  "realCustomerInquiriesDeleted": 0,
+  "realTestEmailsSent": 0,
+  "status": "DEPLOYED_AND_VERIFIED"
+}

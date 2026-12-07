@@ -1,0 +1,852 @@
+{
+  "inspectedAt": "2026-10-12T09:41:52.221Z",
+  "scope": "read-only, no prices or supplier metadata",
+  "products": [
+    {
+      "id": 5975,
+      "name": "TTFフェイシャルマスク オリジナル 5枚",
+      "name_en": "Original Facial Mask — 5 sheets",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "THE TOKYO FAIRY",
+      "category": "Mask Pack",
+      "description": "TTFフェイシャルマスク オリジナル 5枚\n\nJAN: 4580554980905\n\n25mL/袋×5\n\nケース入数: 48\n\nサイズ：\nW122×D30×H164\n重量：\n178g\n\nー\n\n入数：48\nサイズ\nW555×D285×H205\n重量：\n10kg\n\n水、グリセリン、スクワラン、ナイアシンアミド、アスコルビン酸Na、リン酸アスコルビル\nMg、テトラヘキシルデカン酸アスコルビル、セラミド２、セラミド３、トコフェロール、グ\nリチルリチン酸２K、PEG-60水添ヒマシ油、キハダ樹皮エキス、ラベンダー油、レモン果皮\n油、ティーツリー葉油、ローズマリー葉油、カルボマー、キサンタンガム、トリ（カプリル酸\n/カプリン酸）グリセリル、レチノール、ニコチンアミドモノヌクレオチド、PEG-40水添ヒマ\nシ、水添レシチン、コレステロール、オレイン酸、BG、乳酸、クエン酸、水酸化Na、\nEDTA、フェノキシエタノール",
+      "description_i18n_status": "pending",
+      "jan": "4580554980905"
+    },
+    {
+      "id": 5976,
+      "name": "TTFフェイシャルマスク オリジナル 20枚セット",
+      "name_en": "Original Facial Mask — 20 sheets",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "THE TOKYO FAIRY",
+      "category": "Mask Pack",
+      "description": "TTFフェイシャルマスク オリジナル 20枚セット\n\nJAN: 4580554980912\n\n25mL/袋×20\n\nケース入数: 24\n\nサイズ：\nW120×D60×H165\n重量：\n650g\n\nー\n\n入数：24\nサイズ\nW555×D285×H205\n重量：\n18kg\n\n水、グリセリン、スクワラン、ナイアシンアミド、アスコルビン酸Na、リン酸アスコルビル\nMg、テトラヘキシルデカン酸アスコルビル、セラミド２、セラミド３、トコフェロール、グ\nリチルリチン酸２K、PEG-60水添ヒマシ油、キハダ樹皮エキス、ラベンダー油、レモン果皮\n油、ティーツリー葉油、ローズマリー葉油、カルボマー、キサンタンガム、トリ（カプリル酸\n/カプリン酸）グリセリル、レチノール、ニコチンアミドモノヌクレオチド、PEG-40水添ヒマ\nシ、水添レシチン、コレステロール、オレイン酸、BG、乳酸、クエン酸、水酸化Na、\nEDTA、フェノキシエタノール",
+      "description_i18n_status": "pending",
+      "jan": "4580554980912"
+    },
+    {
+      "id": 5977,
+      "name": "TTFフェイシャルマスク オリジナル 30枚セット",
+      "name_en": "Original Facial Mask — 30 sheets",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "THE TOKYO FAIRY",
+      "category": "Mask Pack",
+      "description": "TTFフェイシャルマスク オリジナル 30枚セット\n\nJAN: 4580554981254\n\n25mL/袋×30\n\nケース入数: 14\n\nサイズ：\nW240×D50×H165\n重量：\n985g\n\nー\n\n入数：14\nサイズ\nW555×D285×H205\n重量：\n16kg\n\n水、グリセリン、スクワラン、ナイアシンアミド、アスコルビン酸Na、リン酸アスコルビル\nMg、テトラヘキシルデカン酸アスコルビル、セラミド２、セラミド３、トコフェロール、グ\nリチルリチン酸２K、PEG-60水添ヒマシ油、キハダ樹皮エキス、ラベンダー油、レモン果皮\n油、ティーツリー葉油、ローズマリー葉油、カルボマー、キサンタンガム、トリ（カプリル酸\n/カプリン酸）グリセリル、レチノール、ニコチンアミドモノヌクレオチド、PEG-40水添ヒマ\nシ、水添レシチン、コレステロール、オレイン酸、BG、乳酸、クエン酸、水酸化Na、\nEDTA、フェノキシエタノール",
+      "description_i18n_status": "pending",
+      "jan": "4580554981254"
+    },
+    {
+      "id": 5978,
+      "name": "TTFフェイシャルマスク 春",
+      "name_en": "Spring Facial Mask — 5 sheets",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "THE TOKYO FAIRY",
+      "category": "Mask Pack",
+      "description": "TTFフェイシャルマスク 春\n\nJAN: 4580554981346\n\n25mL/袋×5\n\nケース入数: 48\n\nサイズ：\nW122×D30×H164\n重量：\n178g\n\nー\n\n入数：48\nサイズ\nW555×D285×H205\n重量：\n10kg\n\n水、プロパンジオール、グリセリン、ヒト脂肪細胞順化培養液エキス、ナイアシンアミド、サ\nトザクラ花エキス、ソメイヨシノ葉エキス、シアノコバラミン、アスコルビン酸Na、リン酸\nアスコルビルMg、テトラヘキシルデカン酸アスコルビル、セラミド2、セラミド3、トコフェ\nロール、グリチルリチン酸2K、PEG-60水添ヒマシ油、キハダ樹皮エキス、エンピツビャクシ\nン油、ラベンダー油、レモン果皮油、ティーツリー葉油、ローズマリー葉油、カルボマー、キ\nサンタンガム、トリ(カプリル酸/カプリン酸)グリセリル、レチノール、クエン酸/乳酸/リノー\nル酸/オレイン酸)グリセリル、オリーブ果実油、ポリソルベート60、1,2-ヘキサンジオール、\nカプリリルグリコール、トロポロン、PEG-40水添ヒマシ油、水添レシチン、コレステロー\nル、オレイン酸、ニコチンアミドモノヌクレオチド、BG、乳酸、クエン酸、水酸化Na、\nEDTA、フェノキシエタノール",
+      "description_i18n_status": "pending",
+      "jan": "4580554981346"
+    },
+    {
+      "id": 5979,
+      "name": "ReHABCICAフェイシャルマスク5枚",
+      "name_en": "CICA Facial Mask — 5 sheets",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "ReHAB",
+      "category": "Mask Pack",
+      "description": "ReHABCICAフェイシャルマスク5枚\n\nJAN: 4580554981926\n\n25mL/袋×5\n\nケース入数: 48\n\nサイズ：\nW122×D30×H164\n重量：\n184g\n\nー\n\n入数：48\nサイズ\nW555×D285×H205\n重量：\n\n水､グリセリン､加水分解コラーゲンエキス､DPG､セルロースガム､ツボクサ葉/茎エキス､トウ\nキ根エキス､ハトムギ種子エキス､ドクダミエキス､アラントイン､グリチルリチン酸\n2K､アルギニン､フィチン酸､酸化銀､ベタイン､BG､クエン酸､クエン酸Na､(クロロフィリン/\n銅)複合体､1,2-ヘキサンジオール､カプリリルグリコール､メチルパラベン",
+      "description_i18n_status": "pending",
+      "jan": "4580554981926"
+    },
+    {
+      "id": 5980,
+      "name": "ReHABCICAフェイシャルマスク 15枚",
+      "name_en": "CICA Facial Mask — 15 sheets",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "ReHAB",
+      "category": "Mask Pack",
+      "description": "ReHABCICAフェイシャルマスク 15枚\n\nJAN: 4580554982404\n\n25mL/袋×15\n\nケース入数: 24\n\nサイズ：\nW120×D60×H165\n重量：\n524g\n\nー\n\n入数：24\nサイズ\nW555×D285×H205\n重量：\n\n水､グリセリン､加水分解コラーゲンエキス､DPG､セルロースガム､ツボクサ葉/茎エキス､トウ\nキ根エキス､ハトムギ種子エキス､ドクダミエキス､アラントイン､グリチルリチン酸\n2K､アルギニン､フィチン酸､酸化銀､ベタイン､BG､クエン酸､クエン酸Na､(クロロフィリン/\n銅)複合体､1,2-ヘキサンジオール､カプリリルグリコール､メチルパラベン",
+      "description_i18n_status": "pending",
+      "jan": "4580554982404"
+    },
+    {
+      "id": 5981,
+      "name": "ReHABCICAフェイシャルマスク 24枚",
+      "name_en": "CICA Facial Mask — 24 sheets",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "ReHAB",
+      "category": "Mask Pack",
+      "description": "ReHABCICAフェイシャルマスク 24枚\n\nJAN: 4580554982411\n\n25mL/袋×24\n\nケース入数: 14\n\nサイズ：\nW240×D50×H165\n重量：\n860g\n\nー\n\n入数：14\nサイズ\nW555×D285×H205\n重量：\n\n水､グリセリン､加水分解コラーゲンエキス､DPG､セルロースガム､ツボクサ葉/茎エキス､トウ\nキ根エキス､ハトムギ種子エキス､ドクダミエキス､アラントイン､グリチルリチン酸\n2K､アルギニン､フィチン酸､酸化銀､ベタイン､BG､クエン酸､クエン酸Na､(クロロフィリン/\n銅)複合体､1,2-ヘキサンジオール､カプリリルグリコール､メチルパラベン",
+      "description_i18n_status": "pending",
+      "jan": "4580554982411"
+    },
+    {
+      "id": 5982,
+      "name": "ReHAB リポソーム VC フェイシャルマスク",
+      "name_en": "Liposomal VC Facial Mask — 5 sheets",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "ReHAB",
+      "category": "Mask Pack",
+      "description": "ReHAB リポソーム VC フェイシャルマスク\n\nJAN: 4580554982657\n\n25mL/袋×5\n\nケース入数: 48\n\nサイズ：\nW122×D30×H164\n重量：\n184g\n\nー\n\n入数：48\nサイズ\nW555×D285×H205\n重量：\n\n水、グリセリン、DPG、3-0—エチルアスコルピン酸、加水分解コラーゲンエキス、サンザシ\nエキス、ナツメ果実エキス、グレープフルーツ果実エキス、リンゴ果実エキス、オレンジ果\n汁、レモン果汁、ライム果汁、ドクダミエキス、ハトムギ種子工キス、ツボクサ葉／茎エキ\nス、コプチスチネンシス根茎エキス、テトラヘキシルデカン酸アスコルビル、アラントイン、\nグリチルリチン酸2K、グルタチオン、ナイアシンアミド、セレブロシド、ペンチレングリ\nコール、ベタイン、BG、クエン酸Na、クエン酸、セルロースガム、メチルパラベン",
+      "description_i18n_status": "pending",
+      "jan": "4580554982657"
+    },
+    {
+      "id": 5983,
+      "name": "TTFアイクリーム",
+      "name_en": "TTF Eye Cream",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "THE TOKYO FAIRY RESTART",
+      "category": "Skincare",
+      "description": "TTFアイクリーム\n\nJAN: 4580554981988\n\n15mL\n\nケース入数: 48\n\nサイズ：\nW40×D26.5×H159\n重量：\n48g\n\n入数：24\nサイズ\nW263×D118×H206\n重量：\n120g\n\n入数：48\nサイズ\nW275×D256×H224\n重量：\n2.9kg\n\n( ジメチコン / ビニルジメチコン ) クロスポリマー、ジメチコン、水、シクロペンタシロキサ\nン、グリセリン、アセチルグルコ サミン、ニコチンアミドモノヌクレオチド、ヒト脂肪細胞\n順化培養液エキス、( クエン酸 / 乳酸 / リノール酸 / オレイン酸 ) グリセリ ル、オリーブ果実\n油、ポリソルベート 60、1,2- ヘキサンジオール、カプリリルグリコール、トロポロン、加水\n分解ヒアルロン酸、α- グ ルカン、グルコシルセラミド、加水分解コラーゲン、PEG/ PPG-\n19/19 ジメチコン、セスキオレイン酸ソルビタン、リン酸トリオレイ ル、トコフェロール、\n脂肪酸 (C10-30)( コレステリル / ラノステリル )、メトキシケイヒ酸エチルヘキシル、BG、ア\nロエベラ葉エキス 、ペンテト酸 5Na、クオタニウム -18 ヘクトライト、エタノール、ステア\nリン酸グリセリル (SE)、カルボマー、水酸化 K、酸化チタン、 PEG-150、ステアレス -13、\nオレイン酸 Na、フェノキシエタノール、メチルパラベン、プロピルパラベン、ローズ油",
+      "description_i18n_status": "pending",
+      "jan": "4580554981988"
+    },
+    {
+      "id": 5984,
+      "name": "TTF保湿クリーム",
+      "name_en": "TTF Moisturizing Cream",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "THE TOKYO FAIRY RESTART",
+      "category": "Skincare",
+      "description": "TTF保湿クリーム\n\nJAN: 4580554981599\n\n50g\n\nケース入数: 48\n\nサイズ：\nW71.5×D71.5×H52\n重量：\n166g\n\n入数：24\nサイズ\nW448×D303×H96\n重量：\n289g\n\n入数：48\nサイズ\nW463×D318×H215\n重量：\n9.6kg\n\n水、オリーブ果実油、ステアリン酸グリセリル (SE)、DPG、グリセリン、ミリスチン酸オク\nチルドデシル、ステアリン酸 PEG-40、ステアリン酸、セタノール、ビワ葉エキス、水酸化\nK、ニコチンアミドモノヌクレオチド、セラミドNP、セラミドAP、セラ ミドEOP、フィトス\nフィンゴシン、ヒアルロン酸 Na、テトラヘキシルデカン酸アスコルビル、トコフェロール、\nローマカミツレ花 エキス、トウキンセンカ花エキス、ヤグルマギク花エキス、カミツレ花エ\nキス、セイヨウオトギリソウ花 / 葉 / 茎エキス、フユボダ イジュ花エキス、コレステロール、\nラウロイルラクチレート Na、キサンタンガム、BG、エチルヘキシルグリセリン、カプリル酸\nグリ セリル、PEG-32、ステアレス -20、ポリソルベート 60、ニガヨモギエキス、ローズ油",
+      "description_i18n_status": "pending",
+      "jan": "4580554981599"
+    },
+    {
+      "id": 5985,
+      "name": "TTFアイシート60枚入り",
+      "name_en": "TTF Eye Sheets — 60 sheets",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "THE TOKYO FAIRY RESTART",
+      "category": "Mask Pack",
+      "description": "TTFアイシート60枚入り\n\nJAN: 4580554982558\n\n110mL60枚入\n\nケース入数: 24\n\nサイズ：\nW90.2×D90.2×H60.5\n重量：\n\nー\n\n入数：24\nサイズ\nW402×D285×H190\n重量：\n7.6kg\n\n加水分解コラーゲンエキス, アロエベラ葉水, グリセリン, DPG, テトラヘキシルデカン酸アス\nコルビル, パルミチン酸アスコルビルリン酸3Na, グルタチオン, ニコチンアミドモノヌクレオ\nチド, トリ(カプリル酸/カプリン酸)グリセリル, ナイアシンアミド, ヒト脂肪細胞順化培養液エ\nキス, セラミドNG, セラミドAP, セラミドAG, セラミドNP, セラミドEOP, レチノール, ユビキ\nノン, 加水分解ヒアルロン酸, ヒアルロン酸Na, 加水分解ローヤルゼリータンパク, 水添レシチ\nン, フィトステロールズ, グルコン酸クロルヘキシジン, ビオチン, オレイン酸ポリグリセリル-\n10, ポリソルベート60, カプリリルグリコール, トロポロン, N-ヒドロキシコハク酸イミド, パ\nルミトイルトリペプチド-1, パルミトイルテトラペプチド-7, BHT, クリシン, ソルビン酸K, ス\nテアレス-20, クエン酸Na, クエン酸, グリチルリチン酸2K, アラントイン, 水, (クエン酸/乳酸/\nリノール酸/オレイン酸)グリセリル, リゾレシチン, ステアリン酸ポリグリセリル-10, オリーブ\n果実油,PEG-60水添ヒマシ油, BG, セルロースガム, 1,2-ヘキサンジオール, フェノキシエタ\nノール",
+      "description_i18n_status": "pending",
+      "jan": "4580554982558"
+    },
+    {
+      "id": 5986,
+      "name": "TTFアイシート2枚入り",
+      "name_en": "TTF Eye Sheets — 2 sheets",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "THE TOKYO FAIRY RESTART",
+      "category": "Mask Pack",
+      "description": "TTFアイシート2枚入り\n\nJAN: 4580554982510\n\n1回分2枚入\n\nケース入数: 192\n\n入数：48\nサイズ\nW133×D123×H126\n重量：\n\n入数：192\nサイズ\nW520×D145×H144\n重量：\n3.4kg\n\n加水分解コラーゲンエキス, アロエベラ葉水, グリセリン, DPG, テトラヘキシルデカン酸アス\nコルビル, パルミチン酸アスコルビルリン酸3Na, グルタチオン, ニコチンアミドモノヌクレオ\nチド, トリ(カプリル酸/カプリン酸)グリセリル, ナイアシンアミド, ヒト脂肪細胞順化培養液エ\nキス, セラミドNG, セラミドAP, セラミドAG, セラミドNP, セラミドEOP, レチノール, ユビキ\nノン, 加水分解ヒアルロン酸, ヒアルロン酸Na, 加水分解ローヤルゼリータンパク, 水添レシチ\nン, フィトステロールズ, グルコン酸クロルヘキシジン, ビオチン, オレイン酸ポリグリセリル-\n10, ポリソルベート60, カプリリルグリコール, トロポロン, N-ヒドロキシコハク酸イミド, パ\nルミトイルトリペプチド-1, パルミトイルテトラペプチド-7, BHT, クリシン, ソルビン酸K, ス\nテアレス-20, クエン酸Na, クエン酸, グリチルリチン酸2K, アラントイン, 水, (クエン酸/乳酸/\nリノール酸/オレイン酸)グリセリル, リゾレシチン, ステアリン酸ポリグリセリル-10, オリーブ\n果実油,PEG-60水添ヒマシ油, BG, セルロースガム, 1,2-ヘキサンジオール, フェノキシエタ\nノール",
+      "description_i18n_status": "pending",
+      "jan": "4580554982510"
+    },
+    {
+      "id": 5987,
+      "name": "TTF目元シート2枚入り×6袋",
+      "name_en": "TTF Eye-area Sheets — 2 sheets × 6 sachets",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "THE TOKYO FAIRY RESTART",
+      "category": "Mask Pack",
+      "description": "TTF目元シート2枚入り×6袋\n\nJAN: 4580554982626\n\n6回分\n2枚入×6袋\n\nケース入数: 80\n\n入数：20\nサイズ\nW263×D173×H131\n重量：\n\n入数：80\nサイズ\nW540×D360×H149\n重量：\n8.5kg\n\n加水分解コラーゲンエキス, アロエベラ葉水, グリセリン, DPG, テトラヘキシルデカン酸アス\nコルビル, パルミチン酸アスコルビルリン酸3Na, グルタチオン, ニコチンアミドモノヌクレオ\nチド, トリ(カプリル酸/カプリン酸)グリセリル, ナイアシンアミド, ヒト脂肪細胞順化培養液エ\nキス, セラミドNG, セラミドAP, セラミドAG, セラミドNP, セラミドEOP, レチノール, ユビキ\nノン, 加水分解ヒアルロン酸, ヒアルロン酸Na, 加水分解ローヤルゼリータンパク, 水添レシチ\nン, フィトステロールズ, グルコン酸クロルヘキシジン, ビオチン, オレイン酸ポリグリセリル-\n10, ポリソルベート60, カプリリルグリコール, トロポロン, N-ヒドロキシコハク酸イミド, パ\nルミトイルトリペプチド-1, パルミトイルテトラペプチド-7, BHT, クリシン, ソルビン酸K, ス\nテアレス-20, クエン酸Na, クエン酸, グリチルリチン酸2K, アラントイン, 水, (クエン酸/乳酸/\nリノール酸/オレイン酸)グリセリル, リゾレシチン, ステアリン酸ポリグリセリル-10, オリーブ\n果実油,PEG-60水添ヒマシ油, BG, セルロースガム, 1,2-ヘキサンジオール, フェノキシエタ\nノール",
+      "description_i18n_status": "pending",
+      "jan": "4580554982626"
+    },
+    {
+      "id": 5988,
+      "name": "TTF NMN36000",
+      "name_en": "TTF NMN36000",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "THE TOKYO FAIRY",
+      "category": "Health Food",
+      "description": "TTF NMN36000\n\nJAN: 4580554981711\n\n56.34g\n313mg×180粒\n\nケース入数: 24\n\nサイズ：\nW113×D62×H167\n重量：\n315g\n\nー\n\n入数：24\nサイズ\nW354×D320×H322\n重量：\n8kg\n\nβ―ニコチンアミドモノヌクレオチド（ＮＭＮ／国内製造）／ＨＰＭＣ、セルロース、ステ\nアリン酸カルシウム ※ニコチンアミドモノヌクレオチド（２００㎎/粒）日本産\n純度99.9 ％以上／ハードカプセル（HPMC 植物由来）",
+      "description_i18n_status": "pending",
+      "jan": "4580554981711"
+    },
+    {
+      "id": 5989,
+      "name": "TTF NMN60000",
+      "name_en": "TTF NMN60000",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "THE TOKYO FAIRY",
+      "category": "Health Food",
+      "description": "TTF NMN60000\n\nJAN: 4580554981940\n\n106.8g\n445mg×240粒\n\nケース入数: 24\n\nサイズ：\nW100×D72×H168\n重量：\n503g\n\nー\n\n入数：24\nサイズ\nW354×D320×H322\n重量：\nkg\n\nβ-ニコチンアミドモノヌクレオチド（NMN）（国内製造）/結晶セルロース、HPMC、ステア\nリン酸カルシウム、ゲル化剤(ジェランガム)、二酸化ケイ素",
+      "description_i18n_status": "pending",
+      "jan": "4580554981940"
+    },
+    {
+      "id": 5990,
+      "name": "TTF NMN12000",
+      "name_en": "TTF NMN12000",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "THE TOKYO FAIRY",
+      "category": "Health Food",
+      "description": "TTF NMN12000\n\nJAN: 4580554981957\n\n43.8g\n365mg×120粒\n\nケース入数: 24\n\nサイズ：\nW90×D62×H132\n重量：\n273g\n\nー\n\n入数：24\nサイズ\nW560×D292×H152\n重量：\n7.3kg\n\nβ-ニコチンアミドモノヌクレオチド（NMN）（国内製造）、 酵母エキス末/結晶セルロース、\nL-シスチン、HPMC、ビタミンC、ステアリン酸カルシウム、ゲル化剤(ジェランガム)、二酸化\nケイ素",
+      "description_i18n_status": "pending",
+      "jan": "4580554981957"
+    },
+    {
+      "id": 5991,
+      "name": "Diamond Lycheeダイヤモンドライチ",
+      "name_en": "Diamond Lychee",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "Diamond series",
+      "category": "Health Food",
+      "description": "Diamond Lycheeダイヤモンドライチ\n\nJAN: 4580554982398\n\n400g\n20g×20包\n\nケース入数: 24\n\nサイズ：\nW75×D75×H147\n重量：\n\nー\n\nエリスリトール(中国)、フィッシュコラーゲンペプチド(ゼラチン含む)、デキストリン、植物性\n油脂/ゲル化剤(増粘多糖類)、ビタミンC、香料、クエン酸、ヒアルロン酸、カラメル色素、植\n物レシチン、安定剤（加工デンプン）、植物性ステロール、ビタミンP、微粒二酸化ケイ素",
+      "description_i18n_status": "pending",
+      "jan": "4580554982398"
+    },
+    {
+      "id": 5992,
+      "name": "ProButy3600",
+      "name_en": "ProButy3600",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "ProButy3600",
+      "category": "Health Food",
+      "description": "ProButy3600\n\nJAN: 4580554982480\n\n48g\n1600mg×30粒\n\nケース入数: 24\n\nサイズ：\nW88×D44×H132\n重量：\n\nー\n\n複合乳酸菌群酵母発酵生産物質（BB3600 株生菌末）（乳製品を含む、国内製造）、マルチ\nトール、水溶性食物繊維（イヌリン）、ヨーグルト粉末、インマルトオリゴ糖、ナタネ硬化\n油、酪酸菌ABP 末／甘味料（ソルビトール）、ビタミンC、ヨーグルト香料、微粒二酸化ケイ\n素、HPC",
+      "description_i18n_status": "pending",
+      "jan": "4580554982480"
+    },
+    {
+      "id": 5993,
+      "name": "野草酵素",
+      "name_en": "Wild Herb Enzyme",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "野草酵素",
+      "category": "Health Food",
+      "description": "野草酵素\n\nJAN: 4580554982473\n\n120g\n4g×30包\n\nケース入数: 45\n\nサイズ：\nW90×D40×H112\n重量：\n\nー\n\n入数：45\nサイズ\nW352×D289×H138\n重量：\nkg\n\n糖類（糖蜜（国内製造）、黒砂糖、オリゴ糖）、野草類（ヨモギ、ウコン、ドクダミーハスの葉、高麗\n人参、センシンレン、オトギリソウ、クマザサ、タンポポの根、霊芝、アマチャヅル、トチュウ葉、オ\nオバコ、カンゾウ、マツ葉、ナンテンの葉、アマドコロ、ツユ草、ツルナ、マカ、トンカットアリ、ハ\nブソウ、ハト麦、スギナ、ビワ葉、ラカンカ、クコの実、レンセンソウ、モモの葉、イチョウ葉、ニン\nドウ、イチジクの葉、ベニバナ、エゾウコギ、エンメイソウ、モロヘイヤ、セッコツボク、アカメガシ\nワ、クコ葉、カキの葉、カミツル、カリン、シソ葉、桑葉、メグスリの木、田七人参、キキョウ根、ナ\nツメ、サラシア、マタタビ、エビス草の種子、紅参、アガリクス、ルイボス、アムラの実、タマネギ外\n皮、キャッツクロー）、果物類（ウメ、キンカン、イチジク、ミカン、パインアップル、リンゴ、グ\nレープ、メロン、レモン、グレープフルーツ、アンズ）、野菜類（トウガラシ、ショウガ、シイタケ、\nニンジン、タマネギ、パセリ、キャベツ、ゴボウ、モヤシ、ニンニク）、海藻類（コンブ、フノリ）、\n（一部にリンゴを含む）",
+      "description_i18n_status": "pending",
+      "jan": "4580554982473"
+    },
+    {
+      "id": 5994,
+      "name": "グルコサミン２３００",
+      "name_en": "Glucosamine 2300",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "グルコサミン２３００",
+      "category": "Health Food",
+      "description": "グルコサミン２３００\n\nJAN: 4580554982114\n\n163.2g\n340mg×480粒\n\nケース入数: 24\n\nサイズ：\nW70×D70×H133\n重量：\ng\n\nー\n\n入数：24\nサイズ\nW442×D300×H157\n重量：\nkg\n\n大豆エキス末（インド製造）､さめ軟骨エキス末、エラスチン、ボスウェリアセラータ樹脂抽\n出物、筋骨草エキス末、プロテオグリカン含有サケ鼻軟骨抽出物､メチルサルフォニルメタン､\nブラックジンジャー抽出物、ぶどう糖､マンガン含有酵母、亜鉛含有酵母、銅含有酵母、モリ\nブデン含有酵母、ヨウ素含有酵母、セレン含有酵母、クロム含有酵母/グルコサミン、セル\nロース、HPC、ステアリン酸カルシウム、CMC、微粒酸化ケイ素、ビタミンC、ナイアシン、\nビタミンE、パントテン酸カルシウム、ビタミンB1、ビタミンB6、ビタミンA、ビタミン\nB2、葉酸、ビタミンD、ビタミンB12､（一部にえび・かに・さけ・大豆を含む）",
+      "description_i18n_status": "pending",
+      "jan": "4580554982114"
+    },
+    {
+      "id": 5995,
+      "name": "納豆キナーゼEX",
+      "name_en": "Nattokinase EX",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "納豆キナーゼEX",
+      "category": "Health Food",
+      "description": "納豆キナーゼEX\n\nJAN: 4580554982121\n\n19.74g\n329mg×60粒\n\nケース入数: 24\n\nサイズ：\nW55×D55×H103\n重量：\n\nー\n\nでん粉（国内製造）、ナットウキナーゼ含有納豆菌培養エキス末（納豆菌培養エキス、マルト\nデキストリン）、ビタミンK2 含有食用油脂粉末（デキストリン、ビタミンK2 含有食用油\n脂）、黒コショウ抽出物／HPMC、ステアリン酸カルシウム、ゲル化剤（ジェランガム）、微\n粒酸化ケイ素、乳化剤、着色料（カラメル）、（一部に乳成分・大豆を含む）",
+      "description_i18n_status": "pending",
+      "jan": "4580554982121"
+    },
+    {
+      "id": 5996,
+      "name": "コラーゲン＆和漢生薬 コラーゲンパウダー",
+      "name_en": "Collagen & Japanese/Chinese Herbal Collagen Powder",
+      "name_en_status": "human_approved",
+      "seo_slug": null,
+      "seo_title": null,
+      "seo_description": null,
+      "brand": "コラーゲン＆和漢ハーブ コラーゲンパウダー",
+      "category": "Health Food",
+      "description": "コラーゲン＆和漢生薬 コラーゲンパウダー\n\nJAN: 4580554982503\n\n200g\n\nケース入数: 24\n\nサイズ：\nW160×D70×H230\n重量：\n218g\n\nー\n\n入数：24\nサイズ\nW441×D311×H150\n重量：\nkg\n\nコラーゲンペプチド（中国製造）、イヌリン、サジー果汁粉末、植物抽出エキス（植物抽出エ\nキス（ミツカトウ、ベニバナ、クチナシ果実、アサ種子、ナツメ果実、ダイダイ果実、ショウ\nガ、カンゾウ、ハッカ）、デキストリン）、植物プラセンタ（メロン胎座）、デキストリン/\nヒアルロン酸、（一部にゼラチンを含む）",
+      "description_i18n_status": "pending",
+      "jan": "4580554982503"
+    }
+  ],
+  "review": [
+    {
+      "id": 5975,
+      "approvedEnglishName": "Original Facial Mask — 5 sheets",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "5 sheets, 25 mL per sachet",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "original-facial-mask-5-sheets-5975",
+        "seo_title": "Original Facial Mask — 5 sheets Wholesale | WELMES",
+        "seo_description": "Original Facial Mask — 5 sheets. 5 sheets, 25 mL per sachet. JAN 4580554980905. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5976,
+      "approvedEnglishName": "Original Facial Mask — 20 sheets",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "20 sheets, 25 mL per sachet",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "original-facial-mask-20-sheets-5976",
+        "seo_title": "Original Facial Mask — 20 sheets Wholesale | WELMES",
+        "seo_description": "Original Facial Mask — 20 sheets. 20 sheets, 25 mL per sachet. JAN 4580554980912. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5977,
+      "approvedEnglishName": "Original Facial Mask — 30 sheets",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "30 sheets, 25 mL per sachet",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "original-facial-mask-30-sheets-5977",
+        "seo_title": "Original Facial Mask — 30 sheets Wholesale | WELMES",
+        "seo_description": "Original Facial Mask — 30 sheets. 30 sheets, 25 mL per sachet. JAN 4580554981254. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5978,
+      "approvedEnglishName": "Spring Facial Mask — 5 sheets",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "5 sheets, 25 mL per sachet",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "spring-facial-mask-5-sheets-5978",
+        "seo_title": "Spring Facial Mask — 5 sheets Wholesale | WELMES",
+        "seo_description": "Spring Facial Mask — 5 sheets. 5 sheets, 25 mL per sachet. JAN 4580554981346. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5979,
+      "approvedEnglishName": "CICA Facial Mask — 5 sheets",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "5 sheets, 25 mL per sachet",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "cica-facial-mask-5-sheets-5979",
+        "seo_title": "CICA Facial Mask — 5 sheets Wholesale | WELMES",
+        "seo_description": "CICA Facial Mask — 5 sheets. 5 sheets, 25 mL per sachet. JAN 4580554981926. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5980,
+      "approvedEnglishName": "CICA Facial Mask — 15 sheets",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "15 sheets, 25 mL per sachet",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "cica-facial-mask-15-sheets-5980",
+        "seo_title": "CICA Facial Mask — 15 sheets Wholesale | WELMES",
+        "seo_description": "CICA Facial Mask — 15 sheets. 15 sheets, 25 mL per sachet. JAN 4580554982404. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5981,
+      "approvedEnglishName": "CICA Facial Mask — 24 sheets",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "24 sheets, 25 mL per sachet",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "cica-facial-mask-24-sheets-5981",
+        "seo_title": "CICA Facial Mask — 24 sheets Wholesale | WELMES",
+        "seo_description": "CICA Facial Mask — 24 sheets. 24 sheets, 25 mL per sachet. JAN 4580554982411. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5982,
+      "approvedEnglishName": "Liposomal VC Facial Mask — 5 sheets",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "5 sheets, 25 mL per sachet",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "liposomal-vc-facial-mask-5-sheets-5982",
+        "seo_title": "Liposomal VC Facial Mask — 5 sheets Wholesale | WELMES",
+        "seo_description": "Liposomal VC Facial Mask — 5 sheets. 5 sheets, 25 mL per sachet. JAN 4580554982657. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5983,
+      "approvedEnglishName": "TTF Eye Cream",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "15 mL",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "ttf-eye-cream-5983",
+        "seo_title": "TTF Eye Cream Wholesale | WELMES",
+        "seo_description": "TTF Eye Cream. 15 mL. JAN 4580554981988. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5984,
+      "approvedEnglishName": "TTF Moisturizing Cream",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "50 g",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "ttf-moisturizing-cream-5984",
+        "seo_title": "TTF Moisturizing Cream Wholesale | WELMES",
+        "seo_description": "TTF Moisturizing Cream. 50 g. JAN 4580554981599. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5985,
+      "approvedEnglishName": "TTF Eye Sheets — 60 sheets",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "60 sheets, 110 mL",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "ttf-eye-sheets-60-sheets-5985",
+        "seo_title": "TTF Eye Sheets — 60 sheets Wholesale | WELMES",
+        "seo_description": "TTF Eye Sheets — 60 sheets. 60 sheets, 110 mL. JAN 4580554982558. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5986,
+      "approvedEnglishName": "TTF Eye Sheets — 2 sheets",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "2 sheets",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "ttf-eye-sheets-2-sheets-5986",
+        "seo_title": "TTF Eye Sheets — 2 sheets Wholesale | WELMES",
+        "seo_description": "TTF Eye Sheets — 2 sheets. 2 sheets. JAN 4580554982510. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5987,
+      "approvedEnglishName": "TTF Eye-area Sheets — 2 sheets × 6 sachets",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "2 sheets per sachet, 6 sachets",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "ttf-eye-area-sheets-2-sheets-6-sachets-5987",
+        "seo_title": "TTF Eye-area Sheets — 2 sheets × 6 sachets Wholesale | WELMES",
+        "seo_description": "TTF Eye-area Sheets — 2 sheets × 6 sachets. 2 sheets per sachet, 6 sachets. JAN 4580554982626. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5988,
+      "approvedEnglishName": "TTF NMN36000",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "180 count, 56.34 g",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "ttf-nmn36000-5988",
+        "seo_title": "TTF NMN36000 Wholesale | WELMES",
+        "seo_description": "TTF NMN36000. 180 count, 56.34 g. JAN 4580554981711. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5989,
+      "approvedEnglishName": "TTF NMN60000",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "240 count, 106.8 g",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "ttf-nmn60000-5989",
+        "seo_title": "TTF NMN60000 Wholesale | WELMES",
+        "seo_description": "TTF NMN60000. 240 count, 106.8 g. JAN 4580554981940. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5990,
+      "approvedEnglishName": "TTF NMN12000",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "120 count, 43.8 g",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "ttf-nmn12000-5990",
+        "seo_title": "TTF NMN12000 Wholesale | WELMES",
+        "seo_description": "TTF NMN12000. 120 count, 43.8 g. JAN 4580554981957. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5991,
+      "approvedEnglishName": "Diamond Lychee",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "20 sachets of 20 g, 400 g total",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "diamond-lychee-5991",
+        "seo_title": "Diamond Lychee Wholesale | WELMES",
+        "seo_description": "Diamond Lychee. 20 sachets of 20 g, 400 g total. JAN 4580554982398. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5992,
+      "approvedEnglishName": "ProButy3600",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "30 count, 48 g",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "probuty3600-5992",
+        "seo_title": "ProButy3600 Wholesale | WELMES",
+        "seo_description": "ProButy3600. 30 count, 48 g. JAN 4580554982480. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5993,
+      "approvedEnglishName": "Wild Herb Enzyme",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "30 sachets of 4 g, 120 g total",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "wild-herb-enzyme-5993",
+        "seo_title": "Wild Herb Enzyme Wholesale | WELMES",
+        "seo_description": "Wild Herb Enzyme. 30 sachets of 4 g, 120 g total. JAN 4580554982473. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5994,
+      "approvedEnglishName": "Glucosamine 2300",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "480 count, 163.2 g",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "glucosamine-2300-5994",
+        "seo_title": "Glucosamine 2300 Wholesale | WELMES",
+        "seo_description": "Glucosamine 2300. 480 count, 163.2 g. JAN 4580554982114. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5995,
+      "approvedEnglishName": "Nattokinase EX",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "60 count, 19.74 g",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "nattokinase-ex-5995",
+        "seo_title": "Nattokinase EX Wholesale | WELMES",
+        "seo_description": "Nattokinase EX. 60 count, 19.74 g. JAN 4580554982121. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    },
+    {
+      "id": 5996,
+      "approvedEnglishName": "Collagen & Japanese/Chinese Herbal Collagen Powder",
+      "englishNameValid": true,
+      "sourceDescriptionPresent": true,
+      "sourcePack": "200 g",
+      "janValid": true,
+      "missingMetadata": [
+        "seo_slug",
+        "seo_title",
+        "seo_description"
+      ],
+      "descriptionI18nStatus": "pending",
+      "proposed": {
+        "seo_slug": "collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+        "seo_title": "Collagen & Japanese/Chinese Herbal Collagen Powder Wholesale | WELMES",
+        "seo_description": "Collagen & Japanese/Chinese Herbal Collagen Powder. 200 g. JAN 4580554982503. WELMES business catalogue; buyer approval required for wholesale pricing."
+      },
+      "limits": [
+        "Proposal only; source name approval is unchanged.",
+        "Pack facts taken from the existing Japanese source description.",
+        "No health benefits, origin of manufacture, shipping, MOQ, price, availability, or official distributor claim added."
+      ]
+    }
+  ],
+  "summary": {
+    "all22NamesContainEnglishOnly": true,
+    "all22HaveJapaneseSourceDescriptions": true,
+    "all22JansValid": true,
+    "all22SeoFieldsMissing": true,
+    "descriptionTranslationReadiness": "All 22 pending; English factual summary and Japanese source ready, other product locales not evidenced.",
+    "seoLanguagesColumn": "Not present in production products schema; locales are computed in code."
+  }
+}

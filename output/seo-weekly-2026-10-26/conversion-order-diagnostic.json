@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-10-26T02:13:43.413Z",
+  "rows": [
+    {
+      "event": "application_submitted",
+      "same_session": 1,
+      "before_first_view": 1,
+      "after_first_view": 0
+    },
+    {
+      "event": "inquiry_submitted",
+      "same_session": 3,
+      "before_first_view": 0,
+      "after_first_view": 3
+    }
+  ]
+}

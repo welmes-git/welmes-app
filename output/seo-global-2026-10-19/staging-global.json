@@ -1,0 +1,964 @@
+{
+  "checkedAt": "2026-10-19T05:32:15.336Z",
+  "origin": "https://welmes-426tgaccb-welmes0001-8815s-projects.vercel.app",
+  "pass": true,
+  "results": [
+    {
+      "path": "/sitemaps/en.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "mime": true,
+        "xml": true,
+        "complete": true,
+        "unique": true,
+        "count": true,
+        "allProducts": true,
+        "allAlternates": true,
+        "newGuides": true
+      },
+      "urls": 5285,
+      "productUrls": 5117,
+      "bytes": 6080646,
+      "pass": true
+    },
+    {
+      "path": "/sitemaps/ja.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "mime": true,
+        "xml": true,
+        "complete": true,
+        "unique": true,
+        "count": true,
+        "allProducts": true,
+        "allAlternates": true,
+        "newGuides": true
+      },
+      "urls": 6131,
+      "productUrls": 5963,
+      "bytes": 6815118,
+      "pass": true
+    },
+    {
+      "path": "/sitemaps/zh.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "mime": true,
+        "xml": true,
+        "complete": true,
+        "unique": true,
+        "count": true,
+        "allProducts": true,
+        "allAlternates": true,
+        "newGuides": true
+      },
+      "urls": 5820,
+      "productUrls": 5652,
+      "bytes": 6644227,
+      "pass": true
+    },
+    {
+      "path": "/sitemaps/zh-TW.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "mime": true,
+        "xml": true,
+        "complete": true,
+        "unique": true,
+        "count": true,
+        "allProducts": true,
+        "allAlternates": true,
+        "newGuides": true
+      },
+      "urls": 5820,
+      "productUrls": 5652,
+      "bytes": 6661687,
+      "pass": true
+    },
+    {
+      "path": "/sitemaps/ko.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "mime": true,
+        "xml": true,
+        "complete": true,
+        "unique": true,
+        "count": true,
+        "allProducts": true,
+        "allAlternates": true,
+        "newGuides": true
+      },
+      "urls": 5864,
+      "productUrls": 5696,
+      "bytes": 6679813,
+      "pass": true
+    },
+    {
+      "path": "/sitemaps/es.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "mime": true,
+        "xml": true,
+        "complete": true,
+        "unique": true,
+        "count": true,
+        "allProducts": true,
+        "allAlternates": true,
+        "newGuides": true
+      },
+      "urls": 190,
+      "productUrls": 22,
+      "bytes": 380023,
+      "pass": true
+    },
+    {
+      "path": "/sitemaps/fr.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "mime": true,
+        "xml": true,
+        "complete": true,
+        "unique": true,
+        "count": true,
+        "allProducts": true,
+        "allAlternates": true,
+        "newGuides": true
+      },
+      "urls": 190,
+      "productUrls": 22,
+      "bytes": 380023,
+      "pass": true
+    },
+    {
+      "path": "/sitemaps/de.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "mime": true,
+        "xml": true,
+        "complete": true,
+        "unique": true,
+        "count": true,
+        "allProducts": true,
+        "allAlternates": true,
+        "newGuides": true
+      },
+      "urls": 190,
+      "productUrls": 22,
+      "bytes": 380023,
+      "pass": true
+    },
+    {
+      "path": "/sitemaps/vi.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "mime": true,
+        "xml": true,
+        "complete": true,
+        "unique": true,
+        "count": true,
+        "allProducts": true,
+        "allAlternates": true,
+        "newGuides": true
+      },
+      "urls": 4926,
+      "productUrls": 4758,
+      "bytes": 5890188,
+      "pass": true
+    },
+    {
+      "path": "/sitemaps/th.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "mime": true,
+        "xml": true,
+        "complete": true,
+        "unique": true,
+        "count": true,
+        "allProducts": true,
+        "allAlternates": true,
+        "newGuides": true
+      },
+      "urls": 4835,
+      "productUrls": 4667,
+      "bytes": 5804414,
+      "pass": true
+    },
+    {
+      "path": "/sitemaps/id.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "mime": true,
+        "xml": true,
+        "complete": true,
+        "unique": true,
+        "count": true,
+        "allProducts": true,
+        "allAlternates": true,
+        "newGuides": true
+      },
+      "urls": 4809,
+      "productUrls": 4641,
+      "bytes": 5778321,
+      "pass": true
+    },
+    {
+      "path": "/sitemaps/fil.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "mime": true,
+        "xml": true,
+        "complete": true,
+        "unique": true,
+        "count": true,
+        "allProducts": true,
+        "allAlternates": true,
+        "newGuides": true
+      },
+      "urls": 5204,
+      "productUrls": 5036,
+      "bytes": 6041173,
+      "pass": true
+    },
+    {
+      "path": "/sitemaps/ru.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "mime": true,
+        "xml": true,
+        "complete": true,
+        "unique": true,
+        "count": true,
+        "allProducts": true,
+        "allAlternates": true,
+        "newGuides": true
+      },
+      "urls": 190,
+      "productUrls": 22,
+      "bytes": 380023,
+      "pass": true
+    },
+    {
+      "path": "/wholesale/oral-care",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/wholesale/health-food",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ja/wholesale/oral-care",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ja/wholesale/health-food",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/zh/wholesale/oral-care",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/zh/wholesale/health-food",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/zh-TW/wholesale/oral-care",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/zh-TW/wholesale/health-food",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ko/wholesale/oral-care",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ko/wholesale/health-food",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/es/wholesale/oral-care",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/es/wholesale/health-food",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/fr/wholesale/oral-care",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/fr/wholesale/health-food",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/de/wholesale/oral-care",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/de/wholesale/health-food",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/vi/wholesale/oral-care",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/vi/wholesale/health-food",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/th/wholesale/oral-care",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/th/wholesale/health-food",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/id/wholesale/oral-care",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/id/wholesale/health-food",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/fil/wholesale/oral-care",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/fil/wholesale/health-food",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ru/wholesale/oral-care",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ru/wholesale/health-food",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ja/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/zh/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/zh-TW/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ko/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/es/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/fr/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/de/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/vi/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/th/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/id/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/fil/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ru/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5972/product-5972",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ko/products/5972/product-5972",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/zh-TW/products/5972/product-5972",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/fil/products/5972/product-5972",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true,
+        "ssr": true,
+        "canonical": true,
+        "jsonLd": true,
+        "noPrivatePrices": true,
+        "noDoubleLocale": true,
+        "nativeReference": true,
+        "noOffers": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/2",
+      "status": 301,
+      "checks": {
+        "status": true,
+        "location": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/99999999",
+      "status": 404,
+      "checks": {
+        "status": true,
+        "robots": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/de/products/5972/product-5972",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5984/wrong-slug",
+      "status": 301,
+      "checks": {
+        "status": true,
+        "location": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ko/checkout",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "robots": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "public": true,
+        "private": true,
+        "sitemap": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "languages": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "resources": true
+      },
+      "pass": true
+    }
+  ]
+}

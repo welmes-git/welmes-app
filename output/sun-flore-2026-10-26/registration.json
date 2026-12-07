@@ -1,0 +1,39 @@
+{
+  "registeredAt": "2026-10-26T05:20:17.704Z",
+  "products": [
+    {
+      "id": 5997,
+      "name": "サンフローレナチュラルトリートメントシャンプー 280ml",
+      "brand": "SUN FLORE",
+      "jan": "4595434919012",
+      "status": "active",
+      "image": "https://www.welmes.business/brands/sun-flore/shampoo-280ml-6.webp",
+      "images": [
+        "https://www.welmes.business/brands/sun-flore/shampoo-280ml-6.webp",
+        "https://www.welmes.business/brands/sun-flore/shampoo-280ml-2.webp",
+        "https://www.welmes.business/brands/sun-flore/shampoo-280ml-3.webp",
+        "https://www.welmes.business/brands/sun-flore/shampoo-280ml-1.webp",
+        "https://www.welmes.business/brands/sun-flore/shampoo-280ml-4.webp",
+        "https://www.welmes.business/brands/sun-flore/shampoo-280ml-5.webp"
+      ],
+      "wholesale_price": null,
+      "stock": 0,
+      "seo_slug": "sun-flore-natural-treatment-shampoo-280ml",
+      "seo_languages": [
+        "en",
+        "ja",
+        "ko",
+        "zh",
+        "zh-TW",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ]
+    }
+  ]
+}

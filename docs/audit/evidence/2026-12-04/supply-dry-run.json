@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-12-03T08:13:53.356Z",
+  "expiresAt": "2027-01-04T08:13:53.356Z",
+  "status": "current",
+  "products": 5991,
+  "stock50": 5214,
+  "verifiedDefault": 0,
+  "verifiedPhysical50": 0,
+  "unresolved": 5214,
+  "jan": {
+    "missing": 229,
+    "valid_checksum": 5762
+  },
+  "duplicateIdentifierGroups": 17,
+  "examples": [
+    {
+      "id": 8,
+      "legacyStockBefore": 50,
+      "legacyStockAfter": 50,
+      "classification": "review",
+      "policyChange": null
+    },
+    {
+      "id": 9,
+      "legacyStockBefore": 50,
+      "legacyStockAfter": 50,
+      "classification": "review",
+      "policyChange": null
+    },
+    {
+      "id": 11,
+      "legacyStockBefore": 50,
+      "legacyStockAfter": 50,
+      "classification": "review",
+      "policyChange": null
+    }
+  ],
+  "plannedPolicyFields": [
+    "supply_type",
+    "availability",
+    "order_policy",
+    "available_units",
+    "online_limit",
+    "valid_until",
+    "evidence"
+  ],
+  "writes": 0,
+  "optionChanges": 0,
+  "priceChanges": 0,
+  "orderChanges": 0,
+  "cartChanges": 0
+}

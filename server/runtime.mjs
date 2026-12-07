@@ -231,6 +231,7 @@ export function createSsrHandler({
         pathname === '/brands' ||
         pathname === '/buying-guide' ||
         pathname === '/about' ||
+        pathname === '/partners' ||
         pathname === '/wholesale' ||
         /^\/wholesale\/[^/]+$/.test(pathname) ||
         /^\/brands\/[^/]+$/.test(pathname)
@@ -247,7 +248,7 @@ export function createSsrHandler({
           } = await renderer();
           const url = requestUrl.pathname + requestUrl.search;
           let snapshot;
-          if (pathname === '/about') {
+          if (pathname === '/about' || pathname === '/partners') {
             // Corporate content must render even when the catalogue is unavailable.
             // Missing facets are not evidence that the catalogue has zero products.
             snapshot = { facets: { total: 0, brands: [], priceMin: 0, priceMax: 0 }, facetsUnavailable: true, pages: [] };
@@ -341,7 +342,7 @@ export function createSsrHandler({
         }
       }
       const clientRoutes =
-        /^\/(?:products|support|terms|privacy|login|register|pending|reset-password|account|wishlist|checkout|quotations|trade-documents|supply-availability|product-reviews|fulfilments|admin(?:\/(?:supply|quotations|trade-documents|operations|supply-evidence|commerce-metrics|product-reviews|fulfilments))?|order\/[^/]+\/print|brands\/smily-method\/products\/\d+)\/?$/;
+        /^\/(?:products|support|terms|privacy|login|register|pending|reset-password|account|wishlist|checkout|quotations|trade-documents|supply-availability|product-reviews|fulfilments|partners\/(?:apply|dashboard|products|links|earnings|analytics|payouts|resources)|admin(?:\/(?:supply|quotations|trade-documents|operations|supply-evidence|commerce-metrics|product-reviews|fulfilments))?|order\/[^/]+\/print|brands\/smily-method\/products\/\d+)\/?$/;
       if (clientRoutes.test(pathname)) {
         const html = (await template()).replace(
           '<!--ssr-head-->',

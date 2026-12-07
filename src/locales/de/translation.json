@@ -1,4 +1,42 @@
 {
+  "supply": {
+    "payNow": "PayPal belastet Sie beim Abschluss der Zahlung. Anschließend prüfen wir die Lieferbarkeit und bitten bei Änderungen um Ihre Zustimmung.",
+    "paymentHeld": "Wir prüfen die Verfügbarkeit Ihrer gesamten Bestellung vor der Zahlung. Bitte warten Sie auf die Überweisungsdaten in Ihrer Bestellübersicht.",
+    "wireReview": "Wir prüfen Zahlungseingang und Lieferbarkeit getrennt. Änderungen stimmen wir mit Ihnen ab.",
+    "response": {
+      "notice": "Geänderte Mengen, Preise und Frachtkosten stimmen wir vor dem Versand mit Ihnen ab.",
+      "quote": "Neues Angebot anfordern",
+      "wait": "Auf vollständige Lieferung warten",
+      "cancel": "Stornierung anfragen",
+      "saved": "Antwort gespeichert",
+      "terms": "Angebot prüfen"
+    },
+    "noticeTemplates": {
+      "received": "Bestellanfrage eingegangen.",
+      "checking": "Wir prüfen die Verfügbarkeit.",
+      "confirmed": "Lieferbarkeit bestätigt.",
+      "partial": "Eine Teilmenge ist verfügbar. Bitte prüfen Sie die neuen Konditionen.",
+      "delayed": "Die Prüfung dauert länger als erwartet.",
+      "failed": "Die Lieferbarkeit konnte nicht bestätigt werden.",
+      "payment": "Bitte prüfen Sie die Zahlungsaufforderung.",
+      "ordered": "Ihre Bestellung ist bestätigt.",
+      "cancellation": "Bitte prüfen Sie den Stornierungs- und Erstattungsstatus."
+    },
+    "progress": {"pending": "Lieferbestätigung ausstehend", "partial": "Teilmenge bestätigt", "confirmed": "Lieferung bestätigt", "failed": "Lieferung nicht möglich", "released": "Reservierung aufgehoben"},
+    "stock": "Auf Lager",
+    "order": "Bestellbar",
+    "request": "Auf Anfrage",
+    "temporary": "Vorübergehend nicht verfügbar",
+    "out": "Ausverkauft",
+    "discontinued": "Eingestellt",
+    "note": "Menge und Lieferzeit werden bestätigt. Für Großbestellungen Sets auswählen und anfragen.",
+    "limit": "Diese Menge erfordert eine Bestätigung. Bitte die gewählten Sets anfragen.",
+    "sets": "Sets",
+    "startDate": "Von",
+    "endDate": "Bis",
+    "previous": "Zurück",
+    "next": "Weiter"
+  },
   "common": {
     "login": "Anmelden",
     "logout": "Abmelden",
@@ -405,7 +443,7 @@
     "taxDomestic": "Verbrauchsteuer ({{rate}} %)",
     "shipping": "Versand",
     "shippingQuoted": "Separat angeboten",
-    "dutiesNote": "Incoterms: DAP. Der Gesamtbetrag umfasst nur Ware und internationale Fracht. Einfuhrzölle, Umsatzsteuer und Zollabwicklungsgebühren trägt der Empfänger.",
+    "dutiesNote": "Incoterms: DAP. Einfuhrzölle, Umsatzsteuer und Zollabwicklungsgebühren trägt der Empfänger.",
     "selectCountry": "Land auswählen",
     "errCountry": "Bitte Zielland auswählen"
   },

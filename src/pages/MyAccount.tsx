@@ -11,7 +11,7 @@ import { supabase } from '../lib/supabase';
 import * as db from '../lib/db';
 import type { Order } from '../store/useStore';
 import { accountAccess } from '../lib/memberAccount';
-import { filterAccountOrders, formatRecordedAmount } from '../lib/accountOrders';
+import { formatRecordedAmount } from '../lib/accountOrders';
 import { prepareReorder, mergeReorderCart } from '../lib/reorder';
 import { cartQuoteMatches } from '../lib/cartQuote';
 import { canEditCart } from '../lib/cartSync';
@@ -35,6 +35,9 @@ import {
 
 type Tab = 'overview' | 'orders' | 'account' | 'security';
 
+import WiseTransferInstructions from '../components/WiseTransferInstructions';
+import { BANK_ACCOUNT } from '../config/bankAccounts';
+
 export default function MyAccount() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
@@ -50,6 +53,7 @@ export default function MyAccount() {
 
   const tab = (['overview', 'orders', 'account', 'security'].includes(params.get('tab') || '') ? params.get('tab') : 'overview') as Tab;
   const setTab = (next: Tab) => { setParams({ tab: next }); };
+  const [copiedField,setCopiedField] = useState<string | null>(null);
   const [expandedOrder, setExpandedOrder] = useState<string | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [orderLoading, setOrderLoading] = useState(true);
@@ -62,21 +66,45 @@ export default function MyAccount() {
   const recovery = recoveryCopy[i18n.language] || recoveryCopy.en;
   const requestId = useRef(0);
   const memberId = currentUser?.id;
+  const [from,setFrom]=useState('');
+  const [to,setTo]=useState('');
+  const [counts,setCounts]=useState({all:0,active:0,unpaid:0});
+  const [next,setNext]=useState<db.OrderCursor|null>(null);
+  const [pages,setPages]=useState<{query:string;history:db.OrderCursor[]}>({query:'',history:[]});
+  const query=JSON.stringify([memberId,tab,search,orderStatus,from,to]);
+  const cursor=tab==='orders' && pages.query===query ? pages.history.at(-1) || null : null;
   const refreshOrders = useCallback(async () => {
     if (!memberId) return;
     const request = ++requestId.current;
     setOrderLoading(true); setOrderError(false);
     try {
-      const data = await db.fetchOrdersByMemberId(memberId, true);
-      if (request === requestId.current) setOrders(data);
+      const history=tab==='orders';
+      const data=await db.memberOrderPage(history?search:'',history?orderStatus:'all',history?from:'',history?to:'',cursor);
+      if (request === requestId.current) {
+        setOrders(data.items.filter(order=>order.memberId===memberId)); setCounts(data.counts); setNext(data.next);
+      }
     } catch { if (request === requestId.current) setOrderError(true); }
     finally { if (request === requestId.current) setOrderLoading(false); }
-  }, [memberId]);
+  }, [memberId,tab,search,orderStatus,from,to,cursor]);
   useEffect(() => {
-    const requests = requestId;
-    setOrders([]); void refreshOrders();
-    return () => { ++requests.current; };
-  }, [refreshOrders]);
+    const requests=requestId;
+    setOrders([]);setNext(null);
+    if (tab!=='overview' && tab!=='orders')return;
+    setOrderLoading(true);
+    const timer=setTimeout(()=>void refreshOrders(),tab==='orders' && search.trim()?180:0);
+    return ()=>{clearTimeout(timer);++requests.current;};
+  }, [refreshOrders,tab,search]);
+
+  const [decisionBusy,setDecisionBusy] = useState(false);
+  async function respondToSupply(item:number, revision:number, decision:'quote'|'wait'|'cancel') {
+    setDecisionBusy(true);
+    try {
+      const result=await supabase.rpc('member_procurement_decision',{item,expected:revision,decision});
+      if(result.error)throw result.error;
+      await refreshOrders();
+      showToast(t('supply.response.saved'),'success');
+    } catch { showToast(t('common.error'),'error'); } finally { setDecisionBusy(false); }
+  }
 
   /* ── Account Info form ── */
   const [accountForm, setAccountForm] = useState({
@@ -129,10 +157,8 @@ export default function MyAccount() {
   }
 
   /* ── Data ── */
-  const myOrders = filterAccountOrders(orders, currentUser.id);
-  const visibleOrders = filterAccountOrders(orders, currentUser.id, search, orderStatus);
-  const activeOrders = myOrders.filter(order => ['pending', 'processing', 'shipped'].includes(order.status));
-  const unpaidOrders = myOrders.filter(order => order.status !== 'cancelled' && order.paymentStatus === 'unpaid');
+  const myOrders = orders.filter(order => order.memberId === currentUser.id);
+  const visibleOrders = myOrders;
   const access = accountAccess(currentUser);
   const accountDirty = accountForm.phone !== currentUser.phone || accountForm.address !== currentUser.address;
 
@@ -180,9 +206,7 @@ export default function MyAccount() {
       // An identity or cart change during either read invalidates the entire attempt.
       if (current.currentUser?.id !== initial.currentUser?.id || current.currentUser?.status !== 'approved' || current.cart !== originalCart || !canEditCart(current)) return;
       if (priced.error || !cartQuoteMatches(priced.quote, combined)) throw new Error('Reorder quote unavailable');
-      for (const item of result.items) {
-        if (!current.addToCart(item.product, item.quantity, item.setOption)) throw new Error('Cart unavailable');
-      }
+      if (!await current.addCartBatch(result.items)) throw new Error('Cart unavailable');
       navigate('/checkout');
     } catch { setReorderError({ orderId: order.id, productIds: [] }); }
     finally { reorderBusy.current = false; setReordering(null); }
@@ -322,9 +346,9 @@ export default function MyAccount() {
               {currentUser.reviewReason && <p className="mt-3 text-sm">{currentUser.reviewReason}</p>}
               <Link to="/products" className="inline-flex items-center gap-2 mt-5 px-5 py-3 bg-ink-900 text-white text-sm rounded-sm">{t('account.startShopping')}<ArrowUpRight size={16} /></Link>
             </section>
-            <div className="grid grid-cols-3 gap-2 sm:gap-4">{[{label:t('account.myOrders'),value:myOrders.length,status:'all'},{label:t('accountHub.active'),value:activeOrders.length,status:'active'},{label:t('accountHub.unpaid'),value:unpaidOrders.length,status:'unpaid'}].map(item => <button key={item.label} onClick={() => {setOrderStatus(item.status);setTab('orders');}} className="bg-white border border-line p-4 sm:p-5 text-left hover:border-ink-500"><p className="text-xs text-ink-500">{item.label}</p><p className="text-3xl mt-3 tabular-nums">{orderLoading || orderError ? '—' : item.value}</p></button>)}</div>
+            <div className="grid grid-cols-3 gap-2 sm:gap-4">{[{label:t('account.myOrders'),value:counts.all,status:'all'},{label:t('accountHub.active'),value:counts.active,status:'active'},{label:t('accountHub.unpaid'),value:counts.unpaid,status:'unpaid'}].map(item => <button key={item.label} onClick={() => {setOrderStatus(item.status);setTab('orders');}} className="bg-white border border-line p-4 sm:p-5 text-left hover:border-ink-500"><p className="text-xs text-ink-500">{item.label}</p><p className="text-3xl mt-3 tabular-nums">{orderLoading || orderError ? '—' : item.value}</p></button>)}</div>
             <section className="bg-white border border-line p-5 sm:p-6"><div className="flex justify-between gap-3"><h2 className="font-serif text-xl">{t('accountHub.recent')}</h2><button onClick={() => setTab('orders')} className="text-sm underline">{t('accountHub.viewOrders')}</button></div>
-              {orderLoading ? <p role="status" className="py-8 text-sm">{t('common.loading')}</p> : orderError ? <button onClick={() => void refreshOrders()} className="mt-5 text-sm underline">{t('accountHub.loadError')}</button> : !myOrders.length ? <p className="mt-5 text-sm text-ink-500">{t('account.noOrdersDesc')}</p> : myOrders.slice(0,3).map(order => <button key={order.id} onClick={() => {setExpandedOrder(order.id);setSearch('');setOrderStatus('all');setTab('orders');}} className="w-full text-left py-4 border-b border-line last:border-0 flex justify-between gap-3"><div className="min-w-0"><p className="text-sm font-medium break-all">{order.id}</p><p className="text-xs text-ink-500 mt-1">{order.date} · {t(`status.${order.status}`)}</p></div><span className="text-sm shrink-0">{formatRecordedAmount(order.chargeAmount ?? order.total,i18n.language,order.chargeCurrency || 'JPY')}</span></button>)}
+              {orderLoading ? <p role="status" className="py-8 text-sm">{t('common.loading')}</p> : orderError ? <button onClick={() => void refreshOrders()} className="mt-5 text-sm underline">{t('accountHub.loadError')}</button> : !myOrders.length ? <p className="mt-5 text-sm text-ink-500">{t('account.noOrdersDesc')}</p> : myOrders.slice(0,3).map(order => <button key={order.id} onClick={() => {setExpandedOrder(order.id);setSearch('');setOrderStatus('all');setFrom('');setTo('');setPages({query:'',history:[]});setTab('orders');}} className="w-full text-left py-4 border-b border-line last:border-0 flex justify-between gap-3"><div className="min-w-0"><p className="text-sm font-medium break-all">{order.id}</p><p className="text-xs text-ink-500 mt-1">{order.date} · {t(`status.${order.status}`)}</p></div><span className="text-sm shrink-0">{formatRecordedAmount(order.chargeAmount ?? order.total,i18n.language,order.chargeCurrency || 'JPY')}</span></button>)}
             </section>
             <div className="grid sm:grid-cols-2 gap-4">{[{label:t('account.accountInfo'),body:t('accountHub.profileIntro'),tab:'account' as Tab},{label:t('account.security'),body:t('accountHub.securityIntro'),tab:'security' as Tab}].map(item => <button key={item.tab} onClick={() => setTab(item.tab)} className="border border-line bg-white p-6 text-left hover:border-ink-500"><h3 className="font-medium">{item.label}</h3><p className="mt-2 text-sm leading-6 text-ink-500">{item.body}</p></button>)}</div>
           </div>}
@@ -333,7 +357,7 @@ export default function MyAccount() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-serif text-[22px] font-normal leading-8 text-ink-700">{t('account.orderHistory')}</h2>
-                <span className="text-[13px] text-ink-500">{t('account.orders', { count: myOrders.length })}</span>
+                <span className="text-[13px] text-ink-500">{t('account.orders', { count: counts.all })}</span>
               </div>
 
               <div className="bg-white border border-line p-4 flex flex-col sm:flex-row gap-3">
@@ -341,9 +365,15 @@ export default function MyAccount() {
                 <select aria-label={t('accountHub.filter')} value={orderStatus} onChange={e => setOrderStatus(e.target.value)} className={inputCls + ' sm:!w-auto'}>{['all','active','unpaid','pending','processing','shipped','completed','cancelled'].map(status => <option key={status} value={status}>{t(['all','active','unpaid'].includes(status) ? `accountHub.${status}` : `status.${status}`)}</option>)}</select>
                 <button aria-label={t('accountHub.refresh')} disabled={orderLoading} onClick={() => void refreshOrders()} className="border border-line px-3 py-2 flex items-center justify-center gap-2 disabled:opacity-50"><RefreshCw size={16} />{t('accountHub.refresh')}</button>
               </div>
+              <div className="flex flex-wrap items-center gap-3 text-sm">
+                <label>{t('supply.startDate')} <input type="date" value={from} max={to||undefined} onChange={e=>setFrom(e.target.value)} /></label>
+                <label>{t('supply.endDate')} <input type="date" value={to} min={from||undefined} onChange={e=>setTo(e.target.value)} /></label>
+                {cursor && <button disabled={orderLoading} onClick={()=>setPages({query,history:pages.history.slice(0,-1)})}>{t('supply.previous')}</button>}
+                {next && !orderError && <button disabled={orderLoading} onClick={()=>setPages({query,history:[...(pages.query===query?pages.history:[]),next]})}>{t('supply.next')}</button>}
+              </div>
               <p className="text-xs text-ink-500">{t('accountHub.recordedPrices')}</p>
               {orderError && <div role="alert" className="border border-line bg-white p-4 text-sm"><p>{t('accountHub.loadError')}</p><button onClick={() => void refreshOrders()} className="underline mt-2">{t('brands.retry')}</button></div>}
-              {orderLoading ? <div role="status" className="bg-white border border-line p-10 text-sm">{t('common.loading')}</div> : orderError ? null : myOrders.length === 0 ? (
+              {orderLoading ? <div role="status" className="bg-white border border-line p-10 text-sm">{t('common.loading')}</div> : orderError ? null : counts.all === 0 ? (
                 <div className="bg-white rounded-sm border border-line py-16 text-center">
                   <Package size={44} className="mx-auto text-line-strong mb-3" />
                   <p className="text-[14px] text-ink-500 mb-1">{t('account.noOrders')}</p>
@@ -356,7 +386,7 @@ export default function MyAccount() {
                   </Link>
                 </div>
               ) : (
-                !visibleOrders.length ? <div className="p-10 text-center bg-white border border-line"><p>{t('accountHub.noMatches')}</p><button className="underline mt-3 text-sm" onClick={() => {setSearch('');setOrderStatus('all');}}>{t('accountHub.clear')}</button></div> : visibleOrders.map((order) => {
+                !visibleOrders.length ? <div className="p-10 text-center bg-white border border-line"><p>{t('accountHub.noMatches')}</p><button className="underline mt-3 text-sm" onClick={() => {setSearch('');setOrderStatus('all');setFrom('');setTo('');setPages({query:'',history:[]});}}>{t('accountHub.clear')}</button></div> : visibleOrders.map((order) => {
                   const dotCls = statusDot[order.status] ?? statusDot.pending;
                   const isExpanded = expandedOrder === order.id;
                   return (
@@ -396,6 +426,14 @@ export default function MyAccount() {
                         </div>
                       </button>
 
+                      {order.status !== 'cancelled' && order.sourcingPaymentState === 'held' && <p className="px-5 pb-3 text-sm" role="note">{t('supply.paymentHeld')}</p>}
+                      {isExpanded && order.status !== 'cancelled' && order.sourcingPaymentState === 'released' && order.paymentStatus === 'unpaid' && !order.paymentReviewRequired &&
+                        order.items.every(item=>!item.supplyConfirmation || item.supplyConfirmation.state==='confirmed') && <div className="px-5 pb-3 text-sm">
+                        {order.paymentDueAt && <p>{t('checkout.paymentDueNote',{date:new Date(order.paymentDueAt).toLocaleDateString(i18n.language)})}</p>}
+                        {BANK_ACCOUNT.accountName.trim() && BANK_ACCOUNT.currency === order.chargeCurrency
+                          ? <WiseTransferInstructions orderPlaced copiedField={copiedField} onCopy={(value,field)=>{void navigator.clipboard.writeText(value).then(()=>setCopiedField(field),()=>showToast(t('common.error'),'error'));}} />
+                          : <p>{t('checkout.bankTransferContact')}</p>}
+                      </div>}
                       {approvalStatus === 'approved' && order.items.length > 0 && <div className="px-5 pb-4 space-y-2">
                         <button type="button" disabled={reordering !== null} onClick={() => void handleReorder(order)} className="border border-line px-3 py-2 text-xs font-medium disabled:opacity-50" aria-busy={reordering === order.id}>{reordering === order.id ? t('common.loading') : recovery.reorder}</button>
                         <p className="text-xs leading-5 text-ink-500">{recovery.reorderReview}</p>
@@ -433,6 +471,17 @@ export default function MyAccount() {
                                     <div className="flex-1 min-w-0">
                                       <p className="text-[12px] text-ink-300 uppercase">{brandDisplayName(item.product.brand, i18n.language)}</p>
                                       <p className="text-[13px] text-ink-700 truncate">{localizedName(item.product, i18n.language)}</p>
+                                      {item.supplyConfirmation && <p className="mt-1 text-xs text-ink-500">
+                                        {t('supply.progress.'+item.supplyConfirmation.state)}{['partial','confirmed'].includes(item.supplyConfirmation.state) ? ` · ${item.supplyConfirmation.confirmed}/${item.supplyConfirmation.requested}` : ''}
+                                      </p>}
+                                      {item.supplyConfirmation?.item && typeof item.supplyConfirmation.revision==='number' && ['pending','processing'].includes(order.status) && ['partial','failed'].includes(item.supplyConfirmation.state) &&
+                                        <div className="my-1 space-y-1 text-xs">
+                                          <p>{t('supply.response.notice')}</p>
+                                          {item.supplyConfirmation.choice ? <p>{t('supply.response.saved')} · {t('supply.response.'+item.supplyConfirmation.choice)}</p> :
+                                            <div className="flex flex-wrap gap-2">{(['quote','wait','cancel'] as const).map(choice=><button key={choice} disabled={decisionBusy}
+                                              className="underline" onClick={()=>void respondToSupply(item.supplyConfirmation!.item!,item.supplyConfirmation!.revision!,choice)}>{t('supply.response.'+choice)}</button>)}</div>}
+                                          {item.supplyConfirmation.choice==='quote'&&item.supplyConfirmation.rfq&&<Link to="/quotations" className="underline">{t('supply.response.terms')}</Link>}
+                                        </div>}
                                       {item.setOption && (
                                         <p className="text-[11px] text-ink-500 truncate">
                                           <span className="font-bold text-ink-900">{item.setOption.id}</span> · {item.setOption.description}

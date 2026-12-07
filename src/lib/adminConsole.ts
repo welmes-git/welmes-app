@@ -18,6 +18,12 @@ export const ADMIN_SECTIONS = [
     description: "은행 송금 내역과 주문 금액을 대조하세요.",
   },
   {
+    id: "affiliates",
+    label: "제휴 · 정산",
+    group: "운영",
+    description: "제휴 파트너, 상품 정책, 금융 검토와 수동 지급을 관리하세요.",
+  },
+  {
     id: "members",
     label: "바이어 · 회원 심사",
     group: "운영",

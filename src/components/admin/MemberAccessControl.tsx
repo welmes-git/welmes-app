@@ -10,9 +10,10 @@ const copy={
 export default function MemberAccessControl({memberId,status,accessRevision,isAdminTarget=false,onChanged}:{memberId:string;status:MemberAccessStatus;accessRevision:number;isAdminTarget?:boolean;onChanged:()=>void}){
  const {locale}=useAdminLanguage();const labels=locale.startsWith('ja')?copy.ja:copy.ko;
  const identity=useStore(state=>state.currentUser?.id);const [reason,setReason]=useState('');const [confirmed,setConfirmed]=useState(false);const [busy,setBusy]=useState(false);const [result,setResult]=useState('');
- const titleId=useId();const viewKey=`${identity}:${memberId}:${status}:${accessRevision}`;const currentView=useRef(viewKey);currentView.current=viewKey;
+ const titleId=useId();const viewKey=`${identity}:${memberId}:${status}:${accessRevision}`;const currentView=useRef(viewKey);
  const [events,setEvents]=useState<MemberAccessEvent[]>([]);const [history,setHistory]=useState<'loading'|'loaded'|'error'>('loading');
  const binding=useRef({key:crypto.randomUUID(),reason:'',action:''});
+ useEffect(()=>{currentView.current=viewKey;},[viewKey]);
  useEffect(()=>{let active=true;setHistory('loading');setEvents([]);fetchMemberAccessEvents(memberId).then(rows=>{if(active){setEvents(rows);setHistory('loaded');}}).catch(()=>{if(active)setHistory('error');});return()=>{active=false;};},[memberId,accessRevision,identity]);
  useEffect(()=>{setReason('');setConfirmed(false);setResult('');setBusy(false);binding.current={key:crypto.randomUUID(),reason:'',action:''};},[memberId,accessRevision,identity]);
  const action=status==='suspended'?'restore':'suspend';

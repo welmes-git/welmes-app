@@ -1,0 +1,349 @@
+{
+  "checkedAt": "2026-10-27T16:47:26.101Z",
+  "origin": "https://www.welmes.business",
+  "passed": 27,
+  "failed": 0,
+  "results": [
+    {
+      "path": "/about",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "language": true,
+        "h1": true,
+        "canonical": true,
+        "hreflang": true,
+        "aboutSchema": true,
+        "registry": true,
+        "established": true,
+        "address": true,
+        "cta": true,
+        "noPrivatePrice": true,
+        "og": true,
+        "fullSsr": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ja/about",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "language": true,
+        "h1": true,
+        "canonical": true,
+        "hreflang": true,
+        "aboutSchema": true,
+        "registry": true,
+        "established": true,
+        "address": true,
+        "cta": true,
+        "noPrivatePrice": true,
+        "og": true,
+        "fullSsr": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/zh/about",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "language": true,
+        "h1": true,
+        "canonical": true,
+        "hreflang": true,
+        "aboutSchema": true,
+        "registry": true,
+        "established": true,
+        "address": true,
+        "cta": true,
+        "noPrivatePrice": true,
+        "og": true,
+        "fullSsr": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/zh-TW/about",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "language": true,
+        "h1": true,
+        "canonical": true,
+        "hreflang": true,
+        "aboutSchema": true,
+        "registry": true,
+        "established": true,
+        "address": true,
+        "cta": true,
+        "noPrivatePrice": true,
+        "og": true,
+        "fullSsr": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/fr/about",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "language": true,
+        "h1": true,
+        "canonical": true,
+        "hreflang": true,
+        "aboutSchema": true,
+        "registry": true,
+        "established": true,
+        "address": true,
+        "cta": true,
+        "noPrivatePrice": true,
+        "og": true,
+        "fullSsr": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/de/about",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "language": true,
+        "h1": true,
+        "canonical": true,
+        "hreflang": true,
+        "aboutSchema": true,
+        "registry": true,
+        "established": true,
+        "address": true,
+        "cta": true,
+        "noPrivatePrice": true,
+        "og": true,
+        "fullSsr": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/es/about",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "language": true,
+        "h1": true,
+        "canonical": true,
+        "hreflang": true,
+        "aboutSchema": true,
+        "registry": true,
+        "established": true,
+        "address": true,
+        "cta": true,
+        "noPrivatePrice": true,
+        "og": true,
+        "fullSsr": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/vi/about",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "language": true,
+        "h1": true,
+        "canonical": true,
+        "hreflang": true,
+        "aboutSchema": true,
+        "registry": true,
+        "established": true,
+        "address": true,
+        "cta": true,
+        "noPrivatePrice": true,
+        "og": true,
+        "fullSsr": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/th/about",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "language": true,
+        "h1": true,
+        "canonical": true,
+        "hreflang": true,
+        "aboutSchema": true,
+        "registry": true,
+        "established": true,
+        "address": true,
+        "cta": true,
+        "noPrivatePrice": true,
+        "og": true,
+        "fullSsr": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/id/about",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "language": true,
+        "h1": true,
+        "canonical": true,
+        "hreflang": true,
+        "aboutSchema": true,
+        "registry": true,
+        "established": true,
+        "address": true,
+        "cta": true,
+        "noPrivatePrice": true,
+        "og": true,
+        "fullSsr": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ko/about",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "language": true,
+        "h1": true,
+        "canonical": true,
+        "hreflang": true,
+        "aboutSchema": true,
+        "registry": true,
+        "established": true,
+        "address": true,
+        "cta": true,
+        "noPrivatePrice": true,
+        "og": true,
+        "fullSsr": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/fil/about",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "language": true,
+        "h1": true,
+        "canonical": true,
+        "hreflang": true,
+        "aboutSchema": true,
+        "registry": true,
+        "established": true,
+        "address": true,
+        "cta": true,
+        "noPrivatePrice": true,
+        "og": true,
+        "fullSsr": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ru/about",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "language": true,
+        "h1": true,
+        "canonical": true,
+        "hreflang": true,
+        "aboutSchema": true,
+        "registry": true,
+        "established": true,
+        "address": true,
+        "cta": true,
+        "noPrivatePrice": true,
+        "og": true,
+        "fullSsr": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "pass": true,
+      "aboutLink": true,
+      "entry": "/assets/index-BVY01TQT.js"
+    },
+    {
+      "path": "/ko",
+      "status": 200,
+      "pass": true,
+      "aboutLink": true,
+      "entry": "/assets/index-BVY01TQT.js"
+    },
+    {
+      "path": "/products",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/register",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/support",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/buying-guide",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/api/catalog?kind=page&limit=1",
+      "status": 200,
+      "pass": true,
+      "publicCatalogAvailable": true
+    },
+    {
+      "path": "/sitemaps/en.xml",
+      "status": 200,
+      "pass": true,
+      "aboutInSitemap": true
+    },
+    {
+      "path": "/sitemaps/ko.xml",
+      "status": 200,
+      "pass": true,
+      "aboutInSitemap": true
+    },
+    {
+      "path": "/sitemaps/zh-TW.xml",
+      "status": 200,
+      "pass": true,
+      "aboutInSitemap": true
+    },
+    {
+      "path": "/about/welmes-about-og.png",
+      "status": 200,
+      "pass": true,
+      "matchesLocal": true
+    },
+    {
+      "path": "/en/about",
+      "status": 301,
+      "pass": true,
+      "location": "https://www.welmes.business/about"
+    },
+    {
+      "path": "/ja/about/",
+      "status": 301,
+      "pass": true,
+      "location": "https://www.welmes.business/ja/about"
+    },
+    {
+      "path": "/about?utm_source=release-check",
+      "status": 200,
+      "pass": true
+    }
+  ]
+}

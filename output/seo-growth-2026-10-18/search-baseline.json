@@ -1,0 +1,1667 @@
+{
+  "checkedAt": "2026-10-18T14:47:10.283Z",
+  "periods": [
+    {
+      "property": "sc-domain:welmes.business",
+      "days": 7,
+      "start": "2026-10-09",
+      "end": "2026-10-15",
+      "timeZone": "America/Los_Angeles",
+      "source": "api",
+      "dataState": "final",
+      "totals": {
+        "clicks": 13,
+        "impressions": 150,
+        "position": 5.96
+      },
+      "daily": [
+        {
+          "date": "2026-10-09",
+          "clicks": 2,
+          "impressions": 17,
+          "position": 10.352941176470589
+        },
+        {
+          "date": "2026-10-10",
+          "clicks": 2,
+          "impressions": 17,
+          "position": 8.529411764705882
+        },
+        {
+          "date": "2026-10-11",
+          "clicks": 1,
+          "impressions": 12,
+          "position": 5.25
+        },
+        {
+          "date": "2026-10-12",
+          "clicks": 2,
+          "impressions": 32,
+          "position": 6.8125
+        },
+        {
+          "date": "2026-10-13",
+          "clicks": 1,
+          "impressions": 17,
+          "position": 4.352941176470589
+        },
+        {
+          "date": "2026-10-14",
+          "clicks": 3,
+          "impressions": 29,
+          "position": 4.862068965517242
+        },
+        {
+          "date": "2026-10-15",
+          "clicks": 2,
+          "impressions": 26,
+          "position": 2.9615384615384617
+        }
+      ],
+      "reports": {
+        "page": {
+          "rows": [
+            {
+              "label": "https://www.welmes.business/",
+              "clicks": 3,
+              "impressions": 47,
+              "position": 3.0425531914893615
+            },
+            {
+              "label": "https://www.welmes.business/brands/smily-method",
+              "clicks": 3,
+              "impressions": 47,
+              "position": 3.3191489361702127
+            },
+            {
+              "label": "https://www.welmes.business/ja",
+              "clicks": 3,
+              "impressions": 5,
+              "position": 1.4
+            },
+            {
+              "label": "https://www.welmes.business/ko",
+              "clicks": 3,
+              "impressions": 6,
+              "position": 2.666666666666667
+            },
+            {
+              "label": "https://www.welmes.business/brands",
+              "clicks": 1,
+              "impressions": 5,
+              "position": 3.6
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%B8%E3%83%A5%E3%83%B3%E3%83%BB%E3%82%B3%E3%82%B9%E3%83%A1%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF",
+              "clicks": 1,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/ja/buying-guide",
+              "clicks": 1,
+              "impressions": 4,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%A6%E3%82%A8%E3%83%A9%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+              "clicks": 1,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/buying-guide",
+              "clicks": 0,
+              "impressions": 20,
+              "position": 5.8
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%83%AD%E3%82%B1%E3%83%83%E3%83%88%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E7%AC%AC%E4%B8%80%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%82%A2%E3%83%A2%E3%83%AD%E3%82%B9",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%82%B3%E3%83%BC%E3%83%A8%E3%83%BC%E5%8C%96%E6%88%90",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 11
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/smily-method",
+              "clicks": 0,
+              "impressions": 27,
+              "position": 2.9259259259259256
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/%E3%82%AB%E3%83%8D%E3%83%A8%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/%E3%83%87%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%97%E3%83%AD",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/NS%E3%83%95%E3%82%A1%E3%83%BC%E3%83%95%E3%82%A1%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/smily-method",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 2.25
+            },
+            {
+              "label": "https://www.welmes.business/id/brands",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%AB%E3%83%8D%E3%83%A8%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%AF%E3%83%A9%E3%82%B7%E3%82%A8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%B7%E3%83%A3%E3%83%9C%E3%83%B3%E7%8E%89%E8%B2%A9%E5%A3%B2",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%83%8F%E3%83%A4%E3%82%B7%E5%95%86%E4%BA%8B",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E4%B9%9D%E5%B7%9E%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E5%8A%A0%E7%BE%8E%E4%B9%83%E7%B4%A0%E6%9C%AC%E8%88%97",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E6%9F%B3%E5%B1%8B%E6%9C%AC%E5%BA%97",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/ja/brands/%E3%83%93%E3%82%AA%E3%83%AC",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/support",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%82%B7%E3%83%A3%E3%83%9C%E3%83%B3%E7%8E%89%E7%9F%B3%E3%81%91%E3%82%93",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%83%80%E3%83%AA%E3%83%A4",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E5%B8%B8%E7%9B%A4%E8%96%AC%E5%93%81",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/zh",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%AB%E3%83%8D%E3%83%A8%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4.5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%AF%E3%83%A9%E3%82%B7%E3%82%A8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%AF%E3%83%AA%E3%83%8B%E3%82%AB",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 46
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%B3%E3%83%BC%E3%82%BB%E3%83%BC%E3%82%B3%E3%82%B9%E3%83%A1%E3%83%9D%E3%83%BC%E3%83%88",
+              "clicks": 0,
+              "impressions": 5,
+              "position": 33.2
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%83%A9%E3%82%A4%E3%83%95%E3%83%AC%E3%83%B3%E3%82%B8",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 16
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%92%8C%E5%85%89%E5%A0%82",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4.5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%A4%A7%E7%8E%8B%E8%A3%BD%E7%B4%99",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 39
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%A4%AA%E9%99%BD%E5%88%B7%E5%AD%90",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%B0%8F%E4%B9%85%E4%BF%9D%E5%B7%A5%E6%A5%AD%E6%89%80",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%B2%A9%E8%B0%B7%E7%94%A3%E6%A5%AD",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 51
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E6%B2%B3%E9%87%8E%E8%A3%BD%E7%B4%99",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8.5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E7%99%BD%E5%85%83%E3%82%A2%E3%83%BC%E3%82%B9",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 26.5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/smily-method",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 2.5
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E3%82%AF%E3%83%A9%E3%82%B7%E3%82%A8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/smily-method",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            }
+          ],
+          "dimension": "page",
+          "start": "2026-10-09",
+          "end": "2026-10-15",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        },
+        "query": {
+          "rows": [
+            {
+              "label": "smily method",
+              "clicks": 1,
+              "impressions": 6,
+              "position": 3.6666666666666665
+            },
+            {
+              "label": "wella japan",
+              "clicks": 1,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "clinica",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 46
+            },
+            {
+              "label": "hakugen",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 45
+            },
+            {
+              "label": "kose cosmeport",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 34.25
+            },
+            {
+              "label": "kosé cosmeport",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 29
+            },
+            {
+              "label": "life range",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "smilymethod",
+              "clicks": 0,
+              "impressions": 8,
+              "position": 4.125
+            },
+            {
+              "label": "taiyo brush",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "welmes",
+              "clicks": 0,
+              "impressions": 37,
+              "position": 3.189189189189189
+            },
+            {
+              "label": "大王製紙",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 39
+            },
+            {
+              "label": "岩谷產業",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 51
+            },
+            {
+              "label": "河野製紙",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "那裏買到",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 26
+            }
+          ],
+          "dimension": "query",
+          "start": "2026-10-09",
+          "end": "2026-10-15",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        },
+        "country": {
+          "rows": [
+            {
+              "label": "jpn",
+              "clicks": 7,
+              "impressions": 40,
+              "position": 2.5
+            },
+            {
+              "label": "kor",
+              "clicks": 3,
+              "impressions": 8,
+              "position": 4.625
+            },
+            {
+              "label": "idn",
+              "clicks": 1,
+              "impressions": 8,
+              "position": 5.75
+            },
+            {
+              "label": "sgp",
+              "clicks": 1,
+              "impressions": 3,
+              "position": 4
+            },
+            {
+              "label": "twn",
+              "clicks": 1,
+              "impressions": 18,
+              "position": 15.222222222222221
+            },
+            {
+              "label": "arg",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "bel",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "bra",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "can",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 4.333333333333334
+            },
+            {
+              "label": "col",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "deu",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 2
+            },
+            {
+              "label": "dza",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "esp",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 5.5
+            },
+            {
+              "label": "eth",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "fra",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 4
+            },
+            {
+              "label": "gbr",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 3.6666666666666665
+            },
+            {
+              "label": "hkg",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 36.666666666666664
+            },
+            {
+              "label": "ind",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 5.333333333333333
+            },
+            {
+              "label": "ita",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "kwt",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "mac",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "mar",
+              "clicks": 0,
+              "impressions": 9,
+              "position": 2.666666666666667
+            },
+            {
+              "label": "mex",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "nld",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "per",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "phl",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 6.25
+            },
+            {
+              "label": "pol",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "rus",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 1
+            },
+            {
+              "label": "tha",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 5.666666666666667
+            },
+            {
+              "label": "tur",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 3
+            },
+            {
+              "label": "ukr",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "usa",
+              "clicks": 0,
+              "impressions": 13,
+              "position": 6.846153846153846
+            },
+            {
+              "label": "vnm",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            }
+          ],
+          "dimension": "country",
+          "start": "2026-10-09",
+          "end": "2026-10-15",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        },
+        "device": {
+          "rows": [
+            {
+              "label": "MOBILE",
+              "clicks": 7,
+              "impressions": 84,
+              "position": 4.083333333333334
+            },
+            {
+              "label": "DESKTOP",
+              "clicks": 6,
+              "impressions": 64,
+              "position": 8.5
+            },
+            {
+              "label": "TABLET",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 3.5
+            }
+          ],
+          "dimension": "device",
+          "start": "2026-10-09",
+          "end": "2026-10-15",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        }
+      },
+      "fetchedAt": "2026-10-18T14:47:09.023Z"
+    },
+    {
+      "property": "sc-domain:welmes.business",
+      "days": 30,
+      "start": "2026-09-16",
+      "end": "2026-10-15",
+      "timeZone": "America/Los_Angeles",
+      "source": "api",
+      "dataState": "final",
+      "totals": {
+        "clicks": 27,
+        "impressions": 260,
+        "position": 5.926923076923077
+      },
+      "daily": [
+        {
+          "date": "2026-09-30",
+          "clicks": 0,
+          "impressions": 6,
+          "position": 5.833333333333333
+        },
+        {
+          "date": "2026-10-01",
+          "clicks": 1,
+          "impressions": 4,
+          "position": 2
+        },
+        {
+          "date": "2026-10-02",
+          "clicks": 0,
+          "impressions": 7,
+          "position": 2.142857142857143
+        },
+        {
+          "date": "2026-10-03",
+          "clicks": 4,
+          "impressions": 16,
+          "position": 1.625
+        },
+        {
+          "date": "2026-10-04",
+          "clicks": 3,
+          "impressions": 14,
+          "position": 9.357142857142858
+        },
+        {
+          "date": "2026-10-05",
+          "clicks": 2,
+          "impressions": 17,
+          "position": 4.1764705882352935
+        },
+        {
+          "date": "2026-10-06",
+          "clicks": 2,
+          "impressions": 18,
+          "position": 7.944444444444445
+        },
+        {
+          "date": "2026-10-07",
+          "clicks": 0,
+          "impressions": 13,
+          "position": 10.076923076923077
+        },
+        {
+          "date": "2026-10-08",
+          "clicks": 2,
+          "impressions": 15,
+          "position": 5.8
+        },
+        {
+          "date": "2026-10-09",
+          "clicks": 2,
+          "impressions": 17,
+          "position": 10.352941176470589
+        },
+        {
+          "date": "2026-10-10",
+          "clicks": 2,
+          "impressions": 17,
+          "position": 8.529411764705882
+        },
+        {
+          "date": "2026-10-11",
+          "clicks": 1,
+          "impressions": 12,
+          "position": 5.25
+        },
+        {
+          "date": "2026-10-12",
+          "clicks": 2,
+          "impressions": 32,
+          "position": 6.8125
+        },
+        {
+          "date": "2026-10-13",
+          "clicks": 1,
+          "impressions": 17,
+          "position": 4.352941176470589
+        },
+        {
+          "date": "2026-10-14",
+          "clicks": 3,
+          "impressions": 29,
+          "position": 4.862068965517242
+        },
+        {
+          "date": "2026-10-15",
+          "clicks": 2,
+          "impressions": 26,
+          "position": 2.9615384615384617
+        }
+      ],
+      "reports": {
+        "page": {
+          "rows": [
+            {
+              "label": "https://www.welmes.business/ja",
+              "clicks": 12,
+              "impressions": 27,
+              "position": 1.4444444444444444
+            },
+            {
+              "label": "https://www.welmes.business/",
+              "clicks": 5,
+              "impressions": 77,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/brands/smily-method",
+              "clicks": 3,
+              "impressions": 66,
+              "position": 3.4242424242424243
+            },
+            {
+              "label": "https://www.welmes.business/ko",
+              "clicks": 3,
+              "impressions": 6,
+              "position": 2.666666666666667
+            },
+            {
+              "label": "https://www.welmes.business/brands",
+              "clicks": 1,
+              "impressions": 31,
+              "position": 6.483870967741935
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%83%87%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%97%E3%83%AD",
+              "clicks": 1,
+              "impressions": 2,
+              "position": 12
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%B8%E3%83%A5%E3%83%B3%E3%83%BB%E3%82%B3%E3%82%B9%E3%83%A1%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF",
+              "clicks": 1,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/ja/buying-guide",
+              "clicks": 1,
+              "impressions": 9,
+              "position": 3.6666666666666665
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E7%AC%AC%E4%B8%80%E7%9F%B3%E9%B9%B8",
+              "clicks": 1,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/zh",
+              "clicks": 1,
+              "impressions": 3,
+              "position": 3.6666666666666665
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%A6%E3%82%A8%E3%83%A9%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+              "clicks": 1,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "http://www.welmes.business/",
+              "clicks": 0,
+              "impressions": 25,
+              "position": 2.6399999999999997
+            },
+            {
+              "label": "https://www.welmes.business/buying-guide",
+              "clicks": 0,
+              "impressions": 30,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%83%AD%E3%82%B1%E3%83%83%E3%83%88%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E7%AC%AC%E4%B8%80%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/es",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%82%A2%E3%83%A2%E3%83%AD%E3%82%B9",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%82%B3%E3%83%BC%E3%83%A8%E3%83%BC%E5%8C%96%E6%88%90",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 11
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/smily-method",
+              "clicks": 0,
+              "impressions": 27,
+              "position": 2.9259259259259256
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/%E3%82%AB%E3%83%8D%E3%83%A8%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/%E3%83%87%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%97%E3%83%AD",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/NS%E3%83%95%E3%82%A1%E3%83%BC%E3%83%95%E3%82%A1%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/smily-method",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 2.25
+            },
+            {
+              "label": "https://www.welmes.business/id",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 2
+            },
+            {
+              "label": "https://www.welmes.business/id/brands",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%AB%E3%83%8D%E3%83%A8%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 8.333333333333332
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%AF%E3%83%A9%E3%82%B7%E3%82%A8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%B7%E3%83%A3%E3%83%9C%E3%83%B3%E7%8E%89%E8%B2%A9%E5%A3%B2",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%83%8F%E3%83%A4%E3%82%B7%E5%95%86%E4%BA%8B",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E4%B9%9D%E5%B7%9E%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9",
+              "clicks": 0,
+              "impressions": 5,
+              "position": 6.2
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E5%8A%A0%E7%BE%8E%E4%B9%83%E7%B4%A0%E6%9C%AC%E8%88%97",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E6%9F%B3%E5%B1%8B%E6%9C%AC%E5%BA%97",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E6%B2%B3%E9%87%8E%E8%A3%BD%E7%B4%99",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/ja/brands/%E3%83%93%E3%82%AA%E3%83%AC",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/ru",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/ru/brands/%E3%83%98%E3%83%AB%E3%82%B9",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/support",
+              "clicks": 0,
+              "impressions": 15,
+              "position": 7.933333333333334
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%81%A1%E3%81%AE%E3%81%97%E3%81%8A%E7%A4%BE",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%82%AA%E3%83%BC%E3%83%87%E3%82%B3%E3%82%B9%E3%83%A1%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%82%B7%E3%83%A3%E3%83%9C%E3%83%B3%E7%8E%89%E7%9F%B3%E3%81%91%E3%82%93",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%83%80%E3%83%AA%E3%83%A4",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%83%AC%E3%82%AD%E3%83%83%E3%83%88%E3%83%99%E3%83%B3%E3%82%AD%E3%83%BC%E3%82%B6%E3%83%BC",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E4%B9%9D%E5%B7%9E%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E5%9C%B0%E3%81%AE%E5%A1%A9%E7%A4%BE",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 7.333333333333333
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E5%A4%AA%E9%99%BD%E5%88%B7%E5%AD%90",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E5%B8%B8%E7%9B%A4%E8%96%AC%E5%93%81",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E9%BB%92%E9%BE%8D%E5%A0%82",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/smily-method",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/vi",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%AB%E3%83%8D%E3%83%A8%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4.5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%AF%E3%83%A9%E3%82%B7%E3%82%A8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%AF%E3%83%AA%E3%83%8B%E3%82%AB",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 46
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%B3%E3%83%BC%E3%82%BB%E3%83%BC%E3%82%B3%E3%82%B9%E3%83%A1%E3%83%9D%E3%83%BC%E3%83%88",
+              "clicks": 0,
+              "impressions": 5,
+              "position": 33.2
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%83%A9%E3%82%A4%E3%83%95%E3%83%AC%E3%83%B3%E3%82%B8",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 15.75
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%92%8C%E5%85%89%E5%A0%82",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4.5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%A4%A7%E7%8E%8B%E8%A3%BD%E7%B4%99",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 39
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%A4%AA%E9%99%BD%E5%88%B7%E5%AD%90",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%A4%AA%E9%99%BD%E6%B2%B9%E8%84%82",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%B0%8F%E4%B9%85%E4%BF%9D%E5%B7%A5%E6%A5%AD%E6%89%80",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%B2%A9%E8%B0%B7%E7%94%A3%E6%A5%AD",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 51
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E6%B2%B3%E9%87%8E%E8%A3%BD%E7%B4%99",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8.5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E7%99%BD%E5%85%83%E3%82%A2%E3%83%BC%E3%82%B9",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 26.5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/smily-method",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 2.5
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E3%82%AF%E3%83%A9%E3%82%B7%E3%82%A8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E3%82%B8%E3%82%A7%E3%82%AF%E3%82%B9",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 72
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E3%83%88%E3%82%A4%E3%83%AC%E3%82%BF%E3%83%AA%E3%83%BC%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 89
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E3%83%A6%E3%83%8B%E3%83%AA%E3%83%BC%E3%83%90",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8.5
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/smily-method",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            }
+          ],
+          "dimension": "page",
+          "start": "2026-09-16",
+          "end": "2026-10-15",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        },
+        "query": {
+          "rows": [
+            {
+              "label": "welmes",
+              "clicks": 7,
+              "impressions": 82,
+              "position": 2.597560975609756
+            },
+            {
+              "label": "daiichi sekken",
+              "clicks": 1,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "smily method",
+              "clicks": 1,
+              "impressions": 6,
+              "position": 3.6666666666666665
+            },
+            {
+              "label": "wella japan",
+              "clicks": 1,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "clinica",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 46
+            },
+            {
+              "label": "hakugen",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 45
+            },
+            {
+              "label": "kawano paper",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "kokuryudo",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "kose cosmeport",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 34.25
+            },
+            {
+              "label": "kosé cosmeport",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 29
+            },
+            {
+              "label": "life range",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "smilymethod",
+              "clicks": 0,
+              "impressions": 13,
+              "position": 3.769230769230769
+            },
+            {
+              "label": "taiyo brush",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9
+            },
+            {
+              "label": "velmes",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "ジェクス",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 72
+            },
+            {
+              "label": "トイレタリージャパン",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 89
+            },
+            {
+              "label": "大王製紙",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 39
+            },
+            {
+              "label": "好",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 11
+            },
+            {
+              "label": "岩谷產業",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 51
+            },
+            {
+              "label": "河野製紙",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "邊度買到",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 20
+            },
+            {
+              "label": "那裏買到",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 26
+            }
+          ],
+          "dimension": "query",
+          "start": "2026-09-16",
+          "end": "2026-10-15",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        },
+        "country": {
+          "rows": [
+            {
+              "label": "jpn",
+              "clicks": 17,
+              "impressions": 81,
+              "position": 4.271604938271604
+            },
+            {
+              "label": "kor",
+              "clicks": 3,
+              "impressions": 9,
+              "position": 4.222222222222222
+            },
+            {
+              "label": "twn",
+              "clicks": 2,
+              "impressions": 21,
+              "position": 13.619047619047619
+            },
+            {
+              "label": "idn",
+              "clicks": 1,
+              "impressions": 14,
+              "position": 4.857142857142858
+            },
+            {
+              "label": "mys",
+              "clicks": 1,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "phl",
+              "clicks": 1,
+              "impressions": 7,
+              "position": 7.714285714285714
+            },
+            {
+              "label": "sgp",
+              "clicks": 1,
+              "impressions": 3,
+              "position": 4
+            },
+            {
+              "label": "tha",
+              "clicks": 1,
+              "impressions": 13,
+              "position": 11.076923076923077
+            },
+            {
+              "label": "are",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "arg",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7.5
+            },
+            {
+              "label": "aus",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "bel",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "bra",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "brb",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "can",
+              "clicks": 0,
+              "impressions": 6,
+              "position": 3.3333333333333335
+            },
+            {
+              "label": "col",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "cze",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "deu",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 2
+            },
+            {
+              "label": "dnk",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "dza",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "ecu",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "esp",
+              "clicks": 0,
+              "impressions": 5,
+              "position": 5.6
+            },
+            {
+              "label": "eth",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "fra",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 4
+            },
+            {
+              "label": "gbr",
+              "clicks": 0,
+              "impressions": 8,
+              "position": 3.375
+            },
+            {
+              "label": "hkg",
+              "clicks": 0,
+              "impressions": 7,
+              "position": 22.571428571428573
+            },
+            {
+              "label": "ind",
+              "clicks": 0,
+              "impressions": 6,
+              "position": 4.5
+            },
+            {
+              "label": "ita",
+              "clicks": 0,
+              "impressions": 5,
+              "position": 7
+            },
+            {
+              "label": "kwt",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "mac",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "mar",
+              "clicks": 0,
+              "impressions": 10,
+              "position": 2.7
+            },
+            {
+              "label": "mex",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "nld",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "per",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "pol",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 4
+            },
+            {
+              "label": "rus",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 1.5
+            },
+            {
+              "label": "slv",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "tur",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 4
+            },
+            {
+              "label": "ukr",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "usa",
+              "clicks": 0,
+              "impressions": 22,
+              "position": 5.136363636363637
+            },
+            {
+              "label": "vnm",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 6.333333333333333
+            }
+          ],
+          "dimension": "country",
+          "start": "2026-09-16",
+          "end": "2026-10-15",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        },
+        "device": {
+          "rows": [
+            {
+              "label": "MOBILE",
+              "clicks": 15,
+              "impressions": 151,
+              "position": 4.04635761589404
+            },
+            {
+              "label": "DESKTOP",
+              "clicks": 12,
+              "impressions": 106,
+              "position": 8.660377358490566
+            },
+            {
+              "label": "TABLET",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 4
+            }
+          ],
+          "dimension": "device",
+          "start": "2026-09-16",
+          "end": "2026-10-15",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        }
+      },
+      "fetchedAt": "2026-10-18T14:47:09.748Z"
+    }
+  ]
+}

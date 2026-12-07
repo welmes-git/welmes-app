@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-11-30T10:29:30.569Z",
+  "since": "2026-10-19T05:45:14.748Z",
+  "scope": "Consented last-30-day product/wholesale sessions with a qualifying page view after publication. Conversions follow the first qualifying view. Last7 fields select sessions by first qualifying view.",
+  "trafficMeasurementVersion": 2,
+  "rows": [
+    {
+      "channel": "ai_referral",
+      "ai_platform": "Gemini",
+      "ai_evidence": "referrer",
+      "sessions": 1,
+      "inquiry_sessions": 0,
+      "application_sessions": 0,
+      "first_view_sessions_last7": 0,
+      "inquiry_sessions_last7": 0,
+      "application_sessions_last7": 0
+    },
+    {
+      "channel": "campaign",
+      "ai_platform": null,
+      "ai_evidence": null,
+      "sessions": 2,
+      "inquiry_sessions": 0,
+      "application_sessions": 0,
+      "first_view_sessions_last7": 0,
+      "inquiry_sessions_last7": 0,
+      "application_sessions_last7": 0
+    },
+    {
+      "channel": "direct_unknown",
+      "ai_platform": null,
+      "ai_evidence": null,
+      "sessions": 15,
+      "inquiry_sessions": 0,
+      "application_sessions": 0,
+      "first_view_sessions_last7": 5,
+      "inquiry_sessions_last7": 0,
+      "application_sessions_last7": 0
+    },
+    {
+      "channel": "organic_search",
+      "ai_platform": null,
+      "ai_evidence": null,
+      "sessions": 12,
+      "inquiry_sessions": 0,
+      "application_sessions": 0,
+      "first_view_sessions_last7": 4,
+      "inquiry_sessions_last7": 0,
+      "application_sessions_last7": 0
+    }
+  ]
+}

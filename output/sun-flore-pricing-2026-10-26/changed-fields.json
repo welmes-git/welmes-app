@@ -1,0 +1,17 @@
+{
+  "id": 5997,
+  "fields": [
+    "tags",
+    "stock",
+    "updated_at",
+    "description",
+    "search_text",
+    "set_options",
+    "original_price",
+    "wholesale_price",
+    "description_i18n",
+    "buyer_search_text",
+    "seo_locale_review"
+  ],
+  "preservedIdentity": true
+}

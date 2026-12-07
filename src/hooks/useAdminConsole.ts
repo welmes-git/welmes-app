@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import * as db from "../lib/db";
 import type { ConsoleSnapshot } from "../lib/adminConsole";
 import type { Member, Order } from "../store/useStore";
@@ -39,7 +39,10 @@ export function useConsolePage(
   filter: string,
   search: string,
   revision: number,
+  from = "",
+  to = "",
 ) {
+  const cursors=useRef<{key:string; pages:Map<number,db.OrderCursor>}>({key:'',pages:new Map()});
   const [state, setState] = useState<{
     members: Member[];
     orders: Order[];
@@ -60,7 +63,16 @@ export function useConsolePage(
           error: "",
         });
     });
-    db.fetchConsolePage(kind, page, filter, search)
+    const key=JSON.stringify([kind,filter,search,from,to]);
+    if (cursors.current.key!==key || page===1) cursors.current={key,pages:new Map()};
+    const cursor=cursors.current.pages.get(page) ?? null;
+    const request=kind==='orders'
+      ? db.fetchAdminOrderPage(filter,search,from,to,cursor).then(data=>{
+          if(active && data.next)cursors.current.pages.set(page+1,data.next);
+          return data;
+        })
+      : db.fetchConsolePage(kind,page,filter,search);
+    request
       .then((data) => {
         if (active) setState({ ...data, loading: false, error: "" });
       })
@@ -77,6 +89,6 @@ export function useConsolePage(
     return () => {
       active = false;
     };
-  }, [enabled, kind, page, filter, search, revision]);
+  }, [enabled, kind, page, filter, search, revision, from, to]);
   return state;
 }

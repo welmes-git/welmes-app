@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-11-02T06:41:13.934Z",
+  "url": "https://www.welmes.business/sitemap-index.xml",
+  "status": 200,
+  "isIndex": true,
+  "entries": [
+    "https://www.welmes.business/sitemaps/en.xml",
+    "https://www.welmes.business/sitemaps/ja.xml",
+    "https://www.welmes.business/sitemaps/zh.xml",
+    "https://www.welmes.business/sitemaps/zh-TW.xml",
+    "https://www.welmes.business/sitemaps/ko.xml",
+    "https://www.welmes.business/sitemaps/es.xml",
+    "https://www.welmes.business/sitemaps/fr.xml",
+    "https://www.welmes.business/sitemaps/de.xml",
+    "https://www.welmes.business/sitemaps/vi.xml",
+    "https://www.welmes.business/sitemaps/th.xml",
+    "https://www.welmes.business/sitemaps/id.xml",
+    "https://www.welmes.business/sitemaps/fil.xml",
+    "https://www.welmes.business/sitemaps/ru.xml"
+  ]
+}

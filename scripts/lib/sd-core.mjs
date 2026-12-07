@@ -29,7 +29,6 @@ import { enqueueTranslationForProduct } from './product-description-i18n.mjs';
  */
 export const MARGIN = 1.25;
 export const ORIGINAL_FALLBACK = 1.5;  // 参考上代(정가)가 오픈프라이스일 때: 単価 × 1.5
-export const DEFAULT_STOCK = 50;       // 재고 표기가 '有り'일 때의 기본값
 export const DELAY_MS = 700;           // 페이지 간 예의 지연
 export const BASE = 'https://www.superdelivery.com';
 export const SESSION_FILE = 'scripts/.sd-session.json';
@@ -687,7 +686,7 @@ export async function parseProductPage(page, productUrl) {
 
   // 세트 블록 텍스트 → SetOption 변환 (라벨·콜론·금액 사이에 개행/탭이 끼므로 \s 허용)
   const setOptions = [];
-  let stock = DEFAULT_STOCK, jan = null;
+  let jan = null;
   const observedCounts = [];
   for (const block of data.setBlocks) {
     const id = block.match(/^S\d+/)?.[0];
@@ -720,13 +719,11 @@ export async function parseProductPage(page, productUrl) {
     const rest = block.match(/残り\s*(\d+)/);
     const soldOut = /\bSOLD\s*OUT\b|在庫\s*[：:]?\s*(?:なし|無し|切れ)|売り切れ|完売/i.test(block);
     observedCounts.push(soldOut ? 0 : rest ? Number(rest[1]) : null);
-    if (/(なし|切れ)/.test(block)) stock = Math.min(stock, 0);
-    else if (rest) stock = Math.min(stock, Number(rest[1]));
   }
 
   if (!setOptions.length) {
     return {
-      sdId, name: data.name, setOptions: [], stock: 0, jan, images: data.images,
+      sdId, name: data.name, setOptions: [], stock: null, jan, images: data.images,
       description: data.description, descriptionSections: data.descriptionSections,
       brandLink: data.brandLink, dealerFallback: data.dealerFallback,
       dealerUrl: data.dealerUrl, genres: data.genres, discount: 0,
@@ -752,7 +749,8 @@ export async function parseProductPage(page, productUrl) {
     soldOutOptions: setOptions.filter((_, index) => observedCounts[index] === 0).map(option => option.id),
     observedStock: observedCounts.length === data.setBlocks.length && observedCounts.every(n => n === 0) ? 0
       : setOptions.length === 1 && data.setBlocks.length === 1 && setOptions[0].unitsPerSet === 1 ? observedCounts[0] : null,
-    stock,
+    // External observations cannot establish the warehouse balance. New imports start as drafts.
+    stock: null,
     jan,
     images: data.images,
     description: data.description,

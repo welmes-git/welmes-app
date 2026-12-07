@@ -1,0 +1,12 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+process.chdir('/Users/kimmingyu/Developer/WELMES/app');
+loadEnvFiles();
+const db = createSupabase(createClient);
+const auth = await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+if (auth.error) throw new Error('login fail');
+const {data:p}=await db.from('products_admin').select('id,name,jan,sd_product_id,status,stock,set_options,wholesale_price,original_price').in('id',[2471,2472,2473,2474]).order('id');
+p.forEach(x=>console.log(x.id,'|',x.status,'s'+x.stock,'| sd',x.sd_product_id,'|',JSON.stringify((x.set_options||[]).map(o=>o.id+':'+o.sourcePrice+'/'+o.wholesalePrice)),'|',x.name.slice(0,50)));
+console.log('--- changes 15:05-15:40 for these');
+const {data:rows}=await db.from('sd_product_changes').select('product_id,change_type,old_value,new_value,created_at').in('product_id',[2471,2472,2473,2474]).gte('created_at','2026-11-26T15:05:00Z').order('created_at');
+rows.forEach(r=>console.log(r.product_id,r.created_at.slice(11,19),r.change_type,r.new_value.option,r.old_value.source,'->',r.new_value.source));

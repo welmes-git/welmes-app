@@ -1,0 +1,11 @@
+{
+  "id": "dpl_Ai2wcPYrr3i1Tn3YFAfmWhcPXRp2",
+  "url": "welmes-rn8804bh1-welmes0001-8815s-projects.vercel.app",
+  "readyState": "READY",
+  "createdAt": 1793105518593,
+  "projectId": "prj_nW7n2bWxPnOPwFWJ8zlNBL7RqF8r",
+  "aliases": [
+    "welmes-app-welmes0001-8815s-projects.vercel.app"
+  ],
+  "buildCommand": "npm run build && mv dist/client/index.html dist/server/template.html"
+}

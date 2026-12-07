@@ -1,56 +1,48 @@
 #!/usr/bin/env node
-// Verifies the checkout payment deployment against the LIVE project.
-//
-// Every probe is read-only. Nothing is inserted, updated or deleted: existence is
-// established from error codes (a function that raises NOT_AUTHENTICATED exists;
-// a column that does not exist makes PostgREST answer 400) and grants are
-// established from `42501 permission denied`.
-//
-//   node scripts/verify-payment-setup.mjs
-//
-// Reads .env and .env.local. Optional extras unlock extra checks:
-//   PAYPAL_CLIENT_SECRET       → validates the PayPal app and detects sandbox/live
-//   SUPABASE_SERVICE_ROLE_KEY  → validates settlement access
-import fs from 'node:fs';
-import path from 'node:path';
+// Remote inspection is restricted to an explicitly allowlisted staging project
+// and the PayPal Sandbox API. Production targets and implicit .env values fail closed.
+import { createTargetBoundFetch, paymentVerificationTarget } from './lib/test-target-safety.mjs';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
-
-function loadEnv() {
-  const env = { ...process.env };
-  for (const file of ['.env', '.env.local']) {
-    const full = path.join(ROOT, file);
-    if (!fs.existsSync(full)) continue;
-    for (const line of fs.readFileSync(full, 'utf8').split('\n')) {
-      const trimmed = line.trim();
-      if (!trimmed || trimmed.startsWith('#')) continue;
-      const eq = trimmed.indexOf('=');
-      if (eq < 1) continue;
-      const key = trimmed.slice(0, eq).trim();
-      if (!(key in env)) env[key] = trimmed.slice(eq + 1).trim();
-    }
-  }
-  return env;
+let target;
+try {
+  target = paymentVerificationTarget(process.env);
+} catch (error) {
+  console.error(`Payment verification blocked before network access: ${error.message}`);
+  process.exit(2);
 }
 
-const env = loadEnv();
-const SUPABASE_URL = env.SUPABASE_URL || env.VITE_SUPABASE_URL;
-const ANON_KEY = env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY;
-const SERVICE_KEY = env.SUPABASE_SERVICE_ROLE_KEY;
-const PAYPAL_ID = env.PAYPAL_CLIENT_ID || env.VITE_PAYPAL_CLIENT_ID;
-const PAYPAL_SECRET = env.PAYPAL_CLIENT_SECRET;
+const env = process.env;
+const SUPABASE_URL = target.supabaseOrigin;
+const ANON_KEY = env.WELMES_TEST_SUPABASE_ANON_KEY;
+const SERVICE_KEY = env.WELMES_TEST_SERVICE_ROLE_KEY;
+const PAYPAL_ID = env.WELMES_TEST_PAYPAL_CLIENT_ID;
+const PAYPAL_SECRET = env.WELMES_TEST_PAYPAL_CLIENT_SECRET;
+const safeFetch = createTargetBoundFetch([target.supabaseOrigin, target.paypalOrigin]);
+
+if (process.argv.includes('--preflight-only')) {
+  console.log(`Payment verification preflight passed for the allowlisted ${target.environment} test target.`);
+  process.exit(0);
+}
 
 const results = [];
 const record = (ok, label, detail) => {
   results.push({ ok, label, detail });
   const mark = ok === true ? '✔' : ok === null ? '·' : '✖';
-  console.log(`${mark} ${label}${detail ? `\n    ${detail}` : ''}`);
+  console.log(`${mark} ${label}${detail ? `\n    ${redact(detail)}` : ''}`);
 };
+
+function redact(value) {
+  let text = String(value);
+  for (const secret of [ANON_KEY, SERVICE_KEY, PAYPAL_ID, PAYPAL_SECRET, env.WELMES_TEST_ADMIN_PASSWORD]) {
+    if (secret) text = text.split(secret).join('[REDACTED]');
+  }
+  return text.replace(/Bearer\s+[^\s"']+/gi, 'Bearer [REDACTED]');
+}
 
 const headers = (key) => ({ apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' });
 
 async function rpc(name, body, key = ANON_KEY) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+  const res = await safeFetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
     method: 'POST', headers: headers(key), body: JSON.stringify(body),
   });
   let parsed = {};
@@ -60,7 +52,7 @@ async function rpc(name, body, key = ANON_KEY) {
 }
 
 async function columnExists(column) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/orders?select=${column}&limit=1`, { headers: headers(ANON_KEY) });
+  const res = await safeFetch(`${SUPABASE_URL}/rest/v1/orders?select=${column}&limit=1`, { headers: headers(ANON_KEY) });
   return res.status === 200;
 }
 
@@ -138,13 +130,13 @@ async function checkStep4() {
 // an order.
 async function checkAuthenticatedAccess() {
   console.log('\n── Authenticated access to place_order ──');
-  const email = env.WELMES_ADMIN_EMAIL;
-  const password = env.WELMES_ADMIN_PASSWORD;
+  const email = env.WELMES_TEST_ADMIN_EMAIL;
+  const password = env.WELMES_TEST_ADMIN_PASSWORD;
   if (!email || !password) {
-    return record(null, 'no local login available — skipped', 'set WELMES_ADMIN_EMAIL/WELMES_ADMIN_PASSWORD to enable');
+    return record(null, 'sandbox test account not configured — skipped', 'set WELMES_TEST_ADMIN_EMAIL/WELMES_TEST_ADMIN_PASSWORD for the allowlisted staging project');
   }
 
-  const signIn = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+  const signIn = await safeFetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
     method: 'POST', headers: headers(ANON_KEY), body: JSON.stringify({ email, password }),
   });
   const session = await signIn.json().catch(() => ({}));
@@ -152,7 +144,7 @@ async function checkAuthenticatedAccess() {
     return record(false, 'could not sign in to test authenticated access', `${signIn.status} ${session.error_description || session.msg || ''}`);
   }
 
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/place_order`, {
+  const res = await safeFetch(`${SUPABASE_URL}/rest/v1/rpc/place_order`, {
     method: 'POST',
     headers: { ...headers(ANON_KEY), authorization: `Bearer ${session.access_token}` },
     body: JSON.stringify(PLACE_ORDER_ARGS),
@@ -169,7 +161,7 @@ async function checkAuthenticatedAccess() {
   );
 
   // Leave no session behind.
-  await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+  await safeFetch(`${SUPABASE_URL}/auth/v1/logout`, {
     method: 'POST', headers: { ...headers(ANON_KEY), authorization: `Bearer ${session.access_token}` },
   }).catch(() => {});
 }
@@ -177,37 +169,18 @@ async function checkAuthenticatedAccess() {
 // ── PayPal credentials ─────────────────────────────────────────────────────
 async function checkPayPal() {
   console.log('\n── PayPal credentials ──');
-  if (!PAYPAL_ID) return record(false, 'PAYPAL_CLIENT_ID / VITE_PAYPAL_CLIENT_ID is set');
-  record(true, 'client id is present');
-
-  if (!PAYPAL_SECRET) {
-    return record(null, 'PAYPAL_CLIENT_SECRET not available locally — skipped', 'set it in .env.local to let this script detect sandbox vs live for you');
-  }
-
+  const base = target.paypalOrigin;
   const auth = Buffer.from(`${PAYPAL_ID}:${PAYPAL_SECRET}`).toString('base64');
-  const working = [];
-  for (const [label, base] of [['sandbox', 'https://api-m.sandbox.paypal.com'], ['live', 'https://api-m.paypal.com']]) {
-    try {
-      const res = await fetch(`${base}/v1/oauth2/token`, {
-        method: 'POST',
-        headers: { authorization: `Basic ${auth}`, 'content-type': 'application/x-www-form-urlencoded' },
-        body: 'grant_type=client_credentials',
-      });
-      if (res.ok) working.push(label);
-    } catch { /* network — reported by the summary below */ }
-  }
-
-  if (working.length === 0) {
-    return record(false, 'PayPal credentials rejected by both sandbox and live', 'the client id and secret must come from the same app');
-  }
-  record(true, `PayPal credentials valid on: ${working.join(', ')}`, `set PAYPAL_ENV=${working[0]}`);
-
-  const configured = env.PAYPAL_ENV;
-  if (configured) {
-    const matches = working.includes(configured);
-    record(matches, `PAYPAL_ENV=${configured} matches the credentials`, matches ? null : `credentials only work on ${working.join(', ')} — order creation will fail with PAYPAL_HTTP_401`);
-  } else {
-    record(null, 'PAYPAL_ENV not set locally', `use "${working[0]}" on Vercel`);
+  try {
+    const res = await safeFetch(`${base}/v1/oauth2/token`, {
+      method: 'POST',
+      headers: { authorization: `Basic ${auth}`, 'content-type': 'application/x-www-form-urlencoded' },
+      body: 'grant_type=client_credentials',
+    });
+    if (!res.ok) return record(false, 'PayPal Sandbox credentials rejected', `HTTP ${res.status}`);
+    record(true, 'PayPal Sandbox credentials accepted');
+  } catch {
+    record(false, 'PayPal Sandbox credential request failed', 'request was restricted to the Sandbox API host');
   }
 }
 
@@ -226,10 +199,10 @@ async function checkWebhook() {
     configuredId ? null : 'without it signature verification answers 503');
 
   const auth = Buffer.from(`${PAYPAL_ID}:${PAYPAL_SECRET}`).toString('base64');
-  const base = env.PAYPAL_ENV === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com';
+  const base = target.paypalOrigin;
   let token;
   try {
-    const res = await fetch(`${base}/v1/oauth2/token`, {
+    const res = await safeFetch(`${base}/v1/oauth2/token`, {
       method: 'POST',
       headers: { authorization: `Basic ${auth}`, 'content-type': 'application/x-www-form-urlencoded' },
       body: 'grant_type=client_credentials',
@@ -240,7 +213,7 @@ async function checkWebhook() {
     return record(false, 'could not authenticate to list webhooks', error.message);
   }
 
-  const res = await fetch(`${base}/v1/notifications/webhooks`, { headers: { authorization: `Bearer ${token}` } });
+  const res = await safeFetch(`${base}/v1/notifications/webhooks`, { headers: { authorization: `Bearer ${token}` } });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) return record(false, 'could not list webhooks', String(res.status));
   const hooks = body.webhooks ?? [];
@@ -269,7 +242,7 @@ async function checkWebhook() {
 async function checkServiceRole() {
   console.log('\n── Supabase service role ──');
   if (!SERVICE_KEY) {
-    return record(null, 'SUPABASE_SERVICE_ROLE_KEY not available locally — skipped', 'only needed on Vercel; set it here too if you want this check');
+    return record(null, 'test-project service role key not configured — skipped', 'set WELMES_TEST_SERVICE_ROLE_KEY only for the allowlisted isolated project');
   }
   // Probing with an id that cannot exist proves the grant without writing.
   const res = await rpc('mark_order_paid', {
@@ -280,12 +253,7 @@ async function checkServiceRole() {
 }
 
 // ── Run ────────────────────────────────────────────────────────────────────
-if (!SUPABASE_URL || !ANON_KEY) {
-  console.error('VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY missing — cannot probe the project.');
-  process.exit(2);
-}
-
-console.log(`Project: ${SUPABASE_URL}`);
+console.log(`Project target: allowlisted ${target.environment} environment`);
 await checkStep1();
 await checkStep4();
 await checkAuthenticatedAccess();

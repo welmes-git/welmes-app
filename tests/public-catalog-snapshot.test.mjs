@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { collectPublicSnapshot } from '../scripts/export-public-catalog-snapshot.mjs';
 import {
   createPublicPageLoader,
   loadCachedPublicCatalogPage,
@@ -84,4 +85,31 @@ test('upstream deadline timeout also serves public snapshot and avoids a retry s
  assert.equal((await load('catalog_facets',{},options)).total,2);
  assert.ok((await loadPublicProduct(228,options)).snapshotGeneratedAt);
  assert.equal(requests,1);
+});
+
+test('public export reconciles a mid-read revision and preserves the final inventory', async () => {
+  let inventoryReads = 0;
+  const rows = [
+    { id: 1, name: 'First item', status: 'active', updated_at: 'initial' },
+    { id: 3, name: 'Previous name', status: 'active', updated_at: 'initial' },
+  ];
+  const snapshot = await collectPublicSnapshot(async (fields, cursor) => {
+    if (fields.length === 3 && cursor === 0 && ++inventoryReads === 2) {
+      rows.shift();
+      rows[0] = { id: 3, name: 'Corrected name', status: 'inactive', updated_at: 'revised' };
+      rows.push({ id: 5, name: 'New item', status: 'active', updated_at: 'new' });
+    }
+    return rows.filter(row => row.id > cursor).map(row =>
+      Object.fromEntries(fields.filter(key => key in row).map(key => [key, row[key]])));
+  });
+  assert.deepEqual(snapshot.products, rows);
+  assert.equal(inventoryReads, 3);
+});
+
+test('public export rejects empty, non-monotonic and continuously changing reads', async () => {
+  await assert.rejects(collectPublicSnapshot(async () => []), /Empty public catalogue/);
+  await assert.rejects(collectPublicSnapshot(async () => [{ id: 1 }, { id: 1 }]), /cursor/);
+  let revision = 0;
+  await assert.rejects(collectPublicSnapshot(async (_fields, cursor) =>
+    cursor ? [] : [{ id: 1, status: 'active', updated_at: String(++revision) }]), /kept changing/);
 });

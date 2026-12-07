@@ -1,0 +1,17 @@
+[
+  {
+    "name": "catalog_facets",
+    "ms": 10006,
+    "error": "The operation was aborted due to timeout"
+  },
+  {
+    "name": "catalog_list",
+    "ms": 10005,
+    "error": "The operation was aborted due to timeout"
+  },
+  {
+    "name": "catalog_list",
+    "ms": 10001,
+    "error": "The operation was aborted due to timeout"
+  }
+]

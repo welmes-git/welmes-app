@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-12-06T07:48:18.889Z",
+  "environment": "PGlite local only",
+  "rows": 100000,
+  "partners": 1000,
+  "warmup_iterations": 2,
+  "measurement_iterations": 5,
+  "samples": [
+    {
+      "label": "synthetic partner report aggregation",
+      "iterations": 5,
+      "p50_ms": 21.50129199999992,
+      "p95_ms": 21.57416699999999
+    },
+    {
+      "label": "synthetic ledger partner lookup",
+      "iterations": 5,
+      "p50_ms": 0.4182499999999436,
+      "p95_ms": 0.46487500000000637
+    }
+  ],
+  "largest_js_bundles": [
+    {
+      "file": "dist/client/assets/cn2t-DDyjQPTw.js",
+      "bytes": 1100388
+    },
+    {
+      "file": "dist/client/assets/AdminDashboard-DDWOoDiP.js",
+      "bytes": 612348
+    },
+    {
+      "file": "dist/client/assets/index-Dk813q6J.js",
+      "bytes": 576227
+    },
+    {
+      "file": "dist/server/assets/AdminDashboard-BsBlDGIC.js",
+      "bytes": 373981
+    },
+    {
+      "file": "dist/client/assets/vendor-react-CMX9qEAp.js",
+      "bytes": 232552
+    },
+    {
+      "file": "dist/client/assets/vendor-supabase-CPBQX_2L.js",
+      "bytes": 209992
+    },
+    {
+      "file": "dist/client/assets/ProductDetail-DSPtT3vD.js",
+      "bytes": 182659
+    },
+    {
+      "file": "dist/client/assets/registrationPhone-1v20N_Ov.js",
+      "bytes": 119608
+    },
+    {
+      "file": "dist/client/assets/ProductList-Dmy-5h6c.js",
+      "bytes": 114555
+    },
+    {
+      "file": "dist/server/assets/AdminLanguageProvider-m8geNhVc.js",
+      "bytes": 102378
+    }
+  ],
+  "limitations": [
+    "Synthetic SQL and PGlite timings are not PostgreSQL EXPLAIN ANALYZE or hosted API latency.",
+    "No approved p50/p95 release threshold was available.",
+    "HTTP, outbox throughput and settlement execution were not measured by this script."
+  ]
+}

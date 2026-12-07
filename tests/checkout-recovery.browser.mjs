@@ -88,3 +88,83 @@ for(const changedCart of [false,true])test(`a lost create response recovers from
   if(!changedCart)await page.waitForTimeout(100);assert.equal(deletes,changedCart?0:1);
  }finally{await page.close();}
 });
+
+test('review and shipping summaries agree about separately quoted and confirmed freight', async () => {
+  for (const fee of [0, 37]) {
+    const page = await browser.newPage();
+    try {
+      await page.addInitScript(session => {
+        localStorage.setItem('sb-welmes-audit-fixture-auth-token', JSON.stringify(session));
+        localStorage.setItem('welmes-lang', 'en');
+      }, session);
+      await page.route('**/*', route => {
+        const url = new URL(route.request().url());
+        if (url.origin === base) return url.pathname.startsWith('/api/') ? route.fulfill({ json: {} }) : route.continue();
+        if (url.origin !== fixtureOrigin) return route.abort();
+        const path = url.pathname;
+        let json = [];
+        if (path.endsWith('/user')) json = user;
+        if (path.endsWith('/members')) json = member;
+        if (path.endsWith('/cart_items')) json = [{ member_id: mid, product_id: 1, quantity: 1, product_snapshot: product, set_option: null }];
+        if (path.endsWith('/quote_order')) json = { lines: [{ product_id: 1, quantity: 1, unit_price: 100, units: 1, line_total: 100 }], subtotal: 100, tax: 0, shipping_fee: fee, total: 100 + fee, total_units: 1 };
+        return route.fulfill({ json });
+      });
+      await page.goto(base + '/checkout');
+      const freight = page.getByText(fee ? /^(?:¥|￥)37$/ : 'Quoted separately', { exact: true });
+      await freight.waitFor();
+      await page.getByRole('button', { name: 'Proceed to Shipping', exact: true }).click();
+      await freight.waitFor();
+      await page.getByText(/Import duties, VAT and customs clearance fees/).waitFor();
+      assert.equal(await page.getByText(/total covers goods and international freight/i).count(), 0);
+      await page.getByText(fee ? /^(?:¥|￥)137$/ : /^(?:¥|￥)100$/).first().waitFor();
+    } finally { await page.close(); }
+  }
+});
+
+for (const width of [390,1440]) test(`unsourced cart defers transfer until confirmation at ${width}px`,async()=>{
+  const page=await browser.newPage({viewport:{width,height:900}});
+  const methods=[],notifications=[];
+  try {
+    await page.addInitScript(session=>{
+      localStorage.setItem('sb-welmes-audit-fixture-auth-token',JSON.stringify(session));localStorage.setItem('welmes-lang','en');
+    },session);
+    await page.route('**/*',route=>{
+      const url=new URL(route.request().url()),path=url.pathname;
+      if(url.origin===base){
+        if(!path.startsWith('/api/'))return route.continue();
+        if(/paypal|email/.test(path))notifications.push(path);
+        return route.fulfill({json:{}});
+      }
+      if(url.origin!==fixtureOrigin)return route.abort();
+      let json=[];
+      if(path.endsWith('/user'))json=user;
+      if(path.endsWith('/members'))json=member;
+      if(path.endsWith('/cart_items') && route.request().method()==='GET')json=[{member_id:mid,product_id:1,quantity:1,product_snapshot:{...product,stock:50},set_option:null}];
+      if(path.endsWith('/member_cart_supply'))json={1:{'':{status:'order',limit:100}}};
+      if(path.endsWith('/quote_order'))json={confirm_before_payment:true,conditional_supply:true,ship_to:route.request().postDataJSON().p_shipping.countryCode||null,
+        lines:[{product_id:1,quantity:1,unit_price:100,units:1,line_total:100}],subtotal:100,tax:0,total:100,total_units:1};
+      if(path.endsWith('/place_order')){
+        methods.push(route.request().postDataJSON().p_payment_method);
+        json={order_id:'LOCAL-HOLD',sourcing_payment_state:'held',payment_due_at:null,subtotal:100,vat:0,total:100,charge_currency:'JPY',charge_amount:100};
+      }
+      return route.fulfill({json});
+    });
+    await page.goto(base+'/checkout');
+    await page.getByRole('button',{name:'Proceed to Shipping'}).click();
+    const notice=page.getByRole('note').filter({hasText:'before payment'});await notice.waitFor();
+    assert.equal(await page.getByRole('button',{name:/bank transfer|paypal/i}).count(),0);
+    await page.getByPlaceholder('ACME Trading Co., Ltd.').fill('Fixture Company');
+    await page.getByPlaceholder('John Smith').fill('Fixture Buyer');
+    await page.getByPlaceholder('+82-10-1234-5678').fill('+81123456789');
+    await page.getByPlaceholder('123 Teheran-ro, Gangnam-gu').fill('Fixture address');
+    await page.getByPlaceholder('Seoul').fill('Seoul');
+    await page.getByPlaceholder('06236').fill('06236');
+    await page.locator('select').filter({has:page.locator('option[value="KR"]')}).last().selectOption('KR');
+    await notice.waitFor();
+    await page.getByRole('button',{name:'Place Order',exact:true}).click();
+    await page.getByText('LOCAL-HOLD',{exact:true}).waitFor();
+    await page.getByText(/wait for transfer instructions in your order history/i).waitFor();
+    assert.equal(await page.getByText('Wise bank transfer instructions',{exact:true}).count(),0);
+    assert.deepEqual(methods,['supply_request']);assert.deepEqual(notifications,[]);
+  } finally {await page.close();}
+});

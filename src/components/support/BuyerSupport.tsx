@@ -23,9 +23,16 @@ export function SupportConversation({embedded=false}:{embedded?:boolean}) {
   const currentUser=useStore(s=>s.currentUser),context=useBuyerSupport(s=>s.context);
   const storageKey=`welmes-support-draft:${currentUser?.authId || currentUser?.id || 'guest'}`;
   const [draft,setDraft]=useState<Draft>(()=>{
-    if(currentUser){try{const value=sessionStorage.getItem('welmes-support-login-draft');if(value)return {...emptyDraft,...JSON.parse(value)};}catch{/* Continue with the account draft. */}}
-    const saved=readDraft(storageKey),message=wholesaleEnquiryDraft(location.search,saved.message);
-    return message?{...saved,message,topic:'quote'}:saved;
+    let saved = readDraft(storageKey);
+    const message = wholesaleEnquiryDraft(location.search, saved.message);
+    if (message) saved = { ...saved, message, topic: 'quote' };
+    if (currentUser) {
+      try {
+        const value = sessionStorage.getItem('welmes-support-login-draft');
+        if (value) saved = { ...emptyDraft, ...JSON.parse(value) };
+      } catch { /* Continue with the account draft. */ }
+    }
+    return context.items?.length || context.orderId ? { ...saved, context } : saved;
   });
   useEffect(()=>{if(currentUser){try{sessionStorage.removeItem('welmes-support-login-draft');}catch{/* Storage is optional. */}}},[currentUser]);
   const [snapshot,setSnapshot]=useState<InquirySnapshot>({rooms:[],messages:[],online:false});
@@ -108,7 +115,7 @@ export function SupportConversation({embedded=false}:{embedded?:boolean}) {
     <form onSubmit={send} className={`bg-white border-t border-line px-5 py-4 space-y-3 overflow-y-auto ${!room && !snapshot.messages.length ? 'flex-1 min-h-0' : 'shrink-0 max-h-[45dvh]'}`}>
       {room?<p className="text-xs text-ink-500">{copy.ref}: {room.number}{room.status==='resolved'?` · ${copy.reopen}`:''}</p>:<>
         <fieldset><legend className="text-xs text-ink-500 mb-2">{copy.topic}</legend><div className="flex flex-wrap gap-2">{topicKeys.map(topic=><button key={topic} type="button" disabled={sending} aria-pressed={draft.topic===topic} onClick={()=>patch({topic})} className={`border rounded-sm px-3 py-2 text-xs ${draft.topic===topic?'bg-ink-900 text-white border-ink-900':'border-line'}`}>{copy[topic]}</button>)}</div></fieldset>
-        {draft.context.items?.length || draft.context.orderId?<div className="bg-[#FAFAF8] border border-line rounded-sm px-3 py-2 text-xs"><div className="flex justify-between gap-2"><span>{copy.attached}</span><button type="button" disabled={sending} onClick={()=>patch({context:{}})} className="underline">{copy.remove}</button></div>{draft.context.items?.map((item,index)=><p key={`${item.id}-${index}`} className="mt-1 flex gap-2 break-words"><button type="button" disabled={sending} aria-label={`${copy.remove}: ${item.label}`} onClick={()=>patch({context:{...draft.context,items:draft.context.items?.filter((_,i)=>i!==index)}})} className="shrink-0 underline">×</button><span>{item.label}{item.brand?` · ${item.brand}`:''} · #{item.id}{item.quantity?` × ${item.quantity}`:''}{item.variant?` · ${item.variant}`:''}{item.jan?` · JAN ${item.jan}`:''}</span></p>)}{draft.context.orderId && <p>{draft.context.orderId}</p>}</div>:null}
+        {draft.context.items?.length || draft.context.orderId?<div className="bg-[#FAFAF8] border border-line rounded-sm px-3 py-2 text-xs"><div className="flex justify-between gap-2"><span>{copy.attached}</span><button type="button" disabled={sending} onClick={()=>patch({context:{}})} className="underline">{copy.remove}</button></div>{draft.context.items?.map((item,index)=><p key={`${item.id}-${index}`} className="mt-1 flex gap-2 break-words"><button type="button" disabled={sending} aria-label={`${copy.remove}: ${item.label}`} onClick={()=>patch({context:{...draft.context,items:draft.context.items?.filter((_,i)=>i!==index)}})} className="shrink-0 underline">×</button><span>{item.label}{item.brand?` · ${item.brand}`:''} · #{item.id}{item.quantity?` × ${item.quantity}`:''}{item.variant?` · ${item.variant}`:''}{item.optionId && item.totalUnits ? ` · ${item.optionId} · ${item.quantity} × ${item.unitsPerSet} = ${item.totalUnits}` : ''}{item.jan?` · JAN ${item.jan}`:''}</span></p>)}{draft.context.orderId && <p>{draft.context.orderId}</p>}</div>:null}
         {draft.topic==='quote' || draft.topic==='shipping'?<div className="grid grid-cols-2 gap-2"><label className="text-xs">{copy.country}<input disabled={sending} maxLength={100} value={draft.context.country || ''} onChange={e=>patch({context:{...draft.context,country:e.target.value}})} className="block w-full mt-1 rounded-sm border border-line h-9 px-2"/></label><label className="text-xs">{copy.deadline}<input disabled={sending} type="date" value={draft.context.deadline || ''} onChange={e=>patch({context:{...draft.context,deadline:e.target.value}})} className="block w-full min-w-0 mt-1 rounded-sm border border-line h-9 px-2"/></label></div>:null}
         {!currentUser?<><label className="block text-xs">{copy.email}<input type="email" autoComplete="email" required maxLength={254} disabled={sending} value={draft.email} onChange={e=>patch({email:e.target.value})} className="block w-full mt-1 h-10 rounded-sm border border-line px-3"/></label><p className="text-[11px] text-ink-500">{copy.emailUse}</p><details><summary className="text-xs cursor-pointer">{copy.name}</summary><input aria-label={copy.name} disabled={sending} autoComplete="organization" maxLength={100} value={draft.name} onChange={e=>patch({name:e.target.value})} className="mt-2 w-full h-9 border border-line rounded-sm px-3"/></details><Link to={`/login?returnTo=${encodeURIComponent('/support'+location.hash)}`} onClick={()=>{try{sessionStorage.setItem('welmes-support-login-draft',JSON.stringify(draft));}catch{/* The regular draft remains. */}useBuyerSupport.getState().close();}} className="block text-xs underline">{copy.login}</Link></>:<p className="text-xs text-ink-500">{currentUser.companyName || currentUser.email}</p>}
       </>}
@@ -127,7 +134,7 @@ export default function BuyerSupportWidget() {
   const location=useLocation(),{open,show,close}=useBuyerSupport();const currentUser=useStore(s=>s.currentUser);
   const dialogRef=useRef<HTMLDivElement>(null),launcherRef=useRef<HTMLButtonElement>(null);
   const route=localeRoute(location.pathname).path;
-  const eligible=buyerSupportEnabled && !route.startsWith('/admin') && route!=='/support' && !route.startsWith('/reset-password') && !route.startsWith('/order/');
+  const eligible=buyerSupportEnabled && !route.startsWith('/admin') && !route.startsWith('/partners') && route!=='/support' && !route.startsWith('/reset-password') && !route.startsWith('/order/');
   const showModal=open && eligible;
   const [compactLauncher, setCompactLauncher] = useState(false);
   const launcherAvailable = eligible && !open && route !== '/checkout';

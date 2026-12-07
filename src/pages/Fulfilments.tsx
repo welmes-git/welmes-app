@@ -18,17 +18,17 @@ export default function Fulfilments({ admin = false }: { admin?: boolean }) {
   const [params] = useSearchParams(); const [orderId, setOrderId] = useState(params.get('order') ?? '');
   const [state, setState] = useState<{ owner?: string; data?: FulfilmentSnapshot }>({});
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
-  const identity = currentUser?.id; const identityRef = useRef(identity); identityRef.current = identity;
-  const target = useRef(orderId.trim()); target.current = orderId.trim();
+  const identity = currentUser?.id; const identityRef = useRef(identity); const targetRef = useRef(orderId.trim());
   const sequence = useRef(0), retry = useRef<{ payload: string; key: string } | null>(null);
+  useEffect(()=>{identityRef.current=identity;targetRef.current=orderId.trim();},[identity,orderId]);
   const permitted = isAuthenticated && !!currentUser && (!admin || isAdmin);
   const data = state.owner === identity && state.data?.order_id === orderId.trim() ? state.data : undefined;
   const load = useCallback(async () => {
     if (!permitted || !orderId.trim()) return;
     const current = ++sequence.current; setBusy(true); setError('');
-    try { const value = await loadFulfilment(orderId.trim()); if (identityRef.current === identity && target.current === orderId.trim() && sequence.current === current) setState({ owner: identity, data: value }); }
-    catch (e) { if (identityRef.current === identity && target.current === orderId.trim() && sequence.current === current) { setState({ owner: identity }); setError(localizedFulfilmentError(e instanceof Error ? e.message : 'Unable to load the order.', language)); } }
-    finally { if (identityRef.current === identity && target.current === orderId.trim() && sequence.current === current) setBusy(false); }
+    try { const value = await loadFulfilment(orderId.trim()); if (identityRef.current === identity && targetRef.current === orderId.trim() && sequence.current === current) setState({ owner: identity, data: value }); }
+    catch (e) { if (identityRef.current === identity && targetRef.current === orderId.trim() && sequence.current === current) { setState({ owner: identity }); setError(localizedFulfilmentError(e instanceof Error ? e.message : 'Unable to load the order.', language)); } }
+    finally { if (identityRef.current === identity && targetRef.current === orderId.trim() && sequence.current === current) setBusy(false); }
   }, [identity, orderId, permitted, language]);
   useEffect(() => { void load(); }, [load]);
   const act = async (body: Record<string, unknown>, form: HTMLFormElement) => {
@@ -36,7 +36,7 @@ export default function Fulfilments({ admin = false }: { admin?: boolean }) {
     const payload = { ...body, order_id: data.order_id, expected_revision: data.revision }; const signature = JSON.stringify(payload);
     if (retry.current?.payload !== signature) retry.current = { payload: signature, key: crypto.randomUUID() };
     setBusy(true); setError(''); setNotice('');
-    try { await fulfilmentRequest({ ...payload, request_key: retry.current.key }); if (identityRef.current === identity && target.current === data.order_id) { retry.current = null; form.reset(); setNotice(c.saved); await load(); } }
+    try { await fulfilmentRequest({ ...payload, request_key: retry.current.key }); if (identityRef.current === identity && targetRef.current === data.order_id) { retry.current = null; form.reset(); setNotice(c.saved); await load(); } }
     catch (e) { if (identityRef.current === identity) setError(localizedFulfilmentError(e instanceof Error ? e.message : 'The record could not be saved.', language)); }
     finally { if (identityRef.current === identity) setBusy(false); }
   };

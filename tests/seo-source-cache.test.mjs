@@ -11,15 +11,15 @@ test('authored wholesale pages are measured without collecting query strings or 
  assert.equal(safePage('/wholesale/arbitrary-visitor-text'),null);
  assert.equal(safePage('/ko/account'),null);
 });
-test('a matching source cache reuses only public copy and keeps current stock, status and publication metadata',async()=>{
+test('a matching source cache reuses only public copy and keeps confirmed supply status and publication metadata',async()=>{
  const saved=await cachedPublicContent(5984);assert.ok(saved);let calls=0;
  const item=await loadPublicProduct(5984,{env,fetchImpl:async url=>{
   calls++;const fields=new URL(url).searchParams.get('select').split(',');
   for(const heavy of ['name_i18n','description','description_i18n'])assert.ok(!fields.includes(heavy));
   assert.ok(fields.includes('seo_content_hash'));
-  return Response.json([{id:5984,name:'原文',stock:3,status:'inactive',seo_slug:'stable-5984',seo_languages:[],seo_readiness_version:2,seo_content_hash:saved.sourceHash,wholesale_price:999}]);
+  return Response.json([{id:5984,name:'原文',stock:3,supply_status:'temporary',status:'inactive',seo_slug:'stable-5984',seo_languages:[],seo_readiness_version:2,seo_content_hash:saved.sourceHash,wholesale_price:999}]);
  }});
- assert.equal(calls,1);assert.equal(item.stock,3);assert.equal(item.status,'inactive');assert.deepEqual(item.seoLanguages,[]);
+ assert.equal(calls,1);assert.equal(item.stock,null);assert.equal(item.supplyStatus,'temporary');assert.equal(item.status,'inactive');assert.deepEqual(item.seoLanguages,[]);
  assert.deepEqual(item.descriptionI18n,saved.content.description_i18n);assert.equal(item.wholesalePrice,0);
 });
 test('a source hash mismatch fetches the changed public copy instead of showing the bundled translation',async()=>{

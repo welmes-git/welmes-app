@@ -1,0 +1,11 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+process.chdir('/Users/kimmingyu/Developer/WELMES/app');
+loadEnvFiles();
+const db = createSupabase(createClient);
+await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+const {data}=await db.from('products_admin').select('id,name,status,stock,set_options,sd_last_checked_at,created_at').in('id',[3227,3252,3282,3294,3312,3322,3248,3271,3272,3281,3328]).order('id');
+data.forEach(x=>console.log(x.id,'|',x.status,'stock='+x.stock,'opts='+(x.set_options||[]).length,'chk='+(x.sd_last_checked_at||'NULL'),'|',(x.name||'').slice(0,45)));
+console.log('--- optSum 3252+3227 =',(data.find(d=>d.id===3252).set_options||[]).length + (data.find(d=>d.id===3227).set_options||[]).length);
+console.log('--- optSum 3282+3294 =',(data.find(d=>d.id===3282).set_options||[]).length + (data.find(d=>d.id===3294).set_options||[]).length);
+console.log('--- optSum 3322+3312 =',(data.find(d=>d.id===3322).set_options||[]).length + (data.find(d=>d.id===3312).set_options||[]).length);

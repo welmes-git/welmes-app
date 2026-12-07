@@ -1,0 +1,13 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+process.chdir('/Users/kimmingyu/Developer/WELMES/app');
+loadEnvFiles();
+const db = createSupabase(createClient);
+const auth = await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+if (auth.error) throw new Error('login fail');
+const ids=[2193,2196,2215,2258,2260,2261,2262,2350,2368,2369,2370,2385,2393,2401,2410,2414,2421,2422,2423,2424,2429,2431,2436,2438,2441,2442,2444,2469,2492,2495,2496,2557,2651,2690,2695,2700,2744,2750,2762,2775,2805,2806,2828,2829,2877,2909,2914,2918,2919,2921,2958,2959,2963,2978,3123];
+const {data}=await db.from('products_admin').select('id,name').in('id',ids);
+const hy=data.filter(p=>p.name.includes('【販売終了】')).map(p=>p.id).sort((a,b)=>a-b);
+console.log('sold_out total',data.length,'hyouji',hy.length);
+console.log('hyouji ids',hy.join(','));
+console.log('actual',data.filter(p=>!p.name.includes('【販売終了】')).length);

@@ -1,0 +1,49 @@
+{
+  "origin": "https://welmes-68siptt1d-welmes0001-8815s-projects.vercel.app",
+  "checkedAt": "2026-10-19T06:46:55.936Z",
+  "results": [
+    {
+      "route": "/wholesale",
+      "checks": {
+        "status": true,
+        "headerPresent": true,
+        "noWholesaleInHeader": true,
+        "footerLink": true,
+        "bodyPresent": true,
+        "canonical": true,
+        "indexable": true
+      },
+      "asset": "/assets/index-Eo-gxDIN.js",
+      "pass": true
+    },
+    {
+      "route": "/ko/wholesale",
+      "checks": {
+        "status": true,
+        "headerPresent": true,
+        "noWholesaleInHeader": true,
+        "footerLink": true,
+        "bodyPresent": true,
+        "canonical": true,
+        "indexable": true
+      },
+      "asset": "/assets/index-Eo-gxDIN.js",
+      "pass": true
+    },
+    {
+      "route": "/ja/wholesale",
+      "checks": {
+        "status": true,
+        "headerPresent": true,
+        "noWholesaleInHeader": true,
+        "footerLink": true,
+        "bodyPresent": true,
+        "canonical": true,
+        "indexable": true
+      },
+      "asset": "/assets/index-Eo-gxDIN.js",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

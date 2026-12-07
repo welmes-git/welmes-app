@@ -1,0 +1,21 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+process.chdir('/Users/kimmingyu/Developer/WELMES/app');
+loadEnvFiles();
+const db = createSupabase(createClient);
+const a = await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+if (a.error) throw new Error(a.error.message);
+const { data: t } = await db.from('products_admin').select('id,name,status,stock,sd_last_checked_at,sd_product_id,set_options').ilike('name','%【販売終了】%').eq('status','active').order('id');
+const nc = (t||[]).filter(x => !x.sd_last_checked_at);
+const ck = (t||[]).filter(x => x.sd_last_checked_at);
+console.log(`販売終了 active ${t.length} = 미관측 ${nc.length} + 관측됨 ${ck.length}`);
+console.log('미관측:', nc.map(x=>x.id).join(','));
+console.log('관측됨:', ck.map(x=>x.id).join(','));
+const { data: h } = await db.from('sd_product_changes').select('product_id').in('product_id', ck.map(x=>x.id));
+const set = new Set((h||[]).map(r=>r.product_id));
+console.log(`관측됨 중 변동이력 0행(조회실패 유형): ${ck.filter(x=>!set.has(x.id)).length} →`, ck.filter(x=>!set.has(x.id)).map(x=>x.id).join(','));
+console.log(`관측됨 중 변동이력 있음: ${ck.filter(x=>set.has(x.id)).length} →`, ck.filter(x=>set.has(x.id)).map(x=>x.id).join(','));
+// 4537 low stock
+const { data: low } = await db.from('products_admin').select('id,name,stock,status,set_options').eq('status','active').lt('stock',5).gt('stock',0).order('stock');
+console.log('\nactive & 0<stock<5:', (low||[]).length);
+(low||[]).forEach(p => console.log(`  ${p.id} stock=${p.stock} opt=${(p.set_options||[]).length} ${String(p.name).slice(0,40)}`));

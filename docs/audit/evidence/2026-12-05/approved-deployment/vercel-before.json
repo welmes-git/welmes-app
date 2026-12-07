@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-05T10:21:16.139Z",
+  "project": "welmes-app",
+  "productionId": "dpl_H2voGSARVHTPyQHJ8VX6c8WMZQkD",
+  "productionUrl": "welmes-d2t6z566t-welmes0001-8815s-projects.vercel.app",
+  "framework": "vite",
+  "buildCommand": null,
+  "nodeVersion": "24.x"
+}

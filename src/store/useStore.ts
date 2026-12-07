@@ -1,7 +1,7 @@
 import { REGISTRATION_VERSION, type BusinessCountry, type ApplicationState } from '../lib/memberRegistration';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { CurrencyCode } from '../lib/currency';
+import { getCurrencyInfo, type CurrencyCode } from '../lib/currency';
 import type { DescriptionI18n } from '../lib/productDescription';
 import * as db from '../lib/db';
 import i18n from '../i18n';
@@ -16,6 +16,8 @@ let wishlistQueue: Promise<unknown> = Promise.resolve();
 let wishlistRequest = 0;
 let authEpoch = 0;
 let authRestoreRequest = 0;
+let lastRelatedReadAt = 0;
+const RELATED_READ_INTERVAL_MS = 30_000;
 const cartSync = createCartSync<CartItem[]>();
 const signedOutState = { currentUser: null, isAuthenticated: false, isAdmin: false, authLoading: false, notifications: [], cart: [], cartLoading: false, cartError: false, wishlist: [], wishlistOwner: null, wishlistLoading: false, wishlistError: false, wishlistSaving: [], members: [], orders: [] };
 
@@ -108,7 +110,10 @@ export interface Product {
   descriptionI18n?: Record<string, DescriptionI18n>;
   descriptionI18nStatus?: string;
   seoLanguages?: string[];
-  stock: number;
+  stock: number | null;
+  legacyOrderLimit?: number;
+  supplyStatus?: import('../lib/supplyPolicy').SupplyStatus;
+  supplyChoices?: import('../lib/supplyPolicy').SupplyChoices;
   status: 'active' | 'inactive';
   setOptions?: SetOption[];
   /** Superdelivery dealer (出展企業) page id (/p/do/dpsl/{id}/) — admin-only metadata */
@@ -171,7 +176,7 @@ export interface Order {
   id: string;
   memberId: string;     // UUID
   memberName: string;
-  items: CartItem[];
+  items: (CartItem & {supplyConfirmation?: {state:'pending'|'partial'|'confirmed'|'failed'|'released';confirmed:number;requested:number;item?:number;revision?:number;rfq?:string|null;choice?:'wait'|'quote'|'cancel'|null}})[];
   subtotal: number;
   shippingFee?: number;
   vat: number;
@@ -199,6 +204,7 @@ export interface Order {
   paidAt?: string;
   paymentError?: string;
   /** Wire transfers only: when an unpaid order's stock reservation is released. */
+  sourcingPaymentState?: 'held' | 'released';
   paymentDueAt?: string;
   /** charge_amount − paid_amount when a wire arrived short (bank fees). */
   paymentShortfall?: number;
@@ -216,7 +222,7 @@ interface AppState {
   authLoading: boolean;
   login: (email: string, password: string) => Promise<boolean>;
   logout: (scope?: 'local' | 'global') => Promise<boolean>;
-  initAuth: () => Promise<void>;
+  initAuth: (reason?: 'navigation') => Promise<void>;
   clearAuth: () => void;
 
   // Products — screens query pages/ids themselves (src/hooks/useCatalog.ts).
@@ -265,6 +271,7 @@ interface AppState {
   cart: CartItem[];
   cartLoading: boolean;
   cartError: boolean;
+  addCartBatch: (items: CartItem[]) => Promise<boolean>;
   addToCart: (product: Product, quantity?: number, setOption?: SetOption) => boolean;
   removeFromCart: (productId: number, setOptionId?: string) => void;
   updateCartQuantity: (productId: number, quantity: number, setOptionId?: string) => void;
@@ -284,7 +291,7 @@ interface AppState {
   placeOrder: (input: {
     items: CartItem[];
     shipping: ShippingAddress;
-    paymentMethod: 'bank_transfer' | 'paypal';
+    paymentMethod: 'bank_transfer' | 'paypal' | 'supply_request';
     poNumber?: string;
     notes?: string;
     chargeCurrency?: string;
@@ -313,6 +320,12 @@ interface AppState {
   clearToast: () => void;
 }
 
+// Saved member carts are restored from the member-scoped server record.
+function browserPreferences(value: unknown) {
+  const saved = value as { selectedCurrency?: CurrencyCode } | null;
+  return { selectedCurrency: getCurrencyInfo(saved?.selectedCurrency ?? 'JPY').code };
+}
+
 export const useStore = create<AppState>()(
   persist(
     (set, get) => ({
@@ -328,20 +341,29 @@ export const useStore = create<AppState>()(
         clearCatalogCache();
         set(state => ({ ...signedOutState, catalogVersion: state.catalogVersion + 1 }));
       },
-      initAuth: async () => {
+      initAuth: async (reason) => {
+        const previous = get().currentUser;
+        const knownGuest = reason === 'navigation' && !previous && !get().authLoading;
         const epoch = authEpoch;
         const request = ++authRestoreRequest;
         const current = () => epoch === authEpoch && request === authRestoreRequest;
-        set({ authLoading: true });
+        if (!knownGuest) set({ authLoading: true });
         try {
           const { data: { session }, error } = await db.getSession();
           if (!current()) return;
+          if (knownGuest && !error && !session?.user) return;
           if (error || !session?.user) { clearCatalogCache(); set(state => ({ ...signedOutState, catalogVersion: state.catalogVersion + 1 })); return; }
           const member = await db.fetchMemberByAuthId(session.user.id);
           if (!current()) return;
           if (!member) { clearCatalogCache(); set(state => ({ ...signedOutState, catalogVersion: state.catalogVersion + 1 })); return; }
           if (get().currentUser && get().currentUser?.id !== member.id) set(signedOutState);
           set({ currentUser: member, isAuthenticated: true, isAdmin: member.isAdmin, authLoading: false });
+          // Recheck membership on every route. Coalesce recent cart, wishlist and inbox reads
+          // only when this buyer still has exactly the same trading privileges.
+          if (reason === 'navigation' && previous?.id === member.id && previous.status === member.status
+              && previous.isAdmin === member.isAdmin && !get().cartError && !get().wishlistError
+              && Date.now() - lastRelatedReadAt < RELATED_READ_INTERVAL_MS) return;
+          lastRelatedReadAt = Date.now();
           void get().syncCart().catch(() => {});
           void get().loadNotifications().catch(() => {});
           void get().syncWishlist();
@@ -586,68 +608,57 @@ export const useStore = create<AppState>()(
         );
       },
 
-      addToCart: (product, quantity = 1, setOption) => {
-        if (!canEditCart(get())) {
-          get().showToast('' + i18n.t(get().cartError ? 'common.error' : 'common.loading'), get().cartError ? 'error' : 'info');
+      addCartBatch: async items => {
+        const member = get().currentUser;
+        if (!member || member.status !== 'approved' || !canEditCart(get()) || !items.length) return false;
+        const epoch = authEpoch;
+        const current = () => epoch === authEpoch && get().currentUser?.id === member.id;
+        cartSync.invalidate();
+        set({ cartLoading: true });
+        try {
+          await cartSync.write(async () => {
+            const cart = await db.addServerCartBatch(member.id, items);
+            if (current()) set({ cart, cartLoading: false, cartError: false });
+          }, current);
+          return current();
+        } catch {
+          if (current()) {
+            set({cartLoading:false, cartError:true});
+            get().showToast(i18n.t('common.error'), 'error');
+            await get().syncCart();
+          }
           return false;
         }
-        cartSync.invalidate();
-        set((state) => {
-          const existing = state.cart.find(
-            (item) =>
-              item.product.id === product.id &&
-              item.setOption?.id === setOption?.id
-          );
-          let newCart: CartItem[];
-          if (existing) {
-            newCart = state.cart.map((item) =>
-              item.product.id === product.id && item.setOption?.id === setOption?.id
-                ? { ...item, quantity: item.quantity + quantity }
-                : item
-            );
-          } else {
-            newCart = [...state.cart, { product, quantity, setOption }];
-          }
-          return { cart: newCart, cartLoading: false, cartError: false };
-        });
-        const { currentUser, cart } = get();
-        if (currentUser) {
-          const updatedItem = cart.find(
-            (i) => i.product.id === product.id && i.setOption?.id === setOption?.id
-          );
-          if (updatedItem) persistCartChange(currentUser, () => db.upsertCartItem(currentUser.id, updatedItem));
+      },
+
+      addToCart: (product, quantity = 1, setOption) => {
+        if (!canEditCart(get()) || !Number.isInteger(quantity) || quantity<=0) return false;
+        if (get().currentUser) {
+          void get().addCartBatch([{product,quantity,setOption}]);
+          return true;
         }
+        cartSync.invalidate();
+        const cart=get().cart;
+        const old=cart.find(item=>item.product.id===product.id && item.setOption?.id===setOption?.id);
+        set({cart:old?cart.map(item=>item===old?{product,setOption,quantity:old.quantity+quantity}:item):[...cart,{product,setOption,quantity}]});
         return true;
       },
 
-      removeFromCart: (productId, setOptionId) => {
-        cartSync.invalidate();
-        set((state) => ({
-          cart: state.cart.filter(
-            (item) =>
-              !(item.product.id === productId && item.setOption?.id === setOptionId)
-          ), cartLoading: false, cartError: false,
-        }));
-        const { currentUser } = get();
-        if (currentUser) persistCartChange(currentUser, () => db.deleteCartItem(currentUser.id, productId, setOptionId));
-      },
+      removeFromCart: (productId, setOptionId) => get().updateCartQuantity(productId,0,setOptionId),
 
       updateCartQuantity: (productId, quantity, setOptionId) => {
-        cartSync.invalidate();
-        set((state) => ({
-          cart: state.cart.map((item) =>
-            item.product.id === productId && item.setOption?.id === setOptionId
-              ? { ...item, quantity }
-              : item
-          ), cartLoading: false, cartError: false,
-        }));
-        const { currentUser, cart } = get();
-        if (currentUser) {
-          const updatedItem = cart.find(
-            (i) => i.product.id === productId && i.setOption?.id === setOptionId
-          );
-          if (updatedItem) persistCartChange(currentUser, () => db.upsertCartItem(currentUser.id, updatedItem));
+        const state=get();
+        if (!canEditCart(state) || !Number.isInteger(quantity) || quantity<0 || quantity>10000) return;
+        const previous=state.cart.find(item=>item.product.id===productId && item.setOption?.id===setOptionId);
+        if (!previous || previous.quantity===quantity) return;
+        if (state.currentUser && quantity>previous.quantity) {
+          void state.addCartBatch([{...previous,quantity:quantity-previous.quantity}]);
+          return;
         }
+        cartSync.invalidate();
+        set({cart:quantity===0?state.cart.filter(item=>item!==previous):state.cart.map(item=>item===previous?{...item,quantity}:item)});
+        const member=state.currentUser;
+        if(member)persistCartChange(member,()=>db.reduceCartQuantity(member.id,productId,setOptionId,previous.quantity,quantity));
       },
 
       clearCart: () => {
@@ -689,7 +700,7 @@ export const useStore = create<AppState>()(
         get().invalidateCatalog(); // stock counts changed; visible pages refetch
         const created = await db.fetchOrderById(order.orderId);
         const user = get().currentUser;
-        if (created && user?.email) {
+        if (created && user?.email && order.sourcingPaymentState !== 'held') {
           emailOrderPlaced(created, user.email);
         }
         return { order };
@@ -824,20 +835,10 @@ export const useStore = create<AppState>()(
     {
       name: 'welmes-store',
       skipHydration: true,
-      merge: (persisted, current) => {
-        const data = persisted as Partial<AppState> | undefined;
-        return {...current, cart: Array.isArray(data?.cart) ? data.cart : current.cart, selectedCurrency: data?.selectedCurrency || current.selectedCurrency};
-      },
-      partialize: (state) => ({
-        cart: state.cart,
-        wishlist: [],
-        wishlistOwner: state.currentUser?.id || state.wishlistOwner,
-        selectedCurrency: state.selectedCurrency,
-        // Notifications live in Supabase and are fetched per user — persisting
-        // them locally would leak them across accounts on a shared browser
-        // Auth session is restored via initAuth() using Supabase session cookie
-        // Products/members/orders are loaded from Supabase on demand
-      }),
+      version: 1,
+      migrate: browserPreferences,
+      merge: (persisted, current) => ({ ...current, ...browserPreferences(persisted) }),
+      partialize: state => ({ selectedCurrency: state.selectedCurrency }),
     }
   )
 );

@@ -9,9 +9,10 @@ export default function OperationsHealth() {
   const {a,locale} = useAdminLanguage();
   const {currentUser,isAuthenticated,isAdmin,authLoading} = useStore();
   const identity = currentUser?.id;
-  const ownerRef = useRef(identity); ownerRef.current = identity;
+  const ownerRef = useRef(identity);
   const requestRef = useRef(0);
   const mountedRef = useRef(false);
+  useEffect(()=>{ownerRef.current=identity;},[identity]);
   const [state,setState] = useState<{owner?:string;snapshot:OperationsHealthSnapshot}|null>(null);
   const [loading,setLoading] = useState(false),[error,setError] = useState(false);
   const permitted = isAuthenticated && isAdmin && !!currentUser;

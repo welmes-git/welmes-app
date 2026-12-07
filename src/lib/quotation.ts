@@ -36,7 +36,9 @@ export async function quotationRequest<T = { rfq_id: string; quotation_id?: stri
   return data as T;
 }
 export async function fetchQuotations(admin = false): Promise<CommercialRfq[]> {
-  return (await quotationRequest<{ rfqs: CommercialRfq[] }>({ action: 'snapshot', admin })).rfqs;
+  const data = await quotationRequest<{ rfqs?: CommercialRfq[] } | null>({ action: 'snapshot', admin });
+  if (!Array.isArray(data?.rfqs)) throw new Error('Invalid quotation snapshot');
+  return data.rfqs;
 }
 export async function convertQuotation(quotationId: string, shipping: Record<string, string>): Promise<{ order_id: string }> {
   const { data, error } = await supabase.rpc('convert_commercial_rfq', { p_quotation_id: quotationId, p_shipping: shipping });

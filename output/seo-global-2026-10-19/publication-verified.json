@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-10-19T05:27:12.833Z",
+  "sourceMatches": 5990,
+  "products": 5990,
+  "counts": {
+    "ja": 5963,
+    "en": 5117,
+    "zh": 5652,
+    "zh-TW": 5652,
+    "ko": 5696,
+    "vi": 4758,
+    "th": 4667,
+    "id": 4641,
+    "fil": 5036,
+    "es": 22,
+    "fr": 22,
+    "de": 22,
+    "ru": 22
+  },
+  "snapshotSourceDate": "2026-10-12T09:57:30.254Z",
+  "privateFieldsIncluded": false
+}

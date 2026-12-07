@@ -1,0 +1,14 @@
+{
+  "applied": [
+    "20261203_order_random_resolution.sql",
+    "20261204_hybrid_supply.sql",
+    "20261205_cart_and_order_pages.sql",
+    "20261206_supply_operations.sql",
+    "20261207_catalog_restore_dependencies.sql",
+    "20261209_procurement_policies.sql",
+    "20261210_procurement_workflow.sql",
+    "20261211_catalog_normalization.sql",
+    "20261208_public_supply_projection.sql"
+  ],
+  "ordersPreserved": true
+}

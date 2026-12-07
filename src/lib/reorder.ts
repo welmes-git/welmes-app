@@ -1,3 +1,4 @@
+import { exceedsSupply } from './supplyPolicy.ts';
 import type { CartItem, Product } from '../store/useStore';
 
 export type ReorderIssue = { productId: number; reason: 'unavailable' | 'pack_changed' | 'quantity' | 'stock' };
@@ -30,18 +31,26 @@ export function prepareReorder(previous: CartItem[], products: Product[], existi
     selected.set(key, { product, quantity: (prior?.quantity || 0) + line.quantity, ...(option ? { setOption: option } : {}) });
   }
   const items = [...selected.values()];
-  for (const product of new Map(items.map(item => [item.product.id, item.product])).values()) {
-    const lines = [...items, ...existing.filter(item => item.product.id === product.id)];
-    let units = 0;
-    for (const line of lines) {
-      const option = line.setOption ? product.setOptions?.find(option => option.id === line.setOption!.id) : undefined;
-      if ((line.setOption && (!option || option.unitsPerSet !== line.setOption.unitsPerSet)) || (!line.setOption && product.setOptions?.length)) {
-        issues.push({ productId: product.id, reason: 'pack_changed' }); continue;
-      }
-      if (!Number.isSafeInteger(line.quantity) || line.quantity <= 0) issues.push({ productId: product.id, reason: 'quantity' });
-      units += line.quantity * (option?.unitsPerSet ?? 1);
+  const productIds = new Set(items.map(item => item.product.id));
+  for (const line of [...items, ...existing]) {
+    const productId = line.product.id;
+    if (!productIds.has(productId)) continue;
+    const product = current.get(productId)!;
+    const option = line.setOption ? product.setOptions?.find(option => option.id === line.setOption!.id) : undefined;
+    if ((line.setOption && (!option || option.unitsPerSet !== line.setOption.unitsPerSet)) || (!line.setOption && product.setOptions?.length)) {
+      issues.push({ productId, reason: 'pack_changed' });
+      continue;
     }
-    if (!Number.isSafeInteger(units) || units > product.stock || !Number.isSafeInteger(product.stock) || product.stock < 0) issues.push({ productId: product.id, reason: 'stock' });
+    if (!Number.isSafeInteger(line.quantity) || line.quantity <= 0) {
+      issues.push({ productId, reason: 'quantity' });
+      continue;
+    }
+
+  }
+  for (const productId of productIds) {
+    if (exceedsSupply([...items, ...existing], current.get(productId)!)) {
+      issues.push({ productId, reason: 'stock' });
+    }
   }
   // Reorder is atomic from the buyer's perspective: issues never produce a partial cart.
   return { items: issues.length ? [] : items, issues };

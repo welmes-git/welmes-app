@@ -1,3 +1,4 @@
+import { supplyStatus } from '../lib/supplyPolicy';
 import {toTraditionalChinese} from '../lib/traditionalChinese';
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
@@ -36,7 +37,7 @@ function DraftCard({ product, variants, onSelect, detail = false }: { product: D
       </label>}
       <p className="mt-3 text-xs text-ink-500">{t('smilyPricing.title')}</p>
       {canSee&&live&&estimate!==undefined?<><p className="mt-1 text-xl font-medium">¥{estimate.toLocaleString('en-US')} <span className="text-xs font-normal">JPY</span></p><p className="mt-1 text-xs text-ink-500">{t('smilyPricing.case',{count:smilyRule(live)?.caseUnits})}</p></>:<Link to={user?'/pending':'/login'} className="mt-2 block text-sm underline">{t(user?'productDetail.approvalToViewOptions':'productDetail.loginToOrder')}</Link>}
-      {(!live||live.stock<=0)&&<p className="mt-2 text-xs text-ink-500">{t('smilyPricing.pending')}</p>}
+      {(!live||!['stock','order'].includes(supplyStatus(live)))&&<p className="mt-2 text-xs text-ink-500">{t('smilyPricing.pending')}</p>}
       <p className="mt-3 text-xs leading-5 text-ink-500">{product.contents.replaceAll('\n', ' · ')}</p>
       <p className="mt-1 text-xs text-ink-500">JAN {product.jan}</p>
       {product.reviewFlags.includes('shared_variant_image') && <p className="mt-3 text-xs leading-5 text-ink-500">{t('brands.drafts.sharedImage')}</p>}

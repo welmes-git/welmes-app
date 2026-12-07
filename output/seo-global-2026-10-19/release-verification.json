@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-10-19T05:47:21.456Z",
+  "productionDeployment": "dpl_69eTEHVdX79Ab7kywq3aBxSRBSy3",
+  "productionAsset": "/assets/index-Cbuq7DmG.js",
+  "rollbackDeployment": "dpl_FXKMRcBBWtHc2trCBJp8Nm62moLi",
+  "productionCore": true,
+  "productionGlobal": true,
+  "relevantTests": {
+    "passed": 120,
+    "failed": 0
+  },
+  "wholeSuite": {
+    "total": 502,
+    "passed": 499,
+    "failed": 3
+  },
+  "commerceUnchanged": true,
+  "finalCheckedAt": "2026-10-19T05:57:20.114Z",
+  "taxonomyRepair": {
+    "migration": "20261104_catalog_taxonomy_normalization.sql",
+    "rows": 5990,
+    "liveSearchPass": true,
+    "commerceUnchanged": true
+  },
+  "googleActions": {
+    "sitemapAccepted": true,
+    "newIndexingRequestsAccepted": 2,
+    "allNewRequestsQueued": true
+  },
+  "browserChecksPassed": true
+}

@@ -1,0 +1,602 @@
+[
+  {
+    "brand": "-",
+    "count": 4
+  },
+  {
+    "brand": "EBISU（エビス）",
+    "count": 43
+  },
+  {
+    "brand": "FANCL",
+    "count": 1
+  },
+  {
+    "brand": "HADARIKI",
+    "count": 4
+  },
+  {
+    "brand": "Haleonジャパン株式会社",
+    "count": 17
+  },
+  {
+    "brand": "NSファーファ・ジャパン",
+    "count": 4
+  },
+  {
+    "brand": "P&G",
+    "count": 74
+  },
+  {
+    "brand": "P＆G",
+    "count": 78
+  },
+  {
+    "brand": "SHIKIEN",
+    "count": 11
+  },
+  {
+    "brand": "SK-II",
+    "count": 28
+  },
+  {
+    "brand": "UFCサプライ",
+    "count": 4
+  },
+  {
+    "brand": "アース製薬",
+    "count": 47
+  },
+  {
+    "brand": "アイオニック",
+    "count": 12
+  },
+  {
+    "brand": "アイオニック (旧： フクバデンタル )",
+    "count": 19
+  },
+  {
+    "brand": "アヌシ",
+    "count": 67
+  },
+  {
+    "brand": "アモロス",
+    "count": 5
+  },
+  {
+    "brand": "アロインス化粧品",
+    "count": 15
+  },
+  {
+    "brand": "イミュ",
+    "count": 4
+  },
+  {
+    "brand": "ウエラジャパン",
+    "count": 39
+  },
+  {
+    "brand": "ウエルコ",
+    "count": 2
+  },
+  {
+    "brand": "ウテナ",
+    "count": 61
+  },
+  {
+    "brand": "エスケー石鹸",
+    "count": 11
+  },
+  {
+    "brand": "エステー",
+    "count": 2
+  },
+  {
+    "brand": "エビス",
+    "count": 81
+  },
+  {
+    "brand": "エリザベス",
+    "count": 8
+  },
+  {
+    "brand": "オーデコスメ株式会社",
+    "count": 1
+  },
+  {
+    "brand": "オアシスプランニング",
+    "count": 3
+  },
+  {
+    "brand": "オリヂナル",
+    "count": 4
+  },
+  {
+    "brand": "カネヨ石鹸",
+    "count": 11
+  },
+  {
+    "brand": "カミ商事",
+    "count": 2
+  },
+  {
+    "brand": "キレイキレイ",
+    "count": 3
+  },
+  {
+    "brand": "グラクソスミスクライン",
+    "count": 32
+  },
+  {
+    "brand": "クラシエ",
+    "count": 218
+  },
+  {
+    "brand": "クラシエホームプロダクツ販売",
+    "count": 28
+  },
+  {
+    "brand": "グリーンベル",
+    "count": 66
+  },
+  {
+    "brand": "クリニカ",
+    "count": 2
+  },
+  {
+    "brand": "クロバー",
+    "count": 1
+  },
+  {
+    "brand": "コーセーコスメポート",
+    "count": 518
+  },
+  {
+    "brand": "コーヨー化成",
+    "count": 6
+  },
+  {
+    "brand": "コスメステーション",
+    "count": 15
+  },
+  {
+    "brand": "コスメテックスローランド",
+    "count": 52
+  },
+  {
+    "brand": "コットンラボ",
+    "count": 27
+  },
+  {
+    "brand": "サイキョウ・ファーマ",
+    "count": 1
+  },
+  {
+    "brand": "サラヤ",
+    "count": 72
+  },
+  {
+    "brand": "サンギ",
+    "count": 16
+  },
+  {
+    "brand": "サンスター",
+    "count": 181
+  },
+  {
+    "brand": "シービック",
+    "count": 13
+  },
+  {
+    "brand": "ジェクス",
+    "count": 4
+  },
+  {
+    "brand": "シエロEXミルキー",
+    "count": 2
+  },
+  {
+    "brand": "シック(Schick)",
+    "count": 78
+  },
+  {
+    "brand": "シャボン玉石けん",
+    "count": 14
+  },
+  {
+    "brand": "シャボン玉販売",
+    "count": 16
+  },
+  {
+    "brand": "ジュジュ化粧品",
+    "count": 2
+  },
+  {
+    "brand": "ジュン・コスメティック",
+    "count": 24
+  },
+  {
+    "brand": "ショールズウェルネスカンパニー",
+    "count": 6
+  },
+  {
+    "brand": "ジョンソン＆ジョンソン",
+    "count": 44
+  },
+  {
+    "brand": "ジレット",
+    "count": 121
+  },
+  {
+    "brand": "スケーター",
+    "count": 95
+  },
+  {
+    "brand": "ダリヤ",
+    "count": 187
+  },
+  {
+    "brand": "ちのしお社",
+    "count": 16
+  },
+  {
+    "brand": "デンターシステマ",
+    "count": 2
+  },
+  {
+    "brand": "デンタルプロ",
+    "count": 97
+  },
+  {
+    "brand": "トイレタリージャパン",
+    "count": 2
+  },
+  {
+    "brand": "ドルコ",
+    "count": 10
+  },
+  {
+    "brand": "バスクリン",
+    "count": 19
+  },
+  {
+    "brand": "パナソニック",
+    "count": 7
+  },
+  {
+    "brand": "ハヤシ商事",
+    "count": 1
+  },
+  {
+    "brand": "バリアリペア",
+    "count": 1
+  },
+  {
+    "brand": "ハリマ共和物産",
+    "count": 49
+  },
+  {
+    "brand": "バンダイ",
+    "count": 22
+  },
+  {
+    "brand": "ビオレ",
+    "count": 48
+  },
+  {
+    "brand": "ビオレ(Biore)",
+    "count": 148
+  },
+  {
+    "brand": "ビタットジャパン",
+    "count": 5
+  },
+  {
+    "brand": "ファイントゥデイ",
+    "count": 76
+  },
+  {
+    "brand": "フェザー安全剃刀",
+    "count": 20
+  },
+  {
+    "brand": "フェザー安全剃刃",
+    "count": 23
+  },
+  {
+    "brand": "フマキラー",
+    "count": 3
+  },
+  {
+    "brand": "プレミアムプレサ",
+    "count": 3
+  },
+  {
+    "brand": "ペリカン石鹸",
+    "count": 54
+  },
+  {
+    "brand": "ヘルス",
+    "count": 1
+  },
+  {
+    "brand": "ヘンケルジャパン",
+    "count": 107
+  },
+  {
+    "brand": "ホーユー",
+    "count": 266
+  },
+  {
+    "brand": "マックス",
+    "count": 10
+  },
+  {
+    "brand": "マルマン",
+    "count": 16
+  },
+  {
+    "brand": "マンダム",
+    "count": 287
+  },
+  {
+    "brand": "ミツエイ",
+    "count": 3
+  },
+  {
+    "brand": "ミニマム",
+    "count": 56
+  },
+  {
+    "brand": "ミヨシ石鹸",
+    "count": 24
+  },
+  {
+    "brand": "ヤマトエスロン",
+    "count": 2
+  },
+  {
+    "brand": "ユニ・チャーム",
+    "count": 8
+  },
+  {
+    "brand": "ユニ・チャーム（ユニチャーム）",
+    "count": 6
+  },
+  {
+    "brand": "ユニリーバ",
+    "count": 212
+  },
+  {
+    "brand": "ライオン",
+    "count": 270
+  },
+  {
+    "brand": "ライオンケミカル",
+    "count": 6
+  },
+  {
+    "brand": "ライオンこども",
+    "count": 3
+  },
+  {
+    "brand": "ライオンハイジーン",
+    "count": 29
+  },
+  {
+    "brand": "ライテック",
+    "count": 5
+  },
+  {
+    "brand": "ライフレンジ",
+    "count": 17
+  },
+  {
+    "brand": "リアル",
+    "count": 3
+  },
+  {
+    "brand": "リソー販売",
+    "count": 1
+  },
+  {
+    "brand": "リベロ",
+    "count": 1
+  },
+  {
+    "brand": "レキットベンキーザー",
+    "count": 39
+  },
+  {
+    "brand": "ロート製薬",
+    "count": 146
+  },
+  {
+    "brand": "ロケット石鹸",
+    "count": 23
+  },
+  {
+    "brand": "三和通商",
+    "count": 4
+  },
+  {
+    "brand": "三宝商事",
+    "count": 23
+  },
+  {
+    "brand": "九州フラワーサービス",
+    "count": 1
+  },
+  {
+    "brand": "加美乃素本舗",
+    "count": 32
+  },
+  {
+    "brand": "友和",
+    "count": 1
+  },
+  {
+    "brand": "和光堂",
+    "count": 1
+  },
+  {
+    "brand": "嘉山",
+    "count": 4
+  },
+  {
+    "brand": "地の塩社",
+    "count": 6
+  },
+  {
+    "brand": "大島椿",
+    "count": 12
+  },
+  {
+    "brand": "大王製紙",
+    "count": 6
+  },
+  {
+    "brand": "太陽刷子",
+    "count": 7
+  },
+  {
+    "brand": "太陽油脂",
+    "count": 47
+  },
+  {
+    "brand": "富士",
+    "count": 1
+  },
+  {
+    "brand": "小久保工業所",
+    "count": 14
+  },
+  {
+    "brand": "小林製薬",
+    "count": 84
+  },
+  {
+    "brand": "岩谷産業",
+    "count": 4
+  },
+  {
+    "brand": "常盤薬品",
+    "count": 39
+  },
+  {
+    "brand": "平和メディク",
+    "count": 4
+  },
+  {
+    "brand": "広栄社",
+    "count": 11
+  },
+  {
+    "brand": "日本合成",
+    "count": 4
+  },
+  {
+    "brand": "日本漢方研究所",
+    "count": 1
+  },
+  {
+    "brand": "日本盛",
+    "count": 10
+  },
+  {
+    "brand": "明石通商",
+    "count": 2
+  },
+  {
+    "brand": "明色化粧品",
+    "count": 68
+  },
+  {
+    "brand": "昭和紙工",
+    "count": 1
+  },
+  {
+    "brand": "東京企画販売",
+    "count": 5
+  },
+  {
+    "brand": "東海",
+    "count": 1
+  },
+  {
+    "brand": "松本金型",
+    "count": 13
+  },
+  {
+    "brand": "柳屋本店",
+    "count": 58
+  },
+  {
+    "brand": "河野製紙",
+    "count": 2
+  },
+  {
+    "brand": "海のうるおい藻",
+    "count": 1
+  },
+  {
+    "brand": "熊野油脂",
+    "count": 154
+  },
+  {
+    "brand": "牛乳石鹸共進社",
+    "count": 70
+  },
+  {
+    "brand": "王子ネピア",
+    "count": 1
+  },
+  {
+    "brand": "白元アース",
+    "count": 6
+  },
+  {
+    "brand": "第一石鹸",
+    "count": 3
+  },
+  {
+    "brand": "興和",
+    "count": 40
+  },
+  {
+    "brand": "興和新薬",
+    "count": 16
+  },
+  {
+    "brand": "花王",
+    "count": 6
+  },
+  {
+    "brand": "花王プロフェッショナル",
+    "count": 1
+  },
+  {
+    "brand": "貝印",
+    "count": 414
+  },
+  {
+    "brand": "近江兄弟社",
+    "count": 20
+  },
+  {
+    "brand": "銀座ステファニー",
+    "count": 79
+  },
+  {
+    "brand": "錦尚金",
+    "count": 3
+  },
+  {
+    "brand": "黒ばら本舗",
+    "count": 25
+  },
+  {
+    "brand": "黒龍堂",
+    "count": 10
+  }
+]

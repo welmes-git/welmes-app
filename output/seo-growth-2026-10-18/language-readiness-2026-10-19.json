@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-10-19T02:14:59.196Z",
+  "active_catalog": 5986,
+  "approved_base_products": 22,
+  "locale_ready_counts": [
+    {
+      "language": "en",
+      "products": 22
+    },
+    {
+      "language": "ja",
+      "products": 22
+    }
+  ],
+  "sample": [
+    {
+      "locale": "en",
+      "url": "https://www.welmes.business/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "robots": "index,follow",
+      "alternates": [
+        "en",
+        "ja",
+        "x-default"
+      ]
+    },
+    {
+      "locale": "ja",
+      "url": "https://www.welmes.business/ja/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "robots": "index,follow",
+      "alternates": [
+        "en",
+        "ja",
+        "x-default"
+      ]
+    },
+    {
+      "locale": "ko",
+      "url": "https://www.welmes.business/ko/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "robots": "noindex,nofollow",
+      "alternates": [
+        "en",
+        "ja",
+        "x-default"
+      ]
+    }
+  ],
+  "limits": [
+    "Eligibility in the application is not confirmed Google indexing or AI citation.",
+    "Other language product names can display even when the full translated product page is not approved for indexing."
+  ]
+}

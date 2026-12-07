@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-02T10:26:10.215Z",
+  "checks": {
+    "mails": 66,
+    "rooms": 30,
+    "unsent": 0,
+    "trashed": 0,
+    "messages": 38,
+    "schedule": [
+      {
+        "active": true,
+        "schedule": "* * * * *"
+      }
+    ],
+    "permissions": 1,
+    "deletionJobs": 0,
+    "privateBucket": true,
+    "cleanupPending": 0,
+    "newConsoleMetrics": true
+  }
+}

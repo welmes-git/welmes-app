@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-10-19T05:49:29.374Z",
+  "desktop": {
+    "viewport": {
+      "width": 1365,
+      "height": 900
+    },
+    "h1": "일본 구강관리 용품 도매",
+    "horizontalOverflow": false,
+    "registrationButtonRight": 1353,
+    "screenshot": "production-desktop.png"
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "productId": 5984,
+    "localizedH1": "TTF 보습크림",
+    "horizontalOverflow": false,
+    "inquiry": {
+      "productLabelAttached": true,
+      "productIdAttached": true,
+      "alerts": [],
+      "messageSent": false
+    },
+    "screenshot": "production-mobile-inquiry.png"
+  },
+  "noRealTransactions": true,
+  "finalSearch": {
+    "query": "선케어",
+    "visibleCount": 85,
+    "visibleProductLinks": 60,
+    "alerts": [],
+    "horizontalOverflow": false,
+    "screenshot": "production-search-suncare-ko.png"
+  }
+}

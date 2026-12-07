@@ -1,0 +1,73 @@
+{
+  "checkedAt": "2026-11-30T10:29:32.556Z",
+  "results": [
+    {
+      "path": "/wholesale/skincare",
+      "status": 200,
+      "xRobots": null,
+      "cacheControl": "public, max-age=0",
+      "robots": [
+        "index,follow"
+      ],
+      "canonical": "https://www.welmes.business/wholesale/skincare",
+      "h1": "Japanese skincare wholesale for retailers",
+      "menuWholesaleRemoved": true,
+      "jsonLd": true,
+      "asset": "/assets/index-DBP0aSFh.js"
+    },
+    {
+      "path": "/brands/smily-method",
+      "status": 200,
+      "xRobots": null,
+      "cacheControl": "public, max-age=0",
+      "robots": [
+        "index,follow"
+      ],
+      "canonical": "https://www.welmes.business/brands/smily-method",
+      "h1": "SMILY METHOD",
+      "menuWholesaleRemoved": true,
+      "jsonLd": true,
+      "asset": "/assets/index-DBP0aSFh.js"
+    },
+    {
+      "path": "/zh-TW/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "xRobots": null,
+      "cacheControl": "public, max-age=0",
+      "robots": [
+        "index,follow"
+      ],
+      "canonical": "https://www.welmes.business/zh-TW/products/5984/ttf-moisturizing-cream-5984",
+      "h1": "TTF保溼霜",
+      "menuWholesaleRemoved": true,
+      "jsonLd": true,
+      "asset": "/assets/index-DBP0aSFh.js"
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "xRobots": null,
+      "cacheControl": "public, max-age=0",
+      "sitemap": "https://www.welmes.business/sitemap-index.xml",
+      "publicAllowed": true
+    },
+    {
+      "path": "/api/catalog?kind=page&search=%EC%84%A0%EC%BC%80%EC%96%B4&sort=relevance&limit=3",
+      "status": 200,
+      "xRobots": "noindex",
+      "cacheControl": "public, max-age=60",
+      "total": 85,
+      "ids": [
+        5470,
+        5356,
+        5355
+      ],
+      "snapshot": false
+    }
+  ],
+  "sitemapIndex": {
+    "status": 200,
+    "isIndex": true,
+    "localeEntries": 13
+  }
+}

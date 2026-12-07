@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-10-19T06:47:55.865Z",
+  "deploymentId": "dpl_6AcJaCESGGJeCR14krSP4HXVzp7k",
+  "results": [
+    {
+      "route": "/wholesale",
+      "status": 200,
+      "headerRemoved": true,
+      "footerPreserved": true,
+      "asset": "/assets/index-Eo-gxDIN.js",
+      "pagePreserved": true
+    },
+    {
+      "route": "/ko/wholesale",
+      "status": 200,
+      "headerRemoved": true,
+      "footerPreserved": true,
+      "asset": "/assets/index-Eo-gxDIN.js",
+      "pagePreserved": true
+    },
+    {
+      "route": "/ja/wholesale",
+      "status": 200,
+      "headerRemoved": true,
+      "footerPreserved": true,
+      "asset": "/assets/index-Eo-gxDIN.js",
+      "pagePreserved": true
+    }
+  ],
+  "pass": true
+}

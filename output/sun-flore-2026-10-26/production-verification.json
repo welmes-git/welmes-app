@@ -1,0 +1,83 @@
+{
+  "checkedAt": "2026-10-26T05:23:29.222Z",
+  "deploymentId": "dpl_5ATG8f2cPb8F98sd1iAcNYVyDEHJ",
+  "pages": [
+    {
+      "url": "https://www.welmes.business/ko/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+      "status": 200,
+      "canonical": true,
+      "indexable": true,
+      "privateFields": false
+    },
+    {
+      "url": "https://www.welmes.business/ja/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+      "status": 200,
+      "canonical": true,
+      "indexable": true,
+      "privateFields": false
+    },
+    {
+      "url": "https://www.welmes.business/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+      "status": 200,
+      "canonical": true,
+      "indexable": true,
+      "privateFields": false
+    },
+    {
+      "url": "https://www.welmes.business/zh-TW/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+      "status": 200,
+      "canonical": true,
+      "indexable": true,
+      "privateFields": false
+    },
+    {
+      "url": "https://www.welmes.business/ko/brands/sun-flore",
+      "status": 200,
+      "quoteOnly": true,
+      "registeredProductLinked": true
+    }
+  ],
+  "images": [
+    {
+      "number": 4,
+      "status": 200,
+      "bytes": 53280,
+      "checksum": "29af1d1a2877557ff8768efff1a7cae8ca14bbf3880547ef9047cb052cc2d25b"
+    },
+    {
+      "number": 5,
+      "status": 200,
+      "bytes": 41972,
+      "checksum": "bd165f6fb7df89933358e89ae3f5d1f882f394530470bc67a21c1c8c88cf6c22"
+    },
+    {
+      "number": 3,
+      "status": 200,
+      "bytes": 55248,
+      "checksum": "738e536cc047fbe8917551adbc68594b278c9bb68a0e7b29a3cf282fd26ca958"
+    },
+    {
+      "number": 6,
+      "status": 200,
+      "bytes": 50792,
+      "checksum": "7334e7c7717b87b4366d2b6af2fc446054ebe51cdc9b8079f2f63e470e2a686f"
+    },
+    {
+      "number": 2,
+      "status": 200,
+      "bytes": 26688,
+      "checksum": "5574ba1dfc24140fbec2ac3a877b72a5cfd71074a396fa562f754e2fc90861ee"
+    },
+    {
+      "number": 1,
+      "status": 200,
+      "bytes": 262650,
+      "checksum": "d446744955420a78da3c7a7dc3db53f73f83f86aa2bf0a4b8a6f36fd385a76ec"
+    }
+  ],
+  "publicApi": {
+    "status": 200,
+    "total": 1,
+    "productId": 5997
+  }
+}

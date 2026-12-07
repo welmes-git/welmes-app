@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "publishedAt": "2026-10-19T05:45:14.748Z",
+  "googlePacificDate": "2026-10-18",
+  "baseGrowthCohort": "output/seo-growth-2026-10-18/cohort.json",
+  "additionalInspectionUrls": [
+    "https://www.welmes.business/products/5972/product-5972",
+    "https://www.welmes.business/ko/products/5972/product-5972",
+    "https://www.welmes.business/ko/products/5984/ttf-moisturizing-cream-5984",
+    "https://www.welmes.business/zh-TW/products/5984/ttf-moisturizing-cream-5984",
+    "https://www.welmes.business/fil/products/5984/ttf-moisturizing-cream-5984",
+    "https://www.welmes.business/es/products/5984/ttf-moisturizing-cream-5984",
+    "https://www.welmes.business/fr/products/5984/ttf-moisturizing-cream-5984",
+    "https://www.welmes.business/de/products/5984/ttf-moisturizing-cream-5984",
+    "https://www.welmes.business/ru/products/5984/ttf-moisturizing-cream-5984",
+    "https://www.welmes.business/wholesale/oral-care",
+    "https://www.welmes.business/wholesale/health-food"
+  ],
+  "publicationCounts": {
+    "ja": 5963,
+    "en": 5117,
+    "zh": 5652,
+    "zh-TW": 5652,
+    "ko": 5696,
+    "vi": 4758,
+    "th": 4667,
+    "id": 4641,
+    "fil": 5036,
+    "es": 22,
+    "fr": 22,
+    "de": 22,
+    "ru": 22
+  },
+  "measurementScope": "Source-validated active products and authored wholesale guides. This is publication eligibility, not actual indexed coverage.",
+  "deploymentId": "dpl_69eTEHVdX79Ab7kywq3aBxSRBSy3"
+}

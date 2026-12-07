@@ -1,0 +1,692 @@
+{
+  "generatedAt": "2026-10-18T14:18:11.015Z",
+  "local": [
+    {
+      "original": "/brands/smily-method/products/photo-15.png",
+      "sha256": "0905a142c3ecd99a8586a5dde9eac17bbe2283075987b972ebf8680edfdcd942",
+      "width": 1816,
+      "height": 2224,
+      "originalBytes": 6772153,
+      "variants": [
+        {
+          "width": 160,
+          "height": 196,
+          "bytes": 5140,
+          "src": "/media/fc853280f862cdf61e7a888e/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 392,
+          "bytes": 19758,
+          "src": "/media/fc853280f862cdf61e7a888e/320.webp"
+        },
+        {
+          "width": 640,
+          "height": 784,
+          "bytes": 94916,
+          "src": "/media/fc853280f862cdf61e7a888e/640.webp"
+        },
+        {
+          "width": 960,
+          "height": 1176,
+          "bytes": 204824,
+          "src": "/media/fc853280f862cdf61e7a888e/960.webp"
+        },
+        {
+          "width": 1280,
+          "height": 1568,
+          "bytes": 303504,
+          "src": "/media/fc853280f862cdf61e7a888e/1280.webp"
+        }
+      ]
+    },
+    {
+      "original": "/brands/smily-method/products/photo-49.png",
+      "sha256": "9790492dbfe969d8dacd205dbab6b54391ce604c482b3168ae3ee1668e3c142c",
+      "width": 1624,
+      "height": 2160,
+      "originalBytes": 5182064,
+      "variants": [
+        {
+          "width": 160,
+          "height": 213,
+          "bytes": 10940,
+          "src": "/media/8b7099e799c47cd21fc84c6c/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 426,
+          "bytes": 33582,
+          "src": "/media/8b7099e799c47cd21fc84c6c/320.webp"
+        },
+        {
+          "width": 640,
+          "height": 851,
+          "bytes": 97206,
+          "src": "/media/8b7099e799c47cd21fc84c6c/640.webp"
+        },
+        {
+          "width": 960,
+          "height": 1277,
+          "bytes": 165732,
+          "src": "/media/8b7099e799c47cd21fc84c6c/960.webp"
+        },
+        {
+          "width": 1280,
+          "height": 1702,
+          "bytes": 231162,
+          "src": "/media/8b7099e799c47cd21fc84c6c/1280.webp"
+        }
+      ]
+    },
+    {
+      "original": "/brands/smily-method/products/photo-17.png",
+      "sha256": "cd04eefbc87f230b4e75e134442fc0181af7b2602ea980c346144aaf45272976",
+      "width": 1740,
+      "height": 2164,
+      "originalBytes": 5162044,
+      "variants": [
+        {
+          "width": 160,
+          "height": 199,
+          "bytes": 6592,
+          "src": "/media/1bb3a1ac50a0e741dcc8510f/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 398,
+          "bytes": 18372,
+          "src": "/media/1bb3a1ac50a0e741dcc8510f/320.webp"
+        },
+        {
+          "width": 640,
+          "height": 796,
+          "bytes": 48888,
+          "src": "/media/1bb3a1ac50a0e741dcc8510f/640.webp"
+        },
+        {
+          "width": 960,
+          "height": 1194,
+          "bytes": 83516,
+          "src": "/media/1bb3a1ac50a0e741dcc8510f/960.webp"
+        },
+        {
+          "width": 1280,
+          "height": 1592,
+          "bytes": 118018,
+          "src": "/media/1bb3a1ac50a0e741dcc8510f/1280.webp"
+        }
+      ]
+    },
+    {
+      "original": "/brands/smily-method/products/photo-2.png",
+      "sha256": "c16f1a711d59a9ab668f238997f6fc112a44a36067d19410faea63f6855a97d1",
+      "width": 1668,
+      "height": 2086,
+      "originalBytes": 5155439,
+      "variants": [
+        {
+          "width": 160,
+          "height": 200,
+          "bytes": 6230,
+          "src": "/media/5fb516da9899fdb608dd5aaf/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 400,
+          "bytes": 19700,
+          "src": "/media/5fb516da9899fdb608dd5aaf/320.webp"
+        },
+        {
+          "width": 640,
+          "height": 800,
+          "bytes": 62328,
+          "src": "/media/5fb516da9899fdb608dd5aaf/640.webp"
+        },
+        {
+          "width": 960,
+          "height": 1201,
+          "bytes": 110762,
+          "src": "/media/5fb516da9899fdb608dd5aaf/960.webp"
+        },
+        {
+          "width": 1280,
+          "height": 1601,
+          "bytes": 161592,
+          "src": "/media/5fb516da9899fdb608dd5aaf/1280.webp"
+        }
+      ]
+    },
+    {
+      "original": "/brands/smily-method/products/photo-41.png",
+      "sha256": "d1f6d56719f241249dfb979d148eed067d493b040a490a56844017f0e26c178c",
+      "width": 1628,
+      "height": 2180,
+      "originalBytes": 5042541,
+      "variants": [
+        {
+          "width": 160,
+          "height": 214,
+          "bytes": 7916,
+          "src": "/media/d44c3fddb6fff69168c5921b/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 429,
+          "bytes": 22388,
+          "src": "/media/d44c3fddb6fff69168c5921b/320.webp"
+        },
+        {
+          "width": 640,
+          "height": 857,
+          "bytes": 60686,
+          "src": "/media/d44c3fddb6fff69168c5921b/640.webp"
+        },
+        {
+          "width": 960,
+          "height": 1286,
+          "bytes": 103884,
+          "src": "/media/d44c3fddb6fff69168c5921b/960.webp"
+        },
+        {
+          "width": 1280,
+          "height": 1714,
+          "bytes": 148238,
+          "src": "/media/d44c3fddb6fff69168c5921b/1280.webp"
+        }
+      ]
+    },
+    {
+      "original": "/brands/smily-method/products/photo-5.png",
+      "sha256": "2e0391d1a85dac13a248c429e7a34858a6942c17c0017698c20c34894684c9b8",
+      "width": 1628,
+      "height": 1998,
+      "originalBytes": 5015430,
+      "variants": [
+        {
+          "width": 160,
+          "height": 196,
+          "bytes": 4536,
+          "src": "/media/3fc256efd3c33fb23eaefd19/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 393,
+          "bytes": 14022,
+          "src": "/media/3fc256efd3c33fb23eaefd19/320.webp"
+        },
+        {
+          "width": 640,
+          "height": 785,
+          "bytes": 54244,
+          "src": "/media/3fc256efd3c33fb23eaefd19/640.webp"
+        },
+        {
+          "width": 960,
+          "height": 1178,
+          "bytes": 113636,
+          "src": "/media/3fc256efd3c33fb23eaefd19/960.webp"
+        },
+        {
+          "width": 1280,
+          "height": 1571,
+          "bytes": 167972,
+          "src": "/media/3fc256efd3c33fb23eaefd19/1280.webp"
+        }
+      ]
+    },
+    {
+      "original": "/brands/smily-method/products/photo-37.png",
+      "sha256": "36180c10cc8d25a2d87fddd287eeff31ca7a840834bc70951bc1c421d4a94f4f",
+      "width": 1302,
+      "height": 1956,
+      "originalBytes": 3983628,
+      "variants": [
+        {
+          "width": 160,
+          "height": 240,
+          "bytes": 7890,
+          "src": "/media/e3cb063951fa6afc0815604c/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 481,
+          "bytes": 25116,
+          "src": "/media/e3cb063951fa6afc0815604c/320.webp"
+        },
+        {
+          "width": 640,
+          "height": 961,
+          "bytes": 88068,
+          "src": "/media/e3cb063951fa6afc0815604c/640.webp"
+        },
+        {
+          "width": 960,
+          "height": 1442,
+          "bytes": 171766,
+          "src": "/media/e3cb063951fa6afc0815604c/960.webp"
+        },
+        {
+          "width": 1280,
+          "height": 1923,
+          "bytes": 253146,
+          "src": "/media/e3cb063951fa6afc0815604c/1280.webp"
+        }
+      ]
+    },
+    {
+      "original": "/brands/smily-method/products/photo-25.png",
+      "sha256": "0749482785b9797c942527e8074d456221daf860dd46523637a866e98cba40dd",
+      "width": 1736,
+      "height": 2014,
+      "originalBytes": 3970833,
+      "variants": [
+        {
+          "width": 160,
+          "height": 186,
+          "bytes": 7464,
+          "src": "/media/eb818ddfb78c49a603dee683/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 371,
+          "bytes": 18120,
+          "src": "/media/eb818ddfb78c49a603dee683/320.webp"
+        },
+        {
+          "width": 640,
+          "height": 742,
+          "bytes": 46272,
+          "src": "/media/eb818ddfb78c49a603dee683/640.webp"
+        },
+        {
+          "width": 960,
+          "height": 1114,
+          "bytes": 77378,
+          "src": "/media/eb818ddfb78c49a603dee683/960.webp"
+        },
+        {
+          "width": 1280,
+          "height": 1485,
+          "bytes": 110936,
+          "src": "/media/eb818ddfb78c49a603dee683/1280.webp"
+        }
+      ]
+    },
+    {
+      "original": "/brands/smily-method/products/photo-42.png",
+      "sha256": "ae774b1a563a7b42be3449dbd58365255d29b432066f1bdfc2c3365efbc65ba5",
+      "width": 986,
+      "height": 980,
+      "originalBytes": 393319,
+      "variants": [
+        {
+          "width": 160,
+          "height": 159,
+          "bytes": 2490,
+          "src": "/media/a8f54fbd6c12af0033b43448/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 318,
+          "bytes": 7548,
+          "src": "/media/a8f54fbd6c12af0033b43448/320.webp"
+        },
+        {
+          "width": 640,
+          "height": 636,
+          "bytes": 20958,
+          "src": "/media/a8f54fbd6c12af0033b43448/640.webp"
+        },
+        {
+          "width": 960,
+          "height": 954,
+          "bytes": 33630,
+          "src": "/media/a8f54fbd6c12af0033b43448/960.webp"
+        },
+        {
+          "width": 986,
+          "height": 980,
+          "bytes": 35026,
+          "src": "/media/a8f54fbd6c12af0033b43448/986.webp"
+        }
+      ]
+    },
+    {
+      "original": "/brands/smily-method/products/photo-34.png",
+      "sha256": "e598b5cc9e233c4da1ac9932023ed831ab6afd2f8382fbc0286692c83e54570a",
+      "width": 1422,
+      "height": 1936,
+      "originalBytes": 3159311,
+      "variants": [
+        {
+          "width": 160,
+          "height": 218,
+          "bytes": 3600,
+          "src": "/media/500d201148f2dfa03eb98233/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 436,
+          "bytes": 11062,
+          "src": "/media/500d201148f2dfa03eb98233/320.webp"
+        },
+        {
+          "width": 640,
+          "height": 871,
+          "bytes": 40198,
+          "src": "/media/500d201148f2dfa03eb98233/640.webp"
+        },
+        {
+          "width": 960,
+          "height": 1307,
+          "bytes": 79082,
+          "src": "/media/500d201148f2dfa03eb98233/960.webp"
+        },
+        {
+          "width": 1280,
+          "height": 1743,
+          "bytes": 117830,
+          "src": "/media/500d201148f2dfa03eb98233/1280.webp"
+        }
+      ]
+    }
+  ],
+  "storage": [
+    {
+      "id": 36,
+      "original": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/products/1789212538712-z3seft8z69r.jpg",
+      "sha256": "f9476bb31c1582233621699b312ebc1d535c9268b6513a4ec1bafa2ee67b6a83",
+      "verifiedGetCacheControl": "public, max-age=31536000",
+      "width": 600,
+      "height": 600,
+      "originalBytes": 44723,
+      "variants": [
+        {
+          "width": 160,
+          "height": 160,
+          "bytes": 4076,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/c9ae83d4d16e5f916a2b7a97/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 320,
+          "bytes": 10748,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/c9ae83d4d16e5f916a2b7a97/320.webp"
+        },
+        {
+          "width": 600,
+          "height": 600,
+          "bytes": 24592,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/c9ae83d4d16e5f916a2b7a97/600.webp"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "original": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/products/1789974045750-uzc1gn8v5x.jpg",
+      "sha256": "ab6377ef026dcdf7f997b96528e73c9f4d4e8eaf9e65c430bfbba25f5232a06f",
+      "originalCacheControl": "public, max-age=3600",
+      "verifiedGetCacheControl": "public, max-age=31536000",
+      "width": 600,
+      "height": 600,
+      "originalBytes": 41218,
+      "variants": [
+        {
+          "width": 160,
+          "height": 160,
+          "bytes": 3512,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/8482b72a8da730a54e73e7cf/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 320,
+          "bytes": 9250,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/8482b72a8da730a54e73e7cf/320.webp"
+        },
+        {
+          "width": 600,
+          "height": 600,
+          "bytes": 22798,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/8482b72a8da730a54e73e7cf/600.webp"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "original": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/products/1789974048253-97usg9ybtg.jpg",
+      "sha256": "f861dc89ddfa9c2a93dd3bacb8383ddcfb0da4ae862134b08bb4cccc5f31b0f0",
+      "originalCacheControl": "public, max-age=3600",
+      "verifiedGetCacheControl": "public, max-age=31536000",
+      "width": 600,
+      "height": 600,
+      "originalBytes": 36170,
+      "variants": [
+        {
+          "width": 160,
+          "height": 160,
+          "bytes": 3014,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/e09c232a4e724f15cda6f1dc/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 320,
+          "bytes": 8000,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/e09c232a4e724f15cda6f1dc/320.webp"
+        },
+        {
+          "width": 600,
+          "height": 600,
+          "bytes": 18882,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/e09c232a4e724f15cda6f1dc/600.webp"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "original": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/products/1789974050500-vv4mhozobtr.jpg",
+      "sha256": "2ad875a7e6803734bb6ee0d615f8e6bd3047da7bbce274cc1303c4e930df6e5c",
+      "originalCacheControl": "public, max-age=3600",
+      "verifiedGetCacheControl": "public, max-age=31536000",
+      "width": 600,
+      "height": 600,
+      "originalBytes": 28570,
+      "variants": [
+        {
+          "width": 160,
+          "height": 160,
+          "bytes": 1898,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/138298407190d751cadecf95/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 320,
+          "bytes": 5302,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/138298407190d751cadecf95/320.webp"
+        },
+        {
+          "width": 600,
+          "height": 600,
+          "bytes": 13304,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/138298407190d751cadecf95/600.webp"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "original": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/products/1789974052694-yh459ar60jn.jpg",
+      "sha256": "9292dc9ff83711ec87bfbf83be2efc495ebbacd833d6c6eac3c73c19e34a6965",
+      "originalCacheControl": "public, max-age=3600",
+      "verifiedGetCacheControl": "public, max-age=31536000",
+      "width": 600,
+      "height": 600,
+      "originalBytes": 31575,
+      "variants": [
+        {
+          "width": 160,
+          "height": 160,
+          "bytes": 2292,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/9256d5024fdb224fe22cfceb/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 320,
+          "bytes": 6176,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/9256d5024fdb224fe22cfceb/320.webp"
+        },
+        {
+          "width": 600,
+          "height": 600,
+          "bytes": 15314,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/9256d5024fdb224fe22cfceb/600.webp"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "original": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/products/1789974056856-u5y30ftkar.jpg",
+      "sha256": "f68b283d627a15954440987696489189a7ecbf728e3a1742630f6c6c3a0a9e3e",
+      "originalCacheControl": "public, max-age=3600",
+      "verifiedGetCacheControl": "public, max-age=31536000",
+      "width": 600,
+      "height": 600,
+      "originalBytes": 31172,
+      "variants": [
+        {
+          "width": 160,
+          "height": 160,
+          "bytes": 2524,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/2f9f3daddce19305bbd4f36e/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 320,
+          "bytes": 6578,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/2f9f3daddce19305bbd4f36e/320.webp"
+        },
+        {
+          "width": 600,
+          "height": 600,
+          "bytes": 16662,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/2f9f3daddce19305bbd4f36e/600.webp"
+        }
+      ]
+    },
+    {
+      "id": 1521,
+      "original": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/products/1790697118508-cgnqarcg556.jpg",
+      "sha256": "ac35f6a700a8a58f8b862bde55bdd1a5ca8660e36b5748b7b1e36e5b5c556471",
+      "originalCacheControl": "public, max-age=3600",
+      "verifiedGetCacheControl": "public, max-age=31536000",
+      "width": 182,
+      "height": 400,
+      "originalBytes": 26338,
+      "variants": [
+        {
+          "width": 160,
+          "height": 352,
+          "bytes": 14394,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/2aac480a9f99b877f7f21500/160.webp"
+        },
+        {
+          "width": 182,
+          "height": 400,
+          "bytes": 18550,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/2aac480a9f99b877f7f21500/182.webp"
+        }
+      ]
+    },
+    {
+      "id": 3005,
+      "original": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/products/1790701216477-xovgo7fh39.jpg",
+      "sha256": "5706364ebe01c6120453c1879ee9eebdce46cf3a99285ab7157e57c776cf418f",
+      "originalCacheControl": "public, max-age=3600",
+      "verifiedGetCacheControl": "public, max-age=31536000",
+      "width": 400,
+      "height": 400,
+      "originalBytes": 17894,
+      "variants": [
+        {
+          "width": 160,
+          "height": 160,
+          "bytes": 2486,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/5fad0868d178bc753cf504f8/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 320,
+          "bytes": 6216,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/5fad0868d178bc753cf504f8/320.webp"
+        },
+        {
+          "width": 400,
+          "height": 400,
+          "bytes": 8224,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/5fad0868d178bc753cf504f8/400.webp"
+        }
+      ]
+    },
+    {
+      "id": 4500,
+      "original": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/products/1790705127627-b4n35n2e99k.jpg",
+      "sha256": "2a07bfd4a8d18beb0733970870875b0dbfe67a21f872295cdbbf0cb627999027",
+      "originalCacheControl": "public, max-age=3600",
+      "verifiedGetCacheControl": "public, max-age=31536000",
+      "width": 600,
+      "height": 600,
+      "originalBytes": 39144,
+      "variants": [
+        {
+          "width": 160,
+          "height": 160,
+          "bytes": 3142,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/a97c5296f96e306beb362421/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 320,
+          "bytes": 8510,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/a97c5296f96e306beb362421/320.webp"
+        },
+        {
+          "width": 600,
+          "height": 600,
+          "bytes": 21220,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/a97c5296f96e306beb362421/600.webp"
+        }
+      ]
+    },
+    {
+      "id": 5972,
+      "original": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/products/1790708485140-6pixo67t01f.jpg",
+      "sha256": "29b0f18aa21a90c1b862b161c7ff6b26029a38d53ad0e129fef7440143da5fea",
+      "originalCacheControl": "public, max-age=3600",
+      "verifiedGetCacheControl": "public, max-age=31536000",
+      "width": 600,
+      "height": 600,
+      "originalBytes": 54238,
+      "variants": [
+        {
+          "width": 160,
+          "height": 160,
+          "bytes": 3872,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/16c4796399dd1fd59c8a1e8b/160.webp"
+        },
+        {
+          "width": 320,
+          "height": 320,
+          "bytes": 11550,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/16c4796399dd1fd59c8a1e8b/320.webp"
+        },
+        {
+          "width": 600,
+          "height": 600,
+          "bytes": 31186,
+          "src": "https://thookpcnwjbtjoiyzesh.supabase.co/storage/v1/object/public/product-images/optimized/v1/16c4796399dd1fd59c8a1e8b/600.webp"
+        }
+      ]
+    }
+  ],
+  "storageBytesBefore": 344071373,
+  "storageBytesProjected": 344371569
+}

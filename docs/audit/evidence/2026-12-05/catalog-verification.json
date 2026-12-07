@@ -1,0 +1,112 @@
+{
+  "dateJST": "2026-12-05",
+  "scope": "Isolated application, migration installation, synthetic orders and socket-only recovery. Production queries read-only.",
+  "verify": {
+    "lint": "passed",
+    "clientTypecheckAndApiTypecheck": "passed",
+    "clientServerCatalogBuilds": "passed",
+    "unitAndDatabase": {
+      "tests": 664,
+      "passed": 663,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 1
+    },
+    "ssrHttp": {
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "browser": {
+    "tests": 128,
+    "passed": 128,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "supportSuiteWithNativePostgres": {
+    "tests": 13,
+    "passed": 13,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "catalogScale": {
+    "syntheticSkus": 5192,
+    "pages": 11,
+    "normalized": 5187,
+    "remaining": 5,
+    "policyDefaultPieces": 100,
+    "sharedOptionDemand": 59,
+    "orderSubtotalJPY": 52916,
+    "onlineRejectionPieces": 108,
+    "rfqPieces": 1080
+  },
+  "isolatedPostgres": {
+    "normalizationSameKeyRequests": 2,
+    "normalizationRunsRestored": 1,
+    "restoredHeldOrders": 1,
+    "rollback": {
+      "restored": 1,
+      "protected": [
+        950001
+      ]
+    },
+    "procurementConcurrentOrders": 2,
+    "procurementAccepted": 1,
+    "supplierConfirmedUnits": 30,
+    "restoredAllocatedUnits": 30,
+    "procurementRestoreAndCheckSeconds": 0.401,
+    "postgres": "16.16",
+    "migrations": 84,
+    "legacyDumpRecoveredWithReviewedToc": true,
+    "concurrentOrders": 2,
+    "accepted": 1,
+    "rejected": 1,
+    "sameKeyCartRequests": 2,
+    "cartSets": 1,
+    "restoreAndCheckSeconds": 0.282,
+    "syntheticMemberOrders": 1201,
+    "archiveQueryMs": 2.767,
+    "dumpBytes": 985613
+  },
+  "productionWrites": 0,
+  "deployment": "pending approval",
+  "sha256": {
+    "supabase/migrations/20261211_catalog_normalization.sql": "5a3a7e2a383417332b8915c9bb8805687573eb3d6899b459925da5d2860fe08c",
+    "src/components/admin/CatalogNormalizationBatch.tsx": "59581b566ffa6154e9f0fa2a79a5edef500413f575ce2a47cfc1f9d7223d1e5b",
+    "src/components/admin/ProcurementPolicies.tsx": "b6201758c28e8766eb8c66d9c4c23b605f302b69370b7999185cd7557b19abac",
+    "src/components/admin/ProcurementTasks.tsx": "abae020d501cbd5c0e7370890dc8eaaf6eb0cfe1071bd2af8f5a15f15cf41854",
+    "src/lib/db.ts": "9ff46a3c836820bb96ddfa441e045c33f1ab94b942104a3897107c48b7f89ae8",
+    "src/lib/supplyPolicy.ts": "416fc203ef19538b68146e482e4dc7764d9630c09eb0ad34cd01c9c71f2bfb70",
+    "src/store/useStore.ts": "93d26c1ca263f11e823535b7ab71f3633c418e49ac4d53903a99da1a41518779",
+    "src/components/CartDrawer.tsx": "a0a21c124f13b49ef54856db4bb74744bc95566f461a01402fcb2acf9f21a563",
+    "src/pages/Checkout.tsx": "32df16ac07185d1dbc9e6c82aa27163ff850a4ad6d6a7b0ccb8cb0abbc5df5f3",
+    "src/pages/MyAccount.tsx": "9cd34c4d2b3f3ed53b9c5eb8c49a3185b80367e4049015195e83c901d7185608",
+    "tests/full-schema-install.test.mjs": "30ff234e6323071a061f627c9ef8e67505f894ee1b00299d5700425d25e10432",
+    "tests/helpers/catalog-normalization.mjs": "d98961dc9275f5c1d81b6937cf5026fc52a1930a72a375f5cb8cd79f10277780",
+    "tests/checkout-recovery.browser.mjs": "e186373861dd41f959bae50ae64d16ad19b4e4a43e077676bca6715af9e3fd09",
+    "tests/supply-evidence.browser.mjs": "86aff0bec944ba33f3ea5782b5c9868b07822584232acf3805559e73025e11be",
+    "scripts/verify-hybrid-recovery.py": "007985c55857fad5941a50001fafa8af29f19b60e9e8640eef7551d01af206d7",
+    "src/locales/de/translation.json": "0e79e819b10d4e6a5caeb772fe5bcc0325838ac4d7bc3ad8e860e3dbff668970",
+    "src/locales/en/translation.json": "72a6adf1d6a7cc67337e83497cde04121b27568a5056ca32c2d5cb002d8ddb4c",
+    "src/locales/es/translation.json": "10864c9e2aed13f5b466f6eb56be0a52ffa23d231d4fc7029b85771a98edfd18",
+    "src/locales/fil/translation.json": "108716b06c3b67d5e6fee78c84d18922366b24e4d64b2ecdab5097e3d13520f0",
+    "src/locales/fr/translation.json": "d66ffed59cf22f4b90c930dafa5ef535d65d8742b6b27af196152727407f5ff7",
+    "src/locales/id/translation.json": "47e843e2b38fab66a8eaba35f9ec5198b35d8ebdeab62eac144f3c8d08d1b1c8",
+    "src/locales/ja/translation.json": "a7b513bc60723dec1521c78561d6169e920932ed6ef590a293c4bc8b31c87e3c",
+    "src/locales/ko/translation.json": "9e5228867601c5655887be91b7dc660f9b423e27b0068e42d7a7b62f6a4d78fe",
+    "src/locales/ru/translation.json": "94fd407408abdf24bf18b3429ed346dfc14ab9702510bca701a8ef548a3953f5",
+    "src/locales/th/translation.json": "4cd8620ae70b02a0be628d1e591e24df086775c132b98e898e8862d17e53bd7b",
+    "src/locales/vi/translation.json": "3d53a864c4c3d54924be4e4e6cb705408b83912123ee22a972440b24e9e754a4",
+    "src/locales/zh-TW/translation.json": "aa3fa434c0103587ed6a573afa2f19f763cbfeca9d30006073cee844b26afcb1",
+    "src/locales/zh/translation.json": "b22e24dc09e96ad9aecc268e01f85f6d17cbf048fc3e41bc522da9cf99975b48",
+    "scripts/compare-catalog-baseline.mjs": "be6fa5bbf0491aa629a64150a6487f1ca5b6c527e2627d9dc7b71d46949ffb2e",
+    "scripts/preview-catalog-normalization.mjs": "ce8f55957c73543c88722cfc295b9838061ac701bca786c0ecc623aeb7ccd83a",
+    "docs/audit/evidence/2026-12-05/catalog-normalization.json": "87dd46d75c2725c026732d89448d448d97f189e88906d9611309946cf1ccfcd4",
+    "docs/audit/evidence/2026-12-05/catalog-baseline.json": "eaab7a7f7a631145b9b1eba162a1599c838505ebb7bfd9a11033e5d9e62f44b3"
+  }
+}

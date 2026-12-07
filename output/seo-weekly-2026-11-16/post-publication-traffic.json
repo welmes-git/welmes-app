@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-11-16T11:10:05.933Z",
+  "since": "2026-10-19T05:45:14.748Z",
+  "scope": "Consented last-30-day product/wholesale sessions with a qualifying page view after publication; conversion follows first qualifying view",
+  "trafficMeasurementVersion": 2,
+  "rows": [
+    {
+      "channel": "ai_referral",
+      "sessions": 1,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "channel": "campaign",
+      "sessions": 3,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "channel": "direct_unknown",
+      "sessions": 30,
+      "inquiry_sessions": 4,
+      "application_sessions": 0
+    },
+    {
+      "channel": "organic_search",
+      "sessions": 8,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    }
+  ]
+}

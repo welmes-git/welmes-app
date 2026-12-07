@@ -12,6 +12,7 @@ async function observe(blocks) {
 test('a visible price alone gives no stock evidence', async () => {
   const p = await observe(['S1 Test 卸単価 ¥800']);
   assert.equal(p.completeSets, true);
+  assert.equal(p.stock, null);
   assert.equal(p.observedStock, null);
 });
 

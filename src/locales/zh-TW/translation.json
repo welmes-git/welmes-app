@@ -1,4 +1,42 @@
 {
+  "supply": {
+    "payNow": "完成 PayPal 付款時即會扣款。之後我們會確認供貨，條款若有變更將徵得您的同意。",
+    "paymentHeld": "我們將在付款前確認整筆訂單的供貨情況。請等候訂單紀錄中的匯款指引。",
+    "wireReview": "我們會分別確認匯款及供貨情況。條款若有變更將徵得您的同意。",
+    "response": {
+      "notice": "數量、價格或運費若有變更，我們將在出貨前取得您的同意。",
+      "quote": "要求更新報價",
+      "wait": "等待全數到貨",
+      "cancel": "申請取消",
+      "saved": "已記錄回覆",
+      "terms": "查看報價條款"
+    },
+    "noticeTemplates": {
+      "received": "已收到訂單申請。",
+      "checking": "正在確認供貨情況。",
+      "confirmed": "已確認供貨。",
+      "partial": "僅部分數量可供。請確認新條款。",
+      "delayed": "供貨確認時間比預期長。",
+      "failed": "未能確認供貨。",
+      "payment": "請查看付款請求。",
+      "ordered": "訂單已確認。",
+      "cancellation": "請查看取消及退款狀態。"
+    },
+    "progress": {"pending": "等待供貨確認", "partial": "部分數量已確認", "confirmed": "供貨已確認", "failed": "無法供貨", "released": "已解除分配"},
+    "stock": "有現貨",
+    "order": "可下單",
+    "request": "可洽詢訂購",
+    "temporary": "暫時無法供應",
+    "out": "缺貨",
+    "discontinued": "已停供",
+    "note": "數量及交期需確認。大量採購請選擇組數後洽詢。",
+    "limit": "此數量需確認，請保留所選組數並洽詢。",
+    "sets": "組數",
+    "startDate": "開始日期",
+    "endDate": "結束日期",
+    "previous": "上一頁",
+    "next": "下一頁"
+  },
   "common": {
     "login": "登錄",
     "logout": "退出",
@@ -408,7 +446,7 @@
     "taxDomestic": "消費稅（{{rate}}%）",
     "shipping": "運費",
     "shippingQuoted": "另行報價",
-    "dutiesNote": "貿易術語：DAP。顯示金額僅含貨款與國際運費。進口關稅、增值稅及清關費用由收貨人承擔。",
+    "dutiesNote": "貿易術語：DAP。進口關稅、增值稅及清關費用由收貨人承擔。",
     "selectCountry": "請選擇國家",
     "errCountry": "請選擇配送國家",
     "paymentPendingTitle": "正在確認付款",

@@ -1,0 +1,30 @@
+[
+  {
+    "path": "server/buyer-support.mjs",
+    "uid": "6685a860177fe6c1bea93658268e8b6f5a12f60a"
+  },
+  {
+    "path": "server/local-support.mjs",
+    "uid": "7ce003c5dfcbdbbe2a36d6ad961a5b626f61c1c8"
+  },
+  {
+    "path": "src/components/admin/BuyerSupportInbox.tsx",
+    "uid": "ed4a44ac540953371eda26f9f72c7c98546bf1b2"
+  },
+  {
+    "path": "src/components/support/BuyerSupport.tsx",
+    "uid": "3bb86e18487bd6a386745c61dcc3b40a7df8ae39"
+  },
+  {
+    "path": "src/content/supportCopy.ts",
+    "uid": "55e1cef19b26504ec717d1928e4bf14db3c35eef"
+  },
+  {
+    "path": "src/lib/buyerSupport.ts",
+    "uid": "eb70c194dbf557aafe219189cfda9ff2af7f8c98"
+  },
+  {
+    "path": "src/pages/AdminDashboard.tsx",
+    "uid": "3d77c1665f327eb603acbc585be27bbab5dbe28d"
+  }
+]

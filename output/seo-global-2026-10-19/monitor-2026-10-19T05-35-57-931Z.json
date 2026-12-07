@@ -1,0 +1,100 @@
+{
+  "checkedAt": "2026-10-19T05:35:57.931Z",
+  "publicationDate": null,
+  "googlePublicationDate": null,
+  "coverage": {
+    "active": 5986,
+    "missing_source": 23,
+    "published": {
+      "de": 22,
+      "en": 5117,
+      "es": 22,
+      "fr": 22,
+      "id": 4641,
+      "ja": 5963,
+      "ko": 5696,
+      "ru": 22,
+      "th": 4667,
+      "vi": 4758,
+      "zh": 5652,
+      "fil": 5036,
+      "zh-TW": 5652
+    }
+  },
+  "traffic": [],
+  "inspections": [],
+  "searchSource": "review-2026-10-19T01-50-38-679Z.json",
+  "searchByContentLanguage": {
+    "ja": {
+      "observedPages": 3,
+      "clicks": 13,
+      "impressions": 37
+    },
+    "en": {
+      "observedPages": 6,
+      "clicks": 9,
+      "impressions": 244
+    },
+    "ko": {
+      "observedPages": 1,
+      "clicks": 3,
+      "impressions": 6
+    },
+    "fil": {
+      "observedPages": 5,
+      "clicks": 1,
+      "impressions": 33
+    },
+    "id": {
+      "observedPages": 11,
+      "clicks": 1,
+      "impressions": 19
+    },
+    "th": {
+      "observedPages": 12,
+      "clicks": 1,
+      "impressions": 16
+    },
+    "zh": {
+      "observedPages": 6,
+      "clicks": 1,
+      "impressions": 9
+    },
+    "zh-TW": {
+      "observedPages": 15,
+      "clicks": 1,
+      "impressions": 27
+    },
+    "de": {
+      "observedPages": 2,
+      "clicks": 0,
+      "impressions": 4
+    },
+    "es": {
+      "observedPages": 1,
+      "clicks": 0,
+      "impressions": 1
+    },
+    "fr": {
+      "observedPages": 4,
+      "clicks": 0,
+      "impressions": 7
+    },
+    "ru": {
+      "observedPages": 2,
+      "clicks": 0,
+      "impressions": 2
+    },
+    "vi": {
+      "observedPages": 1,
+      "clicks": 0,
+      "impressions": 2
+    }
+  },
+  "limits": [
+    "Read the companion growth review for Google final dates. Top page rows do not equal all property traffic; an absent row is not proof of zero.",
+    "URL language identifies content, not visitor nationality. Country and query reports cannot be joined to invent country-keyword attribution.",
+    "Site metrics include consenting sessions only; no personal identifiers or inquiry text are exported.",
+    "AI referrers are observed visits, not all AI mentions or citations. Orders and revenue are not attributed."
+  ]
+}

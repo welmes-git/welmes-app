@@ -19,8 +19,9 @@ export default function ProductReview({ admin = false }: { admin?: boolean }) {
   const [queue, setQueue] = useState<{ id: number; name: string; blockers: string[] }[]>([]);
   const [offset, setOffset] = useState(0); const [total, setTotal] = useState(0);
   const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const [notice, setNotice] = useState('');
-  const identity = currentUser?.id; const owner = useRef(identity); owner.current = identity;
-  const sequence = useRef(0); const selection = useRef(product); selection.current = product;
+  const identity = currentUser?.id; const owner = useRef(identity);
+  const sequence = useRef(0); const selection = useRef(product);
+  useEffect(()=>{owner.current=identity;selection.current=product;},[identity,product]);
   const permitted = isAuthenticated && !!currentUser && (currentUser.status === 'approved' || isAdmin) && (!admin || isAdmin);
   const data = state.owner === identity && state.data?.product.id === Number(product) ? state.data : undefined;
   const load = useCallback(async () => {

@@ -1,0 +1,198 @@
+{
+  "date": "2026-10-17",
+  "status": "completed-with-signup-input-needed",
+  "origin": "https://www.welmes.business",
+  "deployment": "dpl_3Fze3vwSKNnvbsQGw5LRjktn3KMa",
+  "baselineCart": [
+    {
+      "productId": 228,
+      "setOptionId": "S1",
+      "quantity": 1
+    },
+    {
+      "productId": 5971,
+      "setOptionId": "S2",
+      "quantity": 1
+    }
+  ],
+  "qaCartLine": {
+    "productId": 5996,
+    "setOptionId": "SMILY_CASE",
+    "quantity": 1
+  },
+  "checks": {
+    "invalidSignupInput": {
+      "result": "pass",
+      "evidence": "Malformed email and short password keep Next disabled; no signup submitted"
+    },
+    "adminLogin": {
+      "result": "pass",
+      "sessionSurvivedRefresh": true
+    },
+    "priceMismatch": {
+      "before": {
+        "cart": 118432,
+        "checkout": 118502,
+        "oldBioreUnit": 509,
+        "currentBioreUnit": 579
+      },
+      "fix": "Use current server quote in cart and checkout",
+      "final": {
+        "cart": 23462,
+        "checkout": 23462,
+        "bioreUnit": 579,
+        "hoyuUnit": 22883
+      }
+    },
+    "cartRestore": {
+      "before": "Actual server cart became empty during live restore; destructive automatic replacement removed",
+      "baselineRestored": true,
+      "refreshVerified": true,
+      "multipleTabsVerified": true,
+      "serverRowsAfterLogoutVerified": true,
+      "finalSubtotalJpy": 23462,
+      "finalLines": [
+        {
+          "productId": 228,
+          "setOptionId": "S1",
+          "quantity": 1
+        },
+        {
+          "productId": 5971,
+          "setOptionId": "S2",
+          "quantity": 1
+        }
+      ],
+      "qaLinePresentAtEnd": false,
+      "restorationMethod": "Normal product UI; no SQL cart writes"
+    },
+    "destinationQuote": {
+      "japan": {
+        "subtotal": 118502,
+        "tax": 11850,
+        "total": 130352
+      },
+      "southKorea": {
+        "subtotal": 118502,
+        "tax": 0,
+        "total": 118502
+      },
+      "paypalCountryCodeRegression": "Local pricing SQL proves normalized destination code retained",
+      "finalBaseline": {
+        "japan": {
+          "subtotal": 23462,
+          "tax": 2346,
+          "total": 25808
+        },
+        "southKorea": {
+          "subtotal": 23462,
+          "tax": 0,
+          "total": 23462
+        }
+      }
+    },
+    "inquiry": {
+      "number": "W-000007",
+      "tag": "WELMES-QA-20261017",
+      "createdAt": "2026-10-17T05:49:19Z",
+      "messageCount": 1,
+      "roomCount": 1,
+      "adminUiReceived": true,
+      "mailProviderAcceptedAt": "2026-10-17T05:50:01Z",
+      "receipt": {
+        "count": 1,
+        "status": "sent",
+        "attempts": 1,
+        "error": false
+      },
+      "staff": {
+        "count": 1,
+        "status": "sent",
+        "attempts": 1,
+        "error": false
+      },
+      "actualInboxRead": false,
+      "markedResolvedViaUi": true
+    },
+    "paypal": {
+      "sdkButtonRendered": true,
+      "checkoutSubmitted": false,
+      "paymentSubmitted": false,
+      "defaultSelectedOnFinalDeployment": true
+    },
+    "bankTransfer": {
+      "configured": false,
+      "placeholderAccounts": 3,
+      "fix": "Prefer configured PayPal at checkout"
+    },
+    "signupAndBusinessApplication": {
+      "result": "requires-user-input",
+      "required": "Test email and email verification; no new production account or business certificate submitted"
+    },
+    "guestAccess": {
+      "result": "pass",
+      "loggedOutViaUi": true,
+      "checkoutRedirect": "/ko/login?returnTo=%2Fcheckout",
+      "wholesalePricesHidden": true
+    },
+    "shipping": {
+      "automaticFeeCalculation": false,
+      "uiNotice": "배송비 별도 안내",
+      "note": "No shipping rate was invented or changed; review totals exclude separately quoted delivery fee"
+    }
+  },
+  "verification": {
+    "build": "pass",
+    "apiTypes": "pass",
+    "changedSourceLint": "pass",
+    "finalFocusedTests": {
+      "passed": 29,
+      "failed": 0
+    },
+    "memberSuite": {
+      "passed": 51,
+      "failed": 1,
+      "note": "Existing auth-flow.test.mjs hardcodes 11 email languages; current copy has 12"
+    },
+    "supportSuite": {
+      "passed": 21,
+      "failed": 0
+    },
+    "orderSuite": {
+      "passed": 94,
+      "failed": 0,
+      "note": "Overlaps other suites; do not sum as unique tests"
+    },
+    "finalStagedHttpSmoke": {
+      "passed": 8,
+      "failed": 0,
+      "artifact": "final-staged-deployment-smoke.json"
+    },
+    "finalProductionHttpSmoke": {
+      "passed": 8,
+      "failed": 0,
+      "artifact": "final-production-http-smoke.json"
+    }
+  },
+  "sideEffects": {
+    "testInquiryCreated": 1,
+    "notificationEmailsProviderAccepted": 2,
+    "testInquiryResolved": true,
+    "ordersCreated": 0,
+    "paymentsCreated": 0,
+    "billingOrPlanChanges": false,
+    "memberApprovalsChanged": false
+  },
+  "deploymentUrl": "https://welmes-kzyk2883f-welmes0001-8815s-projects.vercel.app",
+  "productionAsset": "/assets/index-DY2J2jQk.js",
+  "artifacts": [
+    "cart-restored-after-refresh.jpg",
+    "cart-second-tab.jpg",
+    "checkout-final-japan-before-payment.jpg",
+    "guest-checkout-guard.jpg",
+    "inquiry-saved.jpg",
+    "inquiry-admin-resolved.jpg",
+    "final-staged-deployment-smoke.json",
+    "final-production-http-smoke.json"
+  ]
+}

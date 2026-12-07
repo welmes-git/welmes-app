@@ -1,0 +1,85 @@
+{
+  "checkedAt": "2026-11-23T01:08:49.856Z",
+  "beforeSource": "output/seo-growth-2026-10-18/review-2026-11-23T01-01-58-227Z.json",
+  "afterSource": "output/seo-growth-2026-10-18/review-2026-11-23T01-06-13-449Z.json",
+  "generalPageRows": 1000,
+  "generalPageLimited": true,
+  "cohortSearchMeasurementVersion": 2,
+  "selectedSource": {
+    "rows": [
+      {
+        "label": "https://www.welmes.business/products/5984/ttf-moisturizing-cream-5984",
+        "clicks": 5,
+        "impressions": 136,
+        "position": 4.889705882352941
+      },
+      {
+        "label": "https://www.welmes.business/buying-guide",
+        "clicks": 1,
+        "impressions": 100,
+        "position": 4.5600000000000005
+      },
+      {
+        "label": "https://www.welmes.business/brands/smily-method",
+        "clicks": 0,
+        "impressions": 2,
+        "position": 5
+      },
+      {
+        "label": "https://www.welmes.business/wholesale",
+        "clicks": 0,
+        "impressions": 67,
+        "position": 4.835820895522389
+      },
+      {
+        "label": "https://www.welmes.business/wholesale/haircare",
+        "clicks": 0,
+        "impressions": 27,
+        "position": 16.74074074074074
+      },
+      {
+        "label": "https://www.welmes.business/wholesale/skincare",
+        "clicks": 0,
+        "impressions": 95,
+        "position": 23.31578947368421
+      }
+    ],
+    "dimension": "page",
+    "start": "2026-10-21",
+    "end": "2026-11-19",
+    "source": "api",
+    "timeZone": "America/Los_Angeles",
+    "limited": false,
+    "coverage": "selected_page_rows"
+  },
+  "before": {
+    "observedPages": 3,
+    "clicks": 6,
+    "impressions": 238
+  },
+  "after": {
+    "observedPages": 6,
+    "clicks": 6,
+    "impressions": 427
+  },
+  "recovered": [
+    {
+      "label": "https://www.welmes.business/wholesale",
+      "clicks": 0,
+      "impressions": 67,
+      "position": 4.835820895522389
+    },
+    {
+      "label": "https://www.welmes.business/wholesale/skincare",
+      "clicks": 0,
+      "impressions": 95,
+      "position": 23.31578947368421
+    },
+    {
+      "label": "https://www.welmes.business/wholesale/haircare",
+      "clicks": 0,
+      "impressions": 27,
+      "position": 16.74074074074074
+    }
+  ]
+}

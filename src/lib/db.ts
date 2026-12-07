@@ -430,6 +430,7 @@ export interface PlacedOrder {
   chargeAmount: number;
   fxRate: number;
   /** Wire transfers only: when the reservation is released if unpaid. */
+  sourcingPaymentState?: 'held' | 'released';
   paymentDueAt: string | null;
   reused: boolean;
 }
@@ -457,26 +458,38 @@ export function toOrderLines(items: CartItem[]): OrderLineInput[] {
 export async function placeOrder(input: {
   items: CartItem[];
   shipping: ShippingAddress;
-  paymentMethod: 'bank_transfer' | 'paypal';
+  paymentMethod: 'bank_transfer' | 'paypal' | 'supply_request';
   poNumber?: string;
   notes?: string;
   /** Currency to denominate the order in. The rate comes from the server. */
   chargeCurrency?: string;
   idempotencyKey?: string;
 }): Promise<{ order?: PlacedOrder; error?: string }> {
-  const { data, error } = await supabase.rpc('place_order', {
-    p_items: toOrderLines(input.items),
-    p_shipping: input.shipping,
-    p_payment_method: input.paymentMethod,
-    p_po_number: input.poNumber?.trim() || null,
-    p_notes: input.notes?.trim() || null,
-    p_charge_currency: input.chargeCurrency ?? null,
-    p_fx_rate: null, // deprecated and ignored by place_order
-    p_idempotency_key: input.idempotencyKey ?? null,
-  });
-  if (error) { console.error('[placeOrder]', error.message); return { error: error.message }; }
+  const session = await supabase.auth.getSession();
+  const accessToken = session.data.session?.access_token;
+  if (!accessToken) return { error: 'NOT_AUTHENTICATED' };
+  let response: Response;
+  try {
+    response = await fetch('/api/affiliate-order', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${accessToken}` },
+      body: JSON.stringify({
+        items: toOrderLines(input.items),
+        shipping: input.shipping,
+        paymentMethod: input.paymentMethod,
+        poNumber: input.poNumber?.trim() || null,
+        notes: input.notes?.trim() || null,
+        chargeCurrency: input.chargeCurrency ?? null,
+        idempotencyKey: input.idempotencyKey ?? null,
+      }),
+    });
+  } catch {
+    return { error: 'ORDER_SERVICE_UNAVAILABLE' };
+  }
+  const responseBody = await response.json().catch(() => ({})) as { order?: Record<string, unknown>; code?: string };
+  if (!response.ok || !responseBody.order) return { error: responseBody.code || 'ORDER_SERVICE_UNAVAILABLE' };
 
-  const row = data as Record<string, unknown>;
+  const row = responseBody.order;
   return {
     order: {
       orderId:        String(row.order_id),
@@ -486,6 +499,7 @@ export async function placeOrder(input: {
       chargeCurrency: String(row.charge_currency ?? 'JPY'),
       chargeAmount:   Number(row.charge_amount ?? row.total),
       fxRate:         Number(row.fx_rate ?? 1),
+      sourcingPaymentState: row.sourcing_payment_state === 'held' || row.sourcing_payment_state === 'released' ? row.sourcing_payment_state : undefined,
       paymentDueAt:   (row.payment_due_at as string | null) ?? null,
       reused:         Boolean(row.reused),
     },
@@ -510,6 +524,8 @@ export interface OrderQuote {
    * charged ¥579. Rendering these instead of the cart's own numbers keeps the two
    * from disagreeing.
    */
+  confirmBeforePayment?: boolean;
+  conditionalSupply?: boolean;
   lines: QuoteLine[];
   subtotal: number;
   shippingFee: number;
@@ -544,6 +560,8 @@ export async function quoteOrder(
   const row = data as Record<string, unknown>;
   return {
     quote: {
+      confirmBeforePayment: row.confirm_before_payment === true,
+      conditionalSupply: typeof row.conditional_supply==='boolean'?row.conditional_supply:undefined,
       lines: ((row.lines as Record<string, unknown>[]) ?? []).map((l) => ({
         productId:   Number(l.product_id),
         setOptionId: (l.set_option_id as string | null) ?? null,
@@ -650,6 +668,19 @@ export async function fetchOrders(): Promise<Order[]> {
   return orderRows.map(rowToOrder);
 }
 
+export interface OrderCursor { created: string; id: string }
+export async function memberOrderPage(search:string,status:string,from:string,to:string,cursor:OrderCursor|null) {
+  const {data,error}=await supabase.rpc('member_order_page',{
+    p_search:search.trim(),p_status:status,p_from:from || null,p_to:to || null,
+    p_before:cursor?.created || null,p_id:cursor?.id || null,
+  });
+  if (error) throw error;
+  if (!Array.isArray(data?.items) || !Number.isSafeInteger(data.counts?.all)) throw new Error('ORDER_PAGE_INVALID');
+  const last=data.items.at(-1);
+  return {items:data.items.map(rowToOrder) as Order[], counts:data.counts as {all:number;active:number;unpaid:number},
+    next:data.more && last ? {created:last.cursor_time??last.created_at,id:last.id} as OrderCursor : null};
+}
+
 export async function fetchOrdersByMemberId(memberId: string, strict = false): Promise<Order[]> {
   const { data: orderRows, error } = await supabase
     .from('orders')
@@ -685,11 +716,54 @@ export async function fetchServerCart(memberId: string): Promise<CartItem[]> {
     .order('updated_at', { ascending: true });
   if (error) throw error;
   if (!data) throw new Error('CART_UNAVAILABLE');
-  return data.map((row) => ({
-    product:   row.product_snapshot as CartItem['product'],
-    quantity:  Number(row.quantity),
-    setOption: row.set_option as CartItem['setOption'],
-  }));
+  return refreshCartSupply(data.map(cartRow));
+}
+
+async function refreshCartSupply(cart: CartItem[]): Promise<CartItem[]> {
+  if (!cart.length) return cart;
+  const { data, error } = await supabase.rpc('member_cart_supply');
+  if (error && !isMissingRpc(error)) throw error;
+  if (!data) return cart;
+  return cart.map(item => {
+    const choices = data[item.product.id];
+    if (!choices || typeof choices !== 'object') return item;
+    return { ...item, product: { ...item.product, stock: null, legacyOrderLimit: undefined, supplyStatus: undefined, supplyChoices: choices } };
+  });
+}
+
+function cartRow(row: {product_snapshot: Record<string,unknown>;quantity: number;set_option: CartItem['setOption']}): CartItem {
+  return {
+    product: row.product_snapshot.catalog_schema===1 ? rowToProduct(row.product_snapshot) : row.product_snapshot as unknown as Product,
+    quantity:Number(row.quantity),
+    setOption:row.set_option ?? undefined,
+  };
+}
+
+export async function addServerCartBatch(memberId: string, items: CartItem[]) {
+  const payload = items.map(item => ({product_id:item.product.id, set_option_id:item.setOption?.id || '', quantity:item.quantity}));
+  const signature = JSON.stringify(payload);
+  const storageKey = 'welmes-pending-cart-' + memberId;
+  let key = crypto.randomUUID() as string;
+  try {
+    const pending = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+    if (pending?.signature === signature && typeof pending.key === 'string') key = pending.key;
+    sessionStorage.setItem(storageKey, JSON.stringify({signature,key}));
+  } catch { /* Private browsing may disable storage. The in-flight retry still reuses its key. */ }
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const {data,error,status} = await supabase.rpc('add_cart_batch',{p_key:key,p_items:payload});
+    if (!error) {
+      if (!Array.isArray(data)) throw new Error('INVALID_CART_RESPONSE');
+      const cart = await refreshCartSupply(data.map(cartRow));
+      try { sessionStorage.removeItem(storageKey); } catch { /* Storage unavailable. */ }
+      return cart;
+    }
+    if (status > 0 && status < 500) {
+      try { sessionStorage.removeItem(storageKey); } catch { /* Storage unavailable. */ }
+      throw error;
+    }
+    if (attempt === 1) throw error;
+  }
+  throw new Error('CART_UNAVAILABLE');
 }
 
 export async function upsertCartItem(
@@ -709,19 +783,14 @@ export async function upsertCartItem(
   return result;
 }
 
-export async function deleteCartItem(
-  memberId: string,
-  productId: number,
-  setOptionId?: string,
-) {
-  const result = await supabase
-    .from('cart_items')
-    .delete()
-    .eq('member_id', memberId)
-    .eq('product_id', productId)
-    .eq('set_option_id', setOptionId ?? '');
-  if (result.error) throw result.error;
-  return result;
+/** Absolute edits use the buyer's observed value so another tab's additions survive. */
+export async function reduceCartQuantity(memberId:string, productId:number, optionId:string|undefined, expected:number, next:number) {
+  if (!Number.isInteger(next) || next<0 || next>=expected) throw new Error('INVALID_CART_QUANTITY');
+  const base=supabase.from('cart_items');
+  const change=next===0 ? base.delete() : base.update({quantity:next,updated_at:new Date().toISOString()});
+  const {data,error}=await change.eq('member_id',memberId).eq('product_id',productId).eq('set_option_id',optionId || '')
+    .eq('quantity',expected).select('quantity').maybeSingle();
+  if(error || !data) throw error || new Error('CART_CHANGED');
 }
 
 export async function clearServerCart(memberId: string) {
@@ -982,7 +1051,10 @@ function rowToProduct(row: Record<string, unknown>): Product {
     descriptionI18nStatus: row.description_i18n_status as string | undefined,
     seoLanguages: row.seo_languages as string[] | undefined,
     seoReadinessVersion: row.seo_readiness_version as number | undefined,
-    stock:          Number(row.stock),
+    supplyStatus:    row.supply_status as Product['supplyStatus'] || undefined,
+    supplyChoices:   row.supply_choices as Product['supplyChoices'] || undefined,
+    legacyOrderLimit: row.legacy_order_limit == null ? undefined : Number(row.legacy_order_limit),
+    stock:          row.stock == null ? null : Number(row.stock),
     status:         (row.status as 'active' | 'inactive') || 'active',
     setOptions:     (row.set_options as Product['setOptions']) ?? [],
     sdDealerId:     (row.sd_dealer_id as string) || undefined,
@@ -1029,6 +1101,7 @@ function productToRow(p: Partial<Product>): Record<string, unknown> {
 function rowToOrder(row: Record<string, unknown>): Order {
   const items = ((row.order_items as Record<string, unknown>[]) || []).map((oi) => ({
     product:   oi.product_snapshot as Product,
+    supplyConfirmation: oi.supply_confirmation as Order['items'][number]['supplyConfirmation'] || undefined,
     quantity:  Number(oi.quantity),
     setOption: oi.set_option as CartItem['setOption'],
   }));
@@ -1060,6 +1133,7 @@ function rowToOrder(row: Record<string, unknown>): Order {
     paidCurrency:       (row.paid_currency as string) || undefined,
     paidAt:             (row.paid_at as string) || undefined,
     paymentError:       (row.payment_error as string) || undefined,
+    sourcingPaymentState: row.sourcing_payment_state === 'held' || row.sourcing_payment_state === 'released' ? row.sourcing_payment_state : undefined,
     paymentDueAt:       (row.payment_due_at as string) || undefined,
     paymentShortfall:   row.payment_shortfall == null ? undefined : Number(row.payment_shortfall),
     paymentReviewRequired: row.payment_review_required === true,
@@ -1407,6 +1481,13 @@ export async function fetchConsoleSnapshot(days: number): Promise<import('./admi
   if(!data || !data.queues || !data.catalogue)throw new Error('INVALID_CONSOLE_DATA');
   return data as import('./adminConsole').ConsoleSnapshot;
 }
+export async function fetchAdminOrderPage(filter:string,search:string,from:string,to:string,cursor:OrderCursor|null) {
+  const {data,error}=await supabase.rpc('admin_order_page',{p_filter:filter,p_search:search,p_from:from||null,p_to:to||null,p_before:cursor?.created||null,p_id:cursor?.id||null});
+  if(error || !Array.isArray(data?.items))throw error || new Error('INVALID_ORDER_PAGE');
+  const last=data.items.at(-1);
+  return {members:[],orders:data.items.map(rowToOrder) as Order[],total:Number(data.total),next:last?{created:last.cursor_time,id:last.id} as OrderCursor:null};
+}
+
 export async function fetchConsolePage(kind: 'members'|'orders',page: number,filter: string,search: string) {
   const {data,error}=await supabase.rpc('admin_console_page',{p_kind:kind,p_offset:(page-1)*25,p_limit:25,p_filter:filter,p_search:search});
   if(error)throw error;

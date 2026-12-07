@@ -1,0 +1,21 @@
+{
+  "status": "GO",
+  "productionDeployed": true,
+  "sqlFilesVerifiedAndApplied": 10,
+  "deployments": 1,
+  "deploymentId": "dpl_AVwvFjRSp6WP56iJ3gmHM8aeGhJm",
+  "catalogProductsNormalized": 5060,
+  "namedSupplierProducts": 23,
+  "protectedProducts": 153,
+  "businessTablesUnchanged": 20,
+  "vaultKeyStored": true,
+  "vaultRemoteUploadVerified": true,
+  "preAndPostBackupsRemoteUploaded": true,
+  "backupDigestAndDecryptionVerified": true,
+  "postBackupTables": 133,
+  "postBackupRows": 83436,
+  "storageObjects": 8979,
+  "backupSchedule": "manual daily, before deployment; monthly restore",
+  "productionRollbackExecuted": false,
+  "realPaymentRefundEmailSupplierOrderTests": 0
+}

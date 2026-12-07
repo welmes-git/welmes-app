@@ -1,0 +1,30 @@
+[
+  {
+    "id": "SUN_FLORE_1",
+    "description": "1 unit - Initial evaluation",
+    "unitsPerSet": 1,
+    "originalPrice": 13000,
+    "wholesalePrice": 8800
+  },
+  {
+    "id": "SUN_FLORE_3",
+    "description": "3 units - Small introduction",
+    "unitsPerSet": 3,
+    "originalPrice": 39000,
+    "wholesalePrice": 25500
+  },
+  {
+    "id": "SUN_FLORE_6",
+    "description": "6 units - Recommended introduction",
+    "unitsPerSet": 6,
+    "originalPrice": 78000,
+    "wholesalePrice": 49200
+  },
+  {
+    "id": "SUN_FLORE_12",
+    "description": "12 units - Repeat orders",
+    "unitsPerSet": 12,
+    "originalPrice": 156000,
+    "wholesalePrice": 96000
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-10-19T05:49:59.992Z",
+  "checks": [
+    {
+      "search": "선케어",
+      "status": 200,
+      "total": 0,
+      "items": [],
+      "pass": false
+    },
+    {
+      "search": "SPF50",
+      "status": 200,
+      "total": 46,
+      "items": [
+        {
+          "id": 2927,
+          "name": "麗白ハトムギ　トーンアップ　UVミルキージェル　SPF50＋　PA＋＋＋＋　ミントグリーン　チューブ"
+        },
+        {
+          "id": 2474,
+          "name": "【熊野油脂】麗白　ハトムギ　UVミルキージェル　SPF50＋　PA＋＋＋＋　ポンプタイプ"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "search": "TTF Feuchtigkeitscreme",
+      "status": 200,
+      "total": 1,
+      "items": [
+        {
+          "id": 5984,
+          "name": "TTF Feuchtigkeitscreme"
+        }
+      ],
+      "pass": true
+    }
+  ]
+}

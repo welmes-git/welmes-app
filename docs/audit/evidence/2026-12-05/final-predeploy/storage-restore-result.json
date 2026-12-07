@@ -1,0 +1,13 @@
+{
+  "objectsRestored": 8979,
+  "bytes": 357753022,
+  "buckets": {
+    "business-certificates": 11,
+    "product-images": 8967,
+    "buyer-support": 1
+  },
+  "allHashesMatch": true,
+  "sourceMetadataStable": true,
+  "restoreTarget": "private local filesystem",
+  "liveStorageWrites": 0
+}

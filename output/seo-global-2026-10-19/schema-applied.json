@@ -1,0 +1,5 @@
+{
+  "appliedAt": "2026-10-19T05:00:47.368Z",
+  "detailPermissionsUnchanged": true,
+  "migration": "20261102_product_seo_publication.sql"
+}

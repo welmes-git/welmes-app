@@ -1,0 +1,4929 @@
+{
+  "checkedAt": "2026-11-02T06:39:50.293Z",
+  "trafficMeasurementVersion": 2,
+  "publishedDate": "2026-10-18",
+  "search": [
+    {
+      "start": "2026-10-23",
+      "end": "2026-10-29",
+      "propertyTotals": {
+        "clicks": 10,
+        "impressions": 280,
+        "position": 8.857142857142858
+      },
+      "visibleQueryClicks": 4,
+      "clicksNotAttributedToVisibleQueries": 6,
+      "visibleB2BQueries": [
+        {
+          "label": "japanese beauty products wholesale",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 98.5,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese cosmetics wholesale",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 72,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese skincare wholesale",
+          "clicks": 0,
+          "impressions": 6,
+          "position": 24.333333333333332,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "歯間ブラシ 卸",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 24.5,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        }
+      ],
+      "queryRows": [
+        {
+          "label": "welmes",
+          "clicks": 4,
+          "impressions": 33,
+          "position": 1.7575757575757576,
+          "company": true,
+          "brand": false,
+          "b2b": false,
+          "classification": "company"
+        },
+        {
+          "label": "4582769961717",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 10,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "4987205014147",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 8.333333333333332,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "ag24",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 5,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "bitatto japan",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 22,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "colorgenic",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 6,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "fairy restart",
+          "clicks": 0,
+          "impressions": 6,
+          "position": 4.666666666666666,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "fairy restart eye cream",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 1,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "fairy restart eye sheet mask",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 1,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "finetoday",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 9,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "h&s oil control",
+          "clicks": 0,
+          "impressions": 11,
+          "position": 9.636363636363637,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "hs oil control",
+          "clicks": 0,
+          "impressions": 7,
+          "position": 2.428571428571429,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "hs shp oil control",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 10,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "japanese beauty products wholesale",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 98.5,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese cosmetics wholesale",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 72,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese skincare wholesale",
+          "clicks": 0,
+          "impressions": 6,
+          "position": 24.333333333333332,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "kawano paper",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 9,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "verdio 防曬",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 15,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "wellaton",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 5,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "כמה זה עולה",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 1,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "ウェルメス",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 1,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "歯間ブラシ 卸",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 24.5,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "제품",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 1,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        }
+      ],
+      "note": "Query rows cover disclosed top queries only. Hidden queries are not assigned to branded or nonbranded traffic. Page totals are not property totals."
+    },
+    {
+      "start": "2026-09-30",
+      "end": "2026-10-29",
+      "propertyTotals": {
+        "clicks": 50,
+        "impressions": 758,
+        "position": 7.366754617414248
+      },
+      "visibleQueryClicks": 19,
+      "clicksNotAttributedToVisibleQueries": 31,
+      "visibleB2BQueries": [
+        {
+          "label": "japanese beauty products wholesale",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 87.66666666666667,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese cosmetics wholesale",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 75,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese skincare wholesale",
+          "clicks": 0,
+          "impressions": 6,
+          "position": 24.333333333333332,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "歯間ブラシ 卸",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 24.5,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        }
+      ],
+      "queryRows": [
+        {
+          "label": "welmes",
+          "clicks": 16,
+          "impressions": 152,
+          "position": 2.4144736842105265,
+          "company": true,
+          "brand": false,
+          "b2b": false,
+          "classification": "company"
+        },
+        {
+          "label": "daiichi sekken",
+          "clicks": 1,
+          "impressions": 2,
+          "position": 4,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "smily method",
+          "clicks": 1,
+          "impressions": 7,
+          "position": 4.142857142857142,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "wella japan",
+          "clicks": 1,
+          "impressions": 1,
+          "position": 5,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "4582769961717",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 10,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "4987205014147",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 7.75,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "ag24",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 5,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "bitatto japan",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 22,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "cena",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 3,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "clinica",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 46,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "colorgenic",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 6,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "dầu xả",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 28,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "fairy restart",
+          "clicks": 0,
+          "impressions": 6,
+          "position": 4.666666666666666,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "fairy restart eye cream",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 1,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "fairy restart eye sheet mask",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 1,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "finetoday",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 9,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "h&s oil control",
+          "clicks": 0,
+          "impressions": 16,
+          "position": 9.625,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "hakugen",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 45,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "hs oil control",
+          "clicks": 0,
+          "impressions": 10,
+          "position": 2.5,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "hs shp oil control",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 10,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "japanese beauty products wholesale",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 87.66666666666667,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese cosmetics wholesale",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 75,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese skincare wholesale",
+          "clicks": 0,
+          "impressions": 6,
+          "position": 24.333333333333332,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "kawano paper",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 7,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "kokuryudo",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 5,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "kose cosmeport",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 34.25,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "kosé cosmeport",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 29,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "life range",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 6,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "shimi ace",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 9,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "smilymethod",
+          "clicks": 0,
+          "impressions": 13,
+          "position": 3.769230769230769,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "taiyo brush",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 9,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "the tokyo fairy restart",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 5.333333333333333,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "velmes",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 2,
+          "company": true,
+          "brand": false,
+          "b2b": false,
+          "classification": "company"
+        },
+        {
+          "label": "verdio 防曬",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 15,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "wellaton",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 5,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "wellaton 2+1",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 4,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "כמה זה עולה",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 1,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "ウェルメス",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 1,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "ジェクス",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 72,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "トイレタリージャパン",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 89,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "大王製紙",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 39,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "好",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 11,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "岩谷產業",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 51,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "歯間ブラシ 卸",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 24.5,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "河野製紙",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 9,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "蝦皮",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 11,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "邊度買到",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 20,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "那裏買到",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 26,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "제품",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 1,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        }
+      ],
+      "note": "Query rows cover disclosed top queries only. Hidden queries are not assigned to branded or nonbranded traffic. Page totals are not property totals."
+    }
+  ],
+  "searchReports": [
+    {
+      "days": 7,
+      "start": "2026-10-23",
+      "end": "2026-10-29",
+      "reports": {
+        "page": {
+          "rows": [
+            {
+              "label": "https://www.welmes.business/",
+              "clicks": 6,
+              "impressions": 54,
+              "position": 2.462962962962963
+            },
+            {
+              "label": "https://www.welmes.business/ja",
+              "clicks": 1,
+              "impressions": 2,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/products/1574/product-1574",
+              "clicks": 1,
+              "impressions": 4,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/vi/products/3453/sg03-3453",
+              "clicks": 1,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/1263/5a-1263",
+              "clicks": 1,
+              "impressions": 1,
+              "position": 11
+            },
+            {
+              "label": "https://www.welmes.business/brands/smily-method",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/buying-guide",
+              "clicks": 0,
+              "impressions": 24,
+              "position": 6.708333333333333
+            },
+            {
+              "label": "https://www.welmes.business/de",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%83%93%E3%82%BF%E3%83%83%E3%83%88%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%83%95%E3%82%A7%E3%82%B6%E3%83%BC%E5%AE%89%E5%85%A8%E5%89%83%E5%88%80",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%83%98%E3%83%AB%E3%82%B9",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8.5
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%83%9E%E3%83%AB%E3%83%9E%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%83%A9%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%8F%E3%82%A4%E3%82%B8%E3%83%BC%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 38
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%82%AB%E3%83%8D%E3%83%A8%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%82%B5%E3%83%B3%E3%82%AE",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 13
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%83%A9%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%8F%E3%82%A4%E3%82%B8%E3%83%BC%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/fil/products/1012/l-4-1012",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/fil/products/2390/brt-10t-2390",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/fil/products/2832/bk-122-122-2832",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/fil/products/4343/product-4343",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/%E3%83%9E%E3%83%AB%E3%83%9E%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/%E6%97%A5%E6%9C%AC%E7%9B%9B",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/%E6%9D%B1%E4%BA%AC%E4%BC%81%E7%94%BB%E8%B2%A9%E5%A3%B2",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/%E8%88%88%E5%92%8C",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/smily-method",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%AB%E3%83%8D%E3%83%A8%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 6.5
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%83%9B%E3%83%BC%E3%83%A6%E3%83%BC",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%83%9E%E3%83%AB%E3%83%9E%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E5%A4%A7%E7%8E%8B%E8%A3%BD%E7%B4%99",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/P%EF%BC%86G",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 11
+            },
+            {
+              "label": "https://www.welmes.business/id/products/1567/3d-1567",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/id/products/1952/450ml-1952",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/id/products/2248/product-2248",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/id/products/2430/product-2430",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/id/products/4611/product-4611",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/id/products/5158/product-5158",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 11
+            },
+            {
+              "label": "https://www.welmes.business/id/products/5583/p-and-g-hs-1-5-5583",
+              "clicks": 0,
+              "impressions": 24,
+              "position": 6.458333333333333
+            },
+            {
+              "label": "https://www.welmes.business/id/products/5842/and-5842",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/id/wholesale/skincare",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 1.5
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/1014/l-2-1014",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 14.75
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/1195/product-1195",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/20/sk-ii-120g-20",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/2218/6ml-2218",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/3279/product-3279",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/3293/senka-3293",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/3403/spa-3403",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/5934/product-5934",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/5970/product-5970",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/1680/product-1680",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/2212/product-2212",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 18
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/2244/8-2244",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/2334/product-2334",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/3298/senka-in-3298",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 15
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/4762/lt-48-4762",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/5972/product-5972",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/713/product-713",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/840/product-840",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/961/sss-961",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/products/1069/product-1069",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9.5
+            },
+            {
+              "label": "https://www.welmes.business/products/2159/product-2159",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/products/2696/lightee-2696",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/products/3005/product-3005",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/products/3026/schick-3026",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/products/3119/s-m-3119",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 22
+            },
+            {
+              "label": "https://www.welmes.business/products/3179/product-3179",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/products/4836/brts-7w-4836",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 6.5
+            },
+            {
+              "label": "https://www.welmes.business/products/4920/1000ml-4920",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/products/5059/re-5059",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/products/5544/product-5544",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/products/5709/product-5709",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/products/5764/tbn1w-5764",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/products/5972/product-5972",
+              "clicks": 0,
+              "impressions": 5,
+              "position": 3.4
+            },
+            {
+              "label": "https://www.welmes.business/products/5984/ttf-moisturizing-cream-5984",
+              "clicks": 0,
+              "impressions": 13,
+              "position": 7.076923076923077
+            },
+            {
+              "label": "https://www.welmes.business/support",
+              "clicks": 0,
+              "impressions": 7,
+              "position": 3.7142857142857144
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%81%A1%E3%81%AE%E3%81%97%E3%81%8A%E7%A4%BE",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%82%A6%E3%83%86%E3%83%8A",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%83%99%E3%83%AB",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%82%B7%E3%83%A3%E3%83%9C%E3%83%B3%E7%8E%89%E7%9F%B3%E3%81%91%E3%82%93",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%82%B8%E3%83%A5%E3%83%B3%E3%83%BB%E3%82%B3%E3%82%B9%E3%83%A1%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%83%A9%E3%82%A4%E3%82%AA%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E5%8A%A0%E7%BE%8E%E4%B9%83%E7%B4%A0%E6%9C%AC%E8%88%97",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E5%9C%B0%E3%81%AE%E5%A1%A9%E7%A4%BE",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E5%A4%A7%E7%8E%8B%E8%A3%BD%E7%B4%99",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/SHIKIEN",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/th/products/129/u-430ml-129",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/th/products/1360/det-1360",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/th/products/1666/product-1666",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/th/products/1712/for-back-1712",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/th/products/1757/product-1757",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/th/products/2423/product-2423",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7.5
+            },
+            {
+              "label": "https://www.welmes.business/th/products/249/product-249",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/th/products/2664/schick-2664",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/th/products/270/premium-dispo-ignis-270",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/th/products/2799/3pk-2799",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/th/products/2825/auger-6-2825",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/th/products/2889/for-men-2889",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4.5
+            },
+            {
+              "label": "https://www.welmes.business/th/products/3581/and-3581",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/th/products/4084/product-4084",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/th/products/4477/kq3108-4477",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/th/products/4867/sj-t250-4867",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/th/products/5506/schick-5506",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/th/products/5554/product-5554",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/th/products/948/product-948",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/vi/products/2196/migacot-2196",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/vi/products/2214/ax-2214",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/vi/products/3959/product-3959",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/wholesale",
+              "clicks": 0,
+              "impressions": 15,
+              "position": 4.733333333333333
+            },
+            {
+              "label": "https://www.welmes.business/wholesale/haircare",
+              "clicks": 0,
+              "impressions": 7,
+              "position": 35.857142857142854
+            },
+            {
+              "label": "https://www.welmes.business/wholesale/skincare",
+              "clicks": 0,
+              "impressions": 24,
+              "position": 21.375
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%AB%E3%83%8D%E3%83%A8%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4.5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%83%93%E3%82%BF%E3%83%83%E3%83%88%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 22
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%B3%E3%83%88%E3%82%A5%E3%83%87%E3%82%A4",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%83%A9%E3%82%A4%E3%83%95%E3%83%AC%E3%83%B3%E3%82%B8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E6%B2%B3%E9%87%8E%E8%A3%BD%E7%B4%99",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/1461/product-1461",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 17
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/1575/product-1575",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/1917/4-1917",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/2810/uv-uv-2810",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 15
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/2941/ip-2941",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/2973/226-2973",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 6.666666666666667
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/3917/product-3917",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/4099/product-4099",
+              "clicks": 0,
+              "impressions": 5,
+              "position": 10.6
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/418/ex-418",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/489/hfc-7g-489",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 4.75
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/5205/24-n-10-5205",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/5716/3d-red-5716",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/5950/product-5950",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/5971/product-5971",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 2
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/5982/liposomal-vc-facial-mask-5-sheets-5982",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 12
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/690/5g-690",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 13
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E3%82%A8%E3%82%B9%E3%82%B1%E3%83%BC%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E6%98%AD%E5%92%8C%E7%B4%99%E5%B7%A5",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/1133/3b-1133",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/1892/l-1892",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/2411/product-2411",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 17
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/2967/p-and-g-2967",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/5157/ex-7-5157",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 8.333333333333332
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/5584/p-and-g-hs-5584",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/5935/3-5935",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/5995/nattokinase-ex-5995",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 10.5
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/611/product-611",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 19
+            }
+          ],
+          "dimension": "page",
+          "start": "2026-10-23",
+          "end": "2026-10-29",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        },
+        "query": {
+          "rows": [
+            {
+              "label": "welmes",
+              "clicks": 4,
+              "impressions": 33,
+              "position": 1.7575757575757576
+            },
+            {
+              "label": "4582769961717",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "4987205014147",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 8.333333333333332
+            },
+            {
+              "label": "ag24",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "bitatto japan",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 22
+            },
+            {
+              "label": "colorgenic",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "fairy restart",
+              "clicks": 0,
+              "impressions": 6,
+              "position": 4.666666666666666
+            },
+            {
+              "label": "fairy restart eye cream",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "fairy restart eye sheet mask",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "finetoday",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "h&s oil control",
+              "clicks": 0,
+              "impressions": 11,
+              "position": 9.636363636363637
+            },
+            {
+              "label": "hs oil control",
+              "clicks": 0,
+              "impressions": 7,
+              "position": 2.428571428571429
+            },
+            {
+              "label": "hs shp oil control",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "japanese beauty products wholesale",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 98.5
+            },
+            {
+              "label": "japanese cosmetics wholesale",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 72
+            },
+            {
+              "label": "japanese skincare wholesale",
+              "clicks": 0,
+              "impressions": 6,
+              "position": 24.333333333333332
+            },
+            {
+              "label": "kawano paper",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "verdio 防曬",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 15
+            },
+            {
+              "label": "wellaton",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "כמה זה עולה",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "ウェルメス",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 1
+            },
+            {
+              "label": "歯間ブラシ 卸",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 24.5
+            },
+            {
+              "label": "제품",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            }
+          ],
+          "dimension": "query",
+          "start": "2026-10-23",
+          "end": "2026-10-29",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        },
+        "country": {
+          "rows": [
+            {
+              "label": "jpn",
+              "clicks": 4,
+              "impressions": 54,
+              "position": 6.2592592592592595
+            },
+            {
+              "label": "pak",
+              "clicks": 3,
+              "impressions": 3,
+              "position": 1
+            },
+            {
+              "label": "pol",
+              "clicks": 1,
+              "impressions": 2,
+              "position": 2.5
+            },
+            {
+              "label": "twn",
+              "clicks": 1,
+              "impressions": 28,
+              "position": 6.714285714285714
+            },
+            {
+              "label": "vnm",
+              "clicks": 1,
+              "impressions": 5,
+              "position": 7.6
+            },
+            {
+              "label": "are",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 17
+            },
+            {
+              "label": "arg",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 89
+            },
+            {
+              "label": "aus",
+              "clicks": 0,
+              "impressions": 6,
+              "position": 6.333333333333333
+            },
+            {
+              "label": "aut",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "bel",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "bhr",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "bra",
+              "clicks": 0,
+              "impressions": 11,
+              "position": 1.8181818181818183
+            },
+            {
+              "label": "chn",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 12.666666666666666
+            },
+            {
+              "label": "cyp",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "deu",
+              "clicks": 0,
+              "impressions": 6,
+              "position": 11.833333333333334
+            },
+            {
+              "label": "egy",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "esp",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "fra",
+              "clicks": 0,
+              "impressions": 9,
+              "position": 8.11111111111111
+            },
+            {
+              "label": "gbr",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9
+            },
+            {
+              "label": "hkg",
+              "clicks": 0,
+              "impressions": 11,
+              "position": 14.181818181818182
+            },
+            {
+              "label": "hrv",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "idn",
+              "clicks": 0,
+              "impressions": 32,
+              "position": 7
+            },
+            {
+              "label": "ind",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 9
+            },
+            {
+              "label": "irq",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "isr",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "kor",
+              "clicks": 0,
+              "impressions": 13,
+              "position": 9.153846153846153
+            },
+            {
+              "label": "ltu",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7
+            },
+            {
+              "label": "mar",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "mex",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "mys",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 1.5
+            },
+            {
+              "label": "nga",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 104
+            },
+            {
+              "label": "nld",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "pan",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 32
+            },
+            {
+              "label": "per",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "phl",
+              "clicks": 0,
+              "impressions": 5,
+              "position": 5.8
+            },
+            {
+              "label": "rou",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "rus",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 2.666666666666667
+            },
+            {
+              "label": "sgp",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "svk",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 3.5
+            },
+            {
+              "label": "tha",
+              "clicks": 0,
+              "impressions": 31,
+              "position": 6.580645161290323
+            },
+            {
+              "label": "tun",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 22
+            },
+            {
+              "label": "tur",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "usa",
+              "clicks": 0,
+              "impressions": 24,
+              "position": 17.791666666666668
+            }
+          ],
+          "dimension": "country",
+          "start": "2026-10-23",
+          "end": "2026-10-29",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        },
+        "device": {
+          "rows": [
+            {
+              "label": "DESKTOP",
+              "clicks": 5,
+              "impressions": 92,
+              "position": 13.51086956521739
+            },
+            {
+              "label": "MOBILE",
+              "clicks": 5,
+              "impressions": 185,
+              "position": 6.610810810810811
+            },
+            {
+              "label": "TABLET",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 4.666666666666666
+            }
+          ],
+          "dimension": "device",
+          "start": "2026-10-23",
+          "end": "2026-10-29",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        }
+      }
+    },
+    {
+      "days": 30,
+      "start": "2026-09-30",
+      "end": "2026-10-29",
+      "reports": {
+        "page": {
+          "rows": [
+            {
+              "label": "https://www.welmes.business/",
+              "clicks": 20,
+              "impressions": 184,
+              "position": 2.782608695652174
+            },
+            {
+              "label": "https://www.welmes.business/ja",
+              "clicks": 13,
+              "impressions": 30,
+              "position": 1.4
+            },
+            {
+              "label": "https://www.welmes.business/brands/smily-method",
+              "clicks": 4,
+              "impressions": 82,
+              "position": 3.6463414634146343
+            },
+            {
+              "label": "https://www.welmes.business/ko",
+              "clicks": 3,
+              "impressions": 8,
+              "position": 3.375
+            },
+            {
+              "label": "https://www.welmes.business/brands",
+              "clicks": 1,
+              "impressions": 31,
+              "position": 6.483870967741935
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%83%87%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%97%E3%83%AD",
+              "clicks": 1,
+              "impressions": 2,
+              "position": 12
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/smily-method",
+              "clicks": 1,
+              "impressions": 32,
+              "position": 3.3125
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%B8%E3%83%A5%E3%83%B3%E3%83%BB%E3%82%B3%E3%82%B9%E3%83%A1%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF",
+              "clicks": 1,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/ja/brands/%E3%83%93%E3%82%AA%E3%83%AC",
+              "clicks": 1,
+              "impressions": 2,
+              "position": 1.5
+            },
+            {
+              "label": "https://www.welmes.business/ja/buying-guide",
+              "clicks": 1,
+              "impressions": 10,
+              "position": 3.6
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/1639/product-1639",
+              "clicks": 1,
+              "impressions": 3,
+              "position": 2.333333333333333
+            },
+            {
+              "label": "https://www.welmes.business/products/1574/product-1574",
+              "clicks": 1,
+              "impressions": 4,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/products/5984/ttf-moisturizing-cream-5984",
+              "clicks": 1,
+              "impressions": 32,
+              "position": 6.34375
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E7%AC%AC%E4%B8%80%E7%9F%B3%E9%B9%B8",
+              "clicks": 1,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/vi/products/3453/sg03-3453",
+              "clicks": 1,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/zh",
+              "clicks": 1,
+              "impressions": 3,
+              "position": 3.6666666666666665
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%A6%E3%82%A8%E3%83%A9%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+              "clicks": 1,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/1263/5a-1263",
+              "clicks": 1,
+              "impressions": 1,
+              "position": 11
+            },
+            {
+              "label": "http://www.welmes.business/",
+              "clicks": 0,
+              "impressions": 25,
+              "position": 2.6399999999999997
+            },
+            {
+              "label": "https://www.welmes.business/brands/%E3%82%B5%E3%82%A4%E3%82%AD%E3%83%A7%E3%82%A6%E3%83%BB%E3%83%95%E3%82%A1%E3%83%BC%E3%83%9E",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/buying-guide",
+              "clicks": 0,
+              "impressions": 88,
+              "position": 5.761363636363637
+            },
+            {
+              "label": "https://www.welmes.business/de",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%82%B5%E3%83%B3%E3%82%AE",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%82%B8%E3%83%AC%E3%83%83%E3%83%88",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 11
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%83%90%E3%83%B3%E3%83%80%E3%82%A4",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%83%93%E3%82%BF%E3%83%83%E3%83%88%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%83%95%E3%82%A7%E3%82%B6%E3%83%BC%E5%AE%89%E5%85%A8%E5%89%83%E5%88%80",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%83%98%E3%83%AB%E3%82%B9",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8.5
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%83%9E%E3%83%AB%E3%83%9E%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%83%A9%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%8F%E3%82%A4%E3%82%B8%E3%83%BC%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 38
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E3%83%AD%E3%82%B1%E3%83%83%E3%83%88%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E5%8A%A0%E7%BE%8E%E4%B9%83%E7%B4%A0%E6%9C%AC%E8%88%97",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E6%98%8E%E8%89%B2%E5%8C%96%E7%B2%A7%E5%93%81",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/de/brands/%E7%AC%AC%E4%B8%80%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/es",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/es/brands",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%82%A2%E3%83%A2%E3%83%AD%E3%82%B9",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%82%AB%E3%83%8D%E3%83%A8%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%82%B3%E3%83%BC%E3%83%A8%E3%83%BC%E5%8C%96%E6%88%90",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%82%B5%E3%83%B3%E3%82%AE",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 13
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%AB%E3%82%BA%E3%82%A6%E3%82%A7%E3%83%AB%E3%83%8D%E3%82%B9%E3%82%AB%E3%83%B3%E3%83%91%E3%83%8B%E3%83%BC",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 11
+            },
+            {
+              "label": "https://www.welmes.business/fil/brands/%E3%83%A9%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%8F%E3%82%A4%E3%82%B8%E3%83%BC%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/fil/products/1012/l-4-1012",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/fil/products/2390/brt-10t-2390",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/fil/products/2832/bk-122-122-2832",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/fil/products/4343/product-4343",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/%E3%82%AB%E3%83%8D%E3%83%A8%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/%E3%83%87%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%97%E3%83%AD",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/%E3%83%9E%E3%83%AB%E3%83%9E%E3%83%B3",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7.5
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/%E6%97%A5%E6%9C%AC%E7%9B%9B",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/%E6%9D%B1%E4%BA%AC%E4%BC%81%E7%94%BB%E8%B2%A9%E5%A3%B2",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/%E8%88%88%E5%92%8C",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/HADARIKI",
+              "clicks": 0,
+              "impressions": 5,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/NS%E3%83%95%E3%82%A1%E3%83%BC%E3%83%95%E3%82%A1%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/fr/brands/smily-method",
+              "clicks": 0,
+              "impressions": 6,
+              "position": 2.833333333333333
+            },
+            {
+              "label": "https://www.welmes.business/id",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 2.25
+            },
+            {
+              "label": "https://www.welmes.business/id/brands",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%A6%E3%82%A8%E3%83%A9%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%AB%E3%83%8D%E3%83%A8%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 5,
+              "position": 7.6
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%AF%E3%83%A9%E3%82%B7%E3%82%A8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%B5%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%82%B7%E3%83%A3%E3%83%9C%E3%83%B3%E7%8E%89%E8%B2%A9%E5%A3%B2",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 6.25
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%83%8F%E3%83%A4%E3%82%B7%E5%95%86%E4%BA%8B",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%83%9B%E3%83%BC%E3%83%A6%E3%83%BC",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%83%9E%E3%83%AB%E3%83%9E%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E3%83%A9%E3%82%A4%E3%82%AA%E3%83%B3%E3%82%B1%E3%83%9F%E3%82%AB%E3%83%AB",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E4%B8%89%E5%AE%9D%E5%95%86%E4%BA%8B",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E4%B9%9D%E5%B7%9E%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9",
+              "clicks": 0,
+              "impressions": 8,
+              "position": 7.125
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E5%8A%A0%E7%BE%8E%E4%B9%83%E7%B4%A0%E6%9C%AC%E8%88%97",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E5%A4%A7%E7%8E%8B%E8%A3%BD%E7%B4%99",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E6%9F%B3%E5%B1%8B%E6%9C%AC%E5%BA%97",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E6%B2%B3%E9%87%8E%E8%A3%BD%E7%B4%99",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/%E7%AC%AC%E4%B8%80%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 5.5
+            },
+            {
+              "label": "https://www.welmes.business/id/brands/P%EF%BC%86G",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 11
+            },
+            {
+              "label": "https://www.welmes.business/id/products/1068/kid-s-1068",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/id/products/1567/3d-1567",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/id/products/1952/450ml-1952",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/id/products/2248/product-2248",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/id/products/2430/product-2430",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/id/products/4611/product-4611",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/id/products/5158/product-5158",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 11
+            },
+            {
+              "label": "https://www.welmes.business/id/products/5583/p-and-g-hs-1-5-5583",
+              "clicks": 0,
+              "impressions": 34,
+              "position": 6.735294117647059
+            },
+            {
+              "label": "https://www.welmes.business/id/products/5842/and-5842",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/id/wholesale/skincare",
+              "clicks": 0,
+              "impressions": 6,
+              "position": 3.8333333333333335
+            },
+            {
+              "label": "https://www.welmes.business/ja/brands/%E3%83%AD%E3%82%B1%E3%83%83%E3%83%88%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/100/46-100",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/1014/l-2-1014",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 14.75
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/1195/product-1195",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/1706/uv-1706",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/20/sk-ii-120g-20",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/2218/6ml-2218",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/3279/product-3279",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/3293/senka-3293",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/3403/spa-3403",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/3849/se-033-3849",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/4753/product-4753",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/4796/kk0238-4796",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/4828/hg-4828",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 5.5
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/5777/product-5777",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/5788/product-5788",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/5934/product-5934",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/ja/products/5970/product-5970",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/ko/brands/%E3%82%B3%E3%82%B9%E3%83%A1%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/ko/buying-guide",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/1125/product-1125",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/1273/product-1273",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/1680/product-1680",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/1856/product-1856",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/2212/product-2212",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 18
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/2244/8-2244",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/2259/product-2259",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/2334/product-2334",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/2616/axia-ga0061ax-9bs-2616",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/2879/product-2879",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 2.333333333333333
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/2962/p-and-g-2962",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 15
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/3049/gum-250ml-3049",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/3298/senka-in-3298",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 15
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/4465/hg-4465",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/4762/lt-48-4762",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/4899/product-4899",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/498/hfc-5g-498",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/5626/product-5626",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/5815/sr-5815",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/5885/product-5885",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/5972/product-5972",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/713/product-713",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/723/7-723",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/840/product-840",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/ko/products/961/sss-961",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/products/1069/product-1069",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9.5
+            },
+            {
+              "label": "https://www.welmes.business/products/1322/product-1322",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/products/2159/product-2159",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 6.333333333333333
+            },
+            {
+              "label": "https://www.welmes.business/products/2696/lightee-2696",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/products/3005/product-3005",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/products/3026/schick-3026",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/products/3119/s-m-3119",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 22
+            },
+            {
+              "label": "https://www.welmes.business/products/3179/product-3179",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/products/3527/product-3527",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/products/4836/brts-7w-4836",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 6.5
+            },
+            {
+              "label": "https://www.welmes.business/products/4920/1000ml-4920",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/products/5059/re-5059",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/products/5544/product-5544",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/products/5709/product-5709",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/products/5764/tbn1w-5764",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/products/5972/product-5972",
+              "clicks": 0,
+              "impressions": 8,
+              "position": 5.25
+            },
+            {
+              "label": "https://www.welmes.business/ru",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/ru/brands/%E3%83%98%E3%83%AB%E3%82%B9",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/support",
+              "clicks": 0,
+              "impressions": 24,
+              "position": 6.416666666666667
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%81%A1%E3%81%AE%E3%81%97%E3%81%8A%E7%A4%BE",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 4.666666666666666
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%82%A6%E3%83%86%E3%83%8A",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8.5
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%82%AA%E3%83%BC%E3%83%87%E3%82%B3%E3%82%B9%E3%83%A1%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%83%99%E3%83%AB",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%82%B5%E3%83%A9%E3%83%A4",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 35.5
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%82%B7%E3%83%A3%E3%83%9C%E3%83%B3%E7%8E%89%E7%9F%B3%E3%81%91%E3%82%93",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%82%B8%E3%83%A5%E3%83%B3%E3%83%BB%E3%82%B3%E3%82%B9%E3%83%A1%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 8.5
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%82%B8%E3%83%A7%E3%83%B3%E3%82%BD%E3%83%B3%EF%BC%86%E3%82%B8%E3%83%A7%E3%83%B3%E3%82%BD%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 31
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%83%80%E3%83%AA%E3%83%A4",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 4.75
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%83%9F%E3%83%A8%E3%82%B7%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%83%A9%E3%82%A4%E3%82%AA%E3%83%B3",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7.5
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E3%83%AC%E3%82%AD%E3%83%83%E3%83%88%E3%83%99%E3%83%B3%E3%82%AD%E3%83%BC%E3%82%B6%E3%83%BC",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E4%B9%9D%E5%B7%9E%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E5%8A%A0%E7%BE%8E%E4%B9%83%E7%B4%A0%E6%9C%AC%E8%88%97",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E5%9C%B0%E3%81%AE%E5%A1%A9%E7%A4%BE",
+              "clicks": 0,
+              "impressions": 5,
+              "position": 7.6
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E5%A4%A7%E7%8E%8B%E8%A3%BD%E7%B4%99",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E5%A4%AA%E9%99%BD%E5%88%B7%E5%AD%90",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E5%B8%B8%E7%9B%A4%E8%96%AC%E5%93%81",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/%E9%BB%92%E9%BE%8D%E5%A0%82",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/SHIKIEN",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/th/brands/smily-method",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/th/products/129/u-430ml-129",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/th/products/1360/det-1360",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/th/products/1666/product-1666",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/th/products/1712/for-back-1712",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/th/products/1757/product-1757",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/th/products/2423/product-2423",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7.5
+            },
+            {
+              "label": "https://www.welmes.business/th/products/249/product-249",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/th/products/2664/schick-2664",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/th/products/270/premium-dispo-ignis-270",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/th/products/2799/3pk-2799",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/th/products/2825/auger-6-2825",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/th/products/2889/for-men-2889",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4.5
+            },
+            {
+              "label": "https://www.welmes.business/th/products/3021/schick-1-3021",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/th/products/3022/schick-3022",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/th/products/3581/and-3581",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/th/products/4084/product-4084",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/th/products/4477/kq3108-4477",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/th/products/4867/sj-t250-4867",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/th/products/5506/schick-5506",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/th/products/5554/product-5554",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/th/products/5846/2-7l-5846",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "https://www.welmes.business/th/products/948/product-948",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/vi",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/vi/products/1027/product-1027",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 28
+            },
+            {
+              "label": "https://www.welmes.business/vi/products/1040/250ml-1040",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/vi/products/2196/migacot-2196",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/vi/products/2214/ax-2214",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/vi/products/3468/and-3468",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 20
+            },
+            {
+              "label": "https://www.welmes.business/vi/products/3959/product-3959",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/vi/products/3965/product-3965",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 20
+            },
+            {
+              "label": "https://www.welmes.business/vi/products/5945/product-5945",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/wholesale",
+              "clicks": 0,
+              "impressions": 37,
+              "position": 5.243243243243243
+            },
+            {
+              "label": "https://www.welmes.business/wholesale/haircare",
+              "clicks": 0,
+              "impressions": 9,
+              "position": 29.444444444444443
+            },
+            {
+              "label": "https://www.welmes.business/wholesale/skincare",
+              "clicks": 0,
+              "impressions": 36,
+              "position": 23.97222222222222
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%AB%E3%83%8D%E3%83%A8%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 5,
+              "position": 5.6
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%AF%E3%83%A9%E3%82%B7%E3%82%A8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%AF%E3%83%AA%E3%83%8B%E3%82%AB",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 46
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%B0%E3%83%AB%E3%82%B3%E3%82%B5%E3%83%9F%E3%83%B3%EF%BC%92%EF%BC%93%EF%BC%90%EF%BC%90",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%B3%E3%83%83%E3%83%88%E3%83%B3%E3%83%A9%E3%83%9C",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%B3%E3%83%BC%E3%82%BB%E3%83%BC%E3%82%B3%E3%82%B9%E3%83%A1%E3%83%9D%E3%83%BC%E3%83%88",
+              "clicks": 0,
+              "impressions": 5,
+              "position": 33.2
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%BF%E3%83%BC",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%83%93%E3%82%BF%E3%83%83%E3%83%88%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 22
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%B3%E3%83%88%E3%82%A5%E3%83%87%E3%82%A4",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%83%9F%E3%83%84%E3%82%A8%E3%82%A4",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E3%83%A9%E3%82%A4%E3%83%95%E3%83%AC%E3%83%B3%E3%82%B8",
+              "clicks": 0,
+              "impressions": 7,
+              "position": 12.714285714285714
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%92%8C%E5%85%89%E5%A0%82",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4.5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%A4%A7%E7%8E%8B%E8%A3%BD%E7%B4%99",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 39
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%A4%AA%E9%99%BD%E5%88%B7%E5%AD%90",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%A4%AA%E9%99%BD%E6%B2%B9%E8%84%82",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%B0%8F%E4%B9%85%E4%BF%9D%E5%B7%A5%E6%A5%AD%E6%89%80",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E5%B2%A9%E8%B0%B7%E7%94%A3%E6%A5%AD",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 51
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E6%B2%B3%E9%87%8E%E8%A3%BD%E7%B4%99",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 8.666666666666668
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E7%99%BD%E5%85%83%E3%82%A2%E3%83%BC%E3%82%B9",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 20
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/%E9%8A%80%E5%BA%A7%E3%82%B9%E3%83%86%E3%83%95%E3%82%A1%E3%83%8B%E3%83%BC",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/brands/smily-method",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 7.5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/1461/product-1461",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 17
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/1575/product-1575",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/1917/4-1917",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 3
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/2056/product-2056",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/2214/ax-2214",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/2287/1day-2287",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 4.333333333333334
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/2316/product-2316",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 11
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/2534/product-2534",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/2810/uv-uv-2810",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 15
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/2941/ip-2941",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/2973/226-2973",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 6.666666666666667
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/3280/product-3280",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/3917/product-3917",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/4099/product-4099",
+              "clicks": 0,
+              "impressions": 7,
+              "position": 9.142857142857142
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/418/ex-418",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/489/hfc-7g-489",
+              "clicks": 0,
+              "impressions": 7,
+              "position": 4.428571428571429
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/5205/24-n-10-5205",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/5410/pg-5410",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/5428/product-5428",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/5716/3d-red-5716",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/5950/product-5950",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/5971/product-5971",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 4.666666666666666
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/5982/liposomal-vc-facial-mask-5-sheets-5982",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 11
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/products/690/5g-690",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 13
+            },
+            {
+              "label": "https://www.welmes.business/zh-TW/wholesale",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E3%82%A8%E3%82%B9%E3%82%B1%E3%83%BC%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E3%82%AF%E3%83%A9%E3%82%B7%E3%82%A8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E3%82%AF%E3%83%A9%E3%82%B7%E3%82%A8%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%97%E3%83%AD%E3%83%80%E3%82%AF%E3%83%84%E8%B2%A9%E5%A3%B2",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 38
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E3%82%B8%E3%82%A7%E3%82%AF%E3%82%B9",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 72
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E3%83%88%E3%82%A4%E3%83%AC%E3%82%BF%E3%83%AA%E3%83%BC%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 89
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E3%83%9F%E3%83%A8%E3%82%B7%E7%9F%B3%E9%B9%B8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E3%83%A6%E3%83%8B%E3%83%AA%E3%83%BC%E3%83%90",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8.5
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E3%83%A9%E3%82%A4%E3%83%95%E3%83%AC%E3%83%B3%E3%82%B8",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/%E6%98%AD%E5%92%8C%E7%B4%99%E5%B7%A5",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/zh/brands/smily-method",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/1133/3b-1133",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/1648/and-1648",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/1892/l-1892",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/2105/product-2105",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/2411/product-2411",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 17
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/2967/p-and-g-2967",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 7.333333333333333
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/3198/product-3198",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/3243/b-3243",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/4522/cosmeup-4522",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/5153/product-5153",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/5157/ex-7-5157",
+              "clicks": 0,
+              "impressions": 5,
+              "position": 7.4
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/5584/p-and-g-hs-5584",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/5935/3-5935",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/5995/nattokinase-ex-5995",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 10.5
+            },
+            {
+              "label": "https://www.welmes.business/zh/products/611/product-611",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 13.5
+            }
+          ],
+          "dimension": "page",
+          "start": "2026-09-30",
+          "end": "2026-10-29",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        },
+        "query": {
+          "rows": [
+            {
+              "label": "welmes",
+              "clicks": 16,
+              "impressions": 152,
+              "position": 2.4144736842105265
+            },
+            {
+              "label": "daiichi sekken",
+              "clicks": 1,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "smily method",
+              "clicks": 1,
+              "impressions": 7,
+              "position": 4.142857142857142
+            },
+            {
+              "label": "wella japan",
+              "clicks": 1,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "4582769961717",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "4987205014147",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 7.75
+            },
+            {
+              "label": "ag24",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "bitatto japan",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 22
+            },
+            {
+              "label": "cena",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "clinica",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 46
+            },
+            {
+              "label": "colorgenic",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "dầu xả",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 28
+            },
+            {
+              "label": "fairy restart",
+              "clicks": 0,
+              "impressions": 6,
+              "position": 4.666666666666666
+            },
+            {
+              "label": "fairy restart eye cream",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "fairy restart eye sheet mask",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "finetoday",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "h&s oil control",
+              "clicks": 0,
+              "impressions": 16,
+              "position": 9.625
+            },
+            {
+              "label": "hakugen",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 45
+            },
+            {
+              "label": "hs oil control",
+              "clicks": 0,
+              "impressions": 10,
+              "position": 2.5
+            },
+            {
+              "label": "hs shp oil control",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "japanese beauty products wholesale",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 87.66666666666667
+            },
+            {
+              "label": "japanese cosmetics wholesale",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 75
+            },
+            {
+              "label": "japanese skincare wholesale",
+              "clicks": 0,
+              "impressions": 6,
+              "position": 24.333333333333332
+            },
+            {
+              "label": "kawano paper",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7
+            },
+            {
+              "label": "kokuryudo",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "kose cosmeport",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 34.25
+            },
+            {
+              "label": "kosé cosmeport",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 29
+            },
+            {
+              "label": "life range",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "shimi ace",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9
+            },
+            {
+              "label": "smilymethod",
+              "clicks": 0,
+              "impressions": 13,
+              "position": 3.769230769230769
+            },
+            {
+              "label": "taiyo brush",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 9
+            },
+            {
+              "label": "the tokyo fairy restart",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 5.333333333333333
+            },
+            {
+              "label": "velmes",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "verdio 防曬",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 15
+            },
+            {
+              "label": "wellaton",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "wellaton 2+1",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "כמה זה עולה",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "ウェルメス",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 1
+            },
+            {
+              "label": "ジェクス",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 72
+            },
+            {
+              "label": "トイレタリージャパン",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 89
+            },
+            {
+              "label": "大王製紙",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 39
+            },
+            {
+              "label": "好",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 11
+            },
+            {
+              "label": "岩谷產業",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 51
+            },
+            {
+              "label": "歯間ブラシ 卸",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 24.5
+            },
+            {
+              "label": "河野製紙",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "蝦皮",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 11
+            },
+            {
+              "label": "邊度買到",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 20
+            },
+            {
+              "label": "那裏買到",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 26
+            },
+            {
+              "label": "제품",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            }
+          ],
+          "dimension": "query",
+          "start": "2026-09-30",
+          "end": "2026-10-29",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        },
+        "country": {
+          "rows": [
+            {
+              "label": "jpn",
+              "clicks": 30,
+              "impressions": 171,
+              "position": 4.7251461988304095
+            },
+            {
+              "label": "pak",
+              "clicks": 5,
+              "impressions": 6,
+              "position": 23.166666666666668
+            },
+            {
+              "label": "kor",
+              "clicks": 3,
+              "impressions": 36,
+              "position": 6.361111111111111
+            },
+            {
+              "label": "twn",
+              "clicks": 3,
+              "impressions": 75,
+              "position": 8.373333333333333
+            },
+            {
+              "label": "aus",
+              "clicks": 1,
+              "impressions": 11,
+              "position": 5.545454545454546
+            },
+            {
+              "label": "gbr",
+              "clicks": 1,
+              "impressions": 15,
+              "position": 3.8666666666666667
+            },
+            {
+              "label": "idn",
+              "clicks": 1,
+              "impressions": 69,
+              "position": 6.159420289855072
+            },
+            {
+              "label": "mys",
+              "clicks": 1,
+              "impressions": 4,
+              "position": 2.25
+            },
+            {
+              "label": "phl",
+              "clicks": 1,
+              "impressions": 16,
+              "position": 7.0625
+            },
+            {
+              "label": "pol",
+              "clicks": 1,
+              "impressions": 8,
+              "position": 6.125
+            },
+            {
+              "label": "sgp",
+              "clicks": 1,
+              "impressions": 4,
+              "position": 5
+            },
+            {
+              "label": "tha",
+              "clicks": 1,
+              "impressions": 63,
+              "position": 7.936507936507937
+            },
+            {
+              "label": "vnm",
+              "clicks": 1,
+              "impressions": 14,
+              "position": 12.142857142857142
+            },
+            {
+              "label": "are",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 19
+            },
+            {
+              "label": "arg",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 26.75
+            },
+            {
+              "label": "aut",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "bel",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 2.333333333333333
+            },
+            {
+              "label": "bhr",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9
+            },
+            {
+              "label": "bra",
+              "clicks": 0,
+              "impressions": 16,
+              "position": 2.875
+            },
+            {
+              "label": "brb",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "can",
+              "clicks": 0,
+              "impressions": 6,
+              "position": 3.3333333333333335
+            },
+            {
+              "label": "chl",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "chn",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 11.5
+            },
+            {
+              "label": "col",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "cyp",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 5
+            },
+            {
+              "label": "cze",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "deu",
+              "clicks": 0,
+              "impressions": 15,
+              "position": 7.6
+            },
+            {
+              "label": "dnk",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "dza",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "ecu",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "egy",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 4
+            },
+            {
+              "label": "esp",
+              "clicks": 0,
+              "impressions": 9,
+              "position": 4.555555555555555
+            },
+            {
+              "label": "eth",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "fra",
+              "clicks": 0,
+              "impressions": 20,
+              "position": 5.65
+            },
+            {
+              "label": "hkg",
+              "clicks": 0,
+              "impressions": 27,
+              "position": 14.555555555555555
+            },
+            {
+              "label": "hrv",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "ind",
+              "clicks": 0,
+              "impressions": 12,
+              "position": 6.416666666666667
+            },
+            {
+              "label": "irl",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10
+            },
+            {
+              "label": "irq",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "isr",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 1
+            },
+            {
+              "label": "ita",
+              "clicks": 0,
+              "impressions": 6,
+              "position": 7.166666666666667
+            },
+            {
+              "label": "khm",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "kwt",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "ltu",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7
+            },
+            {
+              "label": "mac",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "mar",
+              "clicks": 0,
+              "impressions": 15,
+              "position": 2.6
+            },
+            {
+              "label": "mex",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 3.6666666666666665
+            },
+            {
+              "label": "mmr",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 14
+            },
+            {
+              "label": "nga",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 104
+            },
+            {
+              "label": "nld",
+              "clicks": 0,
+              "impressions": 4,
+              "position": 4
+            },
+            {
+              "label": "pan",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 32
+            },
+            {
+              "label": "per",
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4
+            },
+            {
+              "label": "prt",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 7
+            },
+            {
+              "label": "rou",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 3
+            },
+            {
+              "label": "rus",
+              "clicks": 0,
+              "impressions": 9,
+              "position": 2.5555555555555554
+            },
+            {
+              "label": "sau",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "slv",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 6
+            },
+            {
+              "label": "svk",
+              "clicks": 0,
+              "impressions": 3,
+              "position": 4
+            },
+            {
+              "label": "swe",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 2
+            },
+            {
+              "label": "tun",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 22
+            },
+            {
+              "label": "tur",
+              "clicks": 0,
+              "impressions": 7,
+              "position": 3
+            },
+            {
+              "label": "ukr",
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8
+            },
+            {
+              "label": "usa",
+              "clicks": 0,
+              "impressions": 65,
+              "position": 12.015384615384615
+            }
+          ],
+          "dimension": "country",
+          "start": "2026-09-30",
+          "end": "2026-10-29",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        },
+        "device": {
+          "rows": [
+            {
+              "label": "MOBILE",
+              "clicks": 27,
+              "impressions": 469,
+              "position": 5.524520255863539
+            },
+            {
+              "label": "DESKTOP",
+              "clicks": 23,
+              "impressions": 281,
+              "position": 10.516014234875446
+            },
+            {
+              "label": "TABLET",
+              "clicks": 0,
+              "impressions": 8,
+              "position": 4.75
+            }
+          ],
+          "dimension": "device",
+          "start": "2026-09-30",
+          "end": "2026-10-29",
+          "source": "api",
+          "timeZone": "America/Los_Angeles",
+          "limited": false,
+          "coverage": "top_rows"
+        }
+      }
+    }
+  ],
+  "cohortPages": [
+    {
+      "label": "https://www.welmes.business/wholesale",
+      "clicks": 0,
+      "impressions": 37,
+      "position": 5.243243243243243
+    },
+    {
+      "label": "https://www.welmes.business/wholesale/skincare",
+      "clicks": 0,
+      "impressions": 36,
+      "position": 23.97222222222222
+    },
+    {
+      "label": "https://www.welmes.business/wholesale/haircare",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 29.444444444444443
+    },
+    {
+      "label": "https://www.welmes.business/wholesale/makeup",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/wholesale/bodycare",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/wholesale/fragrance",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/wholesale/beauty-tools",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/buying-guide",
+      "clicks": 0,
+      "impressions": 88,
+      "position": 5.761363636363637
+    },
+    {
+      "label": "https://www.welmes.business/brands/smily-method",
+      "clicks": 4,
+      "impressions": 82,
+      "position": 3.6463414634146343
+    },
+    {
+      "label": "https://www.welmes.business/products/5996/collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5993/wild-herb-enzyme-5993",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5992/probuty3600-5992",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5991/diamond-lychee-5991",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5990/ttf-nmn12000-5990",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5989/ttf-nmn60000-5989",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5988/ttf-nmn36000-5988",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5987/ttf-eye-area-sheets-2-sheets-6-sachets-5987",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5986/ttf-eye-sheets-2-sheets-5986",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5985/ttf-eye-sheets-60-sheets-5985",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5984/ttf-moisturizing-cream-5984",
+      "clicks": 1,
+      "impressions": 32,
+      "position": 6.34375
+    },
+    {
+      "label": "https://www.welmes.business/products/5983/ttf-eye-cream-5983",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5982/liposomal-vc-facial-mask-5-sheets-5982",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5981/cica-facial-mask-24-sheets-5981",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5980/cica-facial-mask-15-sheets-5980",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5979/cica-facial-mask-5-sheets-5979",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5978/spring-facial-mask-5-sheets-5978",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5977/original-facial-mask-30-sheets-5977",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5976/original-facial-mask-20-sheets-5976",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5975/original-facial-mask-5-sheets-5975",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    }
+  ],
+  "inspections": {
+    "checkedAt": "2026-11-02T06:39:50.293Z",
+    "results": [
+      {
+        "url": "https://www.welmes.business/wholesale",
+        "httpStatus": 200,
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "lastCrawlTime": "2026-10-19T07:55:17Z",
+        "googleCanonical": "https://www.welmes.business/wholesale"
+      },
+      {
+        "url": "https://www.welmes.business/wholesale/skincare",
+        "httpStatus": 200,
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "lastCrawlTime": "2026-10-19T01:47:09Z",
+        "googleCanonical": "https://www.welmes.business/wholesale/skincare"
+      },
+      {
+        "url": "https://www.welmes.business/wholesale/haircare",
+        "httpStatus": 200,
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "lastCrawlTime": "2026-10-19T01:49:06Z",
+        "googleCanonical": "https://www.welmes.business/wholesale/haircare"
+      },
+      {
+        "url": "https://www.welmes.business/buying-guide",
+        "httpStatus": 200,
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "lastCrawlTime": "2026-10-03T17:19:07Z",
+        "googleCanonical": "https://www.welmes.business/buying-guide"
+      },
+      {
+        "url": "https://www.welmes.business/brands/smily-method",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Crawled - currently not indexed",
+        "lastCrawlTime": "2026-10-23T15:39:21Z",
+        "googleCanonical": "https://www.welmes.business/brands/smily-method"
+      },
+      {
+        "url": "https://www.welmes.business/products/5996/collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/products/5989/ttf-nmn60000-5989",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/products/5984/ttf-moisturizing-cream-5984",
+        "httpStatus": 200,
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "lastCrawlTime": "2026-10-31T11:38:31Z",
+        "googleCanonical": "https://www.welmes.business/products/5984/ttf-moisturizing-cream-5984"
+      },
+      {
+        "url": "https://www.welmes.business/products/5983/ttf-eye-cream-5983",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google"
+      },
+      {
+        "url": "https://www.welmes.business/products/5979/cica-facial-mask-5-sheets-5979",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/products/5975/original-facial-mask-5-sheets-5975",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      }
+    ]
+  },
+  "traffic": {
+    "consented_sessions": 111,
+    "cohort_sessions": 18,
+    "cohort_organic_sessions": 3,
+    "inquiry_sessions": 3,
+    "application_sessions": 0,
+    "confirmed_ai_referral_sessions": 0,
+    "cohort_markets": [
+      {
+        "country": "JP",
+        "language": "ja",
+        "sessions": 4,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "SG",
+        "language": "en",
+        "sessions": 3,
+        "inquiry_sessions": 2,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "SG",
+        "language": "zh",
+        "sessions": 3,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "AU",
+        "language": "en",
+        "sessions": 2,
+        "inquiry_sessions": 0,
+        "organic_sessions": 2,
+        "application_sessions": 0
+      },
+      {
+        "country": "GB",
+        "language": "zh-TW",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "HK",
+        "language": "zh",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "JP",
+        "language": "en",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "KH",
+        "language": "zh",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "MY",
+        "language": "en",
+        "sessions": 1,
+        "inquiry_sessions": 1,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "PL",
+        "language": "en",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 1,
+        "application_sessions": 0
+      }
+    ],
+    "latest_collection": "2026-10-30 16:32:34.283517+00"
+  },
+  "measurementLimits": [
+    "Google uses Pacific dates and final data with a delay; site sessions use the last 30 actual days.",
+    "Google country, query and page reports are separate aggregates; do not join their rows to invent country-query attribution. URL language is content language, not visitor nationality.",
+    "Consented sessions are not all people. Enquiry instrumentation was repaired on 2026-10-18; earlier zeros cannot prove no enquiries occurred.",
+    "AI referrals require a transmitted referrer. This does not measure all AI citations or answer impressions.",
+    "Orders and revenue are not attributed to visitor sessions; do not calculate SEO revenue ROI.",
+    "Traffic measurement v2 requires a conversion after the first cohort page view. Earlier reports counted same-session co-occurrence; do not treat differences as business performance changes."
+  ],
+  "decision": {
+    "stage": "improve_discovery",
+    "fullDays": 11,
+    "expand": false
+  }
+}

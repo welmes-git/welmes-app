@@ -1,0 +1,12 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+process.chdir('/Users/kimmingyu/Developer/WELMES/app');
+loadEnvFiles();
+const db = createSupabase(createClient);
+await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+const ids=[3129,5958,3322,5960,3126,3127,3085,3086,3252,5133,1387,1377,1383,1384];
+const {data}=await db.from('products_admin').select('id,name,status,stock,sd_product_id,sd_last_checked_at').in('id',ids).order('id');
+data.forEach(x=>console.log(x.id,'|',x.status,'st='+x.stock,'sd='+x.sd_product_id,'chk='+(x.sd_last_checked_at||'NULL').slice(0,16),'|',x.name));
+console.log('--- バウンシア full line ---');
+const {data:b}=await db.from('products_admin').select('id,name,status,stock,sd_product_id,sd_last_checked_at').like('name','%バウンシア%').order('id');
+b.forEach(x=>console.log(x.id,'|',x.status,'st='+x.stock,'sd='+x.sd_product_id,'chk='+(x.sd_last_checked_at||'NULL').slice(0,16),'|',x.name.replace('【牛乳石鹸共進社】','')));

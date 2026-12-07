@@ -4,7 +4,7 @@ type CatalogSort = 'relevance' | 'popular' | 'recent' | 'newest' | 'discount' | 
 type CatalogQuery = { search?: string; category?: string | null; brands?: string[] | null; sort?: CatalogSort; limit?: number; offset?: number };
 
 const sorts = new Set(['relevance', 'popular', 'recent', 'newest', 'discount', 'price-low', 'price-high']);
-const privateFields = new Set(['originalPrice', 'wholesalePrice', 'setOptions', 'sdDealerId', 'sdDealerName']);
+const privateFields = new Set(['stock','supplyChoices','legacy_order_limit','supply_choices','originalPrice', 'wholesalePrice', 'setOptions', 'sdDealerId', 'sdDealerName']);
 const cardDetails = new Set(['description', 'descriptionI18n', 'descriptionI18nStatus', 'images']);
 const integer = (value: string | null, fallback: number, max: number) => {
   if (value === null) return fallback;
@@ -43,12 +43,15 @@ export function createCatalogHandler({ facets = loadPublicCatalogFacets, page = 
       } else return Response.json({ error: 'Unknown catalogue request' }, { status: 400 });
       const body = JSON.stringify(value, (key, item) => privateFields.has(key) || (kind === 'page' && cardDetails.has(key)) ? undefined : item);
       const snapshot = Array.isArray(value) ? value.some(item => item.snapshotGeneratedAt) : Boolean((value as { snapshotGeneratedAt?: string })?.snapshotGeneratedAt);
+      // A missing ID yields no row carrying provenance, even when read from the backup.
+      const emptyIds = Array.isArray(value) && value.length === 0;
+      const source = emptyIds ? 'unconfirmed-empty' : snapshot ? 'saved-public-catalogue' : 'live';
       return new Response(request.method === 'HEAD' ? null : body, { headers: {
         'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600',
+        'Cache-Control': source !== 'live' ? 'public, max-age=0, s-maxage=30, must-revalidate' : 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600',
         'X-Content-Type-Options': 'nosniff',
         'X-Robots-Tag': 'noindex',
-        'X-Welmes-Catalogue-Source': snapshot ? 'saved-public-catalogue' : 'live',
+        'X-Welmes-Catalogue-Source': source,
       } });
     } catch {
       return Response.json({ error: 'Catalogue temporarily unavailable' }, { status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '60' } });

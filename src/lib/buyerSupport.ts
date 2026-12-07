@@ -5,7 +5,7 @@ import type { RefObject } from 'react';
 export const buyerSupportEnabled = true;
 export const supportLocalPreview = import.meta.env.DEV;
 const supportEndpoint = supportLocalPreview ? '/api/local-support' : '/api/support';
-export interface InquiryContext { items?: {id:number;label:string;quantity?:number;variant?:string;jan?:string;brand?:string}[]; orderId?:string; country?:string; deadline?:string }
+export interface InquiryContext { items?: {id:number;label:string;quantity?:number;variant?:string;optionId?:string;unitsPerSet?:number;totalUnits?:number;jan?:string;brand?:string}[]; orderId?:string; country?:string; deadline?:string }
 export interface InquiryFile {id:string;name:string;type:string;size:number}
 export interface InquiryMessage {id:string;roomId:string;sequence?:number;content:string;role:'admin'|'member';senderName:string;createdAt:string;files:InquiryFile[]}
 export interface InquiryRoom {id:string;number:string;name:string;email:string;language:string;topic:string;context:InquiryContext;status:string;createdAt:string;updatedAt:string;lastMessage?:string;unreadAdmin:number;unreadBuyer:number;assignee?:string;assigneeName?:string;firstReplyAt?:string;lastBuyerAt?:string;revision?:number;archivedAt?:string|null;deletedAt?:string|null;deletedBy?:string;deletedReason?:string;deletedDetail?:string;notes?:{id:string;content:string;author:string;createdAt:string}[];quotes?:{id:string;amount:number;currency:string;status:string}[]}

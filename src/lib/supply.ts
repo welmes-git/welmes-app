@@ -23,7 +23,7 @@ export interface Supplier {
   notes: string;
 }
 
-export interface ProductSupply { productId: number; supplierId: string; costPrice: number }
+export interface ProductSupply { productId: number; supplierId: string; costPrice: number | null }
 
 export type PurchaseOrderStatus = 'draft' | 'sent' | 'accepted' | 'partially_received' | 'received' | 'cancelled';
 
@@ -86,7 +86,7 @@ function supplierToRow(s: Omit<Supplier, 'id' | 'isInternal'>): Record<string, u
     account_type: s.accountType || null,
     account_number: blank(s.accountNumber),
     account_holder: blank(s.accountHolder),
-    payment_terms: s.paymentTerms.trim() || '月末締め翌月末払い',
+    payment_terms: s.paymentTerms.trim() || '未確認',
     notes: blank(s.notes),
   };
 }
@@ -109,7 +109,7 @@ export async function saveSupplier(s: Omit<Supplier, 'isInternal'> | Omit<Suppli
 // ── Purchase prices ──────────────────────────────────────────────
 
 export async function fetchProductSupply(): Promise<ProductSupply[]> {
-  const { data, error } = await fetchAllRows<{ product_id: number; supplier_id: string; cost_price: number }>(
+  const { data, error } = await fetchAllRows<{ product_id: number; supplier_id: string; cost_price: number | null }>(
     (from, to) => supabase.from('product_supply')
       .select('product_id, supplier_id, cost_price', { count: from === 0 ? 'exact' : undefined })
       .order('product_id', { ascending: true })
@@ -117,21 +117,13 @@ export async function fetchProductSupply(): Promise<ProductSupply[]> {
     { keyOf: (row) => row.product_id },
   );
   if (error) { console.error('[fetchProductSupply]', error.message); return []; }
-  return (data ?? []).map((r) => ({ productId: Number(r.product_id), supplierId: r.supplier_id, costPrice: Number(r.cost_price) }));
+  return (data ?? []).map((r) => ({ productId: Number(r.product_id), supplierId: r.supplier_id, costPrice: r.cost_price == null ? null : Number(r.cost_price) }));
 }
 
 export async function saveProductSupply(productIds: number[], supplierId: string, costPrice?: number) {
   const now = new Date().toISOString();
   if (costPrice === undefined) {
-    // Reassign supplier only; keeps each product's existing cost. Chunked: the
-    // ids travel in the URL, and "select all matching" can mean thousands.
-    for (let i = 0; i < productIds.length; i += 300) {
-      const { error } = await supabase.from('product_supply')
-        .update({ supplier_id: supplierId, updated_at: now })
-        .in('product_id', productIds.slice(i, i + 300));
-      if (error) return { error };
-    }
-    return { error: null };
+    return supabase.rpc('admin_link_procurement_products', { sid: supplierId, ids: productIds });
   }
   return supabase.from('product_supply').upsert(
     productIds.map((id) => ({ product_id: id, supplier_id: supplierId, cost_price: costPrice, updated_at: now })),

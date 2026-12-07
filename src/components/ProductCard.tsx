@@ -1,3 +1,4 @@
+import { supplyStatus } from '../lib/supplyPolicy';
 import { brandDisplayName } from '../lib/brandDisplay';
 import {trackTraffic} from '../lib/trafficClient';
 import { useState } from 'react';
@@ -25,7 +26,7 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const displayName = localizedName(product, i18n.language);
-  const { isAuthenticated, currentUser, addToCart, showToast, toggleWishlist, isWishlisted, wishlistLoading, wishlistSaving, wishlistError } = useStore();
+  const { isAuthenticated, currentUser, addCartBatch, showToast, toggleWishlist, isWishlisted, wishlistLoading, wishlistSaving, wishlistError } = useStore();
   const { formatPrice, currencyInfo } = useCurrency();
   // Visitors can inspect the product; the price action opens registration.
   const [authModal, setAuthModal] = useState<'signup' | 'signin' | null>(null);
@@ -35,7 +36,8 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
   const wishlisted = isWishlisted(product.id);
   const quoteOnly = product.tags.includes('quote-only');
   const quoteCopy = quoteOnlyCopy[i18n.language] || quoteOnlyCopy.en;
-  const outOfStock = !quoteOnly && product.stock <= 0;
+  const availability = supplyStatus(product);
+  const outOfStock = ['temporary','out','discontinued'].includes(availability);
   const hasSetOptions = (product.setOptions?.length ?? 0) > 0;
   const badge = outOfStock ? null : product.tags.find((tag) => BADGE_TAGS.includes(tag));
 
@@ -59,21 +61,21 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
     setAuthModal('signup');
   };
 
-  const handleQuickAdd = (e: React.MouseEvent) => {
+  const handleQuickAdd = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (quoteOnly || !canSeePrice) return;
     if (outOfStock) {
-      showToast(t('productDetail.outOfStock'), 'error');
+      showToast(t('supply.'+availability), 'error');
       return;
     }
     // Products sold in sets must be configured on the detail page — adding them
     // here would silently bill the single-unit price.
-    if (hasSetOptions) {
+    if (hasSetOptions || availability==='request') {
       navigate(productPath(product));
       return;
     }
-    if (addToCart(product) === false) return;
+    if (!await addCartBatch([{product,quantity:1}])) return;
     showToast(t('productDetail.addedToCart'), 'success');
   };
 
@@ -107,7 +109,7 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
 
         {(badge || outOfStock) && (
           <span className="absolute left-2 top-2 min-h-[22px] min-w-[20px] max-w-[calc(100%-56px)] truncate rounded-sm border border-canvas bg-canvas px-[3px] py-[3px] text-[12px] font-medium leading-4 text-ink-700 lg:px-[7px]">
-            {outOfStock ? t('productDetail.outOfStock') : badge}
+            {outOfStock ? t('supply.'+availability) : badge}
           </span>
         )}
 
@@ -181,7 +183,8 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
             <ShoppingCart size={12} strokeWidth={1.5} className="shrink-0" />
             <span className="min-w-0 flex-1 text-pretty">
               {outOfStock
-                ? t('productDetail.outOfStock')
+                ? t('supply.'+availability)
+                : availability==='request' ? t('productDetail.orderInquiry')
                 : hasSetOptions
                 ? t('productDetail.chooseSet')
                 : t('common.addToCart')}
@@ -189,9 +192,7 @@ export default function ProductCard({ product, showQuickAdd = true }: ProductCar
           </button>
         ) : (
           <span className={`py-2 text-[12px] leading-4 ${outOfStock ? 'font-medium text-signal-error' : 'text-ink-500'}`}>
-            {outOfStock
-              ? t('productDetail.outOfStock')
-              : quoteCopy.availability}
+            {t('supply.'+availability)}
           </span>
         )}
       </div>

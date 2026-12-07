@@ -318,7 +318,7 @@ function GrowthReview({
         </p>
         <p className="text-xs text-ink-500">{a("영문 상세:")}{Object.entries(item.product.descriptionI18n?.en || {}).map(([key, value]) => `${key}: ${String(value)}`).join('\n') || a('미등록')}
         </p>
-        <p className="text-sm">{a("등록 재고")}{item.product.stock}{a("개 · 바이어 기준가 ¥")}{item.product.wholesalePrice.toLocaleString()}{a("· 세트 옵션")}{' '}
+        <p className="text-sm">{a("등록 재고")}{item.product.stock??a("미확정")}{a("개 · 바이어 기준가 ¥")}{item.product.wholesalePrice.toLocaleString()}{a("· 세트 옵션")}{' '}
           {item.product.setOptions?.length || 0}{a("개")}</p>
         <div className="border border-line p-3 text-sm">
           {item.product.setOptions?.map((option) => (

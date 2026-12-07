@@ -1,0 +1,81 @@
+{
+  "dateJST": "2026-12-04",
+  "environment": "Isolated working-source copy, synthetic users and orders, no production writes",
+  "verify": {
+    "lint": "passed",
+    "frontendTypecheck": "passed via tsc -b",
+    "apiTypecheck": "passed",
+    "clientSSRAndCatalogBuild": "passed",
+    "unitAndSchema": {
+      "tests": 663,
+      "pass": 662,
+      "fail": 0,
+      "skipped": 1
+    },
+    "ssrHTTP": {
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "browserAudit": {
+    "tests": 123,
+    "pass": 123,
+    "fail": 0,
+    "skipped": 0
+  },
+  "latestMemberAccountBrowser": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "skipped": 0
+  },
+  "adminConsoleBrowser": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "skipped": 0
+  },
+  "buyerSupportBrowser": {
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "skipped": 0
+  },
+  "separateNativeBuyerSupportSuite": {
+    "tests": 13,
+    "pass": 13,
+    "fail": 0,
+    "skipped": 0
+  },
+  "postgresRecovery": {
+    "postgres": "16.16",
+    "migrations": 81,
+    "legacyDumpRecoveredWithReviewedToc": true,
+    "concurrentOrders": 2,
+    "accepted": 1,
+    "rejected": 1,
+    "sameKeyCartRequests": 2,
+    "cartSets": 1,
+    "restoreAndCheckSeconds": 0.239,
+    "syntheticMemberOrders": 1201,
+    "archiveQueryMs": 2.126,
+    "dumpBytes": 888437
+  },
+  "snapshotSHA256": "0af39a2276db5fdab93e62c878a10f55618bff550376b00f816c61635eb88b2e",
+  "migrationSHA256": {
+    "20261204_hybrid_supply.sql": "906813d87d1c8fc24bcfcf2b61b78a62e1e2881c28bf8218371c1872490f25f9",
+    "20261205_cart_and_order_pages.sql": "ed01d0032808973d5ad6b90e17f28e6a3a0832e4a087c56a171204c455589709",
+    "20261206_supply_operations.sql": "b08d2e6de2b0ed4421eff670717145448364ae01ff1eac54fbbace1328216e5c",
+    "20261207_catalog_restore_dependencies.sql": "51e2985f76c0e0d01b119ee7abf3ad398477035315df72dd73a3f7dfa48e3380",
+    "20261208_public_supply_projection.sql": "f82fc100f4b8b254b284de5c831b4efcf781a72c9c8ed6220dec4c83ce30d64e"
+  },
+  "operationalApproval": {
+    "productionDBWrite": false,
+    "productionDeployment": false,
+    "paymentOrRefund": false,
+    "externalNotification": false,
+    "supplierOrder": false
+  }
+}

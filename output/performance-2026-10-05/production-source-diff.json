@@ -1,0 +1,86 @@
+[
+  {
+    "name": "catalog.mjs",
+    "type": "file",
+    "mode": 33188,
+    "uid": "acfba1185d9e9e1c304c00693ac4e6328231aa57",
+    "path": "server/catalog.mjs"
+  },
+  {
+    "name": "runtime.mjs",
+    "type": "file",
+    "mode": 33188,
+    "uid": "fbd1ac24112858e6b058270a9826ec85304c75a0",
+    "path": "server/runtime.mjs"
+  },
+  {
+    "name": "entry-server.tsx",
+    "type": "file",
+    "mode": 33188,
+    "uid": "0357874c6b6c52b938c8246ca8b88b4b3ad6a2ef",
+    "path": "src/entry-server.tsx"
+  },
+  {
+    "name": "crawl",
+    "type": "lambda",
+    "mode": 49590,
+    "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-7b6d340658e945136c98b8d9d19d21f068",
+    "path": "out/api/crawl"
+  },
+  {
+    "name": "fx",
+    "type": "lambda",
+    "mode": 49590,
+    "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-47d540a77f73d66dff7d5058a345af2e8f",
+    "path": "out/api/fx"
+  },
+  {
+    "name": "locale",
+    "type": "lambda",
+    "mode": 49590,
+    "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-89ea1ffe93ade6ba33b0424035d41feaef",
+    "path": "out/api/locale"
+  },
+  {
+    "name": "paypal",
+    "type": "lambda",
+    "mode": 49590,
+    "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-a8caaa670d0f2d3fa2acacae63f593490b",
+    "path": "out/api/paypal"
+  },
+  {
+    "name": "paypal-webhook",
+    "type": "lambda",
+    "mode": 49590,
+    "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-05c952d8f22f2660e423263c8591cc13a6",
+    "path": "out/api/paypal-webhook"
+  },
+  {
+    "name": "search-console",
+    "type": "lambda",
+    "mode": 49590,
+    "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-5999ab5569bfd9146cd818639410c21ae7",
+    "path": "out/api/search-console"
+  },
+  {
+    "name": "ssr",
+    "type": "lambda",
+    "mode": 49590,
+    "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-0c333b58fedd3ddaac6699daf43ecd9db0",
+    "path": "out/api/ssr"
+  },
+  {
+    "name": "support",
+    "type": "lambda",
+    "mode": 49590,
+    "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-a6ac6ac6d9c5f6703c22bd427f9ba4cad1",
+    "path": "out/api/support"
+  },
+  {
+    "name": "traffic",
+    "type": "lambda",
+    "mode": 49590,
+    "uid": "team_I8wcbXQ5UpWfsWf8MOREjCRA-09b51b6ec414f5587bcd9a7d4bb6531c45",
+    "path": "out/api/traffic"
+  }
+]

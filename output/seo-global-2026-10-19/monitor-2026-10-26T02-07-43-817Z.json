@@ -1,0 +1,235 @@
+{
+  "checkedAt": "2026-10-26T02:07:43.817Z",
+  "publicationDate": "2026-10-19T05:45:14.748Z",
+  "googlePublicationDate": "2026-10-18",
+  "coverage": {
+    "active": 5985,
+    "missing_source": 23,
+    "published": {
+      "de": 22,
+      "en": 5117,
+      "es": 22,
+      "fr": 22,
+      "id": 4641,
+      "ja": 5962,
+      "ko": 5695,
+      "ru": 22,
+      "th": 4667,
+      "vi": 4758,
+      "zh": 5651,
+      "fil": 5035,
+      "zh-TW": 5651
+    }
+  },
+  "traffic": [
+    {
+      "country": "JP",
+      "language": "ja",
+      "consented_sessions": 3,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "SG",
+      "language": "en",
+      "consented_sessions": 3,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 2,
+      "application_sessions": 0
+    },
+    {
+      "country": "AU",
+      "language": "en",
+      "consented_sessions": 2,
+      "organic_sessions": 2,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "KH",
+      "language": "en",
+      "consented_sessions": 2,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 1
+    },
+    {
+      "country": "PK",
+      "language": "en",
+      "consented_sessions": 2,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "SG",
+      "language": "zh",
+      "consented_sessions": 2,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 1,
+      "application_sessions": 0
+    },
+    {
+      "country": "GB",
+      "language": "zh-TW",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "MY",
+      "language": "en",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 1,
+      "application_sessions": 1
+    }
+  ],
+  "inspections": [
+    {
+      "url": "https://www.welmes.business/products/5972/product-5972",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-10-19T05:49:26Z",
+      "googleCanonical": "https://www.welmes.business/products/5972/product-5972"
+    },
+    {
+      "url": "https://www.welmes.business/ko/products/5972/product-5972",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-10-19T05:50:34Z",
+      "googleCanonical": "https://www.welmes.business/ko/products/5972/product-5972"
+    },
+    {
+      "url": "https://www.welmes.business/ko/products/5984/ttf-moisturizing-cream-5984",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed"
+    },
+    {
+      "url": "https://www.welmes.business/zh-TW/products/5984/ttf-moisturizing-cream-5984",
+      "verdict": "NEUTRAL",
+      "coverageState": "Excluded by ‘noindex’ tag",
+      "lastCrawlTime": "2026-10-19T07:23:57Z",
+      "googleCanonical": "https://www.welmes.business/zh-TW/products/5984/ttf-moisturizing-cream-5984"
+    },
+    {
+      "url": "https://www.welmes.business/fil/products/5984/ttf-moisturizing-cream-5984",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed"
+    },
+    {
+      "url": "https://www.welmes.business/es/products/5984/ttf-moisturizing-cream-5984",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed"
+    },
+    {
+      "url": "https://www.welmes.business/fr/products/5984/ttf-moisturizing-cream-5984",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed"
+    },
+    {
+      "url": "https://www.welmes.business/de/products/5984/ttf-moisturizing-cream-5984",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed"
+    },
+    {
+      "url": "https://www.welmes.business/ru/products/5984/ttf-moisturizing-cream-5984",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed"
+    },
+    {
+      "url": "https://www.welmes.business/wholesale/oral-care",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed"
+    },
+    {
+      "url": "https://www.welmes.business/wholesale/health-food",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed"
+    }
+  ],
+  "searchSource": "review-2026-10-26T02-06-12-913Z.json",
+  "searchByContentLanguage": {
+    "en": {
+      "observedPages": 15,
+      "clicks": 20,
+      "impressions": 410
+    },
+    "ja": {
+      "observedPages": 13,
+      "clicks": 15,
+      "impressions": 55
+    },
+    "ko": {
+      "observedPages": 18,
+      "clicks": 3,
+      "impressions": 28
+    },
+    "fil": {
+      "observedPages": 6,
+      "clicks": 2,
+      "impressions": 39
+    },
+    "id": {
+      "observedPages": 19,
+      "clicks": 1,
+      "impressions": 50
+    },
+    "th": {
+      "observedPages": 22,
+      "clicks": 1,
+      "impressions": 36
+    },
+    "zh": {
+      "observedPages": 19,
+      "clicks": 1,
+      "impressions": 25
+    },
+    "zh-TW": {
+      "observedPages": 33,
+      "clicks": 1,
+      "impressions": 63
+    },
+    "de": {
+      "observedPages": 7,
+      "clicks": 0,
+      "impressions": 12
+    },
+    "es": {
+      "observedPages": 2,
+      "clicks": 0,
+      "impressions": 2
+    },
+    "fr": {
+      "observedPages": 6,
+      "clicks": 0,
+      "impressions": 14
+    },
+    "ru": {
+      "observedPages": 2,
+      "clicks": 0,
+      "impressions": 2
+    },
+    "vi": {
+      "observedPages": 6,
+      "clicks": 0,
+      "impressions": 8
+    }
+  },
+  "limits": [
+    "Read the companion growth review for Google final dates. Top page rows do not equal all property traffic; an absent row is not proof of zero.",
+    "URL language identifies content, not visitor nationality. Country and query reports cannot be joined to invent country-keyword attribution.",
+    "Site metrics include consenting sessions only; no personal identifiers or inquiry text are exported.",
+    "AI referrers are observed visits, not all AI mentions or citations. Orders and revenue are not attributed."
+  ]
+}

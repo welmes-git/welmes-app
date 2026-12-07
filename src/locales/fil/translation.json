@@ -1,4 +1,42 @@
 {
+  "supply": {
+    "payNow": "Sisingilin ka ng PayPal kapag natapos ang pagbabayad. Susuriin namin ang supply at hihingin ang iyong pahintulot sa anumang pagbabago.",
+    "paymentHeld": "Kukumpirmahin muna namin ang suplay para sa buong order bago ang pagbabayad. Hintayin ang tagubilin sa bank transfer sa iyong order history.",
+    "wireReview": "Hiwalay naming sinusuri ang bank transfer at supply. Hihingin ang iyong pagsang-ayon sa pagbabago ng kondisyon.",
+    "response": {
+      "notice": "Hihingin namin ang inyong pagsang-ayon sa pagbabago ng dami, presyo at gastos sa pagpapadala bago ipadala ang order.",
+      "quote": "Humiling ng bagong quotation",
+      "wait": "Hintayin ang buong dami",
+      "cancel": "Humiling ng pagkansela",
+      "saved": "Naitala ang tugon",
+      "terms": "Tingnan ang mga kondisyon"
+    },
+    "noticeTemplates": {
+      "received": "Natanggap ang kahilingan sa order.",
+      "checking": "Sinusuri namin ang availability.",
+      "confirmed": "Nakumpirma ang supply.",
+      "partial": "Bahagi lamang ng dami ang available. Suriin ang mga bagong kondisyon.",
+      "delayed": "Mas matagal kaysa inaasahan ang kumpirmasyon.",
+      "failed": "Hindi makumpirma ang supply.",
+      "payment": "Suriin ang kahilingan sa pagbabayad.",
+      "ordered": "Nakumpirma ang inyong order.",
+      "cancellation": "Suriin ang status ng pagkansela at refund."
+    },
+    "progress": {"pending": "Naghihintay ng kumpirmasyon", "partial": "Bahagyang nakumpirma", "confirmed": "Nakumpirma ang suplay", "failed": "Walang makukuhang suplay", "released": "Inalis ang reserbasyon"},
+    "stock": "May stock",
+    "order": "Maaaring umorder",
+    "request": "Maaaring magtanong",
+    "temporary": "Pansamantalang hindi available",
+    "out": "Ubos na ang stock",
+    "discontinued": "Itinigil na",
+    "note": "Kukumpirmahin ang dami at oras ng paghahanda. Para sa malaking order, piliin ang mga set at magpadala ng tanong.",
+    "limit": "Kailangang kumpirmahin ang dami. Magtanong gamit ang mga napiling set.",
+    "sets": "Mga set",
+    "startDate": "Mula",
+    "endDate": "Hanggang",
+    "previous": "Nakaraan",
+    "next": "Susunod"
+  },
   "common": {
     "login": "Mag-log in",
     "logout": "Mag-log out",
@@ -293,7 +331,7 @@
     "taxDomestic": "Buwis sa pagkonsumo ({{rate}}%)",
     "shipping": "Pagpapadala",
     "shippingQuoted": "Hiwalay na kokumpirmahin",
-    "dutiesNote": "Incoterms: DAP. Kasama sa kabuuan ang mga produkto at pandaigdigang freight. Sasagutin ng tatanggap ang import duty, VAT at customs clearance fee.",
+    "dutiesNote": "Incoterms: DAP. Sasagutin ng tatanggap ang import duty, VAT at customs clearance fee.",
     "selectCountry": "Pumili ng bansa",
     "errCountry": "Piliin ang bansang padadalhan"
   },

@@ -1,0 +1,64 @@
+{
+  "appliedAt": "2026-10-26T06:03:37.703Z",
+  "authorization": "User approved proposed prices and confirmed at least 1000 units available",
+  "products": [
+    {
+      "id": 5997,
+      "jan": "4595434919012",
+      "original_price": 13000,
+      "wholesale_price": 8800,
+      "discount": 0,
+      "stock": 1000,
+      "tags": [
+        "Shampoo",
+        "Made in Japan"
+      ],
+      "set_options": [
+        {
+          "id": "SUN_FLORE_1",
+          "description": "1 unit - Initial evaluation",
+          "unitsPerSet": 1,
+          "originalPrice": 13000,
+          "wholesalePrice": 8800
+        },
+        {
+          "id": "SUN_FLORE_3",
+          "description": "3 units - Small introduction",
+          "unitsPerSet": 3,
+          "originalPrice": 39000,
+          "wholesalePrice": 25500
+        },
+        {
+          "id": "SUN_FLORE_6",
+          "description": "6 units - Recommended introduction",
+          "unitsPerSet": 6,
+          "originalPrice": 78000,
+          "wholesalePrice": 49200
+        },
+        {
+          "id": "SUN_FLORE_12",
+          "description": "12 units - Repeat orders",
+          "unitsPerSet": 12,
+          "originalPrice": 156000,
+          "wholesalePrice": 96000
+        }
+      ],
+      "cost_price": "6000.00",
+      "seo_languages": [
+        "en",
+        "ja",
+        "ko",
+        "zh",
+        "zh-TW",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ]
+    }
+  ]
+}

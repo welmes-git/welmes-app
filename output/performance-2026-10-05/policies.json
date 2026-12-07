@@ -1,0 +1,44 @@
+[
+  {
+    "tablename": "members",
+    "policyname": "members_insert",
+    "roles": "{public}",
+    "qual": null
+  },
+  {
+    "tablename": "members",
+    "policyname": "members_select",
+    "roles": "{public}",
+    "qual": "((auth_id = auth.uid()) OR is_admin())"
+  },
+  {
+    "tablename": "members",
+    "policyname": "members_update",
+    "roles": "{public}",
+    "qual": "((auth_id = auth.uid()) OR is_admin())"
+  },
+  {
+    "tablename": "products",
+    "policyname": "products_delete",
+    "roles": "{public}",
+    "qual": "is_admin()"
+  },
+  {
+    "tablename": "products",
+    "policyname": "products_insert",
+    "roles": "{public}",
+    "qual": null
+  },
+  {
+    "tablename": "products",
+    "policyname": "products_select",
+    "roles": "{public}",
+    "qual": "true"
+  },
+  {
+    "tablename": "products",
+    "policyname": "products_update",
+    "roles": "{public}",
+    "qual": "is_admin()"
+  }
+]

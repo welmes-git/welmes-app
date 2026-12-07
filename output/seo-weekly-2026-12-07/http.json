@@ -1,0 +1,21 @@
+[
+  {
+    "path": "/wholesale/skincare",
+    "status": 200,
+    "robots": "index,follow"
+  },
+  {
+    "path": "/zh-TW/products/5984/ttf-moisturizing-cream-5984",
+    "status": 200,
+    "robots": "index,follow"
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200
+  },
+  {
+    "path": "/api/catalog?kind=page&search=%EC%84%A0%EC%BC%80%EC%96%B4&limit=3",
+    "status": 200,
+    "total": 85
+  }
+]

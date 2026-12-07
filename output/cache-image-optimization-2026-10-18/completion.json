@@ -1,0 +1,13 @@
+{
+  "completedAt": "2026-10-18T14:34:23.558Z",
+  "deployment": "dpl_CCy8MfSczZ7uP5wykKBdkfCaWKcq",
+  "asset": "/assets/index-BLfNXnOB.js",
+  "productionSmoke": true,
+  "cacheVerification": true,
+  "testsPassed": 64,
+  "optimizedLocalImages": 10,
+  "optimizedStorageImages": 10,
+  "storageAdditionalBytes": 304272,
+  "planChanged": false,
+  "originalsPreserved": true
+}

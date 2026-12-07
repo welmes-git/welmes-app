@@ -1,0 +1,11 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+process.chdir('/Users/kimmingyu/Developer/WELMES/app');
+loadEnvFiles();
+const db = createSupabase(createClient);
+const a = await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+if (a.error) throw new Error('login');
+const ids = [2651,2690,2688,2591,2598,2607,2579,2616,2620,2621];
+const r = await db.from('products_admin').select('id,name,status,stock,sd_last_checked_at').in('id', ids);
+if (r.error) throw new Error(r.error.message);
+for (const row of r.data.sort((x,y)=>x.id-y.id)) console.log(row.id, '|', row.status, '| stock', row.stock, '|', row.sd_last_checked_at, '|', row.name);

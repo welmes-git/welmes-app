@@ -157,6 +157,7 @@ export function publicPathsForServer(products: Product[] | CatalogFacets): strin
     '/brands',
     '/buying-guide',
     '/about',
+    '/partners',
     ...wholesalePaths(),
     ...brandEntries(facets.brands).filter(hasPublicBrandContent).map((item) => brandPath(item.name)),
   ];

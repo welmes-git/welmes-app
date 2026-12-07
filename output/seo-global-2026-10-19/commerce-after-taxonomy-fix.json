@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-10-19T05:56:09.466Z",
+  "rows": 5990,
+  "commerceChanges": [],
+  "unchanged": true,
+  "publication": {
+    "certificates": 5963,
+    "stale_certificates": 0
+  },
+  "method": "After the initial 5990-row commerce proof, compare the same business/source fields before and after the taxonomy repair, excluding automatically generated search fields."
+}

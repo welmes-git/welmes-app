@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-11-02T06:43:45.372Z",
+  "results": [
+    {
+      "path": "/vi/products/3453/sg03-3453",
+      "status": 200,
+      "robots": "index,follow",
+      "canonical": "https://www.welmes.business/vi/products/3453/sg03-3453",
+      "h1": "Syoss Illucent Thuốc nhuộm tóc dạng sữa SG03 màu xám be dịu",
+      "jsonLd": true,
+      "noindex": false
+    },
+    {
+      "path": "/zh-TW/products/1263/5a-1263",
+      "status": 200,
+      "robots": "index,follow",
+      "canonical": "https://www.welmes.business/zh-TW/products/1263/5a-1263",
+      "h1": "Salon de Pro 無香染髮劑 快染乳液 白髮用 5A 深灰棕",
+      "jsonLd": true,
+      "noindex": false
+    }
+  ]
+}

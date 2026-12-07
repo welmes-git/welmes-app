@@ -13,11 +13,11 @@ import {cachedPublicContent} from './product-source-cache.mjs';
 export const PUBLIC_CATALOG_FIELDS = [
   'id','name','name_en','name_i18n','brand','category','subcategory','image','images','discount',
   'tags','rating','reviews','description','description_i18n','description_i18n_status','seo_languages','stock','status','created_at','updated_at',
-  'seo_slug','seo_title','seo_description','search_aliases','name_en_status','jan','seo_readiness_version',
+  'seo_slug','seo_title','seo_description','search_aliases','name_en_status','jan','seo_readiness_version','supply_status',
 ];
 const PUBLIC_COLUMNS = PUBLIC_CATALOG_FIELDS.join(',');
 const PUBLIC_FIELDS = new Set(PUBLIC_CATALOG_FIELDS);
-const SNAPSHOT_MAX_AGE_MS = 32 * 24 * 60 * 60 * 1000;
+export const SNAPSHOT_MAX_AGE_MS = 32 * 24 * 60 * 60 * 1000;
 const here = path.dirname(fileURLToPath(import.meta.url));
 let snapshotPromise;
 let catalogueQueriesPromise;
@@ -63,7 +63,7 @@ async function publicCatalogSnapshot() {
       let compressed;
       try{compressed=await fs.readFile(candidate);}catch(error){if(error.code==='ENOENT')continue;throw error;}
       const snapshot=validatePublicCatalogSnapshot(JSON.parse(gunzipSync(compressed).toString('utf8')));
-      return {generatedAt:snapshot.generatedAt,products:snapshot.products.map(publicRowToProduct)};
+      return {generatedAt:snapshot.generatedAt,products:snapshot.products.map(row=>({...publicRowToProduct(row),supplyStatus:'request'}))};
     }
     throw new Error('Public catalogue snapshot is unavailable');
   })();
@@ -126,10 +126,18 @@ function serverConfig(env = process.env) {
 
 async function queryPublic(search, { env = process.env, fetchImpl = fetch, signal } = {}, table='products_public') {
   const { url, key } = serverConfig(env);
-  const response = await publicApiFetch(`${url}/rest/v1/${table}?${search}`, {
-    headers: { apikey: key, authorization: `Bearer ${key}`, accept: 'application/json' },
-    signal: signal || AbortSignal.timeout(10_000),
+  const read=params=>publicApiFetch(`${url}/rest/v1/${table}?${params}`,{
+    headers:{apikey:key,authorization:`Bearer ${key}`,accept:'application/json'},signal:signal||AbortSignal.timeout(10_000),
   },fetchImpl);
+  let response;
+  try { response=await read(search); }
+  catch(error) {
+    const params=new URLSearchParams(search);
+    const fields=params.get('select')?.split(',') || [];
+    if(table!=='products_public'||!fields.includes('supply_status')||error.status!==400||!error.message.includes('supply_status'))throw error;
+    params.set('select',fields.filter(key=>key!=='supply_status').join(','));
+    response=await read(params);
+  }
   return response.json();
 }
 
@@ -164,7 +172,8 @@ export function publicRowToProduct(row) {
     descriptionI18nStatus: row.description_i18n_status || undefined,
     seoLanguages: row.seo_languages || undefined,
     seoReadinessVersion: row.seo_readiness_version || undefined,
-    stock: Number(row.stock || 0),
+    stock: null,
+    supplyStatus: ['stock','order','request','temporary','out','discontinued'].includes(row.supply_status) ? row.supply_status : row.status==='active' && row.stock>0 && !row.tags?.includes('quote-only') ? 'order' : 'request',
     status: row.status || 'inactive',
     setOptions: [],
   };
@@ -304,7 +313,7 @@ async function fetchIndexableProducts(options = {}) {
 
 // Match storefront visibility: inactive previews are already publicly browsable,
 // but only approved active products are eligible for individual sitemap URLs.
-const PUBLIC_LIST_COLUMNS = 'id,name,name_en,name_i18n,brand,category,subcategory,image,discount,tags,rating,reviews,stock,status,created_at,updated_at,seo_slug,name_en_status';
+const PUBLIC_LIST_COLUMNS = 'id,name,name_en,name_i18n,brand,category,subcategory,image,discount,tags,rating,reviews,supply_status,status,created_at,updated_at,seo_slug,name_en_status';
 let catalogueCache;
 export async function listPublicCatalogProducts(options = {}) {
   const config = serverConfig(options.env);
@@ -330,7 +339,7 @@ export async function listPublicFacetProducts(options={}) {
  if(publicFacetCache?.key===key&&publicFacetCache.expires>Date.now())return publicFacetCache.promise;
  const promise=(async()=>{
   const all=[];
-  for(let offset=0;;offset+=1000){const params=new URLSearchParams({select:'id,brand,category,tags,stock,status',order:'id.asc',limit:'1000',offset:String(offset)});const rows=await queryPublic(params.toString(),options);all.push(...rows.map(publicRowToProduct));if(rows.length<1000)return all;}
+  for(let offset=0;;offset+=1000){const params=new URLSearchParams({select:'id,brand,category,tags,status',order:'id.asc',limit:'1000',offset:String(offset)});const rows=await queryPublic(params.toString(),options);all.push(...rows.map(publicRowToProduct));if(rows.length<1000)return all;}
  })();publicFacetCache={key,promise,expires:Date.now()+60000};
  try{return await promise;}catch(error){if(publicFacetCache?.promise===promise)publicFacetCache=undefined;throw error;}
 }

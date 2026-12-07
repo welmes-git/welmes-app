@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-03",
+  "requests": [
+    {
+      "url": "https://www.welmes.business/brands/smily-method",
+      "status": "request_accepted",
+      "proof": "smily-index-request.jpg"
+    },
+    {
+      "url": "https://www.welmes.business/buying-guide",
+      "status": "request_accepted",
+      "proof": "guide-index-request.jpg"
+    },
+    {
+      "url": "https://www.welmes.business/brands",
+      "status": "submission_error_retry_pending",
+      "proof": "brands-request-error.jpg"
+    },
+    {
+      "url": "https://www.welmes.business/ja",
+      "status": "request_accepted",
+      "proof": "ja-index-request.jpg"
+    },
+    {
+      "url": "https://www.welmes.business/ko",
+      "status": "request_accepted",
+      "proof": "ko-index-request.jpg"
+    },
+    {
+      "url": "https://www.welmes.business/zh",
+      "status": "request_accepted",
+      "proof": "zh-index-request.jpg"
+    },
+    {
+      "url": "https://www.welmes.business/vi",
+      "status": "request_accepted",
+      "proof": "vi-index-request.jpg"
+    },
+    {
+      "url": "https://www.welmes.business/th",
+      "status": "submission_error_retry_pending",
+      "proof": "th-request-error.jpg"
+    },
+    {
+      "url": "https://www.welmes.business/id",
+      "status": "request_accepted",
+      "proof": "id-index-request.jpg"
+    },
+    {
+      "url": "https://www.welmes.business/brands",
+      "status": "request_accepted_after_retry",
+      "proof": "brands-index-request.jpg"
+    },
+    {
+      "url": "https://www.welmes.business/th",
+      "status": "request_accepted_after_retry",
+      "proof": "th-index-request.jpg"
+    }
+  ],
+  "completedAt": "2026-10-02T15:39:12.123Z"
+}

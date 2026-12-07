@@ -1,0 +1,113 @@
+{
+  "checkedAt": "2026-10-18T11:41:37.207Z",
+  "method": "Uncompressed JSON size: admin page exact JSONB arrays; catalogue scans sum serialized row bytes (exclude array separators). Old payload computed in sequential 250-row read-only batches with a 2-second statement limit; not downloaded. Not a billing meter or monthly forecast.",
+  "counts": {
+    "total": 5990,
+    "active": 5986,
+    "eligibleDescriptionTargets": 45,
+    "overviewMissing": 0
+  },
+  "checks": {
+    "summaryFieldsMatchFullDetail": true,
+    "fullDescriptionAndImagesAvailableForEditing": true,
+    "aggregateParity": true,
+    "targetEligibility": true,
+    "eligibleSampleSize": 3
+  },
+  "metrics": {
+    "adminPage50": {
+      "oldBytes": 592159,
+      "newBytes": 116163,
+      "reductionPercent": 80.38314
+    },
+    "translationCoverage": {
+      "oldBytes": 56052408,
+      "newBytes": 2416,
+      "reductionPercent": 99.99569
+    },
+    "overviewProgress": {
+      "oldBytes": 52061934,
+      "newBytes": 68,
+      "reductionPercent": 99.999869
+    },
+    "detailedFilValidation": {
+      "oldBytes": 55135878,
+      "newBytes": 14464359,
+      "reductionPercent": 73.765977
+    }
+  },
+  "writes": {
+    "productChanges": 0,
+    "translationJobs": 0,
+    "orders": 0,
+    "billingChanges": 0
+  },
+  "release": {
+    "status": "complete",
+    "deployment": "dpl_3Qj3yxDUhSNjfoye4gquuNr8Whbs",
+    "deploymentUrl": "https://welmes-erde8yy1f-welmes0001-8815s-projects.vercel.app",
+    "origin": "https://www.welmes.business",
+    "asset": "/assets/index-BqZ6HabM.js"
+  },
+  "verification": {
+    "relatedTests": {
+      "passed": 48,
+      "failed": 0
+    },
+    "publicFallbackAndPackagingTests": {
+      "passed": 13,
+      "failed": 0
+    },
+    "build": "pass",
+    "changedSourceLint": "pass",
+    "stagedHttpSmoke": {
+      "passed": 8,
+      "failed": 0
+    },
+    "productionHttpSmoke": {
+      "passed": 8,
+      "failed": 0
+    },
+    "adminLogin": "pass",
+    "adminProductList": "pass",
+    "idSearch": "pass",
+    "productEditorOriginalDescriptionCharacters": 477,
+    "productEditorOriginalSectionsPresent": true,
+    "productEditorImageAndSetOptionsPresent": true,
+    "editorSaveExecuted": false,
+    "manualDescriptionDryRun": {
+      "targets": 1,
+      "scanned": 1,
+      "ready": 1,
+      "published": 0,
+      "skipped": 1,
+      "errors": 0
+    },
+    "nameSearch": "pass",
+    "nameSearchResults": 3,
+    "editorCancelledWithoutSave": true
+  },
+  "incident": {
+    "observedDuringInitialMeasurement": true,
+    "projectRestartCount": 1,
+    "finalServiceHealth": {
+      "db": "ACTIVE_HEALTHY",
+      "auth": "ACTIVE_HEALTHY",
+      "rest": "ACTIVE_HEALTHY"
+    },
+    "rootCauseConfirmed": false,
+    "measurementChangedToBoundedBatches": true,
+    "batchSize": 250,
+    "sqlStatementLimitSeconds": 2,
+    "productDataDeleted": false,
+    "billingChanged": false
+  },
+  "artifacts": [
+    "admin-product-search.jpg",
+    "admin-editor-detail-loaded.jpg",
+    "read-audit.json",
+    "release-staged-http-smoke.json",
+    "production-http-smoke.json",
+    "supabase-unhealthy.jpg"
+  ]
+}

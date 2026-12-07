@@ -27,3 +27,17 @@ test('duplicate historical rows merge before a server quote, preserving current 
  const result=prepareReorder([line,line],[product]);assert.equal(result.items[0].quantity,4);
  const cart=mergeReorderCart([line],result.items);assert.equal(cart[0].quantity,6);assert.equal(cart[0].product,product);assert.equal(cart[0].setOption,product.setOptions[0]);assert.equal(line.quantity,2);
 });
+
+test('each SKU consumes only its own pieces across the order and existing cart', () => {
+  const caseProduct = { ...product, stock: 15 };
+  const loose = { ...product, id: 2, stock: 2, setOptions: [] };
+  const prior = [line, { product: loose, quantity: 2 }];
+  const existing = [{ ...line, quantity: 1 }];
+  const exact = prepareReorder(prior, [caseProduct, loose], existing);
+  assert.deepEqual(exact.issues, []);
+  assert.deepEqual(exact.items.map(item => item.quantity), [2, 2]);
+
+  const short = prepareReorder(prior, [caseProduct, { ...loose, stock: 1 }], existing);
+  assert.deepEqual(short.issues, [{ productId: loose.id, reason: 'stock' }]);
+  assert.deepEqual(short.items, []);
+});

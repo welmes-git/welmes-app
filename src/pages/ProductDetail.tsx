@@ -1,3 +1,5 @@
+import { supplyConfirmationCopy } from '../content/supplyConfirmationCopy';
+import { exceedsSupply, supplyStatus } from '../lib/supplyPolicy';
 import {smilyRule,smilyUnitPrice,smilyCartPricing} from '../lib/smilyPricing';
 import { buyerSupportEnabled, useBuyerSupport } from '../lib/buyerSupport';
 import { brandDisplayName } from '../lib/brandDisplay';
@@ -19,7 +21,6 @@ import ProductCard from '../components/ProductCard';
 import BuyerProductDetails from '../components/BuyerProductDetails';
 import ProductImage from '../components/ProductImage';
 import CatalogSnapshotNotice from '../components/CatalogSnapshotNotice';
-import SupplyConfirmationNotice from '../components/SupplyConfirmationNotice';
 import Nmn60000Description from '../components/Nmn60000Description';
 import { quoteOnlyCopy } from '../content/quoteOnlyCopy';
 import { sunFlorePricingCopy } from '../content/sunFlorePricingCopy';
@@ -42,10 +43,15 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
   const { id, slug } = useParams<{ id: string; slug?: string }>();
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
-  const { addToCart, isAuthenticated, currentUser, showToast, toggleWishlist, isWishlisted, wishlistLoading, wishlistSaving, wishlistError } =
+  const { addCartBatch, cartLoading, isAuthenticated, currentUser, showToast, toggleWishlist, isWishlisted, wishlistLoading, wishlistSaving, wishlistError } =
     useStore();
   const { formatPrice, currencyInfo } = useCurrency();
-  const [setQty, setSetQty] = useState<Record<string, number>>({});
+  const identity=String(catalogProductId ?? id ?? previewProduct?.id ?? '')+'|'+(currentUser?.id || '');
+  const [quantities,setQuantities]=useState<{identity:string;values:Record<string,number>}>({identity,values:{}});
+  const setQty=quantities.identity===identity?quantities.values:{};
+  const setSetQty=(update:Record<string,number>|((previous:Record<string,number>)=>Record<string,number>))=>setQuantities(previous=>({
+    identity,values:typeof update==='function'?update(previous.identity===identity?previous.values:{}):update,
+  }));
   const [activeTab, setActiveTab] = useState<'info' | 'reviews' | 'shipping'>('info');
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const isMobile = useIsMobile();
@@ -137,7 +143,7 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
   const changeQty = (setId: string, delta: number) => {
     setSetQty((prev) => ({
       ...prev,
-      [setId]: Math.max(0, (prev[setId] ?? 0) + delta),
+      [setId]: Math.min(1000000, Math.max(0, (prev[setId] ?? 0) + delta)),
     }));
   };
 
@@ -151,7 +157,7 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
     ? (product.setOptions ?? []).filter((opt) => (setQty[opt.id] ?? 0) > 0)
     : [];
 
-  const handleAddToCart = () => {
+  const handleAddToCart = async () => {
     if (previewProduct) return;
     if (!isAuthenticated) {
       showToast(t('productDetail.loginToAddCart'), 'info');
@@ -163,26 +169,15 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
       return;
     }
     if (!product || quoteOnly || !canSeePrice) return;
-    if (product.stock <= 0) {
-      showToast(t('productDetail.outOfStock'), 'error');
-      return;
-    }
     if (selectedSets.length === 0) {
       showToast(t('productDetail.selectAtLeastOne'), 'info');
       return;
     }
-    // `stock` is in pieces, so compare against total pieces across the sets
-    const requestedUnits = selectedSets.reduce(
-      (sum, opt) => sum + (setQty[opt.id] ?? 0) * opt.unitsPerSet,
-      0,
-    );
-    if (requestedUnits > product.stock) {
-      showToast(t('productDetail.notEnoughStock'), 'error');
+    if (exceedsSupply([...useStore.getState().cart,...selection], product)) {
+      showToast(t('supply.limit'), 'info');
       return;
     }
-    for (const opt of selectedSets) {
-      if (addToCart(product, setQty[opt.id], sunFlore ? { ...opt, description: optionLabel(opt) } : opt) === false) return;
-    }
+    if (!await addCartBatch(selection)) return;
     showToast(`${selectedSets.length} set(s) ${t('productDetail.addedToCart')}`, 'success');
     setSetQty({});
   };
@@ -190,7 +185,7 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
   const handleOrderInquiry = () => {
     if(!product)return;
     if(buyerSupportEnabled){
-      const selected=(product.setOptions || []).filter(option=>setQty[option.id]>0).map(option=>({id:product.id,label:displayName,brand:brandDisplayName(product.brand,i18n.language),jan:product.jan,quantity:setQty[option.id],variant:sunFlore ? optionLabel(option) : option.description}));
+      const selected=(product.setOptions || []).filter(option=>setQty[option.id]>0).map(option=>({id:product.id,label:displayName,brand:brandDisplayName(product.brand,i18n.language),jan:product.jan,quantity:setQty[option.id],optionId:option.id,unitsPerSet:option.unitsPerSet,totalUnits:setQty[option.id]*option.unitsPerSet,variant:sunFlore ? optionLabel(option) : option.description}));
       useBuyerSupport.getState().show({items:selected.length?selected:[{id:product.id,label:displayName,brand:brandDisplayName(product.brand,i18n.language),jan:product.jan}]});
     }
     else navigate(`/support?product=${product.id}&name=${encodeURIComponent(displayName.slice(0,120))}`);
@@ -243,10 +238,10 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
           className={`${box} flex items-center justify-center text-ink-700 hover:bg-sunken disabled:opacity-30`}>
           <Minus size={11} />
         </button>
-        <span className={`${size === 'sm' ? 'h-7 w-9' : 'h-9 w-11'} flex items-center justify-center border-x border-line-strong text-[13px] font-medium tabular-nums text-ink-900`}>
-          {qty}
-        </span>
-        <button type="button" aria-label="+" onClick={() => changeQty(setId, 1)} disabled={!canSeePrice || (product?.setOptions?.find(option=>option.id===setId)?.unitsPerSet ?? Infinity) * (qty + 1) > (product?.stock ?? 0)}
+        <input aria-label={`${setId} · ${t('supply.sets')}`} inputMode="numeric" value={qty || ''} placeholder="0" disabled={!canSeePrice}
+          onChange={e => { const raw=e.target.value; if (/^\d{0,7}$/.test(raw) && Number(raw)<=1000000) setSetQty(prev=>({...prev,[setId]:Number(raw)})); }}
+          className={`${size === 'sm' ? 'h-7 w-12' : 'h-9 w-14'} text-center border-x border-line-strong text-[13px] font-medium tabular-nums`} />
+        <button type="button" aria-label="+" onClick={() => changeQty(setId, 1)} disabled={!canSeePrice || qty>=1000000}
           className={`${box} flex items-center justify-center text-ink-700 hover:bg-sunken disabled:opacity-30`}>
           <Plus size={11} />
         </button>
@@ -393,20 +388,24 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
                   {tag}
                 </span>
               ))}
-              <span className="text-[11.5px] tabular-nums text-ink-500">
-                {product.stock <= 0 && !quoteOnly
-                  ? t('productDetail.outOfStock')
-                  : quoteCopy.availability}
-              </span>
+
             </div>
 
             </>}
-            {!previewProduct && <SupplyConfirmationNotice context={{items:[{id:product.id,label:localizedName(product,i18n.language),brand:brandDisplayName(product.brand,i18n.language),jan:product.jan}]}} />}
+            {!previewProduct && <aside data-supply-confirmation className="my-4 border border-line bg-sunken p-3 text-xs leading-5">
+              <strong>{t('supply.'+supplyStatus(product))}</strong>
+              {['order','request'].includes(supplyStatus(product)) && <p>{t('supply.note')}</p>}
+              <button type="button" className="mt-1 underline" onClick={handleOrderInquiry}>{(supplyConfirmationCopy[i18n.language] || supplyConfirmationCopy.en).action}</button>
+            </aside>}
+            {canSeePrice && selection.length>0 && selection.every(line=>line.quantity<=10000 && line.quantity*line.setOption.unitsPerSet<=1000000) &&
+              <Link className="mb-2 inline-block text-xs underline" to="/quotations" state={{owner:currentUser?.id,supplyQuote:selection.map(line=>({id:product.id,option:line.setOption.id,pack:line.setOption.unitsPerSet,qty:line.quantity,label:displayName}))}}>
+                {t('rfq.requestTitle',{defaultValue:'Request a quotation'})}
+              </Link>}
             {smily&&<div className="mb-5 rounded-sm border border-line bg-[#FAFAF8] p-4 text-sm leading-6">
               <h2 className="font-medium">{t('smilyPricing.title')}</h2>
               {canSeePrice&&<><p className="mt-2">{t('smilyPricing.tiers')}</p><p className="mt-2">{t('smilyPricing.trial')}</p><p className="mt-2">{t('smilyPricing.terms')}</p><p className="mt-3 font-medium">{t('smilyPricing.applied',{percent:selectionPrice.percent})}</p></>}
-              {product.stock<=0&&<p className="mt-3 text-ink-500">{t('smilyPricing.availability')}</p>}
-              {caseOption&&product.stock<caseOption.unitsPerSet&&<p className="mt-3 text-ink-500">{t('smilyPricing.caseUnavailable',{count:caseOption.unitsPerSet})}</p>}
+              {!product.supplyChoices && supplyStatus(product)==='request'&&<p className="mt-3 text-ink-500">{t('smilyPricing.availability')}</p>}
+              {!product.supplyChoices && caseOption&&(product.legacyOrderLimit??product.stock??0)<caseOption.unitsPerSet&&<p className="mt-3 text-ink-500">{t('smilyPricing.caseUnavailable',{count:caseOption.unitsPerSet})}</p>}
             </div>}
             {/* Set Order Table */}
             {previewProduct ? previewControls : quoteOnly ? (
@@ -590,7 +589,7 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
                 <Share2 size={18} />
               </button>
               {!quoteOnly && <button
-                disabled={!!previewProduct || (!!smily && product.stock<=0)}
+                disabled={!!previewProduct || cartLoading || (canSeePrice && !['stock','order'].includes(supplyStatus(product)))}
                 onClick={handleAddToCart}
                 className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border-[1.5px] border-ink-900 bg-canvas text-[14px] font-bold text-ink-900 transition-colors hover:bg-sunken"
               >
@@ -704,19 +703,17 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
                     <tr className="border-b border-line">
                       <td className="py-2.5 text-ink-500">{t('productDetail.stock')}</td>
                       <td className="py-2.5 text-ink-700">
-                        {quoteOnly ? quoteCopy.availability : previewProduct ? t('brands.drafts.unknown') : product.stock <= 0 ? t('productDetail.outOfStock') : quoteCopy.availability}
+                        {previewProduct ? t('brands.drafts.unknown') : t('supply.'+supplyStatus(product))}
                       </td>
                     </tr>
                     <tr>
                       <td className="py-2.5 text-ink-500">{t('productDetail.status')}</td>
                       <td className="py-2.5">
                         <span className="inline-flex items-center gap-1.5 text-[12px] text-ink-700">
-                          <span className={`h-1.5 w-1.5 rounded-full ${quoteOnly ? 'bg-ink-300' : product.stock <= 0 ? 'bg-signal-error' : 'bg-ink-300'}`} />
+                          <span className={`h-1.5 w-1.5 rounded-full ${quoteOnly ? 'bg-ink-300' : supplyStatus(product)==='out' ? 'bg-signal-error' : 'bg-ink-300'}`} />
                           {/* The displayed quantity is not audited physical stock, so
                               "in stock" is only claimed for confirmed availability. */}
-                          {quoteOnly ? quoteCopy.availability : previewProduct ? t('productDetail.comingSoon') : product.stock <= 0
-                            ? t('productDetail.outOfStock')
-                            : quoteCopy.availability}
+                          {previewProduct ? t('productDetail.comingSoon') : t('supply.'+supplyStatus(product))}
                         </span>
                       </td>
                     </tr>

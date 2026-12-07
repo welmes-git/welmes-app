@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-06",
+  "project": "thookpcnwjbtjoiyzesh",
+  "functions": [
+    {
+      "name": "member-mail-worker",
+      "version": 5
+    },
+    {
+      "name": "send-email",
+      "version": 6
+    }
+  ],
+  "databaseMigration": "20261030_member_mail_delivery.sql",
+  "testsPassed": 8,
+  "health": {
+    "status": 200,
+    "configured": true
+  },
+  "unauthenticatedStatus": 401,
+  "cronActive": true,
+  "customerTestMessagesSent": 0
+}

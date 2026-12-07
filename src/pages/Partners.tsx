@@ -1,0 +1,487 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight, BarChart3, ChartNoAxesCombined, CircleHelp, Copy, Link2, PackageSearch, Search, Wallet, Download } from 'lucide-react';
+import { useStore } from '../store/useStore';
+import { supabase } from '../lib/supabase';
+import { serializeAffiliateCsv } from '../lib/affiliateCsv';
+
+type Application = {
+  id: string;
+  status: string;
+  review_reason: string | null;
+  created_at: string;
+};
+
+type AffiliateProduct = {
+  product: {
+    id: number;
+    name: string;
+    name_en?: string | null;
+    brand?: string | null;
+    category?: string | null;
+    image?: string | null;
+    jan?: string | null;
+    supply_status?: string;
+  };
+  direct_rate_bps: number;
+};
+
+type AffiliateLink = {
+  id: string;
+  code: string;
+  product_id: number;
+  channel_label: string | null;
+  campaign_label: string | null;
+  status: string;
+  created_at: string;
+};
+
+const navigation = [
+  { path: '/partners/dashboard', label: 'Overview', icon: ChartNoAxesCombined },
+  { path: '/partners/products', label: 'Products', icon: PackageSearch },
+  { path: '/partners/links', label: 'Links', icon: Link2 },
+  { path: '/partners/earnings', label: 'Earnings', icon: Wallet },
+  { path: '/partners/analytics', label: 'Analytics', icon: BarChart3 },
+  { path: '/partners/payouts', label: 'Payouts', icon: Wallet },
+  { path: '/partners/resources', label: 'Resources', icon: CircleHelp },
+  { path: '/partners/settings', label: 'Settings', icon: CircleHelp },
+];
+
+type PartnerReport = {
+  generated_at: string;
+  days: number;
+  balance: { available_minor: number; net_balance_minor: number; paid_minor: number; confirmed_gross_minor: number; confirmed_net_minor: number };
+  kpis: { estimated_minor: number; on_hold_minor: number; confirmed_minor: number; paid_minor: number; qualified_clicks: number; attributed_orders: number; paid_orders: number; referred_sales_minor: number };
+  daily: { day: string; clicks: number; orders: number; sales_minor: number; commission_minor: number }[];
+  links: (AffiliateLink & { qualified_clicks: number; orders: number; sales_minor: number })[];
+  earnings: { id: number; type: string; status: string; amount_minor: number; created_at: string; reason: string; product_id: number | null; rate_bps: number | null; eligible_net_minor: number | null; order_line_id: number | null }[];
+  payouts: { id: string; amount_minor: number; status: string; period_start: string; period_end: string; requested_at: string; paid_at: string | null; reason: string | null; transfer_reference: string | null; evidence_reference: string | null }[];
+  profile: { account_status: string; partner_type: string; application_id: string; country: string; language: string; contact_name: string; contact_email: string; business_name: string | null; channels: { type: string; url: string }[] };
+  terms: { version: string; accepted_at: string; source: string }[];
+};
+
+export default function Partners() {
+  const location = useLocation();
+  const { isAuthenticated } = useStore();
+  const [application, setApplication] = useState<Application | null>(null);
+  const [accountStatus, setAccountStatus] = useState<'loading' | 'active' | 'none' | 'error'>('loading');
+  const [submitting, setSubmitting] = useState(false);
+  const [message, setMessage] = useState('');
+  const [productSearch, setProductSearch] = useState('');
+  const [productCategory, setProductCategory] = useState('');
+  const [linkChannelLabel, setLinkChannelLabel] = useState('');
+  const [linkCampaignLabel, setLinkCampaignLabel] = useState('');
+  const [rateFilter, setRateFilter] = useState('all');
+  const [productSort, setProductSort] = useState('newest');
+  const [productPage, setProductPage] = useState(0);
+  const [products, setProducts] = useState<AffiliateProduct[]>([]);
+  const [productTotal, setProductTotal] = useState(0);
+  const [productsLoading, setProductsLoading] = useState(false);
+  const [productsError, setProductsError] = useState('');
+  const [creatingProductId, setCreatingProductId] = useState<number | null>(null);
+  const [links, setLinks] = useState<AffiliateLink[]>([]);
+  const [linksLoading, setLinksLoading] = useState(false);
+  const [linksError, setLinksError] = useState('');
+  const [report, setReport] = useState<PartnerReport | null>(null);
+  const [reportError, setReportError] = useState('');
+  const [reportLoading, setReportLoading] = useState(false);
+  const [reportDays, setReportDays] = useState(30);
+  const [payoutSubmitting, setPayoutSubmitting] = useState(false);
+  const [programStatus,setProgramStatus] = useState<{applications_open:boolean;link_creation_enabled:boolean;payout_requests_enabled:boolean;minimum_payout_minor:number}|null>(null);
+  const [form, setForm] = useState({
+    partnerType: 'creator', country: 'JP', language: 'en', contactName: '', email: '', businessName: '',
+    channelType: 'website', channelUrl: '', accepted: false,
+  });
+  const isApply = location.pathname === '/partners/apply';
+  const activeNav = navigation.find(item => location.pathname.startsWith(item.path));
+  const enabled=programStatus?.applications_open ?? false;
+  const linkCreationEnabled=programStatus?.link_creation_enabled ?? false;
+
+  useEffect(()=>{
+    let live=true;
+    void supabase.rpc('affiliate_public_status').then(({data})=>{if(live&&data)setProgramStatus(data as typeof programStatus);});
+    return()=>{live=false;};
+  },[]);
+
+  useEffect(() => {
+    const reportPaths = ['/partners/dashboard','/partners/analytics','/partners/earnings','/partners/payouts','/partners/settings','/partners/links'];
+    if (accountStatus !== 'active' || !reportPaths.includes(location.pathname)) return;
+    let live = true;
+    const timer=window.setTimeout(() => {
+      setReportLoading(true);
+      setReportError('');
+      void supabase.rpc('affiliate_partner_report', { p_days: reportDays }).then(({ data, error }) => {
+        if (!live) return;
+        if (error) {
+          setReport(null);
+          setReportError('Partner reporting data could not be loaded.');
+        } else setReport(data as PartnerReport);
+        setReportLoading(false);
+      });
+    },0);
+    return () => { live = false; window.clearTimeout(timer); };
+  }, [accountStatus, location.pathname, reportDays]);
+
+  useEffect(() => {
+    let live = true;
+    async function loadPartnerState() {
+      if (!isAuthenticated) {
+        if (live) setAccountStatus('none');
+        return;
+      }
+      const { data: auth } = await supabase.auth.getUser();
+      const authId = auth.user?.id;
+      if (!authId) {
+        if (live) setAccountStatus('error');
+        return;
+      }
+      const [accountResult, applicationResult] = await Promise.all([
+        supabase.from('affiliate_accounts').select('id,status').eq('auth_user_id', authId).maybeSingle(),
+        supabase.from('affiliate_applications').select('id,status,review_reason,created_at').eq('auth_user_id', authId).order('created_at', { ascending: false }).limit(1).maybeSingle(),
+      ]);
+      if (!live) return;
+      if (accountResult.error || applicationResult.error) {
+        setAccountStatus('error');
+        return;
+      }
+      setAccountStatus(accountResult.data?.status === 'active' ? 'active' : 'none');
+      setApplication(applicationResult.data as Application | null);
+    }
+    void loadPartnerState();
+    return () => { live = false; };
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (accountStatus !== 'active' || location.pathname !== '/partners/products') return;
+    let live = true;
+    const [minRate, maxRate] = rateFilter === 'all' ? [null, null] : rateFilter === '200' ? [200, 200] : [Number(rateFilter), null];
+    const request = window.setTimeout(() => {
+      if (!live) return;
+      setProductsLoading(true);
+      setProductsError('');
+      void supabase.rpc('affiliate_search_products', {
+        p_search: productSearch.trim() || null,
+        p_category: productCategory.trim() || null,
+        p_min_rate_bps: minRate,
+        p_max_rate_bps: maxRate,
+        p_sort: productSort,
+        p_limit: 24,
+        p_offset: productPage * 24,
+      }).then(({ data, error }) => {
+        if (!live) return;
+        if (error) {
+          setProductsError(error.message.includes('CLOSED')
+            ? 'Product discovery and link creation are currently closed.'
+            : 'Products could not be loaded. Try again later.');
+          setProducts([]);
+          setProductTotal(0);
+        } else {
+          const result = data as { items?: AffiliateProduct[]; total?: number };
+          setProducts(result.items || []);
+          setProductTotal(Number(result.total || 0));
+        }
+        setProductsLoading(false);
+      });
+    }, 0);
+    return () => { live = false; window.clearTimeout(request); };
+  }, [accountStatus, location.pathname, productSearch, productCategory, rateFilter, productSort, productPage]);
+
+  useEffect(() => {
+    if (accountStatus !== 'active' || location.pathname !== '/partners/links') return;
+    let live = true;
+    const request = window.setTimeout(() => {
+      if (!live) return;
+      setLinksLoading(true);
+      setLinksError('');
+      void supabase.from('affiliate_links')
+        .select('id,code,product_id,channel_label,campaign_label,status,created_at')
+        .order('created_at', { ascending: false })
+        .limit(100)
+        .then(({ data, error }) => {
+          if (!live) return;
+          if (error) setLinksError('Links could not be loaded. Try again later.');
+          else setLinks((data || []) as AffiliateLink[]);
+          setLinksLoading(false);
+        });
+    }, 0);
+    return () => { live = false; window.clearTimeout(request); };
+  }, [accountStatus, location.pathname]);
+
+  async function copyLink(code: string) {
+    const url = new URL(`/r/${encodeURIComponent(code)}`, window.location.origin).toString();
+    await navigator.clipboard.writeText(url);
+    setMessage('Affiliate link copied.');
+  }
+
+  async function createProductLink(productId: number) {
+    setCreatingProductId(productId);
+    setMessage('');
+    const idempotencyKey = crypto.randomUUID();
+    const { data, error } = await supabase.rpc('create_affiliate_product_link', {
+      p_product_id: productId,
+      p_channel_label: linkChannelLabel.trim() || null,
+      p_campaign_label: linkCampaignLabel.trim() || null,
+      p_idempotency_key: idempotencyKey,
+    });
+    setCreatingProductId(null);
+    if (error || !data) {
+      setMessage(error?.message.includes('CLOSED')
+        ? 'Link creation is currently closed.'
+        : 'This product is not available for affiliate links.');
+      return;
+    }
+    const created = data as AffiliateLink;
+    setLinks(current => [created, ...current.filter(link => link.id !== created.id)]);
+    try {
+      await copyLink(created.code);
+    } catch {
+      setMessage(`Link created: ${new URL(`/r/${encodeURIComponent(created.code)}`, window.location.origin)}`);
+    }
+  }
+
+  async function submitProductSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setProductPage(0);
+  }
+
+  async function setLinkStatus(link: AffiliateLink, status: 'active' | 'disabled') {
+    const { data, error } = await supabase.rpc('set_affiliate_link_status', { p_link_id: link.id, p_status: status });
+    if (error) {
+      setMessage(error.message.includes('CLOSED') ? 'Links cannot be reactivated while the program is closed.' : 'Link status could not be updated.');
+      return;
+    }
+    setLinks(current => current.map(item => item.id === link.id ? { ...item, status: String(data) } : item));
+    setMessage(status === 'disabled' ? 'Link deactivated.' : 'Link reactivated.');
+  }
+
+  async function submitApplication(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setMessage('');
+    if (!enabled) {
+      setMessage('Applications are currently closed.');
+      return;
+    }
+    if (!form.accepted) {
+      setMessage('Accept the program terms and advertising disclosure to continue.');
+      return;
+    }
+    setSubmitting(true);
+    const { data, error } = await supabase.rpc('submit_affiliate_application', {
+      p_partner_type: form.partnerType,
+      p_country_code: form.country,
+      p_language: form.language,
+      p_contact_name: form.contactName.trim(),
+      p_contact_email: form.email.trim(),
+      p_business_name: form.businessName.trim() || null,
+      p_channels: [{ type: form.channelType, url: form.channelUrl.trim() }],
+      p_terms_version: 'pilot-1',
+    });
+    setSubmitting(false);
+    if (error) {
+      setMessage(error.message.includes('CLOSED') ? 'Applications are currently closed.' : 'We could not submit your application. Review the details and try again.');
+      return;
+    }
+    setApplication({ id: String(data), status: 'submitted', review_reason: null, created_at: new Date().toISOString() });
+    setMessage('Application submitted for review.');
+  }
+
+  async function requestPayout() {
+    if (!report || report.balance.available_minor < 1000) return;
+    setPayoutSubmitting(true);
+    setMessage('');
+    const tokyo = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Tokyo' }));
+    const period = new Date(Date.UTC(tokyo.getFullYear(), tokyo.getMonth() - 1, 1)).toISOString().slice(0, 10);
+    const { error } = await supabase.rpc('affiliate_request_payout', { p_period_start: period, p_idempotency_key: crypto.randomUUID() });
+    setPayoutSubmitting(false);
+    if (error) setMessage(error.message.includes('CLOSED') ? 'Payout requests are currently closed.' : error.message.includes('MINIMUM') ? 'The minimum payout balance has not been reached.' : 'Payout request could not be submitted.');
+    else {
+      setMessage('Payout request submitted for review.');
+      const { data } = await supabase.rpc('affiliate_partner_report', { p_days: reportDays });
+      if (data) setReport(data as PartnerReport);
+    }
+  }
+
+  function downloadAnalytics() {
+    if (!report) return;
+    const rows = [['Day','Qualified clicks','Attributed orders','Paid sales (JPY)','Commission entries (JPY)'], ...report.daily.map(row => [row.day,String(row.clicks),String(row.orders),String(row.sales_minor),String(row.commission_minor)])];
+    const csv = serializeAffiliateCsv(rows);
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const anchor = document.createElement('a'); anchor.href=url; anchor.download='welmes-partner-analytics.csv'; anchor.click(); URL.revokeObjectURL(url);
+  }
+
+  const title = activeNav?.label || (isApply ? 'Apply to WELMES Partners' : 'WELMES Partners');
+
+  return <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-8 lg:py-12">
+    {location.pathname === '/partners' ? <>
+      <section className="grid gap-10 border-b border-line pb-12 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[.12em] text-ink-500">WELMES BUSINESS</p>
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight text-ink-900 sm:text-5xl">WELMES Partners</h1>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-ink-700">Share Japanese beauty and wellness products with your audience. Approved partners can earn up to 3% on qualifying, paid orders.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link to={enabled ? '/partners/apply' : '/partners/apply'} className="inline-flex min-h-11 items-center gap-2 bg-ink-900 px-5 text-sm font-medium text-white hover:bg-ink-700">Join WELMES Partners <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link to="/login?returnTo=%2Fpartners%2Fdashboard" className="inline-flex min-h-11 items-center border border-line-strong px-5 text-sm font-medium text-ink-900">Partner login</Link>
+          </div>
+          {!enabled && <p className="mt-3 text-sm text-ink-500" role="status">Applications are not open yet.</p>}
+        </div>
+        <div className="grid grid-cols-3 border-y border-line py-5">
+          <div className="pr-3"><p className="text-2xl font-semibold tabular-nums text-ink-900">1–3%</p><p className="mt-1 text-xs text-ink-500">Commission range</p></div>
+          <div className="border-l border-line px-4"><p className="text-2xl font-semibold tabular-nums text-ink-900">24h</p><p className="mt-1 text-xs text-ink-500">Pilot attribution</p></div>
+          <div className="border-l border-line pl-4"><p className="text-2xl font-semibold tabular-nums text-ink-900">JPY</p><p className="mt-1 text-xs text-ink-500">Pilot settlement</p></div>
+        </div>
+      </section>
+      <section className="grid gap-10 border-b border-line py-10 md:grid-cols-3">
+        {[
+          ['01', 'Apply', 'Tell us about your business or publishing channels. Applications are reviewed before access is granted.'],
+          ['02', 'Share', 'Create approved product links and share clear affiliate disclosures with your audience.'],
+          ['03', 'Earn', 'Eligible JPY orders are reviewed for payment, delivery and returns before monthly settlement.'],
+        ].map(([n, heading, body]) => <article key={n}><p className="text-xs font-medium text-ink-500">{n}</p><h2 className="mt-3 text-lg font-semibold text-ink-900">{heading}</h2><p className="mt-2 max-w-sm text-sm leading-6 text-ink-700">{body}</p></article>)}
+      </section>
+      <section className="grid gap-10 py-10 md:grid-cols-[.8fr_1.2fr]">
+        <div><h2 className="text-2xl font-semibold text-ink-900">Example earnings</h2><p className="mt-3 text-sm leading-6 text-ink-700">Illustration only. Actual commission depends on approved products, order eligibility, returns and the rate fixed when the order is created.</p></div>
+        <div className="max-w-xl border border-line p-5">
+          <div className="flex items-baseline justify-between gap-4"><span className="text-sm text-ink-700">Eligible net product sales</span><span className="font-medium tabular-nums text-ink-900">¥100,000</span></div>
+          <div className="mt-3 flex items-baseline justify-between gap-4"><span className="text-sm text-ink-700">Illustrative rate</span><span className="font-medium tabular-nums text-ink-900">2%</span></div>
+          <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-line pt-4"><span className="text-sm font-semibold text-ink-900">Illustrative commission</span><span className="text-xl font-semibold tabular-nums text-ink-900">¥2,000</span></div>
+        </div>
+      </section>
+      <section className="border-t border-line py-8">
+        <h2 className="text-xl font-semibold text-ink-900">Frequently asked questions</h2>
+        <div className="mt-4 divide-y divide-line border-y border-line">
+          {[
+            ['Do I need a wholesale account?', 'No. WELMES Partners access is separate from buyer approval and does not grant wholesale pricing or ordering permissions.'],
+            ['How is an order attributed?', 'The pilot proposal uses the last eligible affiliate click within 24 hours before the first order is created. The final rules require operational approval.'],
+            ['Which orders qualify?', 'Only approved products in eligible JPY orders are considered. Self-purchases, unpaid or cancelled orders, excluded products, non-JPY orders and orders without reliable product-level refund allocation are excluded or held.'],
+            ['When are commissions confirmed?', 'A paid order remains pending until eligible product amounts, shipment evidence and the applicable return period have been verified. Refunds can reduce or reverse commission.'],
+            ['How are payouts handled?', 'The pilot proposal uses monthly JPY settlement, a ¥1,000 minimum and manual transfer reconciliation. Payment countries, tax handling and final dates are still under review.'],
+          ].map(([question, answer]) => <details key={question} className="group py-4"><summary className="cursor-pointer list-none pr-6 text-sm font-medium text-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{question}</summary><p className="mt-3 max-w-3xl text-sm leading-6 text-ink-700">{answer}</p></details>)}
+        </div>
+      </section>
+      <section id="program-terms" className="border-t border-line py-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-3"><h2 className="text-xl font-semibold text-ink-900">Program terms and privacy</h2><span className="text-xs font-medium text-ink-500">Pilot draft · review pending</span></div>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-ink-700">The pilot proposal covers eligibility, last-click attribution, approved product rates, advertising disclosure, cancellation and refund adjustments, shipment-based confirmation, JPY monthly settlement and manual payment reconciliation. Final country eligibility, legal terms, privacy retention and tax treatment have not been approved. Do not treat this summary as the final program agreement.</p>
+        <nav className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm underline"><Link to="/terms">Store terms</Link><Link to="/privacy">Privacy notice</Link><Link to="/partners/resources">Advertising guidance</Link></nav>
+      </section>
+    </> : <div className="grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
+      <aside className="lg:border-r lg:border-line lg:pr-6">
+        <Link to="/partners" className="text-sm font-medium text-ink-900">WELMES Partners</Link>
+        <nav aria-label="Partner navigation" className="mt-5 grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
+          {navigation.map(({ path, label, icon: Icon }) => <Link key={path} to={path} aria-current={location.pathname.startsWith(path) ? 'page' : undefined} className={`flex min-h-10 items-center gap-2 px-3 text-sm ${location.pathname.startsWith(path) ? 'bg-sunken font-medium text-ink-900' : 'text-ink-700 hover:bg-sunken'}`}><Icon size={16} aria-hidden="true" />{label}</Link>)}
+        </nav>
+      </aside>
+      <section className="min-w-0">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+          <div><p className="text-xs uppercase tracking-[.1em] text-ink-500">Partner workspace</p><h1 className="mt-2 text-2xl font-semibold text-ink-900">{isApply ? 'Apply to WELMES Partners' : title}</h1></div>
+          {accountStatus === 'active' && <span className="border border-[#9ac6ad] px-2.5 py-1 text-xs font-medium text-[#17603b]">Approved partner</span>}
+        </div>
+        {isApply ? <div className="max-w-3xl py-6">
+          {application && <div className="mb-6 border border-line bg-sunken p-4" role="status"><p className="font-medium text-ink-900">Application status: {application.status.replaceAll('_', ' ')}</p>{application.review_reason && <p className="mt-2 text-sm text-ink-700">{application.review_reason}</p>}</div>}
+          {!isAuthenticated ? <div className="py-8"><p className="text-sm text-ink-700">Sign in or create a WELMES account to apply.</p><div className="mt-4 flex gap-3"><Link className="bg-ink-900 px-4 py-2.5 text-sm text-white" to="/login?returnTo=%2Fpartners%2Fapply">Sign in</Link><Link className="border border-line-strong px-4 py-2.5 text-sm" to="/register">Create account</Link></div></div> : <form onSubmit={submitApplication} className="grid gap-5 py-6 sm:grid-cols-2">
+            <label className="grid gap-2 text-sm font-medium text-ink-700">Partner type<select className="h-11 border border-line-strong bg-white px-3" value={form.partnerType} onChange={e => setForm({ ...form, partnerType: e.target.value })}><option value="individual">Individual</option><option value="creator">Content creator</option><option value="business">Business partner</option><option value="agency">Agency</option><option value="invited">Invited partner</option></select></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">Country or region<input required maxLength={5} className="h-11 border border-line-strong px-3" value={form.country} onChange={e => setForm({ ...form, country: e.target.value.toUpperCase() })} /></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">Preferred language<select className="h-11 border border-line-strong bg-white px-3" value={form.language} onChange={e => setForm({ ...form, language: e.target.value })}><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option></select></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">Contact name<input required maxLength={120} className="h-11 border border-line-strong px-3" value={form.contactName} onChange={e => setForm({ ...form, contactName: e.target.value })} /></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">Contact email<input required type="email" maxLength={254} className="h-11 border border-line-strong px-3" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">Business name <span className="font-normal text-ink-500">Optional</span><input maxLength={160} className="h-11 border border-line-strong px-3" value={form.businessName} onChange={e => setForm({ ...form, businessName: e.target.value })} /></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">Primary channel<select className="h-11 border border-line-strong bg-white px-3" value={form.channelType} onChange={e => setForm({ ...form, channelType: e.target.value })}><option value="website">Website</option><option value="social">Social media</option><option value="video">Video channel</option><option value="newsletter">Newsletter</option><option value="other">Other</option></select></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">Channel URL<input required type="url" pattern="https://.*" maxLength={2048} placeholder="https://" className="h-11 border border-line-strong px-3" value={form.channelUrl} onChange={e => setForm({ ...form, channelUrl: e.target.value })} /></label>
+            <label className="flex items-start gap-3 text-sm leading-6 text-ink-700 sm:col-span-2"><input type="checkbox" required checked={form.accepted} onChange={e => setForm({ ...form, accepted: e.target.checked })} className="mt-1 size-4 accent-black" /><span>I accept the WELMES Partners program terms and agree to clearly disclose affiliate relationships in promotional content.</span></label>
+            <div className="sm:col-span-2"><button disabled={!enabled || submitting} className="inline-flex min-h-11 items-center gap-2 bg-ink-900 px-5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50">{submitting ? 'Submitting…' : 'Submit application'} <ArrowRight size={16} aria-hidden="true" /></button>{!enabled && <p className="mt-3 text-sm text-ink-500">Applications are currently closed.</p>}{message && <p className="mt-3 text-sm text-ink-700" role="status">{message}</p>}</div>
+          </form>}
+        </div> : <div className="py-8">
+          {accountStatus === 'loading' && <p className="text-sm text-ink-500" aria-live="polite">Loading partner status…</p>}
+          {accountStatus === 'error' && <div role="alert" className="border border-red-300 p-4 text-sm text-ink-700">Partner information is temporarily unavailable. Refresh to try again.</div>}
+          {accountStatus === 'none' && <div className="max-w-2xl border border-line p-5"><h2 className="text-lg font-semibold text-ink-900">Partner access required</h2><p className="mt-2 text-sm leading-6 text-ink-700">Apply to the program and wait for approval to access product links, earnings and settlement details.</p><Link to="/partners/apply" className="mt-4 inline-flex min-h-10 items-center gap-2 bg-ink-900 px-4 text-sm text-white">View application <ArrowRight size={15} aria-hidden="true" /></Link>{application && <p className="mt-4 text-xs text-ink-500">Latest application: {application.status.replaceAll('_', ' ')}</p>}</div>}
+          {accountStatus === 'active' && !['/partners/products','/partners/links','/partners/resources'].includes(location.pathname) && <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
+            <label className="grid gap-1 text-xs text-ink-600">Reporting period<select className="h-10 border border-line-strong bg-white px-3 text-sm" value={reportDays} onChange={event => setReportDays(Number(event.target.value))}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option><option value={365}>Last 365 days</option></select></label>
+            {report?.generated_at && <p className="text-xs text-ink-500">Updated {new Date(report.generated_at).toLocaleString()} · JPY · Asia/Tokyo</p>}
+          </div>}
+          {accountStatus === 'active' && reportLoading && <p className="mb-5 text-sm text-ink-500" aria-live="polite">Loading partner report…</p>}
+          {accountStatus === 'active' && reportError && <div role="alert" className="mb-5 border border-red-300 p-4 text-sm text-ink-700">{reportError}</div>}
+          {accountStatus === 'active' && report && location.pathname === '/partners/dashboard' && <div className="space-y-8">
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {[
+                ['Estimated commission', report.kpis.estimated_minor],
+                ['Confirmed commission · lifetime', report.balance.confirmed_net_minor],
+                ['On hold', report.kpis.on_hold_minor],
+                ['Available for payout · now', report.balance.available_minor],
+                ['Total paid · lifetime', report.balance.paid_minor],
+                ['Referred sales', report.kpis.referred_sales_minor],
+                ['Qualified clicks', report.kpis.qualified_clicks],
+                ['Attributed orders', report.kpis.attributed_orders],
+                ['Conversion rate', report.kpis.qualified_clicks ? `${(report.kpis.paid_orders / report.kpis.qualified_clicks * 100).toFixed(2)}%` : '0.00%'],
+              ].map(([label,value]) => <div key={String(label)} className="border border-line p-4"><p className="text-xs text-ink-500">{label}</p><p className="mt-2 text-xl font-semibold tabular-nums text-ink-900">{typeof value === 'number' && !String(label).includes('clicks') && !String(label).includes('orders') ? `¥${value.toLocaleString('ja-JP')}` : value}</p></div>)}
+            </div>
+            <section><div className="flex items-center justify-between gap-3"><h2 className="text-base font-semibold">Performance trend</h2><Link to="/partners/analytics" className="text-sm underline">View analytics</Link></div><div className="mt-3 overflow-x-auto border-y border-line"><table className="w-full min-w-[600px] text-left text-sm"><thead className="text-xs text-ink-500"><tr><th className="py-3 pr-4">Date</th><th className="py-3 pr-4">Qualified clicks</th><th className="py-3 pr-4">Orders</th><th className="py-3 pr-4">Sales</th><th className="py-3">Commission</th></tr></thead><tbody className="divide-y divide-line">{report.daily.slice(-14).map(row => <tr key={row.day}><td className="py-3 pr-4 tabular-nums">{row.day}</td><td className="py-3 pr-4 tabular-nums">{row.clicks}</td><td className="py-3 pr-4 tabular-nums">{row.orders}</td><td className="py-3 pr-4 tabular-nums">¥{row.sales_minor.toLocaleString('ja-JP')}</td><td className="py-3 tabular-nums">¥{row.commission_minor.toLocaleString('ja-JP')}</td></tr>)}</tbody></table></div></section>
+            <section><h2 className="text-base font-semibold">Top links</h2><div className="mt-3 divide-y divide-line border-y border-line">{report.links.slice(0,5).map(link => <div key={link.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"><span className="min-w-0 truncate">Product {link.product_id} · {link.channel_label || 'Unlabelled channel'}</span><span className="tabular-nums text-ink-600">{link.qualified_clicks} clicks · {link.orders} orders · ¥{link.sales_minor.toLocaleString('ja-JP')}</span></div>)}{report.links.length===0 && <p className="py-4 text-sm text-ink-500">No link activity in this period.</p>}</div></section>
+            <p className="text-xs leading-5 text-ink-500">Conversion rate is paid attributed orders divided by deduplicated qualified clicks. Sales exclude unpaid orders. Financial availability is calculated from confirmed ledger entries and reservations.</p>
+          </div>}
+          {accountStatus === 'active' && report && location.pathname === '/partners/analytics' && <section>
+            <div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-base font-semibold">Link performance</h2><button type="button" onClick={downloadAnalytics} className="inline-flex min-h-10 items-center gap-2 border border-line-strong px-3 text-sm"><Download size={15} aria-hidden="true" />Export CSV</button></div>
+            <div className="overflow-x-auto border-y border-line"><table className="w-full min-w-[720px] text-left text-sm"><thead className="text-xs text-ink-500"><tr><th className="py-3 pr-4">Link</th><th className="py-3 pr-4">Channel</th><th className="py-3 pr-4">Qualified clicks</th><th className="py-3 pr-4">Orders</th><th className="py-3">Net eligible sales</th></tr></thead><tbody className="divide-y divide-line">{report.links.map(link => <tr key={link.id}><td className="py-3 pr-4"><button type="button" className="underline" onClick={() => void copyLink(link.code)}>/r/{link.code}</button></td><td className="py-3 pr-4">{link.channel_label || '—'}</td><td className="py-3 pr-4 tabular-nums">{link.qualified_clicks}</td><td className="py-3 pr-4 tabular-nums">{link.orders}</td><td className="py-3 tabular-nums">¥{link.sales_minor.toLocaleString('ja-JP')}</td></tr>)}</tbody></table></div>
+            {report.links.length===0 && <p className="py-6 text-sm text-ink-500">No links have been issued.</p>}
+          </section>}
+          {accountStatus === 'active' && report && location.pathname === '/partners/earnings' && <section>
+            <div className="mb-4 grid gap-3 sm:grid-cols-4"><div className="border border-line p-4"><p className="text-xs text-ink-500">Estimated</p><p className="mt-2 text-lg font-semibold tabular-nums">¥{report.kpis.estimated_minor.toLocaleString('ja-JP')}</p></div><div className="border border-line p-4"><p className="text-xs text-ink-500">On hold</p><p className="mt-2 text-lg font-semibold tabular-nums">¥{report.kpis.on_hold_minor.toLocaleString('ja-JP')}</p></div><div className="border border-line p-4"><p className="text-xs text-ink-500">Confirmed net</p><p className="mt-2 text-lg font-semibold tabular-nums">¥{report.balance.confirmed_net_minor.toLocaleString('ja-JP')}</p></div><div className="border border-line p-4"><p className="text-xs text-ink-500">Available after reservations</p><p className="mt-2 text-lg font-semibold tabular-nums">¥{report.balance.available_minor.toLocaleString('ja-JP')}</p></div></div>
+            <div className="overflow-x-auto border-y border-line"><table className="w-full min-w-[700px] text-left text-sm"><thead className="text-xs text-ink-500"><tr><th className="py-3 pr-4">Recorded</th><th className="py-3 pr-4">Entry</th><th className="py-3 pr-4">Status</th><th className="py-3 pr-4">Rate</th><th className="py-3 pr-4">Eligible sales</th><th className="py-3">Amount</th></tr></thead><tbody className="divide-y divide-line">{report.earnings.map(entry => <tr key={entry.id}><td className="py-3 pr-4 tabular-nums">{new Date(entry.created_at).toLocaleDateString()}</td><td className="py-3 pr-4">{entry.type.replaceAll('_',' ')}</td><td className="py-3 pr-4">{entry.status.replaceAll('_',' ')}</td><td className="py-3 pr-4">{entry.rate_bps === null ? '—' : `${(entry.rate_bps/100).toFixed(0)}%`}</td><td className="py-3 pr-4 tabular-nums">{entry.eligible_net_minor === null ? '—' : `¥${entry.eligible_net_minor.toLocaleString('ja-JP')}`}</td><td className="py-3 tabular-nums">¥{entry.amount_minor.toLocaleString('ja-JP')}</td></tr>)}</tbody></table></div>
+            {report.earnings.length===0 && <p className="py-6 text-sm text-ink-500">No commission ledger entries in this period.</p>}
+          </section>}
+          {accountStatus === 'active' && report && location.pathname === '/partners/payouts' && <section className="space-y-6">
+            <div className="grid gap-3 sm:grid-cols-3"><div className="border border-line p-4"><p className="text-xs text-ink-500">Available for payout</p><p className="mt-2 text-xl font-semibold tabular-nums">¥{report.balance.available_minor.toLocaleString('ja-JP')}</p></div><div className="border border-line p-4"><p className="text-xs text-ink-500">Minimum payout</p><p className="mt-2 text-xl font-semibold tabular-nums">¥1,000</p></div><div className="border border-line p-4"><p className="text-xs text-ink-500">Settlement</p><p className="mt-2 text-sm font-medium">Monthly · Asia/Tokyo · JPY</p></div></div>
+            <div className="flex flex-wrap items-center gap-3"><button type="button" disabled={payoutSubmitting || report.balance.available_minor<(programStatus?.minimum_payout_minor??1000) || !programStatus?.payout_requests_enabled} onClick={() => void requestPayout()} className="min-h-10 bg-ink-900 px-4 text-sm text-white disabled:opacity-50">{payoutSubmitting ? 'Submitting…' : 'Request payout review'}</button><span className="text-xs text-ink-500">{programStatus?.payout_requests_enabled?'Manual transfer only. Submitting a request does not initiate a transfer.':'Payout requests are currently closed.'}</span></div>
+            {message && <p role="status" className="text-sm">{message}</p>}
+            <div className="divide-y divide-line border-y border-line">{report.payouts.map(item => <article key={item.id} className="grid gap-2 py-4 sm:grid-cols-[1fr_auto]"><div><p className="text-sm font-medium">{item.period_start} · {item.status.replaceAll('_',' ')}</p><p className="mt-1 text-xs text-ink-500">Requested {new Date(item.requested_at).toLocaleDateString()}{item.reason ? ` · ${item.reason}` : ''}</p>{item.transfer_reference && <p className="mt-1 text-xs text-ink-500">Transfer reference {item.transfer_reference}</p>}</div><p className="text-sm font-semibold tabular-nums">¥{item.amount_minor.toLocaleString('ja-JP')}</p></article>)}{report.payouts.length===0 && <p className="py-6 text-sm text-ink-500">No payout requests have been recorded.</p>}</div>
+          </section>}
+          {accountStatus === 'active' && report && location.pathname === '/partners/settings' && <section className="max-w-3xl space-y-8">
+            <div><h2 className="text-base font-semibold">Partner account</h2><dl className="mt-3 grid gap-3 border-y border-line py-4 text-sm sm:grid-cols-2"><dt className="text-ink-500">Status</dt><dd>{report.profile.account_status}</dd><dt className="text-ink-500">Partner type</dt><dd>{report.profile.partner_type}</dd><dt className="text-ink-500">Contact</dt><dd>{report.profile.contact_name} · {report.profile.contact_email}</dd><dt className="text-ink-500">Country and language</dt><dd>{report.profile.country} · {report.profile.language}</dd><dt className="text-ink-500">Channels</dt><dd>{report.profile.channels.map(channel=>`${channel.type}: ${channel.url}`).join(', ') || '—'}</dd><dt className="text-ink-500">Settlement currency</dt><dd>JPY</dd><dt className="text-ink-500">Payout details</dt><dd>Not collected in this pilot</dd></dl><p className="mt-3 text-xs text-ink-500">To update contact details or channels, submit a profile change request through support. Payout account data is collected only after country and tax review.</p></div>
+            <div><h2 className="text-base font-semibold">Accepted terms</h2><div className="mt-3 divide-y divide-line border-y border-line">{report.terms.map((term,index) => <p key={`${term.version}-${index}`} className="py-3 text-sm">{term.version} · {term.source} · {new Date(term.accepted_at).toLocaleString()}</p>)}{report.terms.length===0 && <p className="py-4 text-sm text-ink-500">No terms acceptance history is available.</p>}</div></div>
+          </section>}
+          {accountStatus === 'active' && location.pathname === '/partners/products' && <div className="space-y-6">
+            <form onSubmit={submitProductSearch} className="grid gap-3 border-b border-line pb-5 md:grid-cols-[minmax(220px,1fr)_minmax(140px,.6fr)_150px_160px_auto]">
+              <label className="grid gap-1.5 text-xs font-medium text-ink-700">Product, brand, JAN or SKU
+                <span className="flex h-11 items-center gap-2 border border-line-strong px-3"><Search size={16} aria-hidden="true" /><input className="min-w-0 flex-1 outline-none" value={productSearch} onChange={event => { setProductSearch(event.target.value); setProductPage(0); }} /></span>
+              </label>
+              <label className="grid gap-1.5 text-xs font-medium text-ink-700">Category<input className="h-11 border border-line-strong px-3 text-sm" value={productCategory} onChange={event => { setProductCategory(event.target.value); setProductPage(0); }} /></label>
+              <label className="grid gap-1.5 text-xs font-medium text-ink-700">Commission<select className="h-11 border border-line-strong bg-white px-3 text-sm" value={rateFilter} onChange={event => { setRateFilter(event.target.value); setProductPage(0); }}><option value="all">All rates</option><option value="100">1% or more</option><option value="200">Exactly 2%</option><option value="300">3%</option></select></label>
+              <label className="grid gap-1.5 text-xs font-medium text-ink-700">Sort by<select className="h-11 border border-line-strong bg-white px-3 text-sm" value={productSort} onChange={event => { setProductSort(event.target.value); setProductPage(0); }}><option value="newest">New products</option><option value="commission">Commission rate</option><option value="popular">Qualified clicks</option></select></label>
+              <button className="mt-auto inline-flex h-11 items-center justify-center gap-2 bg-ink-900 px-4 text-sm font-medium text-white"><Search size={15} aria-hidden="true" />Search</button>
+            </form>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="grid gap-1.5 text-xs font-medium text-ink-700">Channel label<input maxLength={80} placeholder="Website, Instagram…" className="h-10 border border-line-strong px-3 text-sm" value={linkChannelLabel} onChange={event => setLinkChannelLabel(event.target.value)} /></label>
+              <label className="grid gap-1.5 text-xs font-medium text-ink-700">Campaign label<input maxLength={100} placeholder="Winter edit…" className="h-10 border border-line-strong px-3 text-sm" value={linkCampaignLabel} onChange={event => setLinkCampaignLabel(event.target.value)} /></label>
+            </div>
+            {message && <p role="status" className="text-sm text-ink-700">{message}</p>}
+            {productsError && <div role="alert" className="border border-line p-4 text-sm text-ink-700">{productsError}</div>}
+            {productsLoading && <p className="text-sm text-ink-500" aria-live="polite">Loading eligible products…</p>}
+            {!productsLoading && !productsError && products.length === 0 && <div className="border border-line p-6"><h2 className="font-medium text-ink-900">No eligible products found</h2><p className="mt-2 text-sm text-ink-600">Try a different search or check back when more products are approved.</p></div>}
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {products.map(({ product, direct_rate_bps: rate }) => <article key={product.id} className="grid grid-cols-[88px_minmax(0,1fr)] gap-4 border border-line p-4">
+                {product.image ? <img src={product.image} alt="" loading="lazy" className="size-[88px] bg-sunken object-contain" /> : <div className="flex size-[88px] items-center justify-center bg-sunken text-ink-400"><PackageSearch size={22} aria-hidden="true" /></div>}
+                <div className="min-w-0"><p className="truncate text-xs text-ink-500">{product.brand || product.category || 'WELMES product'}</p><h2 className="mt-1 line-clamp-2 text-sm font-medium text-ink-900">{product.name_en || product.name}</h2><p className="mt-2 text-sm font-semibold tabular-nums text-ink-900">{(rate / 100).toFixed(0)}% commission</p><p className="mt-1 text-xs text-ink-500">{product.supply_status === 'order' ? 'Available to order' : 'Availability subject to confirmation'}</p></div>
+                <button type="button" disabled={!linkCreationEnabled || creatingProductId === product.id} onClick={() => void createProductLink(product.id)} className="col-span-2 inline-flex min-h-10 items-center justify-center gap-2 border border-line-strong px-3 text-sm font-medium text-ink-900 disabled:opacity-50"><Copy size={15} aria-hidden="true" />{creatingProductId === product.id ? 'Creating…' : 'Get affiliate link'}</button>
+              </article>)}
+            </div>
+            {productTotal > 24 && <nav aria-label="Product pages" className="flex items-center justify-between border-t border-line pt-4"><button type="button" disabled={productPage === 0} onClick={() => setProductPage(page => Math.max(0,page-1))} className="min-h-10 border border-line px-3 text-sm disabled:opacity-40">Previous</button><span className="text-sm tabular-nums text-ink-600">Page {productPage + 1} of {Math.ceil(productTotal / 24)}</span><button type="button" disabled={(productPage + 1) * 24 >= productTotal} onClick={() => setProductPage(page => page+1)} className="min-h-10 border border-line px-3 text-sm disabled:opacity-40">Next</button></nav>}
+          </div>}
+          {accountStatus === 'active' && location.pathname === '/partners/links' && <div className="py-2">
+            {message && <p role="status" className="mb-4 text-sm text-ink-700">{message}</p>}
+            {linksError && <div role="alert" className="border border-line p-4 text-sm text-ink-700">{linksError}</div>}
+            {linksLoading && <p className="text-sm text-ink-500" aria-live="polite">Loading links…</p>}
+            {!linksLoading && !linksError && links.length === 0 && <div className="border border-line p-6"><h2 className="font-medium text-ink-900">No links yet</h2><p className="mt-2 text-sm text-ink-600">Create a link from an eligible product when the pilot link service is open.</p><Link to="/partners/products" className="mt-4 inline-flex min-h-10 items-center gap-2 bg-ink-900 px-4 text-sm text-white">Browse products <ArrowRight size={15} aria-hidden="true" /></Link></div>}
+            <div className="divide-y divide-line border-y border-line">
+              {links.map(link => <article key={link.id} className="flex flex-wrap items-center justify-between gap-4 py-4">
+                <div className="min-w-0"><p className="text-sm font-medium text-ink-900">Product {link.product_id}{link.channel_label ? ` · ${link.channel_label}` : ''}</p><p className="mt-1 break-all text-sm text-ink-600">/r/{link.code}</p><p className="mt-1 text-xs text-ink-500">{[link.campaign_label,link.status,new Date(link.created_at).toLocaleDateString()].filter(Boolean).join(' · ')}</p>{report?.links.find(item=>item.id===link.id) && <p className="mt-1 text-xs tabular-nums text-ink-600">{report.links.find(item=>item.id===link.id)?.qualified_clicks} qualified clicks · {report.links.find(item=>item.id===link.id)?.orders} orders · ¥{report.links.find(item=>item.id===link.id)?.sales_minor.toLocaleString('ja-JP')} sales</p>}</div>
+                <div className="flex flex-wrap gap-2">
+                  {link.status === 'active' && <><button type="button" onClick={() => void copyLink(link.code).catch(() => setMessage('Clipboard access is unavailable in this browser.'))} className="inline-flex min-h-10 items-center gap-2 border border-line-strong px-3 text-sm"><Copy size={15} aria-hidden="true" />Copy</button><button type="button" onClick={() => void setLinkStatus(link,'disabled')} className="min-h-10 px-3 text-sm underline">Deactivate</button></>}
+                  {link.status === 'disabled' && <button type="button" onClick={() => void setLinkStatus(link,'active')} className="min-h-10 border border-line-strong px-3 text-sm">Reactivate</button>}
+                </div>
+              </article>)}
+            </div>
+          </div>}
+          {accountStatus === 'active' && location.pathname === '/partners/resources' && <section className="space-y-6"><div><h2 className="text-base font-semibold">Advertising disclosure examples</h2><div className="mt-3 grid gap-3 md:grid-cols-3"><p className="border border-line p-4 text-sm leading-6">This content contains affiliate links. I may earn a commission from qualifying purchases through WELMES Partners.</p><p className="border border-line p-4 text-sm leading-6">【PR】本コンテンツにはアフィリエイトリンクが含まれています。対象商品の購入により報酬を受け取ることがあります。</p><p className="border border-line p-4 text-sm leading-6">이 콘텐츠에는 제휴 링크가 포함되어 있으며, 해당 링크를 통한 구매 시 일정 수수료를 제공받을 수 있습니다.</p></div><p className="mt-3 text-xs text-ink-500">Draft examples require country-specific legal review before publication.</p></div><div><h2 className="text-base font-semibold">Promotion rules</h2><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-ink-700"><li>Disclose the affiliate relationship clearly near each link.</li><li>Do not make unsupported medical, health or product claims.</li><li>Do not use forced redirects, cookie stuffing, spam or misleading placement.</li><li>Only use WELMES product assets that are provided for promotional use.</li></ul></div></section>}
+        </div>}
+        <div className="border-t border-line pt-4 text-xs text-ink-500">WELMES Partners · Questions? <Link to="/support" className="underline">Contact support</Link></div>
+      </section>
+    </div>}
+  </div>;
+}

@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-10-26T02:09:06.073Z",
+  "results": [
+    {
+      "path": "/brands/smily-method",
+      "status": 200,
+      "robots": "index,follow",
+      "canonical": "https://www.welmes.business/brands/smily-method",
+      "bodyTextLength": 12337,
+      "structuredData": true,
+      "snapshotWarning": false,
+      "h1Text": "",
+      "h1ImageAlt": "SMILY METHOD"
+    },
+    {
+      "path": "/wholesale/haircare",
+      "status": 200,
+      "robots": "index,follow",
+      "canonical": "https://www.welmes.business/wholesale/haircare",
+      "h1": "Japanese haircare wholesale for shops and salons",
+      "bodyTextLength": 3827,
+      "structuredData": true,
+      "snapshotWarning": false
+    }
+  ]
+}

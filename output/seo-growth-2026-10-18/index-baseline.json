@@ -1,0 +1,77 @@
+{
+  "checkedAt": "2026-10-18T14:51:38.109Z",
+  "results": [
+    {
+      "url": "https://www.welmes.business/wholesale",
+      "httpStatus": 200,
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google"
+    },
+    {
+      "url": "https://www.welmes.business/wholesale/skincare",
+      "httpStatus": 200,
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google"
+    },
+    {
+      "url": "https://www.welmes.business/wholesale/haircare",
+      "httpStatus": 200,
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed"
+    },
+    {
+      "url": "https://www.welmes.business/buying-guide",
+      "httpStatus": 200,
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-10-03T17:19:07Z",
+      "googleCanonical": "https://www.welmes.business/buying-guide",
+      "userCanonical": "https://www.welmes.business/buying-guide"
+    },
+    {
+      "url": "https://www.welmes.business/brands/smily-method",
+      "httpStatus": 200,
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-10-02T15:17:00Z",
+      "googleCanonical": "https://www.welmes.business/brands/smily-method",
+      "userCanonical": "https://www.welmes.business/brands/smily-method"
+    },
+    {
+      "url": "https://www.welmes.business/products/5996/collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+      "httpStatus": 200,
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google"
+    },
+    {
+      "url": "https://www.welmes.business/products/5989/ttf-nmn60000-5989",
+      "httpStatus": 200,
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed"
+    },
+    {
+      "url": "https://www.welmes.business/products/5984/ttf-moisturizing-cream-5984",
+      "httpStatus": 200,
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed"
+    },
+    {
+      "url": "https://www.welmes.business/products/5983/ttf-eye-cream-5983",
+      "httpStatus": 200,
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed"
+    },
+    {
+      "url": "https://www.welmes.business/products/5979/cica-facial-mask-5-sheets-5979",
+      "httpStatus": 200,
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google"
+    },
+    {
+      "url": "https://www.welmes.business/products/5975/original-facial-mask-5-sheets-5975",
+      "httpStatus": 200,
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed"
+    }
+  ]
+}

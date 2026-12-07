@@ -1,0 +1,43 @@
+{
+  "appliedAt": "2026-10-12T09:54:41.996Z",
+  "changedFields": [
+    "seo_slug",
+    "seo_title",
+    "seo_description"
+  ],
+  "sourceBackup": "file:///Users/kimmingyu/Developer/WELMES/app/output/seo/approved-products-seo-review-2026-10-12.json",
+  "products": [
+    {
+      "id": 5993,
+      "seo_slug": "wild-herb-enzyme-5993",
+      "seo_title": "Wild Herb Enzyme Wholesale | WELMES",
+      "seo_description": "Wild Herb Enzyme. 30 sachets of 4 g, 120 g total. JAN 4580554982473. Wholesale prices are available to approved business accounts.",
+      "name_en_status": "human_approved",
+      "status": "active"
+    },
+    {
+      "id": 5994,
+      "seo_slug": "glucosamine-2300-5994",
+      "seo_title": "Glucosamine 2300 Wholesale | WELMES",
+      "seo_description": "Glucosamine 2300. 480 count, 163.2 g. JAN 4580554982114. Wholesale prices are available to approved business accounts.",
+      "name_en_status": "human_approved",
+      "status": "active"
+    },
+    {
+      "id": 5995,
+      "seo_slug": "nattokinase-ex-5995",
+      "seo_title": "Nattokinase EX Wholesale | WELMES",
+      "seo_description": "Nattokinase EX. 60 count, 19.74 g. JAN 4580554982121. Wholesale prices are available to approved business accounts.",
+      "name_en_status": "human_approved",
+      "status": "active"
+    },
+    {
+      "id": 5996,
+      "seo_slug": "collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+      "seo_title": "Collagen & Japanese/Chinese Herbal Collagen Powder Wholesale | WELMES",
+      "seo_description": "Collagen & Japanese/Chinese Herbal Collagen Powder. 200 g. JAN 4580554982503. Wholesale prices are available to approved business accounts.",
+      "name_en_status": "human_approved",
+      "status": "active"
+    }
+  ]
+}

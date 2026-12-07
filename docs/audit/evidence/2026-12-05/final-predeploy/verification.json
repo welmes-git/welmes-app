@@ -1,0 +1,68 @@
+{
+  "verify": {
+    "lint": "passed",
+    "clientApiTypecheck": "passed",
+    "buildClientServerCatalog": "passed",
+    "unitDatabase": {
+      "tests": 664,
+      "passed": 663,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 1
+    },
+    "ssrHttp": {
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "finalNamedPaymentRegression": "passed",
+  "concurrency": {
+    "normalizationSameKeyRequests": 2,
+    "normalizationRunsRestored": 1,
+    "restoredHeldOrders": 1,
+    "rollback": {
+      "restored": 1,
+      "protected": [
+        950001
+      ]
+    },
+    "procurementConcurrentOrders": 2,
+    "procurementAccepted": 1,
+    "supplierConfirmedUnits": 30,
+    "restoredAllocatedUnits": 30,
+    "procurementRestoreAndCheckSeconds": 0.308,
+    "postgres": "17.6",
+    "migrations": 86,
+    "legacyDumpRecoveredWithReviewedToc": true,
+    "concurrentOrders": 2,
+    "accepted": 1,
+    "rejected": 1,
+    "sameKeyCartRequests": 2,
+    "cartSets": 1,
+    "restoreAndCheckSeconds": 0.254,
+    "syntheticMemberOrders": 1201,
+    "archiveQueryMs": 2.338,
+    "dumpBytes": 992185
+  },
+  "frontendBrowserEvidence": "../catalog-verification.json",
+  "browserSourceFilesMatched": true,
+  "productionWrites": 0,
+  "sha256": {
+    "supabase/migrations/20261203_order_random_resolution.sql": "2357f32220a285a5a3fd45a4748b592f03ac22ac1ac2ec5f7765ef97dcec3875",
+    "supabase/migrations/20261204_hybrid_supply.sql": "906813d87d1c8fc24bcfcf2b61b78a62e1e2881c28bf8218371c1872490f25f9",
+    "supabase/migrations/20261205_cart_and_order_pages.sql": "ed01d0032808973d5ad6b90e17f28e6a3a0832e4a087c56a171204c455589709",
+    "supabase/migrations/20261206_supply_operations.sql": "b08d2e6de2b0ed4421eff670717145448364ae01ff1eac54fbbace1328216e5c",
+    "supabase/migrations/20261207_catalog_restore_dependencies.sql": "51e2985f76c0e0d01b119ee7abf3ad398477035315df72dd73a3f7dfa48e3380",
+    "supabase/migrations/20261209_procurement_policies.sql": "41bc951aedd680021b3fc4d9bd17cbe6704f6c8daeedf60b06bc29590b56c84b",
+    "supabase/migrations/20261210_procurement_workflow.sql": "428b3f325e7a9283d4e15dd31f1b783c81f2014613da77b7adb22d2ba879838d",
+    "supabase/migrations/20261211_catalog_normalization.sql": "5a3a7e2a383417332b8915c9bb8805687573eb3d6899b459925da5d2860fe08c",
+    "supabase/migrations/20261212_confirm_external_before_payment.sql": "e0005759d765f20601e4700f254babfdf0d66708ee4ff270c304e81a702c41ec",
+    "supabase/migrations/20261208_public_supply_projection.sql": "f82fc100f4b8b254b284de5c831b4efcf781a72c9c8ed6220dec4c83ce30d64e",
+    "tests/helpers/procurement-pilot.mjs": "bf17a4c42def9ceb3b35c571f029ae8d81979d63230257d78e41fa7e6ee1506f",
+    "tests/full-schema-install.test.mjs": "ebfa7aa231f8030aee822bb60a36418ccc2a81428f4cac7eef9b7d5487051ee9",
+    "scripts/verify-hybrid-recovery.py": "8ae937862ecf54188ea5a3346cb16b8299129c78c388572893897cc7561f4f5e"
+  }
+}

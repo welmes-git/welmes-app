@@ -48,7 +48,12 @@ for(const width of [390,1440])test(`country/category/period URLs survive reload,
  const page=await browser.newPage({viewport:{width,height:1000}});const errors=[];page.on('pageerror',error=>errors.push(error.message));
  const {calls}=await setup(page);try{
   await page.goto(origin+'/ko/products?sort=popular&country=KR');await page.locator('[data-ranking-product]').first().waitFor();
-  assert.equal(await page.locator('h1').textContent(),copy.ko.ranking.title);assert.equal(await page.locator('[data-ranking-product]').first().getAttribute('data-ranking-product'),'1');
+  await page.getByText(copy.ko.ranking.marketPicksBasis, { exact: true }).first().waitFor();
+  assert.equal(await page.locator('#ranking-days').count(), 0);
+  assert.equal(calls.some(call => call.p_country === 'KR'), false);
+  await chooseCountry(page, 'JP');
+  await page.waitForFunction(()=>document.querySelector('[data-ranking-product]')?.getAttribute('data-ranking-product')==='1');
+  assert.equal(await page.locator('h1').textContent(),copy.ko.ranking.title);
   await chooseCountry(page,'TW');await page.waitForURL('**country=TW');
   await page.waitForFunction(()=>document.querySelector('[data-ranking-product]')?.getAttribute('data-ranking-product')==='2');
   assert.equal(await page.locator('html').getAttribute('lang'),'ko');

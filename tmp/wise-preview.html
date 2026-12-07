@@ -1,0 +1,9 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WELMES Wise 송금 안내 미리보기</title><body><div id="root"></div><script type="module">
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import i18n,{i18nReady} from '/src/i18n.ts';
+import WiseTransferInstructions from '/src/components/WiseTransferInstructions.tsx';
+import '/src/index.css';
+await i18nReady; await i18n.changeLanguage('ko');
+createRoot(document.getElementById('root')).render(React.createElement('main',{className:'max-w-xl mx-auto p-6 space-y-5'},React.createElement('h1',{className:'text-xl font-bold'},'WELMES · Wise 송금 안내 미리보기'),React.createElement('p',null,'로컬 미리보기입니다. 실제 주문이나 송금은 생성되지 않습니다. 계좌 정보는 심사 완료 후 등록합니다.'),React.createElement('h2',null,'결제수단 선택 화면'),React.createElement(WiseTransferInstructions),React.createElement('h2',null,'주문 생성 후 안내'),React.createElement(WiseTransferInstructions,{orderId:'PREVIEW-ORDER-001'})));
+</script></body></html>

@@ -1,0 +1,22 @@
+{
+  "environment": "isolated restored production data",
+  "pages": 12,
+  "firstPageSize": 10,
+  "normalized": 5060,
+  "restored": 5059,
+  "usedRowsProtected": 1,
+  "syntheticUnpaidOrders": 1,
+  "classification": {
+    "eligible": 5060,
+    "open_commitment": 1,
+    "unavailable": 130,
+    "named_program": 22
+  },
+  "purchaseOptionsAndPricesPreserved": true,
+  "originalOrdersAndCartsPreserved": true,
+  "buyerCannotReadPolicies": true,
+  "guestCannotReadSuppliers": true,
+  "buyerOrderOwnership": true,
+  "clientTableGrantsCaptured": 2696,
+  "columnGrantsCaptured": 1
+}

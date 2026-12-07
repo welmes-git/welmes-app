@@ -25,7 +25,7 @@
 //      PAYPAL_ENV=sandbox|live, SUPABASE_URL (or VITE_SUPABASE_URL),
 //      SUPABASE_ANON_KEY (or VITE_SUPABASE_ANON_KEY), SUPABASE_SERVICE_ROLE_KEY.
 import { createClient } from '@supabase/supabase-js';
-import { createHash } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import {
   parseOrderRequest,
   syncFxRates,
@@ -131,6 +131,23 @@ function bearer(req: Request): string {
   return header.toLowerCase().startsWith('bearer ') ? header.slice(7).trim() : '';
 }
 
+function affiliateSessionHash(req: Request): string | null {
+  const secret = env('AFFILIATE_COOKIE_SECRET');
+  if (!secret) return null;
+  const value = (req.headers.get('cookie') || '').split(';').map(part => part.trim())
+    .find(part => part.startsWith('welmes-affiliate='))?.slice('welmes-affiliate='.length);
+  if (!value) return null;
+  const separator = value.lastIndexOf('.');
+  if (separator < 1) return null;
+  const token = value.slice(0,separator);
+  const signature = value.slice(separator+1);
+  if (!/^[A-Za-z0-9_-]{40,64}$/.test(token) || !/^[A-Za-z0-9_-]{40,64}$/.test(signature)) return null;
+  const expected = createHmac('sha256',secret).update(token).digest();
+  const supplied = Buffer.from(signature,'base64url');
+  if (expected.length !== supplied.length || !timingSafeEqual(expected,supplied)) return null;
+  return createHash('sha256').update(token).digest('hex');
+}
+
 // ── Actions ────────────────────────────────────────────────────────────────
 async function createOrder(req: Request): Promise<Response> {
   const token = bearer(req);
@@ -159,7 +176,8 @@ async function createOrder(req: Request): Promise<Response> {
   const chargeCurrency = payload.displayCurrency;
   const supabase = userClient(token);
 
-  const { data, error } = await supabase.rpc('place_order', {
+  const referralSessionHash = affiliateSessionHash(req);
+  const { data, error } = await supabase.rpc(referralSessionHash ? 'place_order_with_affiliate' : 'place_order', {
     p_items: payload.items,
     p_shipping: payload.shipping,
     p_payment_method: 'paypal',
@@ -168,6 +186,7 @@ async function createOrder(req: Request): Promise<Response> {
     p_charge_currency: chargeCurrency,
     p_fx_rate: null, // deprecated and ignored by place_order
     p_idempotency_key: payload.idempotencyKey,
+    ...(referralSessionHash ? { p_session_token_hash: referralSessionHash } : {}),
   });
   if (error) {
     const { status, code } = classifyError(error.message);
@@ -321,6 +340,11 @@ async function captureOrder(req: Request): Promise<Response> {
         // provider order and keep the durable reservation if still inconclusive.
         capture = await paypalCall(providerToken, path);
       }
+    }
+    // A successful capture POST may omit the purchase unit's custom_id.
+    // Read the bound provider order before classifying this as a mismatch.
+    if (verifyCapture(capture, { amount: Number(order.charge_amount), currency: order.charge_currency, orderId }).reason === 'ORDER_MISMATCH:MISSING_CUSTOM_ID') {
+      capture = await paypalCall(providerToken, path);
     }
   } catch {
     return json({ code: 'PAYMENT_PENDING', orderId, retryable: true }, 202);

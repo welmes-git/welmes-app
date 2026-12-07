@@ -36,7 +36,7 @@ export function safePage(value) {
     if (!/^\/[a-zA-Z0-9/_-]*$/.test(path))
         return null;
     const normalized = path.replace(/^\/(en|ja|ko|zh-TW|zh|vi|th|id|fil|es|fr|de|ru)(?=\/|$)/, "") || "/";
-    if (/^\/(admin|api|reset-password|account|checkout|order-print|pending|wishlist)(\/|$)/.test(normalized))
+    if (/^\/(admin|api|reset-password|account|checkout|order-print|pending|wishlist|partners\/(apply|dashboard|products|links|earnings|analytics|payouts|resources))(\/|$)/.test(normalized))
         return null;
     // Detail slugs may carry raw names: retain a stable product ID, not arbitrary user text.
     if (/^\/products\/\d+(\/|$)/.test(normalized))

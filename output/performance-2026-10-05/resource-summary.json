@@ -1,0 +1,11 @@
+{
+  "ramMB": 408.38671875,
+  "availableMB": 149.94921875,
+  "swapUsedMB": 199.234375,
+  "swapInPagesDelta": 24797,
+  "swapOutPagesDelta": 15598,
+  "cpuBusyPercent": 1.283786641851021,
+  "ioWaitPercent": 3.195719301213992,
+  "sampleCpuSeconds": 472.8200000000001,
+  "load1": 0.12
+}

@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-05T09:03:29.922Z",
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "cache": "public, max-age=0",
+      "private": false,
+      "entry": "/assets/index-DBP0aSFh.js"
+    },
+    {
+      "path": "/products",
+      "status": 200,
+      "cache": "private, no-store",
+      "private": false
+    },
+    {
+      "path": "/checkout",
+      "status": 200,
+      "cache": "private, no-store",
+      "private": false
+    },
+    {
+      "path": "/account",
+      "status": 200,
+      "cache": "private, no-store",
+      "private": false
+    },
+    {
+      "path": "/admin/supply",
+      "status": 200,
+      "cache": "private, no-store",
+      "private": false
+    },
+    {
+      "path": "/quotations",
+      "status": 200,
+      "cache": "private, no-store",
+      "private": false
+    },
+    {
+      "path": "/api/paypal",
+      "status": 405,
+      "cache": "no-store",
+      "private": false
+    }
+  ]
+}

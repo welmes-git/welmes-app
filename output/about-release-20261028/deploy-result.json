@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_5PuNxH1SejhvRBEb35hwM5oLQZLz",
+    "url": "https://welmes-7egalx1aw-welmes0001-8815s-projects.vercel.app",
+    "productionUrl": "https://welmes-app-welmes0001-8815s-projects.vercel.app",
+    "inspectorUrl": "https://vercel.com/welmes0001-8815s-projects/welmes-app/5PuNxH1SejhvRBEb35hwM5oLQZLz",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_5PuNxH1SejhvRBEb35hwM5oLQZLz",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "message": "Deployment welmes-7egalx1aw-welmes0001-8815s-projects.vercel.app ready. Production URL: https://welmes-app-welmes0001-8815s-projects.vercel.app",
+  "next": [
+    {
+      "command": "vercel curl https://welmes-app-welmes0001-8815s-projects.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect welmes-7egalx1aw-welmes0001-8815s-projects.vercel.app",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod",
+      "when": "Promote to production"
+    }
+  ]
+}

@@ -1,4 +1,42 @@
 {
+  "supply": {
+    "payNow": "PayPal menagih saat pembayaran selesai. Setelah itu kami memeriksa pasokan dan meminta persetujuan atas perubahan syarat.",
+    "paymentHeld": "Kami akan mengonfirmasi ketersediaan seluruh pesanan sebelum pembayaran. Tunggu petunjuk transfer di riwayat pesanan Anda.",
+    "wireReview": "Transfer dan pasokan diperiksa secara terpisah. Kami meminta persetujuan atas perubahan syarat.",
+    "response": {
+      "notice": "Kami akan meminta persetujuan Anda atas perubahan jumlah, harga, dan ongkos kirim sebelum pengiriman.",
+      "quote": "Minta penawaran baru",
+      "wait": "Tunggu jumlah lengkap",
+      "cancel": "Ajukan pembatalan",
+      "saved": "Tanggapan tercatat",
+      "terms": "Lihat syarat penawaran"
+    },
+    "noticeTemplates": {
+      "received": "Permintaan pesanan diterima.",
+      "checking": "Kami sedang memeriksa ketersediaan.",
+      "confirmed": "Pasokan telah dikonfirmasi.",
+      "partial": "Hanya sebagian tersedia. Periksa syarat yang diajukan.",
+      "delayed": "Konfirmasi memerlukan waktu lebih lama.",
+      "failed": "Pasokan belum dapat dikonfirmasi.",
+      "payment": "Periksa permintaan pembayaran.",
+      "ordered": "Pesanan Anda telah dikonfirmasi.",
+      "cancellation": "Periksa status pembatalan dan pengembalian dana."
+    },
+    "progress": {"pending": "Menunggu konfirmasi pasokan", "partial": "Sebagian jumlah dikonfirmasi", "confirmed": "Pasokan dikonfirmasi", "failed": "Pasokan tidak tersedia", "released": "Alokasi dilepas"},
+    "stock": "Tersedia di gudang",
+    "order": "Dapat dipesan",
+    "request": "Tersedia atas permintaan",
+    "temporary": "Sementara tidak tersedia",
+    "out": "Stok habis",
+    "discontinued": "Tidak dipasok lagi",
+    "note": "Jumlah dan waktu pengadaan perlu dikonfirmasi. Untuk pembelian besar, pilih jumlah set lalu kirim pertanyaan.",
+    "limit": "Jumlah ini perlu dikonfirmasi. Kirim pertanyaan dengan set yang dipilih.",
+    "sets": "Jumlah set",
+    "startDate": "Dari",
+    "endDate": "Sampai",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya"
+  },
   "common": {
     "login": "Masuk",
     "logout": "Keluar",
@@ -403,7 +441,7 @@
     "taxDomestic": "Pajak konsumsi ({{rate}}%)",
     "shipping": "Pengiriman",
     "shippingQuoted": "Dikutip terpisah",
-    "dutiesNote": "Incoterms: DAP. Total hanya mencakup barang dan pengiriman internasional. Bea masuk, PPN, dan biaya kepabeanan ditanggung penerima.",
+    "dutiesNote": "Incoterms: DAP. Bea masuk, PPN, dan biaya kepabeanan ditanggung penerima.",
     "selectCountry": "Pilih negara",
     "errCountry": "Pilih negara tujuan"
   },

@@ -1,0 +1,9 @@
+{
+  "environment": "isolated restored production data",
+  "namedCandidates": 23,
+  "enrolled": 23,
+  "protected": 0,
+  "quotesConfirmedBeforePayment": 22,
+  "requestOnlyWholePackOverLimit": 1,
+  "productionWrites": 0
+}

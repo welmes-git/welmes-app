@@ -1,0 +1,12 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+process.chdir('/Users/kimmingyu/Developer/WELMES/app');
+loadEnvFiles();
+const db = createSupabase(createClient);
+const auth = await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+if (auth.error) throw new Error('login fail');
+const {data:b}=await db.from('products_admin').select('id,name,set_options,sd_last_checked_at').gte('id',3177).lte('id',3220).order('id');
+console.log('3177-3220 count',b.length,'null',b.filter(x=>!x.sd_last_checked_at).length);
+console.log('optsum 3177-3216',b.filter(x=>x.id<=3216).reduce((a,p)=>a+(p.set_options||[]).length,0));
+const hy=b.filter(x=>x.name.includes('【販売終了】')).map(x=>x.id);
+console.log('hyouji in band',hy.length,hy.join(','));

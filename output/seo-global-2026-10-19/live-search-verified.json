@@ -1,0 +1,70 @@
+{
+  "checkedAt": "2026-10-19T05:56:10.521Z",
+  "checks": [
+    {
+      "search": "선케어",
+      "status": 200,
+      "total": 85,
+      "ids": [
+        5470,
+        5356,
+        5355
+      ],
+      "pass": true
+    },
+    {
+      "search": "바디케어",
+      "status": 200,
+      "total": 627,
+      "ids": [
+        3516,
+        2938,
+        2457
+      ],
+      "pass": true
+    },
+    {
+      "search": "Sonnenschutz",
+      "status": 200,
+      "total": 85,
+      "ids": [
+        5470,
+        5356,
+        5355
+      ],
+      "pass": true
+    },
+    {
+      "search": "Chống nắng",
+      "status": 200,
+      "total": 100,
+      "ids": [
+        5600,
+        5470,
+        5460
+      ],
+      "pass": true
+    },
+    {
+      "search": "SPF50",
+      "status": 200,
+      "total": 46,
+      "ids": [
+        2927,
+        2474,
+        2473
+      ],
+      "pass": true
+    },
+    {
+      "search": "TTF Feuchtigkeitscreme",
+      "status": 200,
+      "total": 1,
+      "ids": [
+        5984
+      ],
+      "pass": true
+    }
+  ],
+  "pass": true
+}

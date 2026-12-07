@@ -1,3 +1,4 @@
+import { inquiryPack } from './inquiry-pack.mjs';
 import {createClient} from '@supabase/supabase-js';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {issueInquiryReceipt,inquiryConversion} from './inquiry-conversion.mjs';
@@ -90,7 +91,7 @@ export async function buyerSupport(req,env=process.env,{db:injectedDb,userClient
     body.name=actor.name||text(body.name,100)||body.email;body.language=langs.includes(body.language)?body.language:'en';body.topic=['quote','stock','shipping','order','membership','other'].includes(body.topic)?body.topic:'other';
     const context=body.context&&typeof body.context==='object'?body.context:{};
     let orderId=null;if(context.orderId){if(!actor.id||typeof context.orderId!=='string'||!/^[A-Za-z0-9_-]{1,100}$/.test(context.orderId))throw fault(403,'forbidden');const check=await userClient.from('orders').select('id').eq('id',context.orderId).maybeSingle();if(check.error||!check.data)throw fault(403,'forbidden');orderId=check.data.id;}
-    body.context={orderId,country:text(context.country,100),deadline:text(context.deadline,100),items:Array.isArray(context.items)?context.items.slice(0,50).filter(i=>i&&Number.isSafeInteger(i.id)&&(i.id>0||i.id<0&&/^\d{8,14}$/.test(i.jan||''))).map(i=>({id:i.id,label:text(i.label,200),brand:text(i.brand,120),variant:text(i.variant,120),jan:/^\d{8,14}$/.test(i.jan||'')?i.jan:undefined,quantity:Number.isFinite(i.quantity)&&i.quantity>0?Math.min(1000000,Math.floor(i.quantity)):undefined})):[]};
+    body.context={orderId,country:text(context.country,100),deadline:text(context.deadline,100),items:Array.isArray(context.items)?context.items.slice(0,50).filter(i=>i&&Number.isSafeInteger(i.id)&&(i.id>0||i.id<0&&/^\d{8,14}$/.test(i.jan||''))).map(i=>({id:i.id,label:text(i.label,200),brand:text(i.brand,120),variant:text(i.variant,120),...inquiryPack(i),jan:/^\d{8,14}$/.test(i.jan||'')?i.jan:undefined,quantity:Number.isFinite(i.quantity)&&i.quantity>0?Math.min(1000000,Math.floor(i.quantity)):undefined})):[]};
    }
    if(body.files&&!Array.isArray(body.files)||body.files?.length>5||body.files?.some(id=>!uuid.test(id)))throw fault(400,'invalid');
    body.role=body.role==='admin'?'admin':'member';

@@ -1,0 +1,7 @@
+[
+  {
+    "category_normalized": true,
+    "terms_normalized": true,
+    "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}"
+  }
+]

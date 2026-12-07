@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-05T14:17:45.253Z",
+  "tablesCompared": 20,
+  "changedTables": [],
+  "counts": {
+    "normalized": 5060,
+    "legacy_50": 153,
+    "named_enrolled": 23,
+    "unexpected_stock": 0,
+    "allocation_rows": 0
+  }
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "name": "db",
+    "healthy": true,
+    "status": "ACTIVE_HEALTHY"
+  },
+  {
+    "name": "rest",
+    "healthy": true,
+    "status": "ACTIVE_HEALTHY",
+    "info": {
+      "db_schema": "public,graphql_public"
+    }
+  },
+  {
+    "name": "auth",
+    "healthy": true,
+    "status": "ACTIVE_HEALTHY",
+    "info": {
+      "name": "GoTrue",
+      "version": "v2.197.0",
+      "description": "GoTrue is a user registration and authentication API"
+    }
+  }
+]

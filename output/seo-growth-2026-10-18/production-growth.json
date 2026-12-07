@@ -1,0 +1,473 @@
+{
+  "checkedAt": "2026-10-19T01:43:55.672Z",
+  "origin": "https://www.welmes.business",
+  "pass": true,
+  "results": [
+    {
+      "path": "/wholesale",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "buyerAnswers": true,
+        "directEnquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/wholesale/skincare",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "buyerAnswers": true,
+        "directEnquiry": true,
+        "packComparison": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/wholesale/haircare",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "buyerAnswers": true,
+        "directEnquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/wholesale/makeup",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "buyerAnswers": true,
+        "directEnquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/wholesale/bodycare",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "buyerAnswers": true,
+        "directEnquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/wholesale/fragrance",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "buyerAnswers": true,
+        "directEnquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/wholesale/beauty-tools",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "buyerAnswers": true,
+        "directEnquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/buying-guide",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "discoveryLinks": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/brands/smily-method",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "discoveryLinks": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5996/collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5993/wild-herb-enzyme-5993",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5992/probuty3600-5992",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5991/diamond-lychee-5991",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5990/ttf-nmn12000-5990",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5989/ttf-nmn60000-5989",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5988/ttf-nmn36000-5988",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5987/ttf-eye-area-sheets-2-sheets-6-sachets-5987",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5986/ttf-eye-sheets-2-sheets-5986",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5985/ttf-eye-sheets-60-sheets-5985",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5984/ttf-moisturizing-cream-5984",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5983/ttf-eye-cream-5983",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5982/liposomal-vc-facial-mask-5-sheets-5982",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5981/cica-facial-mask-24-sheets-5981",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5980/cica-facial-mask-15-sheets-5980",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5979/cica-facial-mask-5-sheets-5979",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5978/spring-facial-mask-5-sheets-5978",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5977/original-facial-mask-30-sheets-5977",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5976/original-facial-mask-20-sheets-5976",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/products/5975/original-facial-mask-5-sheets-5975",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "productReference": true,
+        "enquiry": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ko/wholesale/skincare",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "localePreserved": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/ja/wholesale/skincare",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "localePreserved": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/zh-TW/wholesale/skincare",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "canonical": true,
+        "indexable": true,
+        "ssr": true,
+        "structuredData": true,
+        "localePreserved": true
+      },
+      "pass": true
+    },
+    {
+      "path": "/sitemaps/en.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "xml": true,
+        "pilotPresent": true
+      },
+      "pass": true,
+      "urls": 188
+    },
+    {
+      "path": "/sitemaps/ja.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "xml": true,
+        "pilotPresent": true
+      },
+      "pass": true,
+      "urls": 188
+    }
+  ]
+}

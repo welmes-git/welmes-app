@@ -1,0 +1,23 @@
+{
+  "at": "2026-11-02T10:17:04.564Z",
+  "sha256": "4de17d7c27edd09f2aaaf7a292b8b3145703fcd20ae12db7767912969159ea46",
+  "before": [
+    {
+      "rooms": 30,
+      "messages": 38,
+      "mails": 66,
+      "unsent": 0
+    }
+  ],
+  "after": [
+    {
+      "rooms": 30,
+      "messages": 38,
+      "mails": 66,
+      "purge_operators": 1,
+      "changed_lifecycle": 0,
+      "anon_rpc": false,
+      "buyer_permissions_access": false
+    }
+  ]
+}

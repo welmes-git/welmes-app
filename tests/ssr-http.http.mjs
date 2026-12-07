@@ -79,7 +79,7 @@ test('sitemap and robots expose only canonical crawl routes', async () => {
 });
 
 test('home, brand directory, brand shop and buying guide expose useful content without JavaScript', async () => {
-  for (const path of ['/', '/brands', '/brands/Biore', '/brands/smily-method', '/buying-guide']) {
+  for (const path of ['/', '/brands', '/brands/Biore', '/brands/smily-method', '/buying-guide', '/partners']) {
     const res = await fetch(origin + path);
     assert.equal(res.status, 200, path);
     const html = await res.text();
@@ -91,6 +91,10 @@ test('home, brand directory, brand shop and buying guide expose useful content w
     assert.doesNotMatch(html, /wholesalePrice|originalPrice|setOptions|"offers"/);
     assert.doesNotMatch(html, /1544-1234|Teheran-ro|WELMES Tower/);
     if (path === '/') assert.match(html, /Biore UV Aqua Rich Watery Essence/);
+    if (path === '/partners') {
+      assert.match(html, /<h1[^>]*>WELMES Partners<\/h1>/);
+      assert.match(html, /earn up to 3% on qualifying, paid orders/);
+    }
     if (path === '/brands') assert.ok(html.includes(`href="${bioreBrandPath}"`));
     if (path === '/buying-guide') assert.match(html, /FAQPage/);
   }
@@ -98,7 +102,7 @@ test('home, brand directory, brand shop and buying guide expose useful content w
 
 test('static landing pages are in the sitemap and missing brands return real 404s', async () => {
   const xml = await (await fetch(origin + '/sitemap.xml')).text();
-  for (const path of ['/brands', '/buying-guide', bioreBrandPath, '/brands/smily-method', '/wholesale', '/wholesale/skincare']) assert.ok(xml.includes(`<loc>${origin}${path}</loc>`),path);
+  for (const path of ['/brands', '/buying-guide', '/partners', bioreBrandPath, '/brands/smily-method', '/wholesale', '/wholesale/skincare']) assert.ok(xml.includes(`<loc>${origin}${path}</loc>`),path);
   assert.doesNotMatch(xml, /<loc>[^<]*\/brands\/sun-flore/);
   for (const path of ['/brands/missing-brand', '/no-such-page']) assert.equal((await fetch(origin + path)).status, 404);
 });
@@ -127,7 +131,7 @@ test('language sitemap index and language-only files expose translated landings 
 
 test('concurrent locale renders do not leak another request language into shared SSR state',async()=>{
  const languages=['ko','ja','fr','de','vi','th','id','ru','zh','es','zh-TW','fil'];const pages=await Promise.all(languages.map(async language=>{const r=await fetch(`${origin}/${language}/buying-guide`);assert.equal(r.status,200);return r.text();}));
- pages.forEach((html,i)=>{const dictionary=JSON.parse(readFileSync(new URL(`../src/locales/${languages[i]}/translation.json`,import.meta.url)));assert.ok(html.includes(dictionary.footer.quickLinks),`SSR body language: ${languages[i]}`);assert.ok(html.includes(`<html lang="${languages[i]}"`));assert.ok(html.includes(`rel="canonical" href="${origin}/${languages[i]}/buying-guide"`));});const en=await(await fetch(`${origin}/buying-guide`)).text();assert.match(en,/<html lang="en"/);
+ pages.forEach((html,i)=>{const dictionary=JSON.parse(readFileSync(new URL(`../src/locales/${languages[i]}/translation.json`,import.meta.url)));assert.ok(html.includes(dictionary.footer.tagline),`SSR body language: ${languages[i]}`);assert.ok(html.includes(`<html lang="${languages[i]}"`));assert.ok(html.includes(`rel="canonical" href="${origin}/${languages[i]}/buying-guide"`));});const en=await(await fetch(`${origin}/buying-guide`)).text();assert.match(en,/<html lang="en"/);
 });
 
 
@@ -139,7 +143,7 @@ test('unknown localized pages and products return real 404 with matching languag
 
 
 test('buyer and admin quotation and trade-document routes survive direct navigation as private SPA shells',async()=>{
- for(const route of ['/quotations','/trade-documents','/admin/quotations','/admin/trade-documents','/admin/operations','/admin/supply-evidence','/admin/commerce-metrics','/admin/product-reviews','/admin/fulfilments','/supply-availability','/product-reviews','/fulfilments','/ko/fulfilments','/ko/quotations','/fil/trade-documents']){
+ for(const route of ['/quotations','/trade-documents','/admin/quotations','/admin/trade-documents','/admin/operations','/admin/supply-evidence','/admin/commerce-metrics','/admin/product-reviews','/admin/fulfilments','/supply-availability','/product-reviews','/fulfilments','/partners/apply','/partners/dashboard','/partners/products','/partners/links','/partners/earnings','/partners/analytics','/partners/payouts','/partners/resources','/ko/partners/dashboard','/ko/fulfilments','/ko/quotations','/fil/trade-documents']){
   const r=await fetch(origin+route);assert.equal(r.status,200,route);assert.match(r.headers.get('cache-control'),/private, no-store/);assert.match(r.headers.get('x-robots-tag'),/noindex/);assert.match(await r.text(),/id="root"/);
  }
 });

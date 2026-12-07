@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/?performance_check=20261005",
+    "status": 200,
+    "ms": 2624,
+    "cache": "MISS",
+    "serverTiming": "catalogue;dur=87.2",
+    "facetsTotal": 5990,
+    "degraded": false,
+    "pages": [
+      {
+        "sort": "recent",
+        "total": 5990,
+        "cards": 12
+      },
+      {
+        "sort": "newest",
+        "total": 5990,
+        "cards": 12
+      }
+    ]
+  },
+  {
+    "path": "/buying-guide",
+    "status": 200,
+    "ms": 754,
+    "cache": "MISS",
+    "serverTiming": "catalogue;dur=16.1",
+    "facetsTotal": 5990,
+    "pages": []
+  },
+  {
+    "path": "/brands",
+    "status": 200,
+    "ms": 760,
+    "cache": "MISS",
+    "serverTiming": "catalogue;dur=45.4",
+    "facetsTotal": 5990,
+    "pages": []
+  },
+  {
+    "path": "/ko",
+    "status": 200,
+    "ms": 801,
+    "cache": "MISS",
+    "serverTiming": "catalogue;dur=19.3",
+    "facetsTotal": 5990,
+    "degraded": false,
+    "pages": [
+      {
+        "sort": "recent",
+        "total": 5990,
+        "cards": 12
+      },
+      {
+        "sort": "newest",
+        "total": 5990,
+        "cards": 12
+      }
+    ]
+  }
+]

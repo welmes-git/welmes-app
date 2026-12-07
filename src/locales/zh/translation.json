@@ -1,4 +1,42 @@
 {
+  "supply": {
+    "payNow": "完成 PayPal 付款时即会扣款。随后我们会确认供货，如有条款变更将征得您的同意。",
+    "paymentHeld": "我们将在付款前确认整笔订单的供货情况。请等待订单记录中的汇款指引。",
+    "wireReview": "我们会分别核实汇款与供货情况。如条款变更，将征得您的同意。",
+    "response": {
+      "notice": "数量、价格或运费有变更时，我们会在发货前取得您的同意。",
+      "quote": "申请更新报价",
+      "wait": "等待全部到货",
+      "cancel": "申请取消",
+      "saved": "已记录回复",
+      "terms": "查看报价条款"
+    },
+    "noticeTemplates": {
+      "received": "已收到订单申请。",
+      "checking": "正在确认供货情况。",
+      "confirmed": "已确认供货。",
+      "partial": "仅部分数量可供。请核对新条款。",
+      "delayed": "供货确认时间比预期长。",
+      "failed": "未能确认供货。",
+      "payment": "请查看付款请求。",
+      "ordered": "订单已确认。",
+      "cancellation": "请查看取消及退款状态。"
+    },
+    "progress": {"pending": "等待供货确认", "partial": "部分数量已确认", "confirmed": "供货已确认", "failed": "无法供货", "released": "已解除分配"},
+    "stock": "有现货",
+    "order": "可下单",
+    "request": "可咨询订购",
+    "temporary": "暂时无法供应",
+    "out": "缺货",
+    "discontinued": "已停供",
+    "note": "数量和交期需确认。大宗采购请选择套数后咨询。",
+    "limit": "此数量需确认。请保留所选套数并咨询。",
+    "sets": "套数",
+    "startDate": "开始日期",
+    "endDate": "结束日期",
+    "previous": "上一页",
+    "next": "下一页"
+  },
   "common": {
     "login": "登录",
     "logout": "退出",
@@ -408,7 +446,7 @@
     "taxDomestic": "消费税（{{rate}}%）",
     "shipping": "运费",
     "shippingQuoted": "另行报价",
-    "dutiesNote": "贸易术语：DAP。显示金额仅含货款与国际运费。进口关税、增值税及清关费用由收货人承担。",
+    "dutiesNote": "贸易术语：DAP。进口关税、增值税及清关费用由收货人承担。",
     "selectCountry": "请选择国家",
     "errCountry": "请选择配送国家",
     "paymentPendingTitle": "正在确认付款",

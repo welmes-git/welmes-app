@@ -1,0 +1,722 @@
+{
+  "generatedAt": "2026-10-19T05:33:41.179Z",
+  "emptySourceIds": [
+    2,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    28,
+    29
+  ],
+  "blockedLanguageChecks": 5131,
+  "reasonCounts": {
+    "no_complete_source": 23,
+    "locale_not_proven": 1044,
+    "distributor_identity_mismatch": 3507,
+    "length_out_of_bounds": 506,
+    "number_mismatch": 60,
+    "overview:number_mismatch": 6,
+    "spec:ingredient_count_divergence": 8
+  },
+  "nextCandidates": [
+    {
+      "id": 5950,
+      "path": "/products/5950/product-5950",
+      "category": "Hair Care",
+      "nameEn": "Syoss Colorgenic Milky Hair Color Silky Greige",
+      "jan": "4987234363636",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5887,
+      "path": "/products/5887/product-5887",
+      "category": "Hair Care",
+      "nameEn": "Sanpo Ten Star Henna for Men Color Shampoo Natural Black",
+      "jan": "4901646147349",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    },
+    {
+      "id": 5886,
+      "path": "/products/5886/zenbu-wash-5886",
+      "category": "Hair Care",
+      "nameEn": "Bandai ZENBU WASH Kamen Rider Mais",
+      "jan": "4582769938344",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5885,
+      "path": "/products/5885/product-5885",
+      "category": "Hair Care",
+      "nameEn": "Bandai Rinse-In Shampoo Kirby",
+      "jan": "4582769961625",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5863,
+      "path": "/products/5863/product-5863",
+      "category": "Hair Care",
+      "nameEn": "LUX Super Rich Shine Osmanthus Shampoo Refill",
+      "jan": "4902111781365",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5862,
+      "path": "/products/5862/product-5862",
+      "category": "Hair Care",
+      "nameEn": "LUX Super Rich Shine Osmanthus Conditioner Refill",
+      "jan": "4902111781372",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5857,
+      "path": "/products/5857/product-5857",
+      "category": "Hair Care",
+      "nameEn": "Sanpo Ten Star Fine Henna Lavender Scent Dark Brown",
+      "jan": "4901646147363",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    },
+    {
+      "id": 5856,
+      "path": "/products/5856/product-5856",
+      "category": "Hair Care",
+      "nameEn": "Sanpo Ten Star Fine Henna Lavender Scent Brown",
+      "jan": "4901646147356",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    },
+    {
+      "id": 5833,
+      "path": "/products/5833/premier-5833",
+      "category": "Hair Care",
+      "nameEn": "Kracie Ichikami PREMIER Trial Set (Silky Smooth)",
+      "jan": "4901417724274",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5830,
+      "path": "/products/5830/premier-5830",
+      "category": "Hair Care",
+      "nameEn": "Kracie Ichikami PREMIER Trial Set (Repair Moist)",
+      "jan": "4901417724281",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5821,
+      "path": "/products/5821/premier-5821",
+      "category": "Hair Care",
+      "nameEn": "Kracie Ichikami PREMIER Watery Milk Treatment",
+      "jan": "4901417619600",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5759,
+      "path": "/products/5759/product-5759",
+      "category": "Hair Care",
+      "nameEn": "Yanagiya Ladies Mounyugen Medicated Hair Growth Spray Circulation Care",
+      "jan": "4903018185058",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5937,
+      "path": "/products/5937/cn-tb5st-5937",
+      "category": "Oral Care",
+      "nameEn": "Skater Preschool Toothbrush with Cap CN Mash Gummy TB5ST",
+      "jan": "4973307715495",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5936,
+      "path": "/products/5936/ku-tb5st-5936",
+      "category": "Oral Care",
+      "nameEn": "Skater Preschool Toothbrush with Cap KU Mash Gummy TB5ST",
+      "jan": "4973307715488",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5935,
+      "path": "/products/5935/3-5935",
+      "category": "Oral Care",
+      "nameEn": "Bandai Kids Toothbrush 3-Piece Set Disney Characters",
+      "jan": "4582769961663",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5934,
+      "path": "/products/5934/product-5934",
+      "category": "Oral Care",
+      "nameEn": "Bandai Kids Toothbrush Chiikawa",
+      "jan": "4582769961717",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5884,
+      "path": "/products/5884/te-de-hapica-6mix-tdc-6pdmx-5884",
+      "category": "Oral Care",
+      "nameEn": "Minimum Te De Hapica 6MIX Pan Dorobo TDC−6PDMX",
+      "jan": "4961691107958",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    },
+    {
+      "id": 5883,
+      "path": "/products/5883/3-5883",
+      "category": "Oral Care",
+      "nameEn": "Bandai Kids Toothbrush 3-Piece Set Kamen Rider Mais",
+      "jan": "4582769938337",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5879,
+      "path": "/products/5879/product-5879",
+      "category": "Oral Care",
+      "nameEn": "Vitat Okuchi Lemon Bottle Type",
+      "jan": "4571631971831",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    },
+    {
+      "id": 5860,
+      "path": "/products/5860/ex-5860",
+      "category": "Oral Care",
+      "nameEn": "Sunstar GUM Premium Dental Paste Total Care EX",
+      "jan": "4901616013537",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    },
+    {
+      "id": 5859,
+      "path": "/products/5859/ex-5859",
+      "category": "Oral Care",
+      "nameEn": "Sunstar GUM Premium Dental Paste Total Care EX",
+      "jan": "4901616013544",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    },
+    {
+      "id": 5806,
+      "path": "/products/5806/product-5806",
+      "category": "Oral Care",
+      "nameEn": "Ginza Stefany Eucimol Original",
+      "jan": "4580811966284",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "fil"
+      ]
+    },
+    {
+      "id": 5972,
+      "path": "/products/5972/product-5972",
+      "category": "Skincare",
+      "nameEn": "Beauty Labo Color Serum Ash Brown",
+      "jan": "4987205014352",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    },
+    {
+      "id": 5971,
+      "path": "/products/5971/product-5971",
+      "category": "Skincare",
+      "nameEn": "Beauty Labo Color Serum Cocoa Brown",
+      "jan": "4987205014277",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    },
+    {
+      "id": 5970,
+      "path": "/products/5970/product-5970",
+      "category": "Skincare",
+      "nameEn": "Beauty Labo Color Serum Cherry Brown",
+      "jan": "4987205014338",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    },
+    {
+      "id": 5969,
+      "path": "/products/5969/product-5969",
+      "category": "Skincare",
+      "nameEn": "Beauty Labo Color Serum Chocolate Brown",
+      "jan": "4987205014260",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    },
+    {
+      "id": 5968,
+      "path": "/products/5968/product-5968",
+      "category": "Skincare",
+      "nameEn": "Beauty Labo Color Serum Pink Beige",
+      "jan": "4987205014314",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    },
+    {
+      "id": 5967,
+      "path": "/products/5967/product-5967",
+      "category": "Skincare",
+      "nameEn": "Beauty Labo Color Serum Pink Brown",
+      "jan": "4987205014321",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    },
+    {
+      "id": 5966,
+      "path": "/products/5966/product-5966",
+      "category": "Skincare",
+      "nameEn": "Beauty Labo Color Serum Milk Tea Beige",
+      "jan": "4987205014284",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    },
+    {
+      "id": 5965,
+      "path": "/products/5965/product-5965",
+      "category": "Skincare",
+      "nameEn": "Beauty Labo Color Serum Milk Brown",
+      "jan": "4987205014253",
+      "translationLanguages": [
+        "es",
+        "fr",
+        "de",
+        "ru"
+      ],
+      "currentPublishedLanguages": [
+        "ja",
+        "en",
+        "zh",
+        "zh-TW",
+        "ko",
+        "vi",
+        "th",
+        "id",
+        "fil"
+      ]
+    }
+  ],
+  "requirements": [
+    "Read current Japanese source and verify exact model, JAN, quantities and units before authoring.",
+    "Existing locked name values, official English-name status, prices, stock and member rights must be preserved.",
+    "Never treat English fallback as a completed native-language translation.",
+    "Publish only after direct source review and the source-bound locale guards.",
+    "Candidate priority uses category breadth and current validated English content, not proven sales demand or supply availability."
+  ]
+}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import QuotationProductReview from '../components/QuotationProductReview';
 import { useTranslation } from 'react-i18next';
 import { useStore } from '../store/useStore';
@@ -24,10 +24,17 @@ export default function Quotations({ admin = false }: { admin?: boolean }) {
   const [country, setCountry] = useState('');
   const [note, setNote] = useState('');
   const requestKey = useRef(crypto.randomUUID());
-  const requestCart = JSON.stringify(cart.map(item => [item.product.id, item.setOption?.id ?? null, item.quantity]));
+  type RequestedLine={id:number;option:string|null;qty:number;pack:number;label:string};
+  const draft=useLocation().state;
+  const fromProduct=!admin && draft?.owner===currentUser?.id && Array.isArray(draft?.supplyQuote);
+  const requested:RequestedLine[]=fromProduct ? draft.supplyQuote.filter((line:RequestedLine)=>line && Number.isSafeInteger(line.id) && line.id>0 && Number.isInteger(line.qty) && line.qty>0 && line.qty<=10000 && Number.isSafeInteger(line.pack) && line.pack>0 && line.qty*line.pack<=1000000 && typeof line.label==='string' && typeof line.option==='string') :
+    cart.map(i=>({id:i.product.id,option:i.setOption?.id??null,qty:i.quantity,pack:i.setOption?.unitsPerSet??1,label:[i.product.name,i.setOption?.description].filter(Boolean).join(' · ')}));
+  const requestCart=JSON.stringify(requested.map(line=>[line.id,line.option,line.qty]));
+
   useEffect(() => { requestKey.current = crypto.randomUUID(); }, [requestCart]);
   const identity = currentUser?.id;
-  const identityRef = useRef(identity); identityRef.current = identity;
+  const identityRef = useRef(identity);
+  useEffect(()=>{identityRef.current=identity;},[identity]);
   const permitted = isAuthenticated && !!currentUser && (currentUser.status === 'approved' || isAdmin) && (!admin || isAdmin);
   const reload = useCallback(async () => {
     if (!permitted) return;
@@ -54,18 +61,18 @@ export default function Quotations({ admin = false }: { admin?: boolean }) {
   const current = rows.find(row => row.id === selected) ?? rows[0];
   return <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-12">
     <div className="flex flex-wrap items-center justify-between gap-4"><h1 className="text-2xl font-medium">{admin ? text('adminTitle', 'Commercial RFQ review') : text('title', 'Quotations')}</h1><div className="flex gap-4 text-sm"><Link className="underline" to={admin ? '/admin?tab=support' : '/account'}>{text('back', 'Back to account')}</Link><button className="underline" disabled={loading || busy} onClick={() => void reload()}>{text('refresh', 'Refresh')}</button></div></div>
-    <p className="my-4 max-w-3xl text-sm text-ink-500">{text('intro', 'Request a quotation for the products in your cart. Supply, freight, tax and trade conditions require staff review. Sending a request does not place an order.')}</p>
+    <p className="my-4 max-w-3xl text-sm text-ink-500">{fromProduct ? t('supply.note') : text('intro', 'Request a quotation for the products in your cart. Supply, freight, tax and trade conditions require staff review. Sending a request does not place an order.')}</p>
     {error && <div className="my-4 border border-red-300 p-4 text-sm" role="alert">{errorText}</div>}
     {notice && <p className="my-4 border border-green-300 p-4 text-sm" role="status">{notice}</p>}
     {!admin && <form className="my-6 space-y-3 rounded-sm border border-line p-4" onSubmit={async event => {
-      event.preventDefault(); const result = await act({ action: 'request', key: requestKey.current, destination: country, note, items: cart.map(item => ({ product_id: item.product.id, quantity: item.quantity, set_option_id: item.setOption?.id ?? null })) });
+      event.preventDefault(); const result = await act({ action: 'request', key: requestKey.current, destination: country, note, items: requested.map(item => ({ product_id: item.id, quantity: item.qty, set_option_id: item.option })) });
       if (result) { requestKey.current = crypto.randomUUID(); setNotice(text('requested', 'Quotation request saved. Staff will review the commercial conditions.')); }
     }}>
       <h2 className="font-medium">{text('requestTitle', 'Request a quotation')}</h2>
-      {cart.length ? <ul className="space-y-2 text-sm">{cart.map(item => <li key={`${item.product.id}:${item.setOption?.id ?? ''}`}>{item.product.name} · {item.setOption?.description} × {item.quantity}</li>)}</ul> : <p className="text-sm">{text('emptyCart', 'Add products to your cart to request a quotation.')} <Link className="underline" to="/products">{text('browse', 'Browse products')}</Link></p>}
+      {requested.length ? <ul className="space-y-2 text-sm">{requested.map(item => <li key={`${item.id}:${item.option??''}`}>{item.label} · {item.option} · {item.qty} × {item.pack} = {item.qty*item.pack}</li>)}</ul> : <p className="text-sm">{text('emptyCart', 'Add products to your cart to request a quotation.')} <Link className="underline" to="/products">{text('browse', 'Browse products')}</Link></p>}
       <label className="block max-w-sm text-sm">{text('country', 'Destination country code (ISO, e.g. KR)')}<input className={input} required minLength={2} maxLength={2} pattern="[A-Za-z]{2}" value={country} onChange={event => { setCountry(event.target.value.toUpperCase()); requestKey.current = crypto.randomUUID(); }} /></label>
       <label className="block text-sm">{text('note', 'Requested delivery date and questions')}<textarea className={input} maxLength={4000} value={note} onChange={event => { setNote(event.target.value); requestKey.current = crypto.randomUUID(); }} /></label>
-      <button className={button} disabled={busy || !cart.length}>{text('request', 'Send quotation request')}</button>
+      <button className={button} disabled={busy || !requested.length}>{text('request', 'Send quotation request')}</button>
     </form>}
     {loading ? <p role="status">{text('loading', 'Loading quotations…')}</p> : rows.length === 0 && !error ? <p>{text('empty', 'No quotation requests yet.')}</p> : current && <div className="grid gap-5 md:grid-cols-[240px_minmax(0,1fr)]">
       <nav aria-label={text('list', 'Quotation requests')} className="space-y-2">{rows.map(row => <button key={row.id} type="button" onClick={() => setSelected(row.id)} aria-current={row.id === current.id ? 'true' : undefined} className={`block w-full rounded-sm border p-3 text-left text-sm ${row.id === current.id ? 'border-ink-900' : 'border-line'}`}><span className="block break-all font-medium">{row.number}</span><span className="mt-1 block">{row.destination} · {row.status}</span>{admin && <span className="mt-1 block">{row.buyer_snapshot.company}</span>}</button>)}</nav>

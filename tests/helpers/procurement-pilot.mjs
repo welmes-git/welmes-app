@@ -1,0 +1,158 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { previewPilot } from '../../scripts/preview-procurement-pilot.mjs';
+
+export async function verifyProcurementPilot({db,as,buyer,admin,other,shipping,terms}) {
+  const sql=async(query,args=[])=>(await db.query(query,args)).rows;
+  const one=async(query,args)=>(await sql(query,args))[0];
+  const json=async(query,args)=>(await one(query,args)).r;
+  const read=async path=>JSON.parse(await readFile(new URL('../../'+path,import.meta.url)));
+  const config=await read('docs/audit/evidence/2026-12-05/pilot-settings.json');
+  const preview=previewPilot();
+  assert.equal(preview.qualified.length,23);assert.equal(preview.stock50Groups.A,22);assert.equal(preview.stock50Groups.D,5192);
+  const cap=config.onlineLimitPiecesPerSkuPerOrder;
+  await db.exec('reset role');
+  const sun=(await read('docs/sun-flore/product.json')).product;
+  const packs=await read('docs/sun-flore/wholesale-options.json');
+  await sql("insert into products(id,jan,name,brand,wholesale_price,original_price,stock,status,set_options,name_en,name_en_status) values(5997,$1,$2,$3,8800,13000,1000,'active',$4,$5,$6)",[sun.jan,sun.name,sun.brand,JSON.stringify(packs),sun.name_en,sun.name_en_status]);
+  const sf=(await one("insert into suppliers(name,status,payment_terms) values('SUN FLORE','active','unconfirmed') returning id")).id;
+  await sql("insert into product_supply(product_id,supplier_id) values(5997,$1)",[sf]);
+  const sm=(await one("select id from suppliers where name='SMILY METHOD'")).id;
+  const rule=(sid,brand,units,revision,apply=false,stamp=null)=>json('select admin_procurement_rule($1,$2,$3,$4,$5,$6,$7,$8) r',[sid,brand,units,config.orderPolicy,config.internalTargetWeekdays,revision,apply,stamp]);
+  async function saveRule(sid,brand,units,rev) {const plan=await rule(sid,brand,units,rev);return rule(sid,brand,units,rev,true,plan.stamp);}
+  const plan=(sid,ids,rows=null)=>json("select admin_procurement_enroll($1,'',$2::bigint[],$3) r",[sid,ids,rows&&JSON.stringify(rows)]);
+  const effective=id=>json("select _supply_choices($1) r",[id]);
+  const selected=preview.qualified.filter(p=>preview.pilot.includes(p.id));
+  await as(admin);
+  await sql("select admin_procurement_closure('2026-12-07',true)");
+  await db.exec('reset role');
+  assert.equal((await one("select (_procurement_deadline('2026-12-04T17:00+09',2) at time zone 'Asia/Tokyo')::date::text as calendar_day")).calendar_day,'2026-12-09');
+  await as(admin);await saveRule(null,'',cap,0);
+  const local=new Map();
+  for(const p of selected)local.set(p.id,(await one('select id from products_admin where jan=$1',[p.jan])).id);
+  const localIds=[...local.values()];
+  await db.exec('reset role');
+  const unchanged=()=>sql('select id,stock,set_options,original_price,wholesale_price from products where id=any($1::bigint[]) order by id',[localIds]);
+  const original=await unchanged();
+  await as(admin);
+  for(const [sid,cohort] of [[sm,'SMILY METHOD'],[sf,'SUN FLORE']]) {
+    const ids=selected.filter(p=>p.source===cohort).map(p=>local.get(p.id));const list=await plan(sid,ids);
+    assert.ok(list.every(p=>p.decision==='eligible'&&p.cap===cap));
+    await plan(sid,ids,list);await assert.rejects(plan(sid,ids,list),/STALE_PREVIEW/);
+    assert.ok((await plan(sid,ids)).every(p=>p.decision==='protected'));
+  }
+  await db.exec('reset role');assert.deepEqual(await unchanged(),original);
+  for(const id of localIds){
+    const {set_options:options}=await one('select set_options from products where id=$1',[id]);
+    assert.deepEqual((await effective(id))[''],{status:options.some(o=>o.unitsPerSet<=cap)?'order':'request',limit:cap,validUntil:null});
+  }
+  await as(buyer);
+  const buyCase=(janId)=>json("select place_order($1,$2,'supply_request',null,null,'JPY',null,$3) r",[JSON.stringify([{product_id:local.get(janId),set_option_id:'SMILY_CASE',quantity:1}]),JSON.stringify(shipping),crypto.randomUUID()]);
+  const received=await buyCase(5975);assert.ok(received.order_id);assert.equal(received.sourcing_payment_state,'held');assert.equal(received.payment_due_at,null);
+  await assert.rejects(json("select place_order($1,$2,'paypal',null,null,'JPY',null,$3) r",[JSON.stringify([{product_id:local.get(5975),set_option_id:'SMILY_CASE',quantity:1}]),JSON.stringify(shipping),crypto.randomUUID()]),/SUPPLY_PAYMENT_POLICY_CHANGED/);
+  await assert.rejects(buyCase(5986),/ONLINE_LIMIT_EXCEEDED/);
+  const caseRfq=await json('select commercial_rfq_api($1) r',[JSON.stringify({action:'request',key:crypto.randomUUID(),destination:'KR',items:[{product_id:local.get(5986),set_option_id:'SMILY_CASE',quantity:1}]})]);
+  assert.ok(caseRfq.rfq_id);
+  await as(admin);
+  await sql("update suppliers set status='paused' where id=$1",[sm]);await db.exec('reset role');
+  assert.equal((await effective(local.get(5986)))[''].status,'request');
+  await as(admin);await sql("update suppliers set status='active' where id=$1",[sm]);
+  const caseId=local.get(5986);
+  await saveRule(sm,'',200,0);await saveRule(sm,'THE TOKYO FAIRY RESTART',500,0);
+  await db.exec('reset role');assert.equal((await effective(caseId))[''].limit,500);
+  const before=await effective(local.get(5975));assert.equal(before[''].limit,200);
+  await as(admin);await sql("select admin_set_supply_policy($1,'',1,$2)",[caseId,JSON.stringify({supply_type:'sourcing',availability:'unknown',order_policy:'conditional',online_limit:1000,evidence:'Reviewed SKU override'})]);
+  await saveRule(sm,'THE TOKYO FAIRY RESTART',300,1);await saveRule(sm,'',cap,1);
+  await db.exec('reset role');assert.equal((await effective(caseId))[''].limit,1000);
+  // Confirmed stock and explicit option rows stay under their original inventory allocation.
+  await as(admin);await sql("select admin_set_supply_policy($1,'',1,$2)",[local.get(5975),JSON.stringify({supply_type:'owned',availability:'physical',order_policy:'immediate',available_units:50,valid_until:'2099-01-01',evidence:'Isolated physical review'})]);
+  await saveRule(null,'',cap+1,1);await saveRule(null,'',cap,2);
+  await db.exec('reset role');assert.equal((await effective(local.get(5975)))[''].limit,50);
+  const testId=900091;
+  const opt=[{id:'S1',unitsPerSet:1,wholesalePrice:944},{id:'S2',unitsPerSet:27,wholesalePrice:24098}];
+  await sql("insert into products(id,name,brand,status,wholesale_price,set_options,name_en,name_en_status) values($1,'Piece cap test','Local scoped supplier','active',944,$2,'Piece cap test','human_approved')",[testId,JSON.stringify(opt)]);
+  await sql('insert into product_supply(product_id,supplier_id) values($1,$2)',[testId,sm]);
+  assert.equal((await one('select stock from products where id=$1',[testId])).stock,null);
+  assert.equal((await effective(testId))[''].limit,cap);
+  await as(buyer);
+  await assert.rejects(rule(null,'',200,3),/ADMIN_REQUIRED/);await assert.rejects(sql('select admin_procurement_work(0)'),/ADMIN_REQUIRED/);
+  assert.deepEqual(await sql('select * from procurement_enrollments'),[]);
+  assert.deepEqual(await sql('select * from procurement_confirmations'),[]);
+  const place=items=>json("select place_order($1,$2,'supply_request',null,null,'JPY',null,$3) r",[JSON.stringify(items),JSON.stringify(shipping),crypto.randomUUID()]);
+  const line=(id,op,qty)=>({product_id:id,set_option_id:op,quantity:qty});
+  const add=(key,items)=>sql('select add_cart_batch($1,$2)',[key,JSON.stringify(items)]);
+  const key=crypto.randomUUID(), pair=[line(testId,'S1',5),line(testId,'S2',2)];
+  await add(key,pair);await add(key,pair);
+  const disclosure=await json('select quote_order($1,$2) r',[JSON.stringify(pair),JSON.stringify(shipping)]);
+  assert.equal(disclosure.conditional_supply,true);assert.equal(disclosure.subtotal,5*944+2*24098);
+  await assert.rejects(add(crypto.randomUUID(),[line(testId,'S2',2)]),/CART_SUPPLY_LIMIT/);
+  const mix=await place([line(testId,'S1',5),line(testId,'S2',2)]);assert.equal(mix.subtotal,5*944+2*24098);
+  await assert.rejects(place([line(testId,'S2',4)]),/ONLINE_LIMIT_EXCEEDED/);
+  await as(admin);await sql("select admin_set_supply_policy($1,'S2',0,$2)",[testId,JSON.stringify({supply_type:'owned',availability:'physical',order_policy:'immediate',available_units:135,valid_until:'2099-01-01',evidence:'Independent unopened cartons'})]);
+  await db.exec('reset role');assert.equal((await effective(testId))[''].skuLimit,cap);
+  await as(buyer);await assert.rejects(place([line(testId,'S1',47),line(testId,'S2',2)]),/ONLINE_LIMIT_EXCEEDED/);
+  await assert.rejects(add(crypto.randomUUID(),[line(testId,'S2',2)]),/CART_SUPPLY_LIMIT/);
+  const rfq=body=>json('select commercial_rfq_api($1) r',[JSON.stringify(body)]);
+  const bulk=await rfq({action:'request',key:crypto.randomUUID(),destination:'KR',items:[line(testId,'S2',40)]});assert.ok(bulk.rfq_id);
+  const orderIds=[];
+  for(const [actor,n] of [[buyer,30],[other,50],[buyer,100]]) {await as(actor);orderIds.push((await place([line(5997,'SUN_FLORE_1',n)])).order_id);}
+  await as(admin);let queue=await json('select admin_procurement_work(0) r');
+  const group=queue.groups.find(g=>g.product_id===5997);assert.equal(group.units,180);assert.equal(group.orders,3);
+  const [a,b,c]=orderIds.map(id=>queue.items.find(i=>i.order_id===id));
+  const allocate=(task,rev,ref,total,add)=>sql('select admin_allocate_procurement($1,$2,$3,$4,$5,$6,$7,$8)',[task.item_id,rev,ref,total,add,'Isolated supplier reply','Two weeks estimated','Alternate not checked']);
+  await allocate(a,0,'Supplier lot 1',100,30);await allocate(c,0,'Supplier lot 1',100,70);
+  await assert.rejects(allocate(b,0,'Supplier lot 1',100,50),/CAPACITY_CONFLICT/);
+  await assert.rejects(allocate(c,0,'Supplier lot 1',100,70),/STALE_REVIEW/);
+  await assert.rejects(allocate(c,1,'Other lot',100,-70),/INVALID_WITHDRAWAL/);
+  await allocate(b,0,'not available',0,0);
+  await sql('select admin_record_procurement_contact($1,1,$2)',[b.item_id,'Fixture support case']);
+  await sql('select admin_record_procurement_contact($1,1,$2)',[b.item_id,'Fixture support case']);
+  queue=await json('select admin_procurement_work(0) r');assert.equal(queue.failed,1);assert.equal(queue.awaiting_customer,2);
+  await assert.rejects(sql('select admin_review_order_supply($1,70,100,$2)',[c.item_id,'external confirmation']),/USE_SUPPLIER_CONFIRMATION/);
+  // Run the warehouse and payment entry points with an isolated receipt and local evidence.
+  const validity={checked_at:new Date(Date.now()-60000).toISOString(),valid_until:new Date(Date.now()+86400000).toISOString()};
+  const rpc=(name,body)=>json('select '+name+'($1) r',[JSON.stringify(body)]);
+  const warehouse=await rpc('supply_evidence_api',{action:'save_availability',key:crypto.randomUUID(),product_id:5997,set_option_id:'SUN_FLORE_1',source_key:'local-receipt',expected_revision:0,status:'confirmed',evidence_reference:'Isolated physical receipt',...validity,data:{basis:'physical',available_quantity:100,observed_quantity:100}});
+  await rpc('product_review_api',{action:'save',product_id:5997,kind:'clearance',destination:'KR',transport_mode:'air',expected_revision:0,request_key:crypto.randomUUID(),...validity,body:{export_status:'VERIFIED',import_status:'VERIFIED',carriage_status:'VERIFIED',carrier:'Fixture carrier',export_evidence:'Isolated export review',import_evidence:'Isolated import review',carriage_evidence:'Isolated carrier review'}});
+  const checks=Object.fromEntries(['allocation','export_review','packing'].map(k=>[k,{confirmed:true,reference:'Isolated warehouse check'}]));
+  const ship=async(row,qty)=>rpc('order_fulfilment_api',{action:'ship',order_id:row.order_id,request_key:crypto.randomUUID(),expected_revision:0,carrier:'Fixture carrier',tracking_number:'LOCAL-ONLY',transport_mode:'air',shipped_at:(await one("select now()::text as stamp")).stamp,checks,lines:[{order_item_id:row.item_id,quantity:qty,supply_evidence_id:warehouse.record_id,allocation_reference:'Isolated receipt record'}]});
+  await sql('select admin_release_sourcing_payment($1)',[a.order_id]);
+  await assert.rejects(sql('select admin_release_sourcing_payment($1)',[b.order_id]),/SUPPLY_NOT_CONFIRMED/);
+  for(const row of [a]) {
+    const due=await one('select charge_amount,charge_currency from orders where id=$1',[row.order_id]);
+    await sql('select record_wire_payment($1,$2,$3,$4,now(),0,0)',[row.order_id,'SIM-'+row.item_id,due.charge_amount,due.charge_currency]);
+  }
+  await ship(a,30);
+  assert.equal((await one('select status from orders where id=$1',[a.order_id])).status,'shipped');
+  await assert.rejects(allocate(a,1,'Supplier lot 1',100,-1),/SUPPLY_REVIEW_CONFLICT|INVALID_SUPPLY_REVIEW/);
+  await assert.rejects(ship(b,1),/PROCUREMENT_ORDER_ON_HOLD|SUPPLY_CONFIRMATION_REQUIRED|FULFILMENT_PAYMENT_OR_STATE_REQUIRED/);
+  // Partial supply cannot unlock payment under the final operating policy.
+  const partialDue=await one('select charge_amount,charge_currency from orders where id=$1',[c.order_id]);
+  await assert.rejects(sql('select admin_release_sourcing_payment($1)',[c.order_id]),/SUPPLY_NOT_CONFIRMED/);
+  await assert.rejects(sql('select record_wire_payment($1,$2,$3,$4,now(),0,0)',[c.order_id,'SIM-PARTIAL',partialDue.charge_amount,partialDue.charge_currency]),/SUPPLY_NOT_CONFIRMED/);
+  await assert.rejects(ship(c,70),/PROCUREMENT_ORDER_ON_HOLD|FULFILMENT_PAYMENT_OR_STATE_REQUIRED/);
+  const decide=(task,choice)=>sql('select member_procurement_decision($1,1,$2)',[task.item_id,choice]);
+  await as(other);await assert.rejects(decide(c,'quote'),/ORDER_UNAVAILABLE/);await decide(b,'cancel');
+  await as(buyer);await decide(c,'quote');await decide(c,'quote');await assert.rejects(decide(c,'wait'),/DECISION_ALREADY/);
+  const memberRows=await json("select member_order_page($1,'all') r",[c.order_id]);
+  assert.equal(memberRows.items[0].order_items[0].quantity,100);
+  assert.equal(memberRows.items[0].order_items[0].supply_confirmation.choice,'quote');
+  assert.doesNotMatch(JSON.stringify(memberRows),/Isolated supplier reply|Alternate not checked|supplier_id|cost_price/);
+  await as(admin);const link=await one('select rfq_id from procurement_requotes where order_id=$1',[c.order_id]);
+  const quote=await rfq({action:'draft',rfq_id:link.rfq_id,expected_revision:0,prices:[{product_id:5997,set_option_id:'SUN_FLORE_1',unit_price:8800,supply_reference:'Isolated reviewed allocation of 70 bottles'}],terms,expires_at:new Date(Date.now()+86400000).toISOString()});
+  await rfq({action:'issue',rfq_id:link.rfq_id,quotation_id:quote.quotation_id});
+  await as(buyer);await rfq({action:'accept',rfq_id:link.rfq_id,quotation_id:quote.quotation_id});
+  const convert=()=>json('select convert_commercial_rfq($1,$2) r',[quote.quotation_id,JSON.stringify(shipping)]);
+  await assert.rejects(convert(),/RECONCILE_ORIGINAL_ORDER/);
+  await as(null,'service_role');await sql('select cancel_unpaid_order($1,$2)',[c.order_id,'Synthetic replacement reconciliation']);
+  await as(buyer);const replacement=await convert();assert.ok(replacement.order_id);assert.notEqual(replacement.order_id,c.order_id);
+  await as(admin);
+  const unused=local.get(5992);
+  await sql("select admin_revert_unused_supply($1,'',1)",[unused]);
+  assert.equal((await sql('select product_id from procurement_enrollments where product_id=$1',[unused])).length,0);
+  await assert.rejects(sql("select admin_revert_unused_supply(5997,'',1)"),/RECONCILIATION_REQUIRED/);
+  const restorePlan=await plan(sm,[unused]);await plan(sm,[unused],restorePlan);
+  await db.exec('reset role');assert.deepEqual(await unchanged(),original);
+  assert.equal((await one('select stock from products where id=$1',[testId])).stock,null);
+  console.log('Pilot simulation: 12 evidence-matched SKUs, 59 pieces accepted, 108 routed to RFQ, 1,080 requested; 180 pieces of demand, 100 assigned once; revised quotation accepted and original reconciled.');
+}

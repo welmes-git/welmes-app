@@ -1,0 +1,7 @@
+{
+  "scope": "isolated pilot",
+  "onlineLimitPiecesPerSkuPerOrder": 100,
+  "orderPolicy": "conditional",
+  "internalTargetWeekdays": 2,
+  "selectedProductIds": [5975, 5976, 5977, 5979, 5983, 5986, 5987, 5991, 5992, 5993, 5996, 5997]
+}

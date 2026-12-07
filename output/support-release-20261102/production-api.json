@@ -1,0 +1,46 @@
+{
+  "at": "2026-11-02T10:23:55.000Z",
+  "pass": true,
+  "tests": [
+    {
+      "path": "/api/support",
+      "status": 200,
+      "expected": 200,
+      "noStore": true,
+      "rooms": 0,
+      "total": 0,
+      "hasNewer": false
+    },
+    {
+      "path": "/api/support?admin=1",
+      "status": 403,
+      "expected": 403,
+      "noStore": true,
+      "error": "forbidden"
+    },
+    {
+      "path": "/api/support?view=trash",
+      "status": 403,
+      "expected": 403,
+      "noStore": true,
+      "error": "forbidden"
+    },
+    {
+      "path": "/api/support?thread=00000000-0000-4000-8000-000000000099",
+      "status": 404,
+      "expected": 404,
+      "noStore": true,
+      "error": "not_found"
+    },
+    {
+      "action": "unauthenticated trash",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "action": "unauthenticated mail worker",
+      "status": 401,
+      "expected": 401
+    }
+  ]
+}

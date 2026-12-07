@@ -78,3 +78,81 @@ test('explicit Japanese administrator preference overrides English public UI and
   await page.getByRole('heading',{name:'供給証憑管理',exact:true}).waitFor();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(errors,[]);await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:'docs/audit/evidence/supply-admin-ja-390.png',fullPage:true});
  }finally{await page.close();}
 });
+
+test('staff previews policy-only bulk changes and must review individual overrides',async()=>{
+ await fixture?.pg.close();fixture=await createSupplyFixture();queue=Promise.resolve();
+ const {page}=await setup('admin',1440);const writes=[];
+ try{
+  await page.route('**/rest/v1/products_admin?*',route=>route.fulfill({json:[{id:1},{id:2}]}));
+  await page.route('**/rest/v1/product_supply_policies?*',route=>route.fulfill({json:[]}));
+  await page.route('**/rest/v1/rpc/admin_set_supply_batch',route=>{writes.push(route.request().postDataJSON());return route.fulfill({json:2});});
+  await page.getByText('공급 및 온라인 주문 정책',{exact:true}).click();
+  await page.getByLabel('상품 ID · 쉼표로 구분').fill('1,2');
+  await page.getByLabel('독립 재고 옵션 ID · 공통 풀은 공란').fill('');
+  await page.getByLabel('주문당 온라인 한도 · 낱개').fill('500');
+  await page.getByLabel('확인 근거',{exact:true}).fill('Synthetic policy approval');
+  await page.getByRole('button',{name:'변경 미리보기'}).click();
+  await page.getByRole('button',{name:'확인한 대상에 적용'}).waitFor();assert.equal(writes.length,0);
+  await page.getByRole('button',{name:'확인한 대상에 적용'}).click();
+  await page.getByText('2개 정책을 저장했습니다.').waitFor();
+  assert.equal(writes.length,1);assert.equal(writes[0].p_rows.length,2);
+  assert.equal(writes[0].p_policy.online_limit,500);assert.equal(writes[0].p_policy.available_units,null);
+  assert.doesNotMatch(JSON.stringify(writes),/wholesalePrice|set_options|original_price/);
+  await page.route('**/rest/v1/product_supply_policies?*',route=>route.fulfill({json:[{product_id:2,revision:4}]}));
+  await page.getByRole('button',{name:'변경 미리보기'}).click();
+  await page.getByText('기존 개별 설정과 실재고는 상품별로 확인하세요.').waitFor();
+  assert.equal(writes.length,1);
+ }finally{await page.close();}
+});
+
+test('staff previews inherited policy and a localized supply notice without sending it',async()=>{
+ await fixture?.pg.close();fixture=await createSupplyFixture();queue=Promise.resolve();
+ const {page,errors}=await setup('admin',390);
+ try{
+  await page.getByText('공급 및 온라인 주문 정책',{exact:true}).click();
+  await page.getByText('공급처별 주문 확인',{exact:true}).click();
+  await page.getByText('고객 안내 초안',{exact:true}).click();
+  await page.getByLabel('언어',{exact:true}).selectOption('ja');
+  await page.getByLabel('안내 단계').selectOption('partial');
+  await page.getByRole('button',{name:'초안 보기'}).click();
+  await page.getByText('一部数量のみ供給可能です。変更条件をご確認ください。',{exact:true}).waitFor();
+  const calls=[];
+  await page.route('**/rest/v1/procurement_rules?*',route=>route.fulfill({json:[]}));
+  await page.route('**/rest/v1/rpc/admin_procurement_rule',route=>{
+   const input=route.request().postDataJSON();calls.push(input);
+   return route.fulfill({json:{affected:12,stamp:'isolated-preview',revision:input.apply_change?1:0}});});
+  await page.evaluate(()=>{history.pushState({},'','/admin/supply');dispatchEvent(new PopStateEvent('popstate'));});
+  await page.getByText('외부 조달 정책 및 적용 대상',{exact:true}).click();
+  await page.getByLabel('주문당 온라인 한도 · 낱개').fill('100');await page.getByLabel('공급 확인 목표 · 영업일').fill('2');
+  await page.getByRole('button',{name:'정책 변경 미리보기'}).click();
+  await page.getByRole('button',{name:'정책 저장',exact:true}).waitFor();
+  assert.equal(calls.length,1);assert.equal(calls[0].apply_change,false);
+  await page.getByRole('button',{name:'정책 저장',exact:true}).click();await page.getByText('정책을 저장했습니다.').waitFor();
+  assert.equal(calls[1].approved_preview,'isolated-preview');assert.equal(calls[1].cap,100);
+  assert.deepEqual(errors,[]);
+ }finally{await page.close();}
+});
+
+test('staff previews protected and quote-only packs, replays the batch, then restores unused rows',async()=>{
+ await fixture?.pg.close();fixture=await createSupplyFixture();queue=Promise.resolve();
+ const {page}=await setup('admin',390),calls=[];
+ const plan={revision:1,policy:'conditional',limit:100,days:2,rows:[
+  {id:1,reason:'eligible',stock:50,customer_status:'request'},{id:2,reason:'named_program',stock:50,customer_status:null}]};
+ try {
+  await page.route('**/rest/v1/rpc/admin_normalize_catalog',route=>{
+    const args=route.request().postDataJSON();calls.push(args);return route.fulfill({json:args.p_key?{applied:1,current:1}:plan});
+  });
+  await page.evaluate(()=>{history.pushState({},'','/admin/supply');dispatchEvent(new PopStateEvent('popstate'));});
+  await page.route('**/rest/v1/rpc/admin_rollback_catalog',route=>route.fulfill({json:{restored:0,protected:[1]}}));
+  await page.getByText('외부 조달 정책 및 적용 대상',{exact:true}).click();
+  await page.getByText('기존 재고 50 일괄 검토',{exact:true}).click();
+  await page.getByRole('button',{name:'최대 500개 미리보기'}).click();
+  await page.getByText(/#1.*Available on Request/).waitFor();assert.equal(calls.length,1);
+  const apply=page.getByRole('button',{name:'미리본 대상 적용'});
+  await apply.click();await page.getByRole('status').filter({hasText:'적용 완료'}).waitFor();await apply.click();
+  await page.waitForFunction(()=>document.querySelector('fieldset:disabled')===null);
+  assert.deepEqual(calls[1].p_preview,plan);assert.equal(calls[1].p_key,calls[2].p_key);
+  await page.locator('summary').filter({hasText:'미사용 항목 복원'}).click();
+  await page.getByRole('button',{name:'미사용 항목 복원'}).click();await page.getByText(/보호된 상품 ID 1/).waitFor();
+ } finally {await page.close();}
+});

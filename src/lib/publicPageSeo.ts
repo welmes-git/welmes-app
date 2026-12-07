@@ -40,6 +40,9 @@ export function buildPublicPageSeo(
   } else if (pathname === '/about') {
     title = aboutSeoCopy[language].title;
     description = aboutSeoCopy[language].description;
+  } else if (pathname === '/partners') {
+    title = 'WELMES Partners | Affiliate program';
+    description = 'Apply to promote eligible WELMES products and earn commission on qualifying orders.';
   } else if (wholesale) {
     title = wholesale.seoTitle;
     description = wholesale.description;

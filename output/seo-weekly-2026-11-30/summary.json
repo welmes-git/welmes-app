@@ -1,0 +1,587 @@
+{
+  "checkedAt": "2026-11-30T10:37:41.648Z",
+  "sourceFiles": {
+    "growth": "output/seo-growth-2026-10-18/review-2026-11-30T10-29-53-288Z.json",
+    "global": "output/seo-global-2026-10-19/monitor-2026-11-30T10-31-10-531Z.json",
+    "previous": "output/seo-weekly-2026-11-23/summary.json"
+  },
+  "googlePeriods": [
+    {
+      "start": "2026-11-21",
+      "end": "2026-11-27",
+      "totals": {
+        "clicks": 33,
+        "impressions": 813,
+        "position": 6.785977859778598
+      },
+      "visibleQueryClicks": 3,
+      "clicksNotAttributedToVisibleQueries": 30,
+      "nonbrandB2B": [
+        {
+          "label": "japanese skincare wholesale",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 9,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        }
+      ],
+      "visibleNonbrandImpressions": 1,
+      "visibleNonbrandClicks": 0
+    },
+    {
+      "start": "2026-10-29",
+      "end": "2026-11-27",
+      "totals": {
+        "clicks": 98,
+        "impressions": 3251,
+        "position": 7.277453091356506
+      },
+      "visibleQueryClicks": 15,
+      "clicksNotAttributedToVisibleQueries": 83,
+      "nonbrandB2B": [
+        {
+          "label": "japanese beauty products wholesale",
+          "clicks": 0,
+          "impressions": 11,
+          "position": 48.27272727272727,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese cosmetics wholesale",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 77,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese makeup wholesale",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 8,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese skincare wholesale",
+          "clicks": 0,
+          "impressions": 14,
+          "position": 16.214285714285715,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "toothbrush wholesale market",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 99,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "歯間ブラシ 卸",
+          "clicks": 0,
+          "impressions": 7,
+          "position": 25.428571428571427,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "面膜批發",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 29,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        }
+      ],
+      "visibleNonbrandImpressions": 38,
+      "visibleNonbrandClicks": 0
+    }
+  ],
+  "weeklyComparison": {
+    "previous": {
+      "start": "2026-11-13",
+      "end": "2026-11-19",
+      "totals": {
+        "clicks": 20,
+        "impressions": 839,
+        "position": 6.9368295589988085
+      },
+      "visibleQueryClicks": 1,
+      "clicksNotAttributedToVisibleQueries": 19,
+      "nonbrandB2B": [
+        {
+          "label": "japanese skincare wholesale",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 11.666666666666666,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        }
+      ],
+      "visibleNonbrandImpressions": 3,
+      "visibleNonbrandClicks": 0
+    },
+    "current": {
+      "start": "2026-11-21",
+      "end": "2026-11-27",
+      "totals": {
+        "clicks": 33,
+        "impressions": 813,
+        "position": 6.785977859778598
+      },
+      "visibleQueryClicks": 3,
+      "clicksNotAttributedToVisibleQueries": 30,
+      "nonbrandB2B": [
+        {
+          "label": "japanese skincare wholesale",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 9,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        }
+      ],
+      "visibleNonbrandImpressions": 1,
+      "visibleNonbrandClicks": 0
+    },
+    "overlapDays": 0,
+    "gapDays": 1,
+    "nonOverlapping": true
+  },
+  "inspections": {
+    "sampleSize": 22,
+    "baselineIndexed": 2,
+    "previousIndexed": 10,
+    "currentIndexed": 10,
+    "originalIndexed": 5,
+    "additionalIndexed": 5,
+    "newlyIndexed": [],
+    "noLongerIndexed": []
+  },
+  "publication": {
+    "active": 5756,
+    "missingSource": 23,
+    "productLanguageUrls": 45330,
+    "counts": {
+      "de": 23,
+      "en": 4913,
+      "es": 23,
+      "fr": 23,
+      "id": 4436,
+      "ja": 5733,
+      "ko": 5467,
+      "ru": 23,
+      "th": 4459,
+      "vi": 4548,
+      "zh": 5424,
+      "fil": 4834,
+      "zh-TW": 5424
+    }
+  },
+  "publicationChange": {
+    "previousActive": 5986,
+    "activeDifference": -230,
+    "previousProductLanguageUrls": 47278,
+    "productLanguageUrlDifference": -1948,
+    "changedRows": 230,
+    "matchedSoldOutLogs": 230,
+    "stockZeroRows": 230
+  },
+  "trafficMeasurementVersion": 2,
+  "cohortSearchMeasurementVersion": 2,
+  "cohortSearchTotals": {
+    "clicks": 7,
+    "impressions": 388,
+    "observedPages": 5
+  },
+  "originalCohortTraffic": {
+    "consented_sessions": 55,
+    "cohort_sessions": 12,
+    "cohort_organic_sessions": 2,
+    "inquiry_sessions": 0,
+    "application_sessions": 0,
+    "confirmed_ai_referral_sessions": 1,
+    "cohort_markets": [
+      {
+        "country": "JP",
+        "language": "ja",
+        "sessions": 4,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "AU",
+        "language": "ko",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "JP",
+        "language": "en",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "JP",
+        "language": "zh-TW",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 1,
+        "application_sessions": 0
+      },
+      {
+        "country": "RU",
+        "language": "ru",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "SG",
+        "language": "en",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "TH",
+        "language": "en",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "TW",
+        "language": "zh-TW",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "US",
+        "language": "en",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 1,
+        "application_sessions": 0
+      }
+    ],
+    "latest_collection": "2026-11-30 06:46:38.153807+00"
+  },
+  "allBuyerPageTraffic": [
+    {
+      "country": "JP",
+      "language": "ja",
+      "consented_sessions": 12,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "HK",
+      "language": "zh",
+      "consented_sessions": 4,
+      "organic_sessions": 4,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "JP",
+      "language": "en",
+      "consented_sessions": 2,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "TW",
+      "language": "zh-TW",
+      "consented_sessions": 2,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "AU",
+      "language": "ko",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "JP",
+      "language": "zh-TW",
+      "consented_sessions": 1,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "KR",
+      "language": "ko",
+      "consented_sessions": 1,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "PH",
+      "language": "en",
+      "consented_sessions": 1,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "RU",
+      "language": "ru",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "SG",
+      "language": "en",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "TH",
+      "language": "en",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 1,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "TH",
+      "language": "th",
+      "consented_sessions": 1,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "US",
+      "language": "en",
+      "consented_sessions": 1,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "VN",
+      "language": "vi",
+      "consented_sessions": 1,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    }
+  ],
+  "allBuyerPageTrafficTotals": {
+    "consented_sessions": 30,
+    "organic_sessions": 12,
+    "inquiry_sessions": 0,
+    "application_sessions": 0,
+    "confirmed_ai_referral_sessions": 1
+  },
+  "postPublicationTraffic": {
+    "checkedAt": "2026-11-30T10:29:30.569Z",
+    "since": "2026-10-19T05:45:14.748Z",
+    "scope": "Consented last-30-day product/wholesale sessions with a qualifying page view after publication. Conversions follow the first qualifying view. Last7 fields select sessions by first qualifying view.",
+    "trafficMeasurementVersion": 2,
+    "rows": [
+      {
+        "channel": "ai_referral",
+        "ai_platform": "Gemini",
+        "ai_evidence": "referrer",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "application_sessions": 0,
+        "first_view_sessions_last7": 0,
+        "inquiry_sessions_last7": 0,
+        "application_sessions_last7": 0
+      },
+      {
+        "channel": "campaign",
+        "ai_platform": null,
+        "ai_evidence": null,
+        "sessions": 2,
+        "inquiry_sessions": 0,
+        "application_sessions": 0,
+        "first_view_sessions_last7": 0,
+        "inquiry_sessions_last7": 0,
+        "application_sessions_last7": 0
+      },
+      {
+        "channel": "direct_unknown",
+        "ai_platform": null,
+        "ai_evidence": null,
+        "sessions": 15,
+        "inquiry_sessions": 0,
+        "application_sessions": 0,
+        "first_view_sessions_last7": 5,
+        "inquiry_sessions_last7": 0,
+        "application_sessions_last7": 0
+      },
+      {
+        "channel": "organic_search",
+        "ai_platform": null,
+        "ai_evidence": null,
+        "sessions": 12,
+        "inquiry_sessions": 0,
+        "application_sessions": 0,
+        "first_view_sessions_last7": 4,
+        "inquiry_sessions_last7": 0,
+        "application_sessions_last7": 0
+      }
+    ]
+  },
+  "searchByContentLanguage": {
+    "ja": {
+      "observedPages": 186,
+      "clicks": 21,
+      "impressions": 349
+    },
+    "en": {
+      "observedPages": 225,
+      "clicks": 20,
+      "impressions": 861
+    },
+    "ko": {
+      "observedPages": 193,
+      "clicks": 14,
+      "impressions": 358
+    },
+    "zh-TW": {
+      "observedPages": 16,
+      "clicks": 20,
+      "impressions": 93
+    },
+    "vi": {
+      "observedPages": 9,
+      "clicks": 10,
+      "impressions": 24
+    },
+    "de": {
+      "observedPages": 7,
+      "clicks": 2,
+      "impressions": 8
+    },
+    "es": {
+      "observedPages": 6,
+      "clicks": 2,
+      "impressions": 7
+    },
+    "id": {
+      "observedPages": 252,
+      "clicks": 1,
+      "impressions": 362
+    },
+    "ru": {
+      "observedPages": 5,
+      "clicks": 1,
+      "impressions": 9
+    },
+    "th": {
+      "observedPages": 16,
+      "clicks": 6,
+      "impressions": 25
+    },
+    "zh": {
+      "observedPages": 3,
+      "clicks": 3,
+      "impressions": 3
+    },
+    "fil": {
+      "observedPages": 75,
+      "clicks": 0,
+      "impressions": 109
+    },
+    "fr": {
+      "observedPages": 7,
+      "clicks": 0,
+      "impressions": 13
+    }
+  },
+  "decision": {
+    "stage": "improve_discovery",
+    "fullDays": 40,
+    "expand": false,
+    "manualReview": "40 finalized post-publication dates are available. The selected original cohort has 7 observed clicks in 30 days. Twelve consented organic product/wholesale sessions have zero verified enquiries or applications. Keep expansion pending while discovery, buyer intent and current supply are assessed."
+  },
+  "verification": {
+    "relatedTestsPassed": 11,
+    "baselineFilesVerified": 6,
+    "initialGoogleNetworkError": "EHOSTUNREACH",
+    "readOnlyRetryRecovered": true,
+    "inactiveRepresentativeNoindex": true
+  },
+  "actions": {
+    "reportingCodeChanged": false,
+    "websiteDeployed": false,
+    "businessDataChanged": false,
+    "paidServicesAdded": false,
+    "expand": false
+  },
+  "limits": [
+    "Google page, query and country rows are separate aggregates. Content language is not visitor nationality.",
+    "General 30-day page and content-language rows are limited to the top 1000. The fixed original cohort is queried with the selected-page filter.",
+    "Consented traffic snapshots use their individual query times and rolling last-30-day windows.",
+    "AI referrers identify observed visits. Orders and revenue have no visitor attribution.",
+    "Supplier sold-out classification is corroborated by the existing change log and current stock/status metadata."
+  ],
+  "notificationDecision": "NOTIFY",
+  "notificationReason": "230 products were set inactive by the existing supplier monitor with matched sold-out logs, reducing product-language publication eligibility by 1948 URLs. Fixed-sample index coverage and organic inquiry status are otherwise unchanged."
+}

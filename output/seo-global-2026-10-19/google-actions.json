@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-10-19T05:48:07.235Z",
+  "overviewBefore": {
+    "indexedPagesDisplayed": 1012,
+    "notIndexedPagesDisplayed": 1528,
+    "scope": "Property-wide Search Console UI; includes historical URLs and delayed reports. Not the new publication count."
+  },
+  "sitemapIndex": {
+    "url": "https://www.welmes.business/sitemap-index.xml",
+    "submitted": true,
+    "uiConfirmation": "사이트맵이 제출됨",
+    "submittedDate": "2026-10-19",
+    "indexed": false,
+    "evidence": "google-sitemap-accepted.png"
+  },
+  "additionalInspectionBaseline": {
+    "inspected": 11,
+    "indexed": 0
+  },
+  "requests": [
+    {
+      "url": "https://www.welmes.business/products/5972/product-5972",
+      "uiConfirmation": "색인 생성 요청됨",
+      "status": "queued_not_indexed",
+      "evidence": "google-product-5972-en-requested.png",
+      "recordedAt": "2026-10-19T05:49:29.369Z"
+    },
+    {
+      "url": "https://www.welmes.business/ko/products/5972/product-5972",
+      "recordedAt": "2026-10-19T05:50:48.257Z",
+      "uiConfirmation": "색인 생성 요청됨",
+      "status": "queued_not_indexed",
+      "evidence": "google-product-5972-ko-requested.png"
+    }
+  ]
+}

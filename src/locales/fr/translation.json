@@ -1,4 +1,42 @@
 {
+  "supply": {
+    "payNow": "PayPal vous débite au moment du paiement. Nous vérifions ensuite la disponibilité et vous soumettons toute modification pour accord.",
+    "paymentHeld": "Nous confirmerons la disponibilité de toute la commande avant le paiement. Attendez les instructions de virement dans votre historique de commandes.",
+    "wireReview": "Nous vérifions séparément le virement et la disponibilité. Nous vous demanderons de valider toute modification.",
+    "response": {
+      "notice": "Nous vous demanderons de valider toute modification des quantités, des prix et du transport avant expédition.",
+      "quote": "Demander un devis révisé",
+      "wait": "Attendre la quantité complète",
+      "cancel": "Demander l’annulation",
+      "saved": "Réponse enregistrée",
+      "terms": "Voir le devis"
+    },
+    "noticeTemplates": {
+      "received": "Demande de commande reçue.",
+      "checking": "Nous vérifions la disponibilité.",
+      "confirmed": "Disponibilité confirmée.",
+      "partial": "Seule une partie est disponible. Veuillez vérifier les conditions.",
+      "delayed": "La confirmation prend plus de temps que prévu.",
+      "failed": "La disponibilité n’a pas pu être confirmée.",
+      "payment": "Veuillez vérifier la demande de paiement.",
+      "ordered": "Votre commande est confirmée.",
+      "cancellation": "Veuillez vérifier le statut de l’annulation et du remboursement."
+    },
+    "progress": {"pending": "En attente de confirmation", "partial": "Quantité partiellement confirmée", "confirmed": "Approvisionnement confirmé", "failed": "Approvisionnement impossible", "released": "Réservation levée"},
+    "stock": "En stock",
+    "order": "Disponible à la commande",
+    "request": "Sur demande",
+    "temporary": "Temporairement indisponible",
+    "out": "Épuisé",
+    "discontinued": "Arrêté",
+    "note": "La quantité et le délai seront confirmés. Pour un achat en gros, sélectionnez les lots et envoyez une demande.",
+    "limit": "Cette quantité doit être confirmée. Envoyez une demande avec les lots sélectionnés.",
+    "sets": "Lots",
+    "startDate": "Du",
+    "endDate": "Au",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
   "common": {
     "login": "Connexion",
     "logout": "Déconnexion",
@@ -405,7 +443,7 @@
     "taxDomestic": "Taxe à la consommation ({{rate}} %)",
     "shipping": "Livraison",
     "shippingQuoted": "Devis séparé",
-    "dutiesNote": "Incoterms : DAP. Le total ne couvre que la marchandise et le fret international. Les droits d'importation, la TVA et les frais de douane sont à la charge du destinataire.",
+    "dutiesNote": "Incoterms : DAP. Les droits d'importation, la TVA et les frais de douane sont à la charge du destinataire.",
     "selectCountry": "Choisissez un pays",
     "errCountry": "Sélectionnez le pays de destination"
   },

@@ -1,0 +1,558 @@
+{
+  "appliedAt": "2026-10-19T05:12:58.491Z",
+  "products": [
+    {
+      "id": 5975,
+      "source_hash": "d492f281873b00d2fe51d8d9e8f7f63c",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5976,
+      "source_hash": "04d3c9b50477ccc4dd4f834bdfee5a0d",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5977,
+      "source_hash": "4cecfc4e122ed57173d8d51499bebfd5",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5978,
+      "source_hash": "840fc4ea84f34c69600d3740aa600d31",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5979,
+      "source_hash": "0baa2154ef0cec0275b1cf2924da8d0e",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5980,
+      "source_hash": "bcc1a766758bcda18323ed3ecb9dcb5e",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5981,
+      "source_hash": "651e8090b9aebfdab11be1d971138688",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5982,
+      "source_hash": "6d68d37df3ca28f67b74cf8ff5c1c902",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5983,
+      "source_hash": "ceb868e1df70c181c1df7382b25cfed6",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5984,
+      "source_hash": "6eaaf4eaf5ef21d33497d77182a44680",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5985,
+      "source_hash": "53b2c80da582d514c38861805727561d",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5986,
+      "source_hash": "805622f8560d661d1253856af23a0d40",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5987,
+      "source_hash": "23e6e59f2fd0949a636a720bb8ea2add",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5988,
+      "source_hash": "d11f2d4a63b9cefe0a68adc8acaebc57",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5989,
+      "source_hash": "eaddafab9fd5000454ccf379581b735e",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5990,
+      "source_hash": "56516b62a57213f18b8d6d8395572b35",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5991,
+      "source_hash": "2f38652cc3db3cc84f7b49608312c2f0",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5992,
+      "source_hash": "cba08d4b357986845c22daf5a8acab2f",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5993,
+      "source_hash": "6d86aff4f1457bddda05cb1044bcd1c6",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5994,
+      "source_hash": "a2a88fe3c6aac513e55eb654727c777f",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5995,
+      "source_hash": "43d2cbbe3318b7ea7bb3d6d7739d8d7a",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    },
+    {
+      "id": 5996,
+      "source_hash": "63248a25fe298a03619fd4c2bf02b3aa",
+      "name_i18n_status": "human_locked",
+      "description_i18n_status": "human_locked"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 5975,
+      "sourceHash": "d492f281873b00d2fe51d8d9e8f7f63c",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5976,
+      "sourceHash": "04d3c9b50477ccc4dd4f834bdfee5a0d",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5977,
+      "sourceHash": "4cecfc4e122ed57173d8d51499bebfd5",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5978,
+      "sourceHash": "840fc4ea84f34c69600d3740aa600d31",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5979,
+      "sourceHash": "0baa2154ef0cec0275b1cf2924da8d0e",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5980,
+      "sourceHash": "bcc1a766758bcda18323ed3ecb9dcb5e",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5981,
+      "sourceHash": "651e8090b9aebfdab11be1d971138688",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5982,
+      "sourceHash": "6d68d37df3ca28f67b74cf8ff5c1c902",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5983,
+      "sourceHash": "ceb868e1df70c181c1df7382b25cfed6",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5984,
+      "sourceHash": "6eaaf4eaf5ef21d33497d77182a44680",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5985,
+      "sourceHash": "53b2c80da582d514c38861805727561d",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5986,
+      "sourceHash": "805622f8560d661d1253856af23a0d40",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5987,
+      "sourceHash": "23e6e59f2fd0949a636a720bb8ea2add",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5988,
+      "sourceHash": "d11f2d4a63b9cefe0a68adc8acaebc57",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5989,
+      "sourceHash": "eaddafab9fd5000454ccf379581b735e",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5990,
+      "sourceHash": "56516b62a57213f18b8d6d8395572b35",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5991,
+      "sourceHash": "2f38652cc3db3cc84f7b49608312c2f0",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5992,
+      "sourceHash": "cba08d4b357986845c22daf5a8acab2f",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5993,
+      "sourceHash": "6d86aff4f1457bddda05cb1044bcd1c6",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5994,
+      "sourceHash": "a2a88fe3c6aac513e55eb654727c777f",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5995,
+      "sourceHash": "43d2cbbe3318b7ea7bb3d6d7739d8d7a",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    },
+    {
+      "id": 5996,
+      "sourceHash": "63248a25fe298a03619fd4c2bf02b3aa",
+      "locales": [
+        "ja",
+        "en",
+        "ko",
+        "zh",
+        "vi",
+        "th",
+        "id",
+        "fil",
+        "es",
+        "fr",
+        "de",
+        "ru",
+        "zh-TW"
+      ]
+    }
+  ],
+  "existingNameValuesPreserved": true
+}

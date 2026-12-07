@@ -1,0 +1,5 @@
+{
+  "note": "Restart API succeeded with HTTP 200 and an empty body; confirmed without resending restart",
+  "projectStatus": "RESTARTING",
+  "checkedAt": "2026-10-05T04:38:35.171Z"
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "name": "catalog_facets",
+    "ms": 12025,
+    "error": "The operation was aborted due to timeout"
+  },
+  {
+    "name": "catalog_list",
+    "params": {
+      "p_sort": "recent",
+      "p_limit": 12
+    },
+    "status": 503,
+    "ms": 5951,
+    "priceFieldsPresent": false,
+    "error": "Could not query the database for the schema cache. Retrying."
+  },
+  {
+    "name": "catalog_list",
+    "params": {
+      "p_sort": "newest",
+      "p_limit": 12
+    },
+    "status": 503,
+    "ms": 11544,
+    "priceFieldsPresent": false,
+    "error": "Could not query the database for the schema cache. Retrying."
+  }
+]

@@ -100,3 +100,29 @@ test('availability confirmation opens support with cart context without sending 
   assert.equal(context.open,true);assert.equal(context.context.items[0].id,1);assert.equal(context.context.items[0].quantity,2);assert.deepEqual(sent,[]);
  }finally{await page.close();}
 });
+
+test('browser preferences discard legacy cart snapshots and keep the server cart in memory', async () => {
+  const page = await browser.newPage();
+  try {
+    await setup(page, true);
+    const snapshot = await page.evaluate(async () => {
+      const { useStore } = await import('/src/store/useStore.ts');
+      const saved = () => JSON.parse(localStorage.getItem('welmes-store'));
+      const serverCart = useStore.getState().cart;
+      const persistedWhileSignedIn = saved().state;
+      localStorage.setItem('welmes-store', JSON.stringify({ version: 0, state: {
+        cart: [{ ...serverCart[0], quantity: 99 }], selectedCurrency: 'USD', wishlistOwner: 'previous-member',
+      } }));
+      await useStore.persist.rehydrate();
+      const migrated = saved().state;
+      const quantity = useStore.getState().cart[0]?.quantity;
+      localStorage.setItem('welmes-store', JSON.stringify({ version: 0, state: { selectedCurrency: 'obsolete' } }));
+      await useStore.persist.rehydrate();
+      return { persistedWhileSignedIn, migrated, quantity, currency: useStore.getState().selectedCurrency };
+    });
+    assert.deepEqual(snapshot.persistedWhileSignedIn, { selectedCurrency: 'JPY' });
+    assert.deepEqual(snapshot.migrated, { selectedCurrency: 'USD' });
+    assert.equal(snapshot.quantity, 2);
+    assert.equal(snapshot.currency, 'JPY');
+  } finally { await page.close(); }
+});

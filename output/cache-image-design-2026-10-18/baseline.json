@@ -1,0 +1,137 @@
+{
+  "date": "2026-10-18",
+  "scope": "design-and-read-only-audit",
+  "sourceCatalogSnapshot": "2026-10-12T09:57:30.254Z",
+  "localImages": {
+    "count": 100,
+    "totalBytes": 85921263,
+    "largest": [
+      {
+        "path": "public/brands/smily-method/products/photo-15.png",
+        "bytes": 6772153,
+        "width": 1816,
+        "height": 2224
+      },
+      {
+        "path": "public/banners/banner2.png",
+        "bytes": 6313697,
+        "width": 3172,
+        "height": 1344
+      },
+      {
+        "path": "public/brands/smily-method/products/photo-49.png",
+        "bytes": 5182064,
+        "width": 1624,
+        "height": 2160
+      },
+      {
+        "path": "public/brands/smily-method/products/photo-17.png",
+        "bytes": 5162044,
+        "width": 1740,
+        "height": 2164
+      },
+      {
+        "path": "public/brands/smily-method/products/photo-2.png",
+        "bytes": 5155439,
+        "width": 1668,
+        "height": 2086
+      },
+      {
+        "path": "public/brands/smily-method/products/photo-41.png",
+        "bytes": 5042541,
+        "width": 1628,
+        "height": 2180
+      },
+      {
+        "path": "public/brands/smily-method/products/photo-5.png",
+        "bytes": 5015430,
+        "width": 1628,
+        "height": 1998
+      },
+      {
+        "path": "public/brands/smily-method/products/photo-37.png",
+        "bytes": 3983628,
+        "width": 1302,
+        "height": 1956
+      },
+      {
+        "path": "public/brands/smily-method/products/photo-25.png",
+        "bytes": 3970833,
+        "width": 1736,
+        "height": 2014
+      },
+      {
+        "path": "public/brands/smily-method/products/photo-45.png",
+        "bytes": 3935229,
+        "width": 1422,
+        "height": 2134
+      },
+      {
+        "path": "public/brands/smily-method/products/photo-40.png",
+        "bytes": 3442329,
+        "width": 1448,
+        "height": 1934
+      },
+      {
+        "path": "public/brands/smily-method/products/photo-34.png",
+        "bytes": 3159311,
+        "width": 1422,
+        "height": 1936
+      },
+      {
+        "path": "public/brands/smily-method/products/photo-19.png",
+        "bytes": 2231018,
+        "width": 1558,
+        "height": 2106
+      },
+      {
+        "path": "public/brands/smily-method/products/photo-12.png",
+        "bytes": 2189034,
+        "width": 1700,
+        "height": 2084
+      }
+    ]
+  },
+  "publicCatalogRepeatedGet": {
+    "path": "/api/catalog?kind=page&limit=1",
+    "first": "MISS",
+    "second": "HIT",
+    "status": 200,
+    "browserCacheControl": "public, max-age=60"
+  },
+  "imageHeaderSamples": [
+    {
+      "source": "Vercel static photo-32.png",
+      "bytes": 133904,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "source": "Vercel static banner2.png",
+      "bytes": 6313697,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "productId": 36,
+      "bytes": 44723,
+      "cacheControl": "no-cache"
+    },
+    {
+      "productId": 1521,
+      "bytes": 26338,
+      "cacheControl": "no-cache"
+    },
+    {
+      "productId": 3005,
+      "bytes": 17894,
+      "cacheControl": "no-cache"
+    },
+    {
+      "productId": 5972,
+      "bytes": 54238,
+      "cacheControl": "no-cache"
+    }
+  ],
+  "caution": "File inventory is not page download size; four Storage samples do not establish policy for all objects. No image content was downloaded for the HTTP audit.",
+  "productionChanges": false,
+  "billingChanges": false
+}

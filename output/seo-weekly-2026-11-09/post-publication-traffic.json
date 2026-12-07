@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-11-09T05:04:06.423Z",
+  "since": "2026-10-19T05:45:14.748Z",
+  "scope": "Consented last-30-day product/wholesale sessions with a qualifying page view after publication; conversion follows first qualifying view",
+  "trafficMeasurementVersion": 2,
+  "rows": [
+    {
+      "channel": "campaign",
+      "sessions": 2,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "channel": "direct_unknown",
+      "sessions": 24,
+      "inquiry_sessions": 4,
+      "application_sessions": 0
+    },
+    {
+      "channel": "organic_search",
+      "sessions": 5,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    }
+  ]
+}

@@ -10,7 +10,8 @@ export default function CommerceMetrics(){
  const {currentUser,isAdmin,isAuthenticated,authLoading}=useStore();const identity=currentUser?.id;
  const permitted=isAuthenticated&&isAdmin&&!!currentUser;const [days,setDays]=useState(30);
  const [state,setState]=useState<{owner?:string;days:number;data:Snapshot}|null>(null),[loading,setLoading]=useState(false),[error,setError]=useState(false);
- const requestRef=useRef(0),ownerRef=useRef(identity);ownerRef.current=identity;const mounted=useRef(false);
+ const requestRef=useRef(0),ownerRef=useRef(identity);const mounted=useRef(false);
+ useEffect(()=>{ownerRef.current=identity;},[identity]);
  const data=state&&state.owner===identity&&state.days===days?state.data:null;
  const refresh=useCallback(async()=>{const request=++requestRef.current;if(!permitted){setState(null);setLoading(false);return;}setLoading(true);setError(false);setState(null);try{const result=await fetchCommerceMetrics(days);if(mounted.current&&requestRef.current===request&&ownerRef.current===identity)setState({owner:identity,days,data:result});}catch{if(mounted.current&&requestRef.current===request&&ownerRef.current===identity)setError(true);}finally{if(mounted.current&&requestRef.current===request&&ownerRef.current===identity)setLoading(false);}},[days,identity,permitted]);
  useEffect(()=>{mounted.current=true;void refresh();return()=>{mounted.current=false;};},[refresh]);

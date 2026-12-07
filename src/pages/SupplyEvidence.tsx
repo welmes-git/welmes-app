@@ -1,3 +1,4 @@
+import SupplyPolicyEditor from '../components/admin/SupplyPolicyEditor';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useStore } from '../store/useStore';
@@ -27,8 +28,9 @@ export default function SupplyEvidence({ admin = false }: { admin?: boolean }) {
   const [quantity, setQuantity] = useState('');
   const [review, setReview] = useState<SupplyCheck>();
   const identity = currentUser?.id;
-  const identityRef = useRef(identity); identityRef.current = identity;
-  const queryRef = useRef(0); const queryKey = `${productId}:${optionId}`; const selection = useRef(queryKey); selection.current = queryKey;
+  const identityRef = useRef(identity);
+  const queryRef = useRef(0); const queryKey = `${productId}:${optionId}`; const selection = useRef(queryKey);
+  useEffect(()=>{identityRef.current=identity;selection.current=queryKey;},[identity,queryKey]);
   const data = state.owner === identity && state.query === queryKey ? state.data : undefined;
   const permitted = isAuthenticated && !!currentUser && (currentUser.status === 'approved' || isAdmin) && (!admin || isAdmin);
   const load = useCallback(async () => {
@@ -60,6 +62,7 @@ export default function SupplyEvidence({ admin = false }: { admin?: boolean }) {
   const offers = (data?.records ?? []).filter(row => row.kind === 'offer' && row.is_current);
   return <section className="mx-auto w-full max-w-6xl space-y-5 px-4 py-8">
     <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl font-medium">{text(admin ? 'Supply evidence administration' : 'Supply availability review')}</h1><Link className="text-sm underline" to={admin ? '/admin' : '/quotations'}>{text(admin ? 'Back to administration' : 'Back to quotations')}</Link></div>
+    {admin && <SupplyPolicyEditor key={queryKey} productId={productId} optionId={optionId} />}
     <p className="max-w-4xl text-sm text-ink-500">{text("Availability records describe a source observation and its review period. They do not reserve stock or certify a warehouse count, supplier contract, delivery promise, or import approval. Missing values remain UNKNOWN. Purchase conditions apply to explicitly reviewed evidence; existing product policies require their own review.")}</p>
     {error && <p role="alert" className="break-words border border-red-300 p-3 text-sm">{text(error.includes('CONFLICT') ? 'The record changed. Reload and review the latest revision before saving.' : error)}</p>}
     {notice && <p role="status" className="border border-green-300 p-3 text-sm">{text(notice)}</p>}

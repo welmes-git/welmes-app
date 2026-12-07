@@ -62,6 +62,7 @@ import {
 import { ADMIN_PAGE_SIZE } from "../lib/catalogQuery";
 import type { AdminProductQuery } from "../lib/catalogQuery";
 import type { ProductNameStatus } from "../store/useStore";
+import AffiliateCenter from "../components/admin/AffiliateCenter";
 
 type AdminTab = AdminSection;
 type MemberStatus =
@@ -153,6 +154,8 @@ export default function AdminDashboard() {
   const [memberPage, setMemberPage] = useState(1);
   const [orderPage, setOrderPage] = useState(1);
   const [orderSearch, setOrderSearch] = useState("");
+  const [orderFrom,setOrderFrom]=useState("");
+  const [orderTo,setOrderTo]=useState("");
   const [orderFilter, setOrderFilter] = useState("all");
   const [viewOrder, setViewOrder] = useState<Order | null>(null);
   const [orderActionBusy, setOrderActionBusy] = useState<string | null>(null);
@@ -205,7 +208,7 @@ export default function AdminDashboard() {
     orderPage,
     orderFilter,
     useDebounced(orderSearch.trim(), 300),
-    revision,
+    revision, orderFrom, orderTo,
   );
   useEffect(() => {
     if (
@@ -334,7 +337,7 @@ export default function AdminDashboard() {
     subcategory: PRODUCT_CATEGORIES[0].subs[0]?.label ?? "",
     originalPrice: 0,
     wholesalePrice: 0,
-    stock: 0,
+    stock: null as number | null,
     description: "",
     tags: "",
     status: "inactive" as "active" | "inactive",
@@ -818,7 +821,7 @@ export default function AdminDashboard() {
       subcategory: PRODUCT_CATEGORIES[0].subs[0]?.label ?? "",
       originalPrice: 0,
       wholesalePrice: 0,
-      stock: 0,
+      stock: null,
       description: "",
       tags: "",
       status: "inactive",
@@ -896,8 +899,7 @@ export default function AdminDashboard() {
     }
 
     if (
-      !Number.isInteger(productForm.stock) ||
-      productForm.stock < 0 ||
+      (productForm.stock !== null && (!Number.isInteger(productForm.stock) || productForm.stock < 0)) ||
       productForm.wholesalePrice < 0 ||
       productForm.originalPrice < 0
     ) {
@@ -950,8 +952,6 @@ export default function AdminDashboard() {
           .split(",")
           .map((t) => t.trim())
           .filter(Boolean),
-        rating: 0,
-        reviews: 0,
         description: productForm.description,
         stock: productForm.stock,
         status: productForm.status,
@@ -964,14 +964,22 @@ export default function AdminDashboard() {
       };
 
       if (editingProduct) {
-        const result = await updateProduct(editingProduct, productData);
+        const updates:Partial<Product>={...productData};
+        if (editingRow?.id===editingProduct) {
+          if (productForm.stock===editingRow.stock) delete updates.stock;
+          if (JSON.stringify(productForm.setOptions)===JSON.stringify(editingRow.setOptions??[])) delete updates.setOptions;
+          if (productForm.wholesalePrice===editingRow.wholesalePrice && productForm.originalPrice===editingRow.originalPrice) {
+            delete updates.wholesalePrice;delete updates.originalPrice;delete updates.discount;
+          }
+        }
+        const result = await updateProduct(editingProduct, updates);
         if (result && "error" in result && result.error) {
           showToast(a("Update failed: {0}", result.error.message), "error");
           return;
         }
         showToast(a("Product updated"), "success");
       } else {
-        const created = await addProduct(productData);
+        const created = await addProduct({...productData,rating:0,reviews:0});
         if (!created) {
           showToast(
             a("Failed to add product. Check console for details."),
@@ -1038,6 +1046,7 @@ export default function AdminDashboard() {
           onRetry={refreshOperations}
         />
       )}
+      {activeTab === "affiliates" && <AffiliateCenter />}
       {/* Members */}
       {activeTab === "members" && (
         <div>
@@ -1407,7 +1416,7 @@ export default function AdminDashboard() {
                       </td>
                       <td className="px-4 py-3 text-[#666] hidden md:table-cell">
                         {product.stock}
-                      </td>
+                      <a className="ml-2 text-xs underline" href={`/admin/supply-evidence?product=${product.id}`}>{a("공급 정책")}</a></td>
                       <td className="px-4 py-3">
                         <span
                           className={`text-[11px] px-2 py-0.5 rounded ${
@@ -1825,11 +1834,12 @@ export default function AdminDashboard() {
                       <label className="block text-[12px] text-[#666] mb-1">{a("재고")}</label>
                       <input
                         type="number"
-                        value={productForm.stock}
+                        value={productForm.stock ?? ''}
+                        placeholder={a('미확정')}
                         onChange={(e) =>
                           setProductForm({
                             ...productForm,
-                            stock: Number(e.target.value),
+                            stock: e.target.value==='' ? null : Number(e.target.value),
                           })
                         }
                         className="w-full h-10 px-3 border border-[#e5e5e5] rounded text-[13px] focus:outline-none focus:border-[#333]"
@@ -2087,6 +2097,8 @@ export default function AdminDashboard() {
               placeholder={a("주문번호, 회사명, PO, 운송장 검색")}
               className="border border-line rounded-sm p-2 text-sm flex-1 min-w-48"
             />
+            <label className="text-xs">{a("시작일")} <input type="date" value={orderFrom} max={orderTo||undefined} onChange={e=>{setOrderFrom(e.target.value);setOrderPage(1);}} /></label>
+            <label className="text-xs">{a("종료일")} <input type="date" value={orderTo} min={orderFrom||undefined} onChange={e=>{setOrderTo(e.target.value);setOrderPage(1);}} /></label>
             <select
               aria-label={a("주문 필터")}
               value={orderFilter}

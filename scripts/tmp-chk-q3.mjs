@@ -1,0 +1,13 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+process.chdir('/Users/kimmingyu/Developer/WELMES/app');
+loadEnvFiles();
+const db = createSupabase(createClient);
+const auth = await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+if (auth.error) throw new Error('login fail');
+const {data:p}=await db.from('products_admin').select('id,sd_product_id,sd_last_checked_at,status,name').gte('id',2445).lte('id',2500).order('id');
+const missing=[]; const present=p.map(x=>x.id);
+for(let i=2445;i<=2500;i++) if(!present.includes(i)) missing.push(i);
+console.log('rows',p.length,'missing ids',missing.join(','));
+console.log(p.filter(x=>!x.sd_product_id).map(x=>x.id+' noSD').join(' '));
+console.log('nonnull', p.filter(x=>x.sd_last_checked_at).map(x=>x.id+':'+x.sd_last_checked_at.slice(11,19)).join(' '));

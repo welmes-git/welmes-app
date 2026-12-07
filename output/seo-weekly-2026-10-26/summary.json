@@ -1,0 +1,265 @@
+{
+  "checkedAt": "2026-10-26T02:20:01.185Z",
+  "sourceFiles": {
+    "growth": "output/seo-growth-2026-10-18/review-2026-10-26T02-16-01-576Z.json",
+    "global": "output/seo-global-2026-10-19/monitor-2026-10-26T02-17-50-363Z.json"
+  },
+  "googlePeriods": [
+    {
+      "start": "2026-10-16",
+      "end": "2026-10-22",
+      "totals": {
+        "clicks": 13,
+        "impressions": 218,
+        "position": 7.169724770642202
+      },
+      "nonbrandB2B": [
+        {
+          "label": "japanese beauty products wholesale",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 66,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese cosmetics wholesale",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 78,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        }
+      ]
+    },
+    {
+      "start": "2026-09-23",
+      "end": "2026-10-22",
+      "totals": {
+        "clicks": 40,
+        "impressions": 478,
+        "position": 6.493723849372385
+      },
+      "nonbrandB2B": [
+        {
+          "label": "japanese beauty products wholesale",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 66,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        },
+        {
+          "label": "japanese cosmetics wholesale",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 78,
+          "company": false,
+          "brand": false,
+          "b2b": true,
+          "classification": "nonbrand_b2b"
+        }
+      ]
+    }
+  ],
+  "inspections": {
+    "sampleSize": 22,
+    "baselineIndexed": 2,
+    "currentIndexed": 6,
+    "newlyIndexed": [
+      "https://www.welmes.business/wholesale",
+      "https://www.welmes.business/wholesale/skincare",
+      "https://www.welmes.business/products/5984/ttf-moisturizing-cream-5984",
+      "https://www.welmes.business/products/5972/product-5972",
+      "https://www.welmes.business/ko/products/5972/product-5972"
+    ],
+    "noLongerIndexed": [
+      {
+        "url": "https://www.welmes.business/brands/smily-method",
+        "state": "Crawled - currently not indexed"
+      }
+    ]
+  },
+  "publication": {
+    "active": 5985,
+    "productLanguageUrls": 47265,
+    "counts": {
+      "de": 22,
+      "en": 5117,
+      "es": 22,
+      "fr": 22,
+      "id": 4641,
+      "ja": 5962,
+      "ko": 5695,
+      "ru": 22,
+      "th": 4667,
+      "vi": 4758,
+      "zh": 5651,
+      "fil": 5035,
+      "zh-TW": 5651
+    },
+    "missingSource": 23
+  },
+  "trafficMeasurementVersion": 2,
+  "originalCohortTraffic": {
+    "consented_sessions": 66,
+    "cohort_sessions": 10,
+    "cohort_organic_sessions": 2,
+    "inquiry_sessions": 3,
+    "application_sessions": 0,
+    "confirmed_ai_referral_sessions": 0,
+    "cohort_markets": [
+      {
+        "country": "SG",
+        "language": "en",
+        "sessions": 3,
+        "inquiry_sessions": 2,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "AU",
+        "language": "en",
+        "sessions": 2,
+        "inquiry_sessions": 0,
+        "organic_sessions": 2,
+        "application_sessions": 0
+      },
+      {
+        "country": "JP",
+        "language": "ja",
+        "sessions": 2,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "GB",
+        "language": "zh-TW",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "MY",
+        "language": "en",
+        "sessions": 1,
+        "inquiry_sessions": 1,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      },
+      {
+        "country": "SG",
+        "language": "zh",
+        "sessions": 1,
+        "inquiry_sessions": 0,
+        "organic_sessions": 0,
+        "application_sessions": 0
+      }
+    ],
+    "latest_collection": "2026-10-26 01:55:31.22323+00"
+  },
+  "allBuyerPageTraffic": [
+    {
+      "country": "JP",
+      "language": "ja",
+      "consented_sessions": 3,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "SG",
+      "language": "en",
+      "consented_sessions": 3,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 2,
+      "application_sessions": 0
+    },
+    {
+      "country": "AU",
+      "language": "en",
+      "consented_sessions": 2,
+      "organic_sessions": 2,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "KH",
+      "language": "en",
+      "consented_sessions": 2,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "PK",
+      "language": "en",
+      "consented_sessions": 2,
+      "organic_sessions": 1,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "SG",
+      "language": "zh",
+      "consented_sessions": 2,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 1,
+      "application_sessions": 0
+    },
+    {
+      "country": "GB",
+      "language": "zh-TW",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 0,
+      "application_sessions": 0
+    },
+    {
+      "country": "MY",
+      "language": "en",
+      "consented_sessions": 1,
+      "organic_sessions": 0,
+      "confirmed_ai_referral_sessions": 0,
+      "inquiry_sessions": 1,
+      "application_sessions": 0
+    }
+  ],
+  "allBuyerPageTrafficTotals": {
+    "sessions": 16,
+    "organicSessions": 3,
+    "inquirySessions": 4,
+    "applicationSessions": 0,
+    "confirmedAiReferrals": 0
+  },
+  "decision": {
+    "stage": "improve_discovery",
+    "fullDays": 4,
+    "expand": false
+  },
+  "actions": {
+    "websiteChanged": false,
+    "businessDataChanged": false,
+    "paidServicesAdded": false,
+    "measurementOrderingCorrected": true,
+    "relatedTestsPassed": 4,
+    "expand": false
+  },
+  "notificationDecision": "NOTIFY",
+  "notificationReason": "Five newly indexed representative URLs, one previously indexed brand URL excluded, first observed generic B2B impressions and representative product click; corrected a confirmed conversion-order reporting error."
+}

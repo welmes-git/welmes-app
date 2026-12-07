@@ -1,0 +1,696 @@
+{
+  "checkedAt": "2026-10-18T14:59:17.286Z",
+  "publishedDate": "2026-10-18",
+  "search": [
+    {
+      "start": "2026-10-09",
+      "end": "2026-10-15",
+      "propertyTotals": {
+        "clicks": 13,
+        "impressions": 150,
+        "position": 5.96
+      },
+      "visibleQueryClicks": 2,
+      "clicksNotAttributedToVisibleQueries": 11,
+      "visibleB2BQueries": [],
+      "queryRows": [
+        {
+          "label": "smily method",
+          "clicks": 1,
+          "impressions": 6,
+          "position": 3.6666666666666665,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "wella japan",
+          "clicks": 1,
+          "impressions": 1,
+          "position": 5,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "clinica",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 46,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "hakugen",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 45,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "kose cosmeport",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 34.25,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "kosé cosmeport",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 29,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "life range",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 6,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "smilymethod",
+          "clicks": 0,
+          "impressions": 8,
+          "position": 4.125,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "taiyo brush",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 8,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "welmes",
+          "clicks": 0,
+          "impressions": 37,
+          "position": 3.189189189189189,
+          "company": true,
+          "brand": false,
+          "b2b": false,
+          "classification": "company"
+        },
+        {
+          "label": "大王製紙",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 39,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "岩谷產業",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 51,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "河野製紙",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 9,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "那裏買到",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 26,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        }
+      ],
+      "note": "Query rows cover disclosed top queries only. Hidden queries are not assigned to branded or nonbranded traffic. Page totals are not property totals."
+    },
+    {
+      "start": "2026-09-16",
+      "end": "2026-10-15",
+      "propertyTotals": {
+        "clicks": 27,
+        "impressions": 260,
+        "position": 5.926923076923077
+      },
+      "visibleQueryClicks": 10,
+      "clicksNotAttributedToVisibleQueries": 17,
+      "visibleB2BQueries": [],
+      "queryRows": [
+        {
+          "label": "welmes",
+          "clicks": 7,
+          "impressions": 82,
+          "position": 2.597560975609756,
+          "company": true,
+          "brand": false,
+          "b2b": false,
+          "classification": "company"
+        },
+        {
+          "label": "daiichi sekken",
+          "clicks": 1,
+          "impressions": 2,
+          "position": 4,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "smily method",
+          "clicks": 1,
+          "impressions": 6,
+          "position": 3.6666666666666665,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "wella japan",
+          "clicks": 1,
+          "impressions": 1,
+          "position": 5,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "clinica",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 46,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "hakugen",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 45,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "kawano paper",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 5,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "kokuryudo",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 5,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "kose cosmeport",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 34.25,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "kosé cosmeport",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 29,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "life range",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 6,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "smilymethod",
+          "clicks": 0,
+          "impressions": 13,
+          "position": 3.769230769230769,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "taiyo brush",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 9,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "velmes",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 2,
+          "company": true,
+          "brand": false,
+          "b2b": false,
+          "classification": "company"
+        },
+        {
+          "label": "ジェクス",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 72,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "トイレタリージャパン",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 89,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "大王製紙",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 39,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "好",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 11,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "岩谷產業",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 51,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "河野製紙",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 9,
+          "company": false,
+          "brand": true,
+          "b2b": false,
+          "classification": "supplier_brand"
+        },
+        {
+          "label": "邊度買到",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 20,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        },
+        {
+          "label": "那裏買到",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 26,
+          "company": false,
+          "brand": false,
+          "b2b": false,
+          "classification": "unclassified"
+        }
+      ],
+      "note": "Query rows cover disclosed top queries only. Hidden queries are not assigned to branded or nonbranded traffic. Page totals are not property totals."
+    }
+  ],
+  "cohortPages": [
+    {
+      "label": "https://www.welmes.business/wholesale",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/wholesale/skincare",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/wholesale/haircare",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/wholesale/makeup",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/wholesale/bodycare",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/wholesale/fragrance",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/wholesale/beauty-tools",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/buying-guide",
+      "clicks": 0,
+      "impressions": 30,
+      "position": 6
+    },
+    {
+      "label": "https://www.welmes.business/brands/smily-method",
+      "clicks": 3,
+      "impressions": 66,
+      "position": 3.4242424242424243
+    },
+    {
+      "label": "https://www.welmes.business/products/5996/collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5993/wild-herb-enzyme-5993",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5992/probuty3600-5992",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5991/diamond-lychee-5991",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5990/ttf-nmn12000-5990",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5989/ttf-nmn60000-5989",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5988/ttf-nmn36000-5988",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5987/ttf-eye-area-sheets-2-sheets-6-sachets-5987",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5986/ttf-eye-sheets-2-sheets-5986",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5985/ttf-eye-sheets-60-sheets-5985",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5984/ttf-moisturizing-cream-5984",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5983/ttf-eye-cream-5983",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5982/liposomal-vc-facial-mask-5-sheets-5982",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5981/cica-facial-mask-24-sheets-5981",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5980/cica-facial-mask-15-sheets-5980",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5979/cica-facial-mask-5-sheets-5979",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5978/spring-facial-mask-5-sheets-5978",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5977/original-facial-mask-30-sheets-5977",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5976/original-facial-mask-20-sheets-5976",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    },
+    {
+      "label": "https://www.welmes.business/products/5975/original-facial-mask-5-sheets-5975",
+      "clicks": 0,
+      "impressions": 0,
+      "position": null,
+      "observed": false
+    }
+  ],
+  "inspections": {
+    "checkedAt": "2026-10-18T14:51:38.109Z",
+    "results": [
+      {
+        "url": "https://www.welmes.business/wholesale",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google"
+      },
+      {
+        "url": "https://www.welmes.business/wholesale/skincare",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google"
+      },
+      {
+        "url": "https://www.welmes.business/wholesale/haircare",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/buying-guide",
+        "httpStatus": 200,
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "lastCrawlTime": "2026-10-03T17:19:07Z",
+        "googleCanonical": "https://www.welmes.business/buying-guide",
+        "userCanonical": "https://www.welmes.business/buying-guide"
+      },
+      {
+        "url": "https://www.welmes.business/brands/smily-method",
+        "httpStatus": 200,
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "lastCrawlTime": "2026-10-02T15:17:00Z",
+        "googleCanonical": "https://www.welmes.business/brands/smily-method",
+        "userCanonical": "https://www.welmes.business/brands/smily-method"
+      },
+      {
+        "url": "https://www.welmes.business/products/5996/collagen-and-japanese-chinese-herbal-collagen-powder-5996",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google"
+      },
+      {
+        "url": "https://www.welmes.business/products/5989/ttf-nmn60000-5989",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/products/5984/ttf-moisturizing-cream-5984",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/products/5983/ttf-eye-cream-5983",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      },
+      {
+        "url": "https://www.welmes.business/products/5979/cica-facial-mask-5-sheets-5979",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google"
+      },
+      {
+        "url": "https://www.welmes.business/products/5975/original-facial-mask-5-sheets-5975",
+        "httpStatus": 200,
+        "verdict": "NEUTRAL",
+        "coverageState": "Discovered - currently not indexed"
+      }
+    ]
+  },
+  "traffic": {
+    "consented_sessions": 25,
+    "cohort_sessions": 0,
+    "cohort_organic_sessions": 0,
+    "inquiry_sessions": 0,
+    "application_sessions": 0,
+    "confirmed_ai_referral_sessions": 0,
+    "latest_collection": "2026-10-18 10:18:57.709078+00"
+  },
+  "measurementLimits": [
+    "Google uses Pacific dates and final data with a delay; site sessions use the last 30 actual days.",
+    "Consented sessions are not all people. Enquiry instrumentation was repaired on 2026-10-18; earlier zeros cannot prove no enquiries occurred.",
+    "AI referrals require a transmitted referrer. This does not measure all AI citations or answer impressions.",
+    "Orders and revenue are not attributed to visitor sessions; do not calculate SEO revenue ROI."
+  ],
+  "decision": {
+    "stage": "improve_discovery",
+    "fullDays": 0,
+    "expand": false
+  }
+}

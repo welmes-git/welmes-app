@@ -42,6 +42,7 @@ export function getProviderConfig(provider, env = process.env) {
 }
 
 export function loadLocalEnv(env = process.env, cwd = process.cwd()) {
+  if (env.WELMES_TEST_MODE === '1') return env;
   for (const filename of ['.env.local', '.env']) {
     const path = `${cwd}/${filename}`;
     if (!fs.existsSync(path)) continue;

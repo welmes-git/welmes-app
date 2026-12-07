@@ -1,0 +1,15 @@
+import { createClient } from '@supabase/supabase-js';
+import { createSupabase, loadEnvFiles } from './lib/sd-core.mjs';
+loadEnvFiles();
+const db = createSupabase(createClient);
+const a = await db.auth.signInWithPassword({ email: process.env.WELMES_ADMIN_EMAIL, password: process.env.WELMES_ADMIN_PASSWORD });
+if (a.error) throw new Error('login');
+const { data: p } = await db.from('products_admin').select('id,name,status,stock,sd_product_id,sd_last_checked_at,set_options').eq('id',2050).maybeSingle();
+console.log('PRODUCT', JSON.stringify({id:p?.id,status:p?.status,stock:p?.stock,checked:p?.sd_last_checked_at,opts:(p?.set_options||[]).length,name:(p?.name||'').slice(0,50)}));
+const { data: ch, count } = await db.from('sd_product_changes').select('id,change_type,created_at',{count:'exact'}).eq('product_id',2050).order('created_at',{ascending:false}).limit(10);
+console.log('CHANGES total',count, JSON.stringify(ch));
+const { count: before } = await db.from('products_admin').select('id',{count:'exact',head:true}).not('sd_product_id','is',null).lt('sd_last_checked_at', p.sd_last_checked_at);
+const { count: nulls } = await db.from('products_admin').select('id',{count:'exact',head:true}).not('sd_product_id','is',null).is('sd_last_checked_at',null);
+console.log('queue rank approx', before, 'nulls', nulls);
+const { data: nb } = await db.from('products_admin').select('id,status,stock,sd_last_checked_at,sd_product_id').in('id',[2074,2076]);
+console.log('NEIGHBORS', JSON.stringify(nb));

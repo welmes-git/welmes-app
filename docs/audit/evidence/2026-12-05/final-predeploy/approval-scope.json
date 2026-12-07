@@ -1,0 +1,62 @@
+{
+  "productionDatabaseWrites": 0,
+  "deployments": 0,
+  "externalMessages": 0,
+  "policy": {
+    "piecesPerSku": 100,
+    "internalWeekdays": 2,
+    "unknownStock": "NULL",
+    "unknownSupplier": null,
+    "payment": "after full supply confirmation",
+    "partialSupply": "explicit customer approval"
+  },
+  "migrationOrder": [
+    {
+      "file": "supabase/migrations/20261203_order_random_resolution.sql",
+      "sha256": "2357f32220a285a5a3fd45a4748b592f03ac22ac1ac2ec5f7765ef97dcec3875"
+    },
+    {
+      "file": "supabase/migrations/20261204_hybrid_supply.sql",
+      "sha256": "906813d87d1c8fc24bcfcf2b61b78a62e1e2881c28bf8218371c1872490f25f9"
+    },
+    {
+      "file": "supabase/migrations/20261205_cart_and_order_pages.sql",
+      "sha256": "ed01d0032808973d5ad6b90e17f28e6a3a0832e4a087c56a171204c455589709"
+    },
+    {
+      "file": "supabase/migrations/20261206_supply_operations.sql",
+      "sha256": "b08d2e6de2b0ed4421eff670717145448364ae01ff1eac54fbbace1328216e5c"
+    },
+    {
+      "file": "supabase/migrations/20261207_catalog_restore_dependencies.sql",
+      "sha256": "51e2985f76c0e0d01b119ee7abf3ad398477035315df72dd73a3f7dfa48e3380"
+    },
+    {
+      "file": "supabase/migrations/20261209_procurement_policies.sql",
+      "sha256": "41bc951aedd680021b3fc4d9bd17cbe6704f6c8daeedf60b06bc29590b56c84b"
+    },
+    {
+      "file": "supabase/migrations/20261210_procurement_workflow.sql",
+      "sha256": "428b3f325e7a9283d4e15dd31f1b783c81f2014613da77b7adb22d2ba879838d"
+    },
+    {
+      "file": "supabase/migrations/20261211_catalog_normalization.sql",
+      "sha256": "5a3a7e2a383417332b8915c9bb8805687573eb3d6899b459925da5d2860fe08c"
+    },
+    {
+      "file": "supabase/migrations/20261212_confirm_external_before_payment.sql",
+      "sha256": "e0005759d765f20601e4700f254babfdf0d66708ee4ff270c304e81a702c41ec"
+    },
+    {
+      "file": "supabase/migrations/20261208_public_supply_projection.sql",
+      "sha256": "f82fc100f4b8b254b284de5c831b4efcf781a72c9c8ed6220dec4c83ce30d64e"
+    }
+  ],
+  "protected": {
+    "namedProgram": 22,
+    "unavailabilitySignals": 130,
+    "openCommitment": 1
+  },
+  "migrationLedgerExists": false,
+  "namedSupplierPolicyCandidates": 23
+}

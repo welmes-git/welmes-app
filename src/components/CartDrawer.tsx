@@ -1,3 +1,4 @@
+import { currentChoice, supplyStatus } from '../lib/supplyPolicy';
 import {smilyCartPricing} from '../lib/smilyPricing';
 import { useEffect, useState } from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
@@ -96,7 +97,7 @@ function OpenCartDrawer({ onClose }: Pick<CartDrawerProps, 'onClose'>) {
 
         {/* Cart Items */}
         <div className="flex-1 min-h-0 overflow-y-auto p-4">
-          {!cartLoading && cart.length > 0 && <SupplyConfirmationNotice onBeforeOpen={onClose} context={{items:cart.map(item=>({id:item.product.id,label:localizedName(item.product,i18n.language),quantity:item.quantity,variant:item.setOption?.description,jan:item.product.jan}))}} />}
+          {!cartLoading && cart.length > 0 && <SupplyConfirmationNotice onBeforeOpen={onClose} context={{items:cart.map(item=>({id:item.product.id,label:localizedName(item.product,i18n.language),quantity:item.quantity,optionId:item.setOption?.id,unitsPerSet:item.setOption?.unitsPerSet,totalUnits:item.quantity*(item.setOption?.unitsPerSet ?? 1),variant:item.setOption?.description,jan:item.product.jan}))}} />}
           {cartLoading ? (
             <p role="status" className="py-12 text-center text-sm text-ink-500">{t('common.loading')}</p>
           ) : cartError && cart.length === 0 ? (
@@ -133,6 +134,7 @@ function OpenCartDrawer({ onClose }: Pick<CartDrawerProps, 'onClose'>) {
                     <p className="text-[12.5px] font-medium text-ink-700 truncate">
                       {localizedName(item.product, i18n.language)}
                     </p>
+                    <p className="text-xs text-ink-500">{t('supply.'+(currentChoice(item.product,item.setOption?.id || '')?.status ?? supplyStatus(item.product)))}</p>
                     {item.setOption && (
                       <p className="text-[11px] text-ink-500 truncate">
                         <span className="font-bold text-ink-900">{item.setOption.id}</span> · {item.setOption.description}
@@ -195,7 +197,7 @@ function OpenCartDrawer({ onClose }: Pick<CartDrawerProps, 'onClose'>) {
         {cart.length > 0 && !cartLoading && (
           <div className="shrink-0 p-4 bg-canvas border-t border-line">
             {canQuote && <Link to="/quotations" onClick={onClose} className="mb-3 flex h-10 w-full items-center justify-center border border-line rounded-sm text-sm">{t('rfq.title',{defaultValue:'Quotations'})}</Link>}
-            {buyerSupportEnabled && <button type="button" onClick={()=>{onClose();useBuyerSupport.getState().show({items:cart.map(item=>({id:item.product.id,label:localizedName(item.product,i18n.language),brand:brandDisplayName(item.product.brand,i18n.language),quantity:item.quantity,variant:item.setOption?.description,jan:item.product.jan}))});}} className="w-full mb-3 border border-line rounded-sm h-10 text-sm">{(supportCopy[i18n.language] || supportCopy.en).quote}</button>}
+            {buyerSupportEnabled && <button type="button" onClick={()=>{onClose();useBuyerSupport.getState().show({items:cart.map(item=>({id:item.product.id,label:localizedName(item.product,i18n.language),brand:brandDisplayName(item.product.brand,i18n.language),quantity:item.quantity,optionId:item.setOption?.id,unitsPerSet:item.setOption?.unitsPerSet,totalUnits:item.quantity*(item.setOption?.unitsPerSet ?? 1),variant:item.setOption?.description,jan:item.product.jan}))});}} className="w-full mb-3 border border-line rounded-sm h-10 text-sm">{(supportCopy[i18n.language] || supportCopy.en).quote}</button>}
             {quote&&pricing.base>0&&<div className="mb-3 text-xs leading-5 text-ink-500"><p>{t('smilyPricing.applied',{percent:pricing.percent})}</p>{pricing.next>0&&<p>{t('smilyPricing.next',{amount:formatPrice(pricing.next)})}</p>}</div>}
             {canQuote&&!quote&&!quoteError&&<p role="status" className="mb-3 text-sm text-ink-500">{t('common.loading')}</p>}
             {(cartError||quoteError)&&<div role="alert" className="mb-3 text-sm"><p>{t('common.error')}</p><button type="button" onClick={()=>{if(cartError){void syncCart();}else{setResult(null);setRetry(value=>value+1);}}} className="mt-1 underline">{t('home.retryProducts')}</button></div>}

@@ -1,0 +1,23 @@
+[
+  {
+    "name": "db",
+    "healthy": false,
+    "status": "UNHEALTHY",
+    "error": "Failed to connect to database"
+  },
+  {
+    "name": "rest",
+    "healthy": false,
+    "status": "UNHEALTHY",
+    "info": {
+      "db_schema": "public,graphql_public"
+    },
+    "error": "Failed to retrieve project's rest service health"
+  },
+  {
+    "name": "auth",
+    "healthy": false,
+    "status": "UNHEALTHY",
+    "error": "Failed to retrieve project's auth service health"
+  }
+]
