@@ -41,7 +41,7 @@ export default function AffiliateCenter() {
       orders:'id,order_id,partner_id,link_id,attributed_at,policy_version,currency,attribution_window_hours,reason',
       ledger:'id,partner_id,order_line_id,transaction_type,commission_status,amount_minor,currency,idempotency_key,source_event,reason,created_at',
       refunds:'id,refund_id,order_id,order_line_id,refunded_product_minor,evidence_reference,allocation_basis,status,submitted_at,review_reason',
-      fulfilment:'order_id,payment_status,refunded_amount,refund_currency,payment_error,payment_review_required,created_at,paid_at,partner_id,link_id',
+      fulfilment:'order_id,payment_status,paid_amount,refunded_amount,refund_currency,payment_error,payment_review_required,created_at,paid_at,partner_id,link_id',
       risk:'id,partner_id,order_id,severity,reason_code,evidence,review_status,created_at',
       settlements:'id,period_start,period_end,currency,status,total_minor,idempotency_key,created_by,approved_by,created_at,transfer_reference,evidence_reference,reason',
       reconciliation:'id,event_key,event_type,aggregate_id,status,attempts,available_at,last_error,created_at',
