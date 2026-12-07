@@ -1,0 +1,38 @@
+name: Public catalog recovery check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 0 * * *'
+permissions:
+  contents: read
+jobs:
+  catalog:
+    if: ${{ vars.WELMES_CATALOG_RECOVERY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check packaged snapshot lifetime
+        id: age
+        continue-on-error: true
+        run: node scripts/check-supply-readiness.mjs --check
+      - name: Produce renewal candidate from the public product view
+        if: steps.age.outcome == 'failure' || github.event_name == 'workflow_dispatch'
+        env:
+          VITE_SUPABASE_URL: ${{ vars.WELMES_PUBLIC_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.WELMES_PUBLIC_ANON_KEY }}
+        run: |
+          node scripts/export-public-catalog-snapshot.mjs --public-rest
+          node scripts/check-supply-readiness.mjs --check
+      - uses: actions/upload-artifact@v4
+        if: steps.age.outcome == 'failure' || github.event_name == 'workflow_dispatch'
+        with:
+          name: public-catalog-renewal
+          path: server/data/public-catalog-snapshot.json.gz
+          retention-days: 7
+      - name: Flag packaged snapshot awaiting replacement
+        if: steps.age.outcome == 'failure'
+        run: exit 1

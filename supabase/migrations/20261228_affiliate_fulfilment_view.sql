@@ -3,7 +3,8 @@
 
 begin;
 
-create or replace view public.affiliate_fulfilment_reviews as
+create or replace view public.affiliate_fulfilment_reviews
+  with (security_invoker=true) as
 select
   o.id as order_id,
   o.payment_status,
@@ -19,10 +20,11 @@ select
 from public.orders o
 join public.affiliate_order_attributions aoa on aoa.order_id = o.id
 where o.payment_review_required = true
+  and (select public.is_admin())
 order by o.created_at desc;
 
 comment on view public.affiliate_fulfilment_reviews is
-  'Orders requiring fulfilment review after refunds - shows refund amounts and partner attribution';
+  'Orders requiring fulfilment review after refunds - admin-only view with inline security check';
 
 grant select on public.affiliate_fulfilment_reviews to authenticated;
 
