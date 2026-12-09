@@ -1,4 +1,6 @@
 .git/
+.github/
+.claude/
 .vercel/
 node_modules/
 dist/
