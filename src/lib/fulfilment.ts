@@ -3,7 +3,7 @@ export interface FulfilmentItem { id: number; product_id: number; name: string; 
 export interface ShipmentLine { id: string; order_item_id: number; purchase_quantity: number; units_per_purchase: number; base_units: number; product_snapshot: { id: number; name: string; brand: string } }
 export interface Shipment { id: string; sequence: number; carrier: string; tracking_number: string; transport_mode: string; shipped_at: string; lines: ShipmentLine[]; events: { id: string; status: string; event_at: string; evidence_reference: string | null }[] }
 export interface ReturnCase { id: string; reason: string; created_at: string; closed: boolean; lines: { id: string; shipment_line_id: string; requested_quantity: number; received_quantity: number }[]; events: { id: string; kind: string; occurred_at: string; evidence_reference: string | null }[] }
-export interface FulfilmentSnapshot { order_id: string; revision: number; order_status: string; payment_status: string; review_required: boolean; legacy_shipment: boolean; legacy_tracking: { carrier: string | null; number: string | null; shipped_at: string | null } | null; items: FulfilmentItem[]; shipments: Shipment[]; returns: ReturnCase[] }
+export interface FulfilmentSnapshot { order_id: string; revision: number; order_status: string; payment_status: string; review_required: boolean; partial_refund_dispatch_allowed?: boolean; legacy_shipment: boolean; legacy_tracking: { carrier: string | null; number: string | null; shipped_at: string | null } | null; items: FulfilmentItem[]; shipments: Shipment[]; returns: ReturnCase[] }
 const fulfilmentObject = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 const fulfilmentText = (value: unknown) => typeof value === 'string';
 const fulfilmentId = (value: unknown) => fulfilmentText(value) && (value as string).length > 0;
@@ -20,6 +20,7 @@ export function parseFulfilmentResponse(body: Record<string, unknown>, value: un
   if (!fulfilmentObject(value)) return invalid();
   if (body.action === 'snapshot') {
     if (!fulfilmentId(value.order_id) || value.order_id !== body.order_id || !fulfilmentCount(value.revision) || !fulfilmentText(value.order_status) || !fulfilmentText(value.payment_status) || typeof value.review_required !== 'boolean' || typeof value.legacy_shipment !== 'boolean' || !fulfilmentArray(value.items, item => fulfilmentObject(item) && fulfilmentPositive(item.id) && fulfilmentPositive(item.product_id) && fulfilmentNullableText(item.name) && fulfilmentPositive(item.quantity) && fulfilmentNullableText(item.set_option_id) && fulfilmentPositive(item.units_per_purchase) && fulfilmentCount(item.shipped_quantity) && Number(item.shipped_quantity) <= Number(item.quantity)) || !fulfilmentArray(value.shipments, fulfilmentShipment) || !fulfilmentArray(value.returns, fulfilmentReturn)) return invalid();
+    if (value.partial_refund_dispatch_allowed !== undefined && typeof value.partial_refund_dispatch_allowed !== 'boolean') return invalid();
     const tracking = value.legacy_tracking;
     if (tracking !== null && (!fulfilmentObject(tracking) || !fulfilmentNullableText(tracking.carrier) || !fulfilmentNullableText(tracking.number) || !(tracking.shipped_at === null || fulfilmentDate(tracking.shipped_at)))) return invalid();
   } else {

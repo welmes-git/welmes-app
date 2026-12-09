@@ -133,6 +133,10 @@ for (const width of [390,1440]) test(`unsourced cart defers transfer until confi
       if(url.origin===base){
         if(!path.startsWith('/api/'))return route.continue();
         if(/paypal|email/.test(path))notifications.push(path);
+        if(path==='/api/affiliate-order') {
+          methods.push(route.request().postDataJSON().paymentMethod);
+          return route.fulfill({json:{order:{order_id:'LOCAL-HOLD',sourcing_payment_state:'held',payment_due_at:null,subtotal:100,vat:0,total:100,charge_currency:'JPY',charge_amount:100}}});
+        }
         return route.fulfill({json:{}});
       }
       if(url.origin!==fixtureOrigin)return route.abort();

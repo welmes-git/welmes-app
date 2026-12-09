@@ -14,7 +14,7 @@ export default function SearchConsoleApiPanel({days}:{days:number}){
   const r=await fetch('/api/search-console?days='+period,{method,headers:{Authorization:'Bearer '+(data.session?.access_token||'')},signal:AbortSignal.timeout(method==='POST'?60000:10000)});
   const result=await r.json();if(!r.ok)throw Error(result.error||'GSC_SYNC_FAILED');return result as Status;
  }
- useEffect(()=>{let stale=false;setLoading(true);setStatus(null);setError('');void request().then(r=>{if(!stale)setStatus(r);}).catch(()=>{if(!stale)setError('검색 성과 연결 상태를 불러오지 못했습니다.');}).finally(()=>{if(!stale)setLoading(false);});return()=>{stale=true;}; // Request captures the selected reporting period.
+ useEffect(()=>{let stale=false;const timer=window.setTimeout(()=>{setLoading(true);setStatus(null);setError('');void request().then(r=>{if(!stale)setStatus(r);}).catch(()=>{if(!stale)setError('검색 성과 연결 상태를 불러오지 못했습니다.');}).finally(()=>{if(!stale)setLoading(false);});},0);return()=>{window.clearTimeout(timer);stale=true;}; // Request captures the selected reporting period.
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[period]);
  const sync=async()=>{setBusy(true);setError('');try{setStatus(await request('POST'));}catch(e){setError(errors[(e as Error).message]||'검색 성과 갱신에 실패했습니다. 마지막 성공 데이터를 유지합니다.');}finally{setBusy(false);}};

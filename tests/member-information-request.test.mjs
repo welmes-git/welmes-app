@@ -19,7 +19,7 @@ test('information requests handle drafts, queue once, reject unauthorized and ap
       insert into auth.users(id,email_confirmed_at) values ('00000000-0000-0000-0000-000000000001',now()),('00000000-0000-0000-0000-000000000002',now());
       insert into members(id,auth_id,email,is_admin) values ('10000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000001','buyer@example.test',false),('10000000-0000-0000-0000-000000000002','00000000-0000-0000-0000-000000000002','admin@example.test',true);
     `);
-    for (const file of ['20261006_member_application.sql','20261026_member_information_requests.sql','20261027_member_information_request_language.sql']) await pg.exec(await fs.readFile(new URL('../supabase/migrations/'+file,import.meta.url),'utf8'));
+    for (const file of ['20261006_member_application.sql','202610269999_member_information_requests.sql','20261027_member_information_request_language.sql']) await pg.exec(await fs.readFile(new URL('../supabase/migrations/'+file,import.meta.url),'utf8'));
     const request = (id='10000000-0000-0000-0000-000000000001',reason='Please correct your country and attach a document.') => pg.query('select public.request_member_changes($1,$2)',[id,reason]);
     await assert.rejects(request(),/ADMIN_REQUIRED/);
     await pg.query("select set_config('request.jwt.sub','00000000-0000-0000-0000-000000000002',false)");

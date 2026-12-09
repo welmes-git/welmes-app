@@ -1,6 +1,7 @@
 import { verifyCatalogNormalization } from './helpers/catalog-normalization.mjs';
 import { verifyProcurementPilot } from './helpers/procurement-pilot.mjs';
 import { verifyHybridOrders } from './helpers/hybrid-order-scenarios.mjs';
+import { approveSyntheticAffiliatePolicies, clearSyntheticPartner } from './helpers/affiliate-release-policy.mjs';
 // Real checked-in SQL in a new PostgreSQL instance. Auth/Storage schemas below
 // model Supabase platform prerequisites; no connected database is touched.
 import test from 'node:test';
@@ -71,6 +72,7 @@ test('baseline, fresh-install foundation and every migration install in order wi
   assert.equal((await db.query("select has_function_privilege('authenticated','public.claim_affiliate_outbox(integer)','execute') as allowed")).rows[0].allowed,false);
   assert.equal((await db.query("select has_function_privilege('authenticated','public.finish_affiliate_outbox(bigint)','execute') as allowed")).rows[0].allowed,false);
   assert.equal((await db.query("select has_column_privilege('authenticated','public.notifications','read','update') as allowed")).rows[0].allowed,true);
+  assert.equal((await db.query("select has_table_privilege('authenticated','public.notifications','select') as allowed")).rows[0].allowed,true);
   assert.equal((await db.query("select has_column_privilege('authenticated','public.notifications','type','update') as allowed")).rows[0].allowed,false);
   assert.equal((await db.query("select has_function_privilege('authenticated','public.affiliate_partner_report(integer)','execute') as allowed")).rows[0].allowed,true);
   assert.equal((await db.query("select has_function_privilege('anon','public.affiliate_partner_report(integer)','execute') as allowed")).rows[0].allowed,false);
@@ -78,6 +80,10 @@ test('baseline, fresh-install foundation and every migration install in order wi
   assert.equal((await db.query("select has_function_privilege('authenticated','public.admin_set_affiliate_product_rules(bigint[],boolean,integer,text)','execute') as allowed")).rows[0].allowed,true);
   assert.equal((await db.query("select has_function_privilege('authenticated','public.affiliate_lock_partner_for_risk_flag()','execute') as allowed")).rows[0].allowed,false);
   assert.equal((await db.query("select has_table_privilege('authenticated','public.members','select') as allowed")).rows[0].allowed,true);
+  assert.equal((await db.query("select has_column_privilege('service_role','public.members','auth_id','select') allowed")).rows[0].allowed,true);
+  assert.equal((await db.query("select has_column_privilege('service_role','public.fx_rates','rate_jpy','select') allowed")).rows[0].allowed,true);
+  assert.equal((await db.query("select has_column_privilege('authenticated','public.sd_product_changes','acknowledged','update') allowed")).rows[0].allowed,true);
+  assert.equal((await db.query("select has_column_privilege('authenticated','public.sd_product_changes','new_value','update') allowed")).rows[0].allowed,false);
   assert.equal((await db.query("select has_table_privilege('authenticated','public.orders','select') as allowed")).rows[0].allowed,true);
   assert.equal((await db.query("select has_table_privilege('authenticated','public.order_items','select') as allowed")).rows[0].allowed,true);
   const buyer='00000000-0000-0000-0000-000000000002',other='00000000-0000-0000-0000-000000000003',pending='00000000-0000-0000-0000-000000000004',admin='00000000-0000-0000-0000-000000000001';
@@ -93,10 +99,18 @@ test('baseline, fresh-install foundation and every migration install in order wi
   }
   await as(buyer);
   assert.deepEqual((await db.query('select auth_id from members order by email')).rows.map(row=>row.auth_id),[buyer]);
+  assert.equal((await db.query('select count(*)::int n from sd_product_changes')).rows[0].n,0);
   await as(admin);
   assert.equal((await db.query('select count(*)::int n from members')).rows[0].n,4);
   await as(other);
   assert.equal((await db.query('select auth_id from members where auth_id=$1',[buyer])).rows.length,0);
+  await db.exec('reset role');
+  await db.query("insert into notifications(member_id,type) select id,'member_approved' from members where auth_id in ($1,$2)",[buyer,other]);
+  await as(buyer);
+  assert.equal((await db.query('select id from notifications')).rows.length,1,'notification SELECT remains scoped to its recipient');
+  assert.equal((await db.query('select n.id from notifications n join members m on m.id=n.member_id where m.auth_id=$1',[other])).rows.length,0);
+  await as(admin);
+  assert.equal((await db.query('select id from notifications')).rows.length,2,'staff can read both synthetic notices');
   await db.exec('reset role');
 
   await db.exec(`insert into products(id,name,name_en,name_en_status,brand,wholesale_price,original_price,stock,status,set_options) values(900001,'Local fixture product','Local fixture product','human_approved','Fixture',100,200,100,'active','[{"id":"S","unitsPerSet":2,"wholesalePrice":100,"sourcePrice":50}]'),(900002,'Inactive fixture','Inactive fixture','human_approved','Fixture',100,200,0,'inactive','[]');`);
@@ -108,8 +122,15 @@ test('baseline, fresh-install foundation and every migration install in order wi
     'creator','JP','en','Pending Buyer','pending@example.test',null,
     '[{"type":"website","url":"https://example.test/creator"}]'::jsonb,'pilot-1') as id`)).rows[0].id;
   await as(admin);
+  const releasePolicies=await approveSyntheticAffiliatePolicies(db,as,admin,other);
+  await as(admin);
+  await assert.rejects(db.query("select admin_review_affiliate_release_policy($1,'approved','Self approval forbidden')",[releasePolicies.country]),/POLICY_SECOND_ADMIN_REQUIRED/);
+  await as(admin);
   const affiliateApproval=(await db.query("select review_affiliate_application($1,'approved','Local synthetic review') as result",[affiliateApplication])).rows[0].result;
   assert.equal(affiliateApproval.status,'approved');
+  await clearSyntheticPartner(db,as,affiliateApproval.partner_id,releasePolicies.country,admin,other);
+  await db.exec('reset role');
+  await db.exec("alter table affiliate_commission_ledger alter column created_at set default (date_trunc('month',now() at time zone 'Asia/Tokyo') at time zone 'Asia/Tokyo' - interval '1 second')");
   await as(pending);
   const marketplace=(await db.query("select affiliate_search_products(null,null,null,null,'newest',24,0) as result")).rows[0].result;
   assert.equal(marketplace.total,1);
@@ -206,19 +227,28 @@ test('baseline, fresh-install foundation and every migration install in order wi
   assert.equal(partialReview.payment_review_required,true);
   assert.equal(partialReview.payment_error,'PayPal refund requires fulfilment review');
   assert.equal(partialReview.refunded_amount,'1');
-  const closePartial=(await db.query("select admin_close_fulfilment_review($1,'partial_refund_verified','¥1 refund verified, remaining ¥99 delivered') as result",[placed.order_id])).rows[0].result;
-  assert.equal(closePartial.ok,true);
-  assert.equal(closePartial.disposition,'partial_refund_verified');
-  const partialCleared=(await db.query('select payment_review_required from orders where id=$1',[placed.order_id])).rows[0];
-  assert.equal(partialCleared.payment_review_required,false);
+  await assert.rejects(db.query("select admin_close_fulfilment_review($1,null,'Missing disposition must fail closed')",[placed.order_id]),/INVALID_DISPOSITION/);
+  await assert.rejects(db.query("select admin_close_fulfilment_review($1,'delivery_confirmed','A refund is not a delivery confirmation')",[placed.order_id]),/DISPOSITION_PAYMENT_MISMATCH/);
+  await assert.rejects(db.query("select admin_close_fulfilment_review($1,'full_refund_verified','A partial refund is not a full refund')",[placed.order_id]),/DISPOSITION_PAYMENT_MISMATCH/);
+  await assert.rejects(db.query("select admin_close_fulfilment_review($1,'partial_refund_verified','The remaining order has no delivery evidence')",[placed.order_id]),/FULFILMENT_DELIVERY_EVIDENCE_REQUIRED/);
+  const partialStillHeld=(await db.query('select payment_review_required from orders where id=$1',[placed.order_id])).rows[0];
+  assert.equal(partialStillHeld.payment_review_required,true);
+  // Verified partial refunds can resume physical fulfilment while the review
+  // still blocks commission/payout. No direct scalar shipping bypass exists.
+  const partialItem=(await db.query('select id from order_items where order_id=$1',[placed.order_id])).rows[0].id;
+  const partialFulfil=body=>rpc('order_fulfilment_api',{order_id:placed.order_id,request_key:crypto.randomUUID(),...body});
+  const partialShipment=await partialFulfil({action:'ship',expected_revision:0,carrier:'Fixture carrier',tracking_number:'SYNTHETIC-PARTIAL-REFUND-SHIP',transport_mode:'air',shipped_at:new Date().toISOString(),checks:Object.fromEntries(['allocation','export_review','packing'].map(k=>[k,{confirmed:true,reference:'Verified partial-refund fixture '+k}])),lines:[{order_item_id:partialItem,quantity:1,supply_evidence_id:availability.record_id,allocation_reference:'Synthetic unrefunded remainder allocation'}]});
+  assert.equal((await db.query('select payment_review_required from orders where id=$1',[placed.order_id])).rows[0].payment_review_required,true);
+  await partialFulfil({action:'delivery',expected_revision:1,shipment_id:partialShipment.shipment_id,status:'delivered',event_at:new Date().toISOString(),evidence_reference:'Synthetic unrefunded remainder delivered'});
+  assert.equal((await db.query("select admin_close_fulfilment_review($1,'partial_refund_verified','Refund verified and remaining goods delivered') as result",[placed.order_id])).rows[0].result.ok,true);
   await as(null,'service_role');assert.equal((await applyEvent(refund('INTEGRATION-R2',99))).outcome,'refunded');
-  const beforeDump=(await db.query('select stock from products where id=900001')).rows[0].stock;assert.equal(beforeDump,96);
+  const beforeDump=(await db.query('select stock from products where id=900001')).rows[0].stock;assert.equal(beforeDump,94);
   if(!isolatedUrl){await db.exec('reset role');const dump=await db.dumpDataDir('gzip');await db.close();
    db=new PGlite({extensions:{pg_trgm,pgcrypto},loadDataDir:dump});}
   await as(null,'service_role');assert.equal((await applyEvent(refund('INTEGRATION-R2',99))).duplicate,true);assert.equal((await db.query('select stock from products where id=900001')).rows[0].stock,beforeDump);
   await assert.rejects(db.query('select mark_order_paid($1,$2,100,$3)',[placed.order_id,cap,'JPY']),/PAYMENT_RECONCILIATION_REQUIRED/);
   await as(other);assert.equal((await db.query('select id from orders where id=$1',[placed.order_id])).rows.length,0);await assert.rejects(db.query('select * from paypal_refunds'),/permission denied/);
-  await as(buyer);const restored=(await db.query('select status,payment_status,refunded_amount from orders where id=$1',[placed.order_id])).rows[0];assert.deepEqual(restored,{status:'cancelled',payment_status:'refunded',refunded_amount:'100'});
+  await as(buyer);const restored=(await db.query('select status,payment_status,refunded_amount from orders where id=$1',[placed.order_id])).rows[0];assert.deepEqual(restored,{status:'shipped',payment_status:'refunded',refunded_amount:'100'});
   await as(admin);
   const wireRestore=(await db.query('select paid_amount,status,payment_status,(select sum(l.base_units) from order_shipment_lines l join order_shipments s on s.id=l.shipment_id where s.order_id=o.id) shipped_units from orders o where id=$1',[wire.order_id])).rows[0];
   assert.equal(wireRestore.status,'shipped');assert.equal(wireRestore.payment_status,'paid');assert.equal(Number(wireRestore.paid_amount),3000);assert.equal(Number(wireRestore.shipped_units),4);
@@ -234,6 +264,37 @@ test('baseline, fresh-install foundation and every migration install in order wi
   assert.equal(repeatedClick.event_id,recordedClick.event_id);
   assert.equal((await db.query("select count(*)::int n from affiliate_click_events where link_id=$1 and session_token_hash=decode($2,'hex') and event_kind='qualified'",[firstAffiliateLink.id,clickSessionHash])).rows[0].n,1);
   await db.exec(`update products set wholesale_price=10000,set_options='[{"id":"S","unitsPerSet":2,"wholesalePrice":10000,"sourcePrice":5000}]' where id=900001`);
+  // Policy suspension after a qualified click preserves ordinary checkout and
+  // must not poison the retry queue with an expected attribution refusal.
+  await db.exec('begin');
+  await db.query("update affiliate_partner_clearances set status='suspended' where partner_id=$1",[affiliateApproval.partner_id]);
+  await as(buyer);
+  const policyBlockedOrder=(await db.query("select place_order_with_affiliate($1,$2,'bank_transfer',null,null,'JPY',null,$3,$4) as result",[
+    JSON.stringify([{product_id:900001,quantity:1,set_option_id:'S'}]),JSON.stringify(shipping),'affiliate-policy-blocked-checkout',clickSessionHash,
+  ])).rows[0].result;
+  assert.ok(policyBlockedOrder.order_id);assert.equal(policyBlockedOrder.affiliate_attributed,undefined);
+  await db.exec('reset role');
+  assert.equal((await db.query('select count(*)::int n from affiliate_outbox where aggregate_id=$1',[policyBlockedOrder.order_id])).rows[0].n,0);
+  assert.equal((await db.query('select count(*)::int n from affiliate_order_attributions where order_id=$1',[policyBlockedOrder.order_id])).rows[0].n,0);
+  // Unexpected snapshot errors receive one durable manual review, without
+  // manufacturing an attribution or using a newer rate.
+  const snapshotReview=(await db.query(`insert into affiliate_outbox(event_key,event_type,aggregate_id,payload,status)
+    values('snapshot-review:fixture','order_attribution_recovery',$1,$2,'processing') returning id`,
+    [policyBlockedOrder.order_id,JSON.stringify({partner_id:affiliateApproval.partner_id})])).rows[0];
+  await as(null,'service_role');
+  assert.equal((await db.query('select finish_affiliate_outbox($1) result',[snapshotReview.id])).rows[0].result.ok,true);
+  assert.equal((await db.query('select finish_affiliate_outbox($1) result',[snapshotReview.id])).rows[0].result.duplicate,true);
+  await db.exec('reset role');
+  assert.equal((await db.query("select count(*)::int n from affiliate_risk_flags where source_event='snapshot-review:fixture' and reason_code='attribution_snapshot_review'")).rows[0].n,1);
+  assert.equal((await db.query('select count(*)::int n from affiliate_order_attributions where order_id=$1',[policyBlockedOrder.order_id])).rows[0].n,0);
+  const refundedSnapshot=(await db.query(`insert into affiliate_outbox(event_key,event_type,aggregate_id,payload,status)
+    values('snapshot-refunded:fixture','order_attribution_recovery',$1,'{}','processing') returning id`,[placed.order_id])).rows[0];
+  await as(null,'service_role');
+  assert.equal((await db.query('select finish_affiliate_outbox($1) result',[refundedSnapshot.id])).rows[0].result.ok,true);
+  await db.exec('reset role');
+  assert.equal((await db.query("select new_value->>'resolution' resolution from affiliate_audit_log where entity_id=$1 and action='attribution_recovery_reviewed'",[placed.order_id])).rows[0].resolution,'fully_refunded_without_attribution');
+  assert.equal((await db.query("select count(*)::int n from affiliate_risk_flags where source_event='snapshot-refunded:fixture'")).rows[0].n,0);
+  await db.exec('rollback');
   await as(buyer);
   const referredOrder=(await db.query("select place_order_with_affiliate($1,$2,'bank_transfer',null,null,'JPY',null,$3,$4) as result",[
     JSON.stringify([{product_id:900001,quantity:1,set_option_id:'S'}]),JSON.stringify(shipping),'affiliate-golden-path-order',clickSessionHash,
@@ -324,7 +385,56 @@ test('baseline, fresh-install foundation and every migration install in order wi
   await db.query("select admin_set_affiliate_partner_status($1,'active','Synthetic reactivation validation')",[affiliateApproval.partner_id]);
   await as(null,'service_role');
   assert.equal((await db.query("select count(*)::int n from affiliate_outbox where event_key=$1",[`affiliate-paid:${referredOrder.order_id}`])).rows[0].n,1);
+  // A pre-shipment attributed partial refund used to deadlock: closure needed
+  // delivery while shipping rejected the review hold. Run the recovery as a
+  // rollback-only fixture so later balance assertions retain their baseline.
+  await db.exec('begin');
+  await as(null,'service_role');
+  await applyEvent({id:'WH-EARLY-PARTIAL',event_type:'PAYMENT.CAPTURE.REFUNDED',resource:{id:'EARLY-PARTIAL',status:'COMPLETED',amount:{value:'3000',currency_code:'JPY'},links:[{rel:'up',href:'https://api.paypal.com/v2/payments/captures/'+paypalAffiliateCapture}]}});
+  await db.exec('reset role');
+  const earlyLine=(await db.query('select id,order_item_id from affiliate_order_lines where attribution_id=(select id from affiliate_order_attributions where order_id=$1)',[paypalAffiliateOrder.order_id])).rows[0];
+  await as(admin);
+  const earlyFulfil=body=>rpc('order_fulfilment_api',{order_id:paypalAffiliateOrder.order_id,request_key:crypto.randomUUID(),...body});
+  const earlyShip={action:'ship',expected_revision:0,carrier:'Fixture carrier',tracking_number:'EARLY-PARTIAL-SHIP',transport_mode:'air',shipped_at:(await db.query('select now()::text as value')).rows[0].value,checks:Object.fromEntries(['allocation','export_review','packing'].map(k=>[k,{confirmed:true,reference:'Synthetic early refund '+k}])),lines:[{order_item_id:earlyLine.order_item_id,quantity:1,supply_evidence_id:availability.record_id,allocation_reference:'Synthetic remaining goods allocation'}]};
+  await db.exec('savepoint early_rejection');
+  await assert.rejects(earlyFulfil(earlyShip),/FULFILMENT_REVIEW_REQUIRED/);
+  await db.exec('rollback to savepoint early_rejection');
+  const earlyReview=(await db.query("select submit_affiliate_refund_allocation('EARLY-PARTIAL',$1,3000,'Synthetic pre-shipment partial refund invoice','admin_verified_invoice') as id",[earlyLine.id])).rows[0].id;
+  await db.exec('reset role');await db.query('update members set is_admin=true where auth_id=$1',[other]);
+  await as(other);await db.query("select approve_affiliate_refund_allocation($1,'Independent synthetic pre-shipment refund approval')",[earlyReview]);
+  await as(admin);
+  assert.equal((await earlyFulfil({action:'snapshot'})).partial_refund_dispatch_allowed,true);
+  const earlyShipment=await earlyFulfil(earlyShip);
+  assert.equal((await db.query('select payment_review_required from orders where id=$1',[paypalAffiliateOrder.order_id])).rows[0].payment_review_required,true);
+  await db.exec('savepoint early_delivery_rejection');
+  await assert.rejects(db.query("select admin_close_fulfilment_review($1,'partial_refund_verified','Shipping is not proof of delivery')",[paypalAffiliateOrder.order_id]),/FULFILMENT_DELIVERY_EVIDENCE_REQUIRED/);
+  await db.exec('rollback to savepoint early_delivery_rejection');
+  await earlyFulfil({action:'delivery',expected_revision:1,shipment_id:earlyShipment.shipment_id,status:'delivered',event_at:(await db.query('select now()::text as value')).rows[0].value,evidence_reference:'Synthetic remaining goods delivery evidence'});
+  assert.equal((await db.query("select admin_close_fulfilment_review($1,'partial_refund_verified','Independent refund approval and remaining goods delivery verified') as result",[paypalAffiliateOrder.order_id])).rows[0].result.ok,true);
+  await as(null,'service_role');
+  const lateRefund=(await db.query('select * from claim_affiliate_outbox(100)')).rows.find(e=>e.payload?.refund_id==='EARLY-PARTIAL');
+  assert.ok(lateRefund);
+  assert.equal((await db.query('select finish_affiliate_outbox($1) result',[lateRefund.id])).rows[0].result.allocation_already_reconciled,true);
+  await db.exec('reset role');
+  assert.equal((await db.query('select count(*)::int n from affiliate_risk_flags where source_event=$1',[lateRefund.event_key])).rows[0].n,0,'late outbox must not reopen an independently resolved refund hold');
+  await as(null,'service_role');
+  await applyEvent({id:'WH-EARLY-FULL',event_type:'PAYMENT.CAPTURE.REFUNDED',resource:{id:'EARLY-FULL',status:'COMPLETED',amount:{value:'7000',currency_code:'JPY'},links:[{rel:'up',href:'https://api.paypal.com/v2/payments/captures/'+paypalAffiliateCapture}]}});
+  await as(admin);
+  const fullReview=(await db.query("select submit_affiliate_refund_allocation('EARLY-FULL',$1,7000,'Synthetic remaining principal refund','admin_verified_invoice') as id",[earlyLine.id])).rows[0].id;
+  await as(other);await db.query("select approve_affiliate_refund_allocation($1,'Independent synthetic full refund reconciliation')",[fullReview]);
+  await db.exec('reset role');
+  await db.query("update affiliate_outbox set status='pending',available_at=now() where event_key=$1",['affiliate-paid:'+paypalAffiliateOrder.order_id]);
+  await as(null,'service_role');
+  const latePaid=(await db.query('select * from claim_affiliate_outbox(100)')).rows.find(e=>e.event_key==='affiliate-paid:'+paypalAffiliateOrder.order_id);
+  assert.ok(latePaid);
+  assert.equal((await db.query('select finish_affiliate_outbox($1) result',[latePaid.id])).rows[0].result.superseded_by_verified_refund,true);
+  await db.exec('rollback');
+  await as(null,'service_role');
   const affiliateItemId=(await db.query('select id from order_items where order_id=$1',[referredOrder.order_id])).rows[0].id;
+  await db.exec('reset role');
+  // Prior-month eligibility is represented by original fixture insert times,
+  // never by rewriting immutable production ledger rows.
+  await db.exec("alter table affiliate_commission_ledger alter column created_at set default (date_trunc('month',now() at time zone 'Asia/Tokyo') at time zone 'Asia/Tokyo' - interval '1 second')");
   await as(admin);
   const affiliateFulfil=body=>rpc('order_fulfilment_api',{order_id:referredOrder.order_id,request_key:crypto.randomUUID(),...body});
   await db.exec('reset role');
@@ -341,6 +451,20 @@ test('baseline, fresh-install foundation and every migration install in order wi
   await db.exec('rollback');
   await as(admin);
   await affiliateFulfil({action:'delivery',expected_revision:1,shipment_id:affiliateShipment.shipment_id,status:'delivered',event_at:new Date().toISOString(),evidence_reference:'Synthetic delivery evidence'});
+  // No-refund delivery exceptions have a real closure path, but an unshipped
+  // paid order must not be declared delivered or silently become payable.
+  await db.exec('reset role');
+  await db.query('update orders set payment_review_required=true where id=$1',[paypalAffiliateOrder.order_id]);
+  await as(admin);
+  await assert.rejects(db.query("select admin_close_fulfilment_review($1,'delivery_confirmed','No delivery evidence exists')",[paypalAffiliateOrder.order_id]),/FULFILMENT_DELIVERY_EVIDENCE_REQUIRED/);
+  assert.equal((await db.query('select payment_review_required from orders where id=$1',[paypalAffiliateOrder.order_id])).rows[0].payment_review_required,true);
+  await db.exec('reset role');
+  await db.query('update orders set payment_review_required=false where id=$1',[paypalAffiliateOrder.order_id]);
+  await db.query('update orders set payment_review_required=true where id=$1',[referredOrder.order_id]);
+  await as(pending);
+  await assert.rejects(db.query("select admin_close_fulfilment_review($1,'delivery_confirmed','Partner cannot clear its own review')",[referredOrder.order_id]),/ADMIN_REQUIRED/);
+  await as(admin);
+  assert.equal((await db.query("select admin_close_fulfilment_review($1,'delivery_confirmed','Carrier evidence confirms every allocated item delivered') as result",[referredOrder.order_id])).rows[0].result.ok,true);
   await as(null,'service_role');
   await db.query('select * from claim_affiliate_outbox(10)');
   await db.exec('reset role');
@@ -371,6 +495,7 @@ test('baseline, fresh-install foundation and every migration install in order wi
   assert.equal((await db.query('select finish_affiliate_outbox($1) as result',[refundOutbox.id])).rows[0].result.ok,true);
   const refundLineId=(await db.query('select id from affiliate_order_lines where order_item_id=$1',[affiliateItemId])).rows[0].id;
   await as(admin);
+  await assert.rejects(db.query("select admin_close_fulfilment_review($1,'partial_refund_verified','Do not bypass refund allocation approval')",[referredOrder.order_id]),/REFUND_ALLOCATION_REVIEW_PENDING/);
   const refundReviewId=(await db.query("select submit_affiliate_refund_allocation('SYNTHETIC-AFFILIATE-REFUND',$1,3000,'Synthetic itemized refund evidence','provider_item_detail') as id",[refundLineId])).rows[0].id;
   await db.exec('reset role');
   await db.query("update members set is_admin=true where auth_id=$1",[other]);
@@ -388,6 +513,23 @@ test('baseline, fresh-install foundation and every migration install in order wi
   const reviewRequired=(await db.query('select payment_review_required,payment_error from orders where id=$1',[referredOrder.order_id])).rows[0];
   assert.equal(reviewRequired.payment_review_required,true);
   assert.equal(reviewRequired.payment_error,'PayPal refund requires fulfilment review');
+  // Exercise the same SELECT/RLS path as the hosted admin screen. A grant
+  // without a SELECT policy silently hid all rows from the invoker view.
+  const reviewSelection='id,order_id,payment_status,paid_amount,refunded_amount,refund_currency,payment_error,payment_review_required,created_at,paid_at,partner_id,link_id';
+  const visibleReviews=(await db.query(`select ${reviewSelection} from affiliate_fulfilment_reviews where order_id=$1 order by created_at desc limit 100`,[referredOrder.order_id])).rows;
+  assert.equal(visibleReviews.length,1,'staff must see an attributed refunded order under review');
+  assert.equal(visibleReviews[0].id,referredOrder.order_id);
+  assert.equal(Number(visibleReviews[0].refunded_amount),3000);
+  assert.equal((await db.query('select order_id from affiliate_fulfilment_reviews where order_id=$1 order by id desc limit 100',[referredOrder.order_id])).rows.length,1,'older deployed clients may still sort by id');
+  for(const nonAdmin of [buyer,pending]){
+   await as(nonAdmin);
+   assert.equal((await db.query('select order_id from affiliate_fulfilment_reviews where order_id=$1',[referredOrder.order_id])).rows.length,0,'buyers and partners must not read the staff review queue');
+   assert.equal((await db.query('select order_id from affiliate_order_attributions where order_id=$1',[referredOrder.order_id])).rows.length,0,'direct attribution reads must remain staff-only');
+  }
+  await as(null,'anon');
+  await assert.rejects(db.query('select order_id from affiliate_fulfilment_reviews'),/permission denied/);
+  await as(admin);
+  await assert.rejects(db.query("select admin_close_fulfilment_review($1,'full_refund_verified','Incorrect disposition must not clear the review')",[referredOrder.order_id]),/DISPOSITION_PAYMENT_MISMATCH/);
   const fulfilmentReview=(await db.query("select admin_close_fulfilment_review($1,'partial_refund_verified','Remaining items delivered, refund allocation approved, inventory verified') as result",[referredOrder.order_id])).rows[0].result;
   assert.equal(fulfilmentReview.ok,true);
   assert.equal(fulfilmentReview.disposition,'partial_refund_verified');
@@ -428,6 +570,23 @@ test('baseline, fresh-install foundation and every migration install in order wi
   for (const event of payoutEvents) assert.equal((await db.query('select finish_affiliate_outbox($1) as result',[event.id])).rows[0].result.ok,true);
   const periodStart=(await db.query("select (date_trunc('month',now() at time zone 'Asia/Tokyo')::date-interval '1 month')::date value")).rows[0].value;
   await as(pending);
+  await db.exec('reset role');
+  const paypalLine=(await db.query('select id from affiliate_order_lines where attribution_id=(select id from affiliate_order_attributions where order_id=$1)',[paypalAffiliateOrder.order_id])).rows[0].id;
+  await db.exec('begin');
+  await db.query("insert into affiliate_commission_ledger(partner_id,order_line_id,transaction_type,commission_status,amount_minor,currency,idempotency_key,source_event,reason,created_at) values($1,$2,'confirmation','confirmed',200,'JPY','qa-late-confirmation','qa','Confirmation after month end',now())",[affiliateApproval.partner_id,paypalLine]);
+  await as(pending);
+  const cutoffBalance=(await db.query('select affiliate_settlement_balance($1,$2) result',[affiliateApproval.partner_id,periodStart])).rows[0].result;
+  assert.equal(cutoffBalance.eligible_minor,2140,'post-cutoff confirmation must carry forward');
+  assert.equal(cutoffBalance.current_available_minor,2340);
+  await db.exec('reset role');
+  await db.query("insert into affiliate_commission_ledger(partner_id,order_line_id,transaction_type,commission_status,amount_minor,currency,idempotency_key,source_event,reason,created_at) values($1,$2,'adjustment','confirmed',-60,'JPY','qa-late-negative','qa','Late refund reduces the payable period',now())",[affiliateApproval.partner_id,refundLineId]);
+  await as(pending);
+  assert.equal((await db.query('select affiliate_settlement_balance($1,$2) result',[affiliateApproval.partner_id,periodStart])).rows[0].result.eligible_minor,2080);
+  await db.exec('reset role');
+  await db.query("insert into affiliate_commission_ledger(partner_id,order_line_id,transaction_type,commission_status,amount_minor,currency,idempotency_key,source_event,reason,created_at) values($1,$2,'adjustment','confirmed',-200,'JPY','qa-negative-debt','qa','Negative carry must reduce other matured earnings',now())",[affiliateApproval.partner_id,refundLineId]);
+  await as(pending);
+  assert.equal((await db.query('select affiliate_settlement_balance($1,$2) result',[affiliateApproval.partner_id,periodStart])).rows[0].result.eligible_minor,1880,'later positive earnings cannot hide a negative matured line');
+  await db.exec('rollback');await as(pending);
   const payoutRequest=(await db.query("select affiliate_request_payout($1,'synthetic-monthly-request-0001') as result",[periodStart])).rows[0].result;
   assert.equal(payoutRequest.amount_minor,2140);
   if(isolatedUrl){
@@ -459,6 +618,7 @@ test('baseline, fresh-install foundation and every migration install in order wi
   const payoutBatch=(await db.query("select admin_create_affiliate_payout_batch($1,'synthetic-monthly-batch-0001','Synthetic monthly close') as result",[periodStart])).rows[0].result;
   assert.equal(payoutBatch.batch_id,legacyDraft.id);
   assert.equal(payoutBatch.total_minor,2140);
+  assert.equal(Number((await db.query('select sum(a.amount_minor) amount from affiliate_payout_allocations a join affiliate_payout_batch_items i on i.id=a.batch_item_id where i.batch_id=$1',[payoutBatch.batch_id])).rows[0].amount),2140);
   assert.equal((await db.query("select (affiliate_partner_balance($1)->>'available_minor')::bigint amount",[affiliateApproval.partner_id])).rows[0].amount,0);
   if(isolatedUrl){
    const batchConnections=[await postgresClient.reserve(),await postgresClient.reserve()];
@@ -473,8 +633,11 @@ test('baseline, fresh-install foundation and every migration install in order wi
    }finally{for(const connection of batchConnections)connection.release();}
    const approvalConnections=[await postgresClient.reserve(),await postgresClient.reserve()];
    try{
+    await as(admin);
+    await assert.rejects(db.query("select admin_approve_affiliate_payout_batch($1,'Self approval must be rejected')",[payoutBatch.batch_id]),/PAYOUT_APPROVAL_REQUIRES_SECOND_ADMIN/);
+    await db.exec('reset role');await db.query('update members set is_admin=true where auth_id=$1',[buyer]);
     const approvals=await Promise.allSettled(approvalConnections.map(async(connection,index)=>{
-     await connection.unsafe("select set_config('request.jwt.sub',$1,false)",[index===0?other:admin]).simple();
+     await connection.unsafe("select set_config('request.jwt.sub',$1,false)",[index===0?other:buyer]).simple();
      await connection.unsafe('set role authenticated').simple();
      return connection.unsafe("select admin_approve_affiliate_payout_batch($1,'Concurrent independent approval') as result",[payoutBatch.batch_id]);
     }));
@@ -483,7 +646,7 @@ test('baseline, fresh-install foundation and every migration install in order wi
     assert.deepEqual(approvalResults.map(result=>result.duplicate),[false,true]);
     assert.equal((await db.query("select count(*)::int n from affiliate_audit_log where entity_type='payout_batch' and entity_id=$1 and action='payout_batch_approved'",[payoutBatch.batch_id])).rows[0].n,1);
     assert.equal((await db.query('select status from affiliate_payout_batches where id=$1',[payoutBatch.batch_id])).rows[0].status,'approved');
-   }finally{for(const connection of approvalConnections)connection.release();}
+   }finally{for(const connection of approvalConnections)connection.release();await db.exec('reset role');await db.query('update members set is_admin=false where auth_id=$1',[buyer]);}
   }else{
    await as(other);
    assert.equal((await db.query("select admin_approve_affiliate_payout_batch($1,'Second-admin settlement approval') as result",[payoutBatch.batch_id])).rows[0].result.status,'approved');
@@ -679,6 +842,38 @@ test('baseline, fresh-install foundation and every migration install in order wi
   await as(buyer);assert.equal((await db.query('select id from product_prices_approved')).rows.length,0);
   await assert.rejects(db.query("select place_order($1,$2,'paypal')",[JSON.stringify([{product_id:900001,quantity:1,set_option_id:'S'}]),JSON.stringify(shipping)]),/MEMBER_NOT_APPROVED/);
   await as(admin);const metrics=(await db.query('select admin_commerce_measurement(30) as data')).rows[0].data;assert.ok(metrics);
+  await as(buyer);
+  await assert.rejects(db.query('select begin_affiliate_worker(\'manual\')'),/permission denied/);
+  await as(null,'service_role');
+  const run=(await db.query("select begin_affiliate_worker('manual') id")).rows[0].id;
+  assert.ok(run);assert.equal((await db.query("select begin_affiliate_worker('manual') id")).rows[0].id,null);
+  await db.query("select finish_affiliate_worker($1,0,0,0,'QA_FAILURE')",[run]);
+  for(let i=0;i<2;i++){
+   const next=(await db.query("select begin_affiliate_worker('manual') id")).rows[0].id;
+   await db.query("select finish_affiliate_worker($1,0,0,0,'QA_FAILURE')",[next]);
+  }
+  await db.query('select evaluate_affiliate_alerts()');
+  await db.query('select evaluate_affiliate_alerts()');
+  await db.exec('reset role');
+  assert.equal((await db.query("select count(*)::int n from affiliate_operational_alerts where alert_key='worker_failures' and status='open'")).rows[0].n,1);
+  await as(null,'service_role');
+  const deliveries=(await db.query('select claim_affiliate_alert_deliveries() items')).rows[0].items;
+  assert.ok(deliveries.length>=1);
+  assert.equal((await db.query('select claim_affiliate_alert_deliveries() items')).rows[0].items.length,0,'delivery leases prevent duplicate claims');
+  await db.query('select finish_affiliate_alert_delivery($1,$2,$3,null)',[deliveries[0].id,deliveries[0].attempt,'SYNTHETIC-DELIVERY-RECEIPT']);
+  await as(admin);await db.query("select acknowledge_affiliate_alert($1,'Synthetic test inbox receipt verified')",[deliveries[0].id]);
+  await as(null,'service_role');
+  const success=(await db.query("select begin_affiliate_worker('manual') id")).rows[0].id;
+  await db.query('select finish_affiliate_worker($1,0,0,0,null)',[success]);
+  await db.query('select evaluate_affiliate_alerts()');
+  await db.exec('reset role');
+  assert.equal((await db.query("select count(*)::int n from affiliate_operational_alerts where alert_key='worker_failures' and status='open'")).rows[0].n,0);
+  await db.exec('begin');await as(other);
+  await db.query("select admin_review_affiliate_release_policy($1,'suspended','Synthetic country suspension check')",[releasePolicies.country]);
+  await as(pending);
+  await db.exec('savepoint paused_policy');
+  await assert.rejects(db.query("select create_affiliate_product_link(900001,'website',null,'suspended-policy-new-link')"),/AFFILIATE_POLICY_APPROVAL_REQUIRED/);
+  await db.exec('rollback to savepoint paused_policy');await db.exec('rollback');
   console.log(`Installed baseline, foundation and ${migrations.length} migrations; exercised RLS, RFQ/wire shipping, separate PayPal capture/refund, and restored replay/IDOR in a fresh local database.`);
 
  }finally{await db.close();}

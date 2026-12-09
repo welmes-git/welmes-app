@@ -56,7 +56,8 @@ export default function MyAccount() {
   const [copiedField,setCopiedField] = useState<string | null>(null);
   const [expandedOrder, setExpandedOrder] = useState<string | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
-  const [orderLoading, setOrderLoading] = useState(true);
+  const [orderLoadingState, setOrderLoading] = useState(true);
+  const [settledOrderQuery, setSettledOrderQuery] = useState('');
   const [orderError, setOrderError] = useState(false);
   const [search, setSearch] = useState('');
   const [orderStatus, setOrderStatus] = useState('all');
@@ -73,6 +74,8 @@ export default function MyAccount() {
   const [pages,setPages]=useState<{query:string;history:db.OrderCursor[]}>({query:'',history:[]});
   const query=JSON.stringify([memberId,tab,search,orderStatus,from,to]);
   const cursor=tab==='orders' && pages.query===query ? pages.history.at(-1) || null : null;
+  const orderReadKey=JSON.stringify([query,cursor]);
+  const orderLoading=orderLoadingState || settledOrderQuery!==orderReadKey;
   const refreshOrders = useCallback(async () => {
     if (!memberId) return;
     const request = ++requestId.current;
@@ -84,14 +87,12 @@ export default function MyAccount() {
         setOrders(data.items.filter(order=>order.memberId===memberId)); setCounts(data.counts); setNext(data.next);
       }
     } catch { if (request === requestId.current) setOrderError(true); }
-    finally { if (request === requestId.current) setOrderLoading(false); }
-  }, [memberId,tab,search,orderStatus,from,to,cursor]);
+    finally { if (request === requestId.current) { setSettledOrderQuery(orderReadKey); setOrderLoading(false); } }
+  }, [memberId,tab,search,orderStatus,from,to,cursor,orderReadKey,setOrderLoading,setOrderError,setOrders,setCounts,setNext]);
   useEffect(() => {
     const requests=requestId;
-    setOrders([]);setNext(null);
     if (tab!=='overview' && tab!=='orders')return;
-    setOrderLoading(true);
-    const timer=setTimeout(()=>void refreshOrders(),tab==='orders' && search.trim()?180:0);
+    const timer=setTimeout(()=>{setOrders([]);setNext(null);void refreshOrders();},tab==='orders' && search.trim()?180:0);
     return ()=>{clearTimeout(timer);++requests.current;};
   }, [refreshOrders,tab,search]);
 
@@ -157,7 +158,7 @@ export default function MyAccount() {
   }
 
   /* ── Data ── */
-  const myOrders = orders.filter(order => order.memberId === currentUser.id);
+  const myOrders = settledOrderQuery === orderReadKey ? orders.filter(order => order.memberId === currentUser.id) : [];
   const visibleOrders = myOrders;
   const access = accountAccess(currentUser);
   const accountDirty = accountForm.phone !== currentUser.phone || accountForm.address !== currentUser.address;

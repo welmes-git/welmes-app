@@ -30,7 +30,10 @@ export default function Fulfilments({ admin = false }: { admin?: boolean }) {
     catch (e) { if (identityRef.current === identity && targetRef.current === orderId.trim() && sequence.current === current) { setState({ owner: identity }); setError(localizedFulfilmentError(e instanceof Error ? e.message : 'Unable to load the order.', language)); } }
     finally { if (identityRef.current === identity && targetRef.current === orderId.trim() && sequence.current === current) setBusy(false); }
   }, [identity, orderId, permitted, language]);
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => void load(), 0);
+    return () => window.clearTimeout(timer);
+  }, [load]);
   const act = async (body: Record<string, unknown>, form: HTMLFormElement) => {
     if (busy || !data) return;
     const payload = { ...body, order_id: data.order_id, expected_revision: data.revision }; const signature = JSON.stringify(payload);
@@ -42,7 +45,7 @@ export default function Fulfilments({ admin = false }: { admin?: boolean }) {
   };
   if (authLoading) return <p className="p-8" role="status">{c.loading}</p>;
   if (!permitted) return <section className="p-8"><h1 className="text-2xl">{c.title}</h1><p className="my-4">{admin ? 'An administrator account is required.' : c.signInRequired}</p><Link className="underline" to="/login">{c.signIn}</Link></section>;
-  const dispatchAllowed = data?.payment_status === 'paid' && !data.review_required && ['pending', 'processing'].includes(data.order_status);
+  const dispatchAllowed = data?.payment_status === 'paid' && (!data.review_required || data.partial_refund_dispatch_allowed === true) && ['pending', 'processing'].includes(data.order_status);
   return <section className="mx-auto w-full max-w-6xl space-y-5 px-4 py-8">
     <div className="flex flex-wrap justify-between gap-3"><h1 className="text-2xl font-medium">{admin ? 'Shipment and return administration' : c.title}</h1><Link className="underline" to={admin ? '/admin' : '/account'}>{admin ? 'Back to administration' : c.back}</Link></div>
     <p className="text-sm text-ink-500">{c.about}</p>
@@ -52,6 +55,7 @@ export default function Fulfilments({ admin = false }: { admin?: boolean }) {
       <p className="break-words text-sm">{data.order_id} · {data.order_status} · payment {data.payment_status} · revision {data.revision}{data.review_required ? ' · payment review required' : ''}</p>
       {data.legacy_shipment && <p className="border border-line p-3 text-sm">{c.legacy}: {data.legacy_tracking?.carrier ?? 'UNKNOWN'} / {data.legacy_tracking?.number ?? 'UNKNOWN'} · {time(data.legacy_tracking?.shipped_at)}. {c.legacyReview}</p>}
       <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-2">{c.original}</th><th className="p-2">{c.ordered}</th><th className="p-2">{c.pack}</th><th className="p-2">{c.dispatched}</th></tr></thead><tbody>{data.items.map(item => <tr key={item.id} className="border-t border-line"><td className="p-2">{item.name} · {item.set_option_id || 'individual'}</td><td className="p-2">{item.quantity}</td><td className="p-2">{item.units_per_purchase}</td><td className="p-2">{data.legacy_shipment ? 'Legacy whole order' : item.shipped_quantity}</td></tr>)}</tbody></table></div>
+      {admin && data.partial_refund_dispatch_allowed && <p className="border border-line p-3 text-sm">Refund allocation was independently verified. Remaining goods may be dispatched with evidence. Payment review and payout holds remain until final fulfilment review is closed.</p>}
       {admin && dispatchAllowed && <details className="border border-line p-4"><summary className="cursor-pointer font-medium">Record an evidenced package dispatch</summary><form className="mt-4 space-y-4" onSubmit={event => { event.preventDefault(); const form = event.currentTarget, f = new FormData(form); const lines = data.items.filter(item => Number(f.get(`qty-${item.id}`)) > 0).map(item => ({ order_item_id: item.id, quantity: Number(f.get(`qty-${item.id}`)), supply_evidence_id: text(f, `evidence-${item.id}`), offer_id: text(f, `offer-${item.id}`) || null, procurement_id: text(f, `po-${item.id}`) || null, allocation_reference: text(f, `allocation-${item.id}`) })); void act({ action: 'ship', carrier: text(f, 'carrier'), tracking_number: text(f, 'tracking'), transport_mode: text(f, 'mode'), shipped_at: iso(f.get('date')), checks: Object.fromEntries(['allocation', 'export_review', 'packing'].map(key => [key, { confirmed: f.get(`confirm-${key}`) === 'on', reference: text(f, `ref-${key}`) }])), lines }, form); }}>
         <p className="text-sm">Enter actual dispatch facts after physical verification. Missing supply, allocation, packing or export evidence leaves this action on hold. Supply records must describe physical stock and the original purchase unit.</p>
         <div className="grid gap-3 sm:grid-cols-2"><Field label="Carrier" name="carrier" /><Field label="Tracking number" name="tracking" /><label className="text-sm">Transport mode<select aria-label="Transport mode" className={input} name="mode" required><option value="">Select actual mode</option>{['air', 'sea', 'courier', 'road', 'rail', 'other'].map(mode => <option key={mode}>{mode}</option>)}</select></label><Field label="Actual dispatch date and time" name="date" type="datetime-local" /></div>

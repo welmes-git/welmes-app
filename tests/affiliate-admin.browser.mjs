@@ -14,7 +14,7 @@ before(async()=>{server=spawn(process.execPath,['node_modules/vite/bin/vite.js',
 after(async()=>{await browser?.close();server?.kill('SIGTERM');});
 
 test('admin Affiliate Center reads applications and records approval through server RPC',async()=>{
- const page=await browser.newPage();const calls=[];const adminProfile={id:uid,auth_id:uid,email:user.email,company_name:'WELMES Finance',representative:'Finance Admin',status:'approved',is_admin:true,application_state:'approved'};
+ const page=await browser.newPage();const calls=[];const reviewQueries=[];const adminProfile={id:uid,auth_id:uid,email:user.email,company_name:'WELMES Finance',representative:'Finance Admin',status:'approved',is_admin:true,application_state:'approved'};
  await page.addInitScript(({key,session})=>{localStorage.setItem(key,JSON.stringify(session));localStorage.setItem('welmes-admin-language','en');},{key,session:{access_token:token,refresh_token:'fixture',expires_at:Math.floor(Date.now()/1000)+3600,token_type:'bearer',user}});
  await page.route('**/api/traffic**',route=>route.fulfill({status:200,contentType:'application/json',body:'{"enabled":false}'}));
  await page.route('**/*.supabase.co/**',route=>{
@@ -22,6 +22,11 @@ test('admin Affiliate Center reads applications and records approval through ser
   if(path==='/auth/v1/user')body=user;
   else if(path.startsWith('/rest/v1/members'))body=adminProfile;
   else if(path==='/rest/v1/affiliate_applications')body=[application];
+  else if(path==='/rest/v1/affiliate_fulfilment_reviews'){
+   reviewQueries.push({order:url.searchParams.get('order'),select:url.searchParams.get('select')});
+   if(url.searchParams.get('order')!=='created_at.desc')return route.fulfill({status:400,contentType:'application/json',body:JSON.stringify({code:'42703',message:'column affiliate_fulfilment_reviews.id does not exist'})});
+   body=[{order_id:'ORD-FIXTURE-REVIEW',payment_status:'refunded',paid_amount:10000,refunded_amount:10000,refund_currency:'JPY',payment_error:'PayPal refund requires fulfilment review',payment_review_required:true,created_at:new Date().toISOString(),paid_at:new Date().toISOString(),partner_id:'partner-fixture',link_id:'link-fixture'}];
+  }
   else if(path==='/rest/v1/rpc/review_affiliate_application'){calls.push({name:'review_affiliate_application',args:route.request().postDataJSON()});body={status:'approved',partner_id:'partner-fixture'};}
   else if(path.startsWith('/rest/v1/rpc/'))body={generated_at:new Date().toISOString(),queues:{},catalogue:{},members:{},sections:{},daily:[],customers:[]};
   return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
@@ -37,6 +42,12 @@ test('admin Affiliate Center reads applications and records approval through ser
   await page.waitForFunction(()=>document.body.innerText.includes('Change recorded.'));
   assert.equal(calls.length,1);assert.equal(calls[0].args.p_application_id,application.id);assert.equal(calls[0].args.p_decision,'approved');
   assert.ok(String(calls[0].args.p_reason).includes('Independent synthetic approval'));
+  await page.getByRole('button',{name:'Fulfilment review',exact:true}).click();
+  await page.getByText('ORD-FIXTURE-REVIEW',{exact:true}).waitFor();
+  assert.equal(reviewQueries.at(-1).order,'created_at.desc');
+  assert.ok(reviewQueries.at(-1).select.split(',').includes('paid_amount'));
+  assert.equal(await page.getByRole('alert').count(),0);
+  assert.equal(await page.getByRole('button',{name:'Close review',exact:true}).count(),1);
   await page.setViewportSize({width:390,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }finally{await page.close();}
 });

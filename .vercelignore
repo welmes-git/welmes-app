@@ -12,7 +12,8 @@ output/
 tests/
 supabase/
 tmp/
-.tmp*.mjs
+.tmp*
+*.sql
 tmp-*.mjs
 translate-next.mjs
 *.log

@@ -17,7 +17,7 @@ test('home does not download unselected product/brand/guide code and selected pu
  try{
   for(const route of ['/buying-guide','/wholesale','/brands']){const response=await fetch(origin+route);assert.equal(response.status,200);const html=await response.text();assert.match(html,/<h1[\s>]/);assert.doesNotMatch(html,/<!--\$!--><template/,'renderToString must receive eager public route implementations');}
   await page.goto(origin,{waitUntil:'networkidle'});await page.locator('h1').waitFor();assert.equal(modules.some(url=>/\/(?:ProductDetail|SmilyProductDrafts|Brands|BrandShop|BuyingGuide)-/.test(url)),false,modules.join('\n'));
-  await page.locator('footer a[href="/buying-guide"]').first().click();await page.waitForURL('**/buying-guide');await page.getByRole('heading',{name:'How to buy Japanese products wholesale with WELMES',exact:true}).waitFor();assert.equal(modules.some(url=>/\/BuyingGuide-/.test(url)),true);assert.deepEqual(errors,[]);
+  await page.locator('main a[href="/wholesale"]').first().click();await page.waitForURL('**/wholesale');await page.getByRole('heading',{name:'Japanese beauty, personal care and health wholesale',exact:true}).waitFor();await page.waitForLoadState('networkidle');assert.equal(modules.some(url=>/\/Wholesale-/.test(url)),true);assert.deepEqual(errors,[]);
  }finally{await context.close();}
 });
 for(const width of [390,1440])test(`failed public route chunk keeps localized recovery and reloads successfully at ${width}px`,async()=>{

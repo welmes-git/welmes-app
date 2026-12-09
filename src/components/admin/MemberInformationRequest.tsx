@@ -23,19 +23,20 @@ export default function MemberInformationRequest({ member, busy, onBusy, onQueue
   const [error, setError] = useState('');
   const [mailLanguage, setMailLanguage] = useState<RequestLanguage>('en');
   const [savedLanguage, setSavedLanguage] = useState<RequestLanguage>('en');
-  const [languageReady, setLanguageReady] = useState(false);
+  const [languageOwner, setLanguageOwner] = useState('');
   const [reload, setReload] = useState(0);
+  const languageKey = `${member.id}:${reload}`;
+  const languageReady = languageOwner === languageKey;
   useEffect(() => {
     if (!open) return;
     let active = true;
-    setLanguageReady(false);
     void (async () => {
       try {
         const { data, error: failure } = await supabase.rpc('admin_member_mail_language', { p_member_id: member.id });
         if (failure) throw failure;
         if (!active) return;
         const locale = requestLocale(data);
-        setMailLanguage(locale); setSavedLanguage(locale); setLanguageReady(true); setError('');
+        setMailLanguage(locale); setSavedLanguage(locale); setLanguageOwner(`${member.id}:${reload}`); setError('');
       } catch {
         if (active) setError(t('수신자의 언어를 불러오지 못했습니다. 다시 시도해 주세요.', '受信者の言語を取得できませんでした。再度お試しください。'));
       }

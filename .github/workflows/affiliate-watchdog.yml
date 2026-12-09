@@ -1,0 +1,22 @@
+name: Affiliate staging heartbeat
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
+permissions:
+  contents: read
+jobs:
+  heartbeat:
+    if: ${{ vars.WELMES_AFFILIATE_WATCHDOG_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/affiliate-watchdog.mjs
+        env:
+          WELMES_AFFILIATE_WORKER_URL: https://zkzxrpfmoskwhitkaudu.supabase.co/functions/v1/affiliate-worker
+          WELMES_AFFILIATE_WORKER_SECRET: ${{ secrets.WELMES_AFFILIATE_WORKER_SECRET }}
+          WELMES_STAGING_ANON_KEY: ${{ secrets.WELMES_STAGING_ANON_KEY }}

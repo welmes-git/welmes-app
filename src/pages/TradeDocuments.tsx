@@ -28,8 +28,10 @@ export default function TradeDocuments({ admin = false }: { admin?: boolean }) {
     try { setState({ owner: identity, rows: await fetchTradeDocuments(admin, params.get('order') ?? undefined) }); }
     catch { setError('load'); } finally { setLoading(false); }
   }, [admin, identity, params, permitted]);
-  useEffect(() => { setState({ owner: identity, rows: [] }); void reload(); }, [reload, identity]);
-  useEffect(() => { setSource(null); }, [identity]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => { setState({ owner: identity, rows: [] }); void reload(); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [reload, identity]);
   if (authLoading) return <p role="status" className="p-8">{text('loading', 'Loading documents…')}</p>;
   if (!permitted) return <div className="p-8"><p>{text('approvedOnly', 'An approved business account is required.')}</p><Link className="underline" to="/login">{text('signIn', 'Sign in')}</Link></div>;
   const current = rows.find(row => row.id === selected) ?? rows[0];

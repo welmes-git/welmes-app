@@ -45,7 +45,10 @@ export default function SupplyEvidence({ admin = false }: { admin?: boolean }) {
     } catch (e) { if (identityRef.current === identity && selection.current === queryKey && sequence === queryRef.current) { setState({ owner: identity }); setError(e instanceof Error ? e.message : 'Supply evidence could not be loaded.'); } }
     finally { if (identityRef.current === identity && selection.current === queryKey && sequence === queryRef.current) setBusy(false); }
   }, [admin, identity, optionId, permitted, productId, queryKey]);
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => void load(), 0);
+    return () => window.clearTimeout(timer);
+  }, [load]);
   const act = async (body: Record<string, unknown>) => {
     if (busy) return false;
     setBusy(true); setError(''); setNotice('');

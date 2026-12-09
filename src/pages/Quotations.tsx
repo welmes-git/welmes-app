@@ -43,7 +43,10 @@ export default function Quotations({ admin = false }: { admin?: boolean }) {
     catch { if (identityRef.current === identity) setError('load'); }
     finally { if (identityRef.current === identity) setLoading(false); }
   }, [admin, identity, permitted]);
-  useEffect(() => { setRowState({ owner: identity, rows: [] }); setSelected(''); void reload(); }, [reload, identity]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => { setRowState({ owner: identity, rows: [] }); setSelected(''); void reload(); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [reload, identity]);
   const act = async (body: Record<string, unknown>) => {
     if (busy) return false;
     setBusy(true); setError(''); setNotice('');

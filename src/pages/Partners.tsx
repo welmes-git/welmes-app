@@ -51,6 +51,7 @@ type PartnerReport = {
   generated_at: string;
   days: number;
   balance: { available_minor: number; net_balance_minor: number; paid_minor: number; confirmed_gross_minor: number; confirmed_net_minor: number };
+  settlement?: { period_start: string; cutoff_at: string; eligible_minor: number; policy_ready: boolean };
   kpis: { estimated_minor: number; on_hold_minor: number; confirmed_minor: number; paid_minor: number; qualified_clicks: number; attributed_orders: number; paid_orders: number; referred_sales_minor: number };
   daily: { day: string; clicks: number; orders: number; sales_minor: number; commission_minor: number }[];
   links: (AffiliateLink & { qualified_clicks: number; orders: number; sales_minor: number })[];
@@ -286,11 +287,10 @@ export default function Partners() {
   }
 
   async function requestPayout() {
-    if (!report || report.balance.available_minor < 1000) return;
+    if (!report?.settlement?.policy_ready || report.settlement.eligible_minor < (programStatus?.minimum_payout_minor ?? 1000)) return;
     setPayoutSubmitting(true);
     setMessage('');
-    const tokyo = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Tokyo' }));
-    const period = new Date(Date.UTC(tokyo.getFullYear(), tokyo.getMonth() - 1, 1)).toISOString().slice(0, 10);
+    const period = report.settlement.period_start;
     const { error } = await supabase.rpc('affiliate_request_payout', { p_period_start: period, p_idempotency_key: crypto.randomUUID() });
     setPayoutSubmitting(false);
     if (error) setMessage(error.message.includes('CLOSED') ? 'Payout requests are currently closed.' : error.message.includes('MINIMUM') ? 'The minimum payout balance has not been reached.' : 'Payout request could not be submitted.');
@@ -428,7 +428,7 @@ export default function Partners() {
           </section>}
           {accountStatus === 'active' && report && location.pathname === '/partners/payouts' && <section className="space-y-6">
             <div className="grid gap-3 sm:grid-cols-3"><div className="border border-line p-4"><p className="text-xs text-ink-500">Available for payout</p><p className="mt-2 text-xl font-semibold tabular-nums">¥{report.balance.available_minor.toLocaleString('ja-JP')}</p></div><div className="border border-line p-4"><p className="text-xs text-ink-500">Minimum payout</p><p className="mt-2 text-xl font-semibold tabular-nums">¥1,000</p></div><div className="border border-line p-4"><p className="text-xs text-ink-500">Settlement</p><p className="mt-2 text-sm font-medium">Monthly · Asia/Tokyo · JPY</p></div></div>
-            <div className="flex flex-wrap items-center gap-3"><button type="button" disabled={payoutSubmitting || report.balance.available_minor<(programStatus?.minimum_payout_minor??1000) || !programStatus?.payout_requests_enabled} onClick={() => void requestPayout()} className="min-h-10 bg-ink-900 px-4 text-sm text-white disabled:opacity-50">{payoutSubmitting ? 'Submitting…' : 'Request payout review'}</button><span className="text-xs text-ink-500">{programStatus?.payout_requests_enabled?'Manual transfer only. Submitting a request does not initiate a transfer.':'Payout requests are currently closed.'}</span></div>
+            <p className="text-sm text-ink-600">Closed month {report.settlement?.period_start ?? '—'} · Eligible at month end: ¥{(report.settlement?.eligible_minor ?? 0).toLocaleString('ja-JP')}. Later confirmations carry forward; later refunds can reduce this amount.</p>{!report.settlement?.policy_ready && <p role="status" className="text-sm">Country, tax or program policy approval is pending. Reports remain available; payout requests are held.</p>}<div className="flex flex-wrap items-center gap-3"><button type="button" disabled={payoutSubmitting || !report.settlement?.policy_ready || (report.settlement?.eligible_minor??0)<(programStatus?.minimum_payout_minor??1000) || !programStatus?.payout_requests_enabled} onClick={() => void requestPayout()} className="min-h-10 bg-ink-900 px-4 text-sm text-white disabled:opacity-50">{payoutSubmitting ? 'Submitting…' : 'Request payout review'}</button><span className="text-xs text-ink-500">{programStatus?.payout_requests_enabled?'Manual transfer only. Submitting a request does not initiate a transfer.':'Payout requests are currently closed.'}</span></div>
             {message && <p role="status" className="text-sm">{message}</p>}
             <div className="divide-y divide-line border-y border-line">{report.payouts.map(item => <article key={item.id} className="grid gap-2 py-4 sm:grid-cols-[1fr_auto]"><div><p className="text-sm font-medium">{item.period_start} · {item.status.replaceAll('_',' ')}</p><p className="mt-1 text-xs text-ink-500">Requested {new Date(item.requested_at).toLocaleDateString()}{item.reason ? ` · ${item.reason}` : ''}</p>{item.transfer_reference && <p className="mt-1 text-xs text-ink-500">Transfer reference {item.transfer_reference}</p>}</div><p className="text-sm font-semibold tabular-nums">¥{item.amount_minor.toLocaleString('ja-JP')}</p></article>)}{report.payouts.length===0 && <p className="py-6 text-sm text-ink-500">No payout requests have been recorded.</p>}</div>
           </section>}

@@ -120,7 +120,8 @@ function CheckoutContent() {
   const attemptRef=useRef<PayPalAttempt|null>(null);
   const pendingStorageKey = currentUser?.id ? `welmes:paypal-pending:${currentUser.id}` : '';
   useEffect(() => {
-    if (!pendingStorageKey||!currentUser?.id) { setPaymentPending(null);attemptRef.current=null;return; }
+    if (!pendingStorageKey||!currentUser?.id) return;
+    const timer=window.setTimeout(()=>{
     const durable=readPayPalAttempt(currentUser.id);
     if(durable){attemptRef.current=durable;if(durable.idempotencyKey)idempotencyKey.current=durable.idempotencyKey;pendingOrderId.current=durable.orderId??null;setPaymentPending(durable);setPaymentMethod('paypal');}
     try {
@@ -132,9 +133,10 @@ function CheckoutContent() {
         setPaymentMethod('paypal');
       }
     } catch { /* Storage may be unavailable; the account order remains authoritative. */ }
+    },0);
     const memberId=currentUser.id;
     const changed=(event:StorageEvent)=>{if(event.key===paypalAttemptKey(memberId)){const saved=readPayPalAttempt(memberId);if(saved){attemptRef.current=saved;setRecovery(null);setPaymentPending(saved);}}};
-    window.addEventListener('storage',changed);return()=>window.removeEventListener('storage',changed);
+    window.addEventListener('storage',changed);return()=>{window.clearTimeout(timer);window.removeEventListener('storage',changed);};
   }, [pendingStorageKey,currentUser?.id]);
 
   /* ─── Keep the server's FX table warm ───
@@ -1179,6 +1181,7 @@ function input(hasError: boolean) {
 }
 
 export default function Checkout() {
+  const memberId = useStore(state => state.currentUser?.id);
   if (!PAYPAL_CONFIGURED && typeof console !== 'undefined') {
     // Surfaced in the browser console rather than swallowed: the previous
     // `|| 'test'` fallback made a missing build-time variable look like a
@@ -1196,7 +1199,7 @@ export default function Checkout() {
       currency: 'JPY',
       intent: 'capture',
     }}>
-      <CheckoutContent />
+      <CheckoutContent key={memberId ?? "guest"} />
     </PayPalScriptProvider>
   );
 }

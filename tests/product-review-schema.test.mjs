@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const sql = fs.readFileSync(new URL('../supabase/migrations/20260920_product_name_review.sql', import.meta.url), 'utf8');
+const sql = fs.readFileSync(new URL('../supabase/migrations/202609209999_product_name_review.sql', import.meta.url), 'utf8');
 
 test('approval RPC is admin guarded and rejects stale run/timestamp and Japanese names', () => {
   assert.match(sql, /function public\.approve_product_name_review/);

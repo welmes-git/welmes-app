@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { runAffiliateWorker } from '../server/affiliate-worker.mjs';
 
 const env = (...keys: string[]) => keys.map(key => process.env[key] || '').find(Boolean) || '';
 
@@ -25,15 +26,8 @@ async function handle(request: Request) {
 
   try {
     const supabase = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
-    const { data: events, error: claimError } = await supabase.rpc('claim_affiliate_outbox', { p_limit: 25 });
-    if (claimError) return json({ code: 'OUTBOX_CLAIM_FAILED' }, 503);
-
-    const outcomes = await Promise.all((events || []).map(async (event: { id: number }) => {
-      const { data, error } = await supabase.rpc('finish_affiliate_outbox', { p_id: event.id });
-      return error ? { ok: false, code: 'OUTBOX_EVENT_FAILED' } : data as { ok?: boolean; code?: string };
-    }));
-    const processed = outcomes.filter(outcome => outcome?.ok).length;
-    return json({ claimed: outcomes.length, processed, deferred: outcomes.length - processed });
+    const result = await runAffiliateWorker((name: string, args: Record<string, unknown>) => supabase.rpc(name,args), { source: 'vercel' });
+    return json(result, result.ok === false ? 503 : 200);
   } catch {
     return json({ code: 'OUTBOX_WORKER_FAILED' }, 503);
   }

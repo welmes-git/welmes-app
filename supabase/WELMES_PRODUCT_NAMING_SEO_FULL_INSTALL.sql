@@ -497,7 +497,7 @@ comment on function public.claim_product_name_enrichments is
 
 
 -- ============================================================================
--- SOURCE: supabase/migrations/20260920_product_name_review.sql
+-- SOURCE: supabase/migrations/202609209999_product_name_review.sql
 -- ============================================================================
 
 -- WELMES — Task 7: admin English-name review RPCs.

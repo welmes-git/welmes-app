@@ -1,5 +1,11 @@
 # Settlement and Payout Golden Paths
 
+## Executed checkpoint and state-machine correction — 2026-12-09
+
+Both the normal and recovered partner paths were executed on the isolated staging database using **synthetic transfer evidence in a transaction followed by ROLLBACK**. Total JPY 2,000 across two partners; independent approval, missing-evidence rejection and duplicate-result idempotency passed. The separate browser QA flow persisted request/reservation/approval/processing/uncertain-result and independent **failed / no transfer** reconciliation, releasing the reservation. No funds moved or paid result persisted. [Evidence and limits](affiliate-staging-completion-2026-12-09.md).
+
+The actual implemented sequence is request `requested` → batch `draft` with request `under_review` → independently approved batch/request `approved` → `processing` → `paid` / `failed` / `reconciliation_required`. There is no batch submission RPC or `completed` state. The batch approver cannot start processing or record its result. Ambiguous-result reconciliation requires a third administrator who is neither approver nor result reporter. The original illustrative steps and checkmarks below are not independent hosted acceptance evidence.
+
 ## Overview
 
 This document defines the two critical end-to-end flows for WELMES Partners settlement and payout:

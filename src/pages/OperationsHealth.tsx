@@ -30,7 +30,7 @@ export default function OperationsHealth() {
       if (mountedRef.current && request === requestRef.current && ownerRef.current === identity) setLoading(false);
     }
   },[identity,permitted]);
-  useEffect(()=>{mountedRef.current=true;void refresh();return()=>{mountedRef.current=false;};},[refresh]);
+  useEffect(()=>{const requests=requestRef;mountedRef.current=true;const timer=window.setTimeout(()=>void refresh(),0);return()=>{window.clearTimeout(timer);mountedRef.current=false;++requests.current;};},[refresh]);
   if (authLoading) return <p className="p-8" role="status">{a('계정 확인 중…')}</p>;
   if (!permitted) return <section className="mx-auto max-w-3xl p-8"><h1 className="text-2xl">{a('운영 확인')}</h1><p className="mt-4">{a('관리자 계정으로 로그인해야 합니다.')}</p><Link className="mt-4 inline-block underline" to="/login">{a('로그인')}</Link></section>;
   const metricValue = (name:string,value:OperationsMetric) => {

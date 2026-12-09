@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 
-const views = ['applications','partners','products','links','orders','ledger','refunds','fulfilment','risk','settlements','reconciliation','audit','settings'] as const;
+const views = ['applications','partners','products','links','orders','ledger','refunds','fulfilment','risk','settlements','reconciliation','audit','policies','clearances','worker','alerts','settings'] as const;
 type View = typeof views[number];
 type Row = Record<string, unknown>;
-const labels: Record<View,string> = { applications:'Applications',partners:'Partners',products:'Product rules',links:'Links',orders:'Attributed orders',ledger:'Commission ledger',refunds:'Refund review',fulfilment:'Fulfilment review',risk:'Risk review',settlements:'Settlements',reconciliation:'Reconciliation',audit:'Audit log',settings:'Program settings' };
+const labels: Record<View,string> = { applications:'Applications',partners:'Partners',products:'Product rules',links:'Links',orders:'Attributed orders',ledger:'Commission ledger',refunds:'Refund review',fulfilment:'Fulfilment review',risk:'Risk review',settlements:'Settlements',reconciliation:'Reconciliation',audit:'Audit log',policies:'Release policies',clearances:'Partner clearances',worker:'Worker runs',alerts:'Operations alerts',settings:'Program settings' };
 const flags = ['program_public','applications_open','link_creation_enabled','attribution_enabled','direct_commission_enabled','indirect_commission_enabled','campaigns_enabled','payout_requests_enabled','cross_device_enabled','international_payouts_enabled','b2b_quote_attribution_enabled'] as const;
 const jpy = (value: unknown) => `¥${Number(value || 0).toLocaleString('ja-JP')}`;
 
@@ -32,7 +32,7 @@ export default function AffiliateCenter() {
 
   const refresh = useCallback(async () => {
     setLoading(true); setError('');
-    const relation: Record<View,string> = { applications:'affiliate_applications',partners:'affiliate_accounts',products:'affiliate_product_rules',links:'affiliate_links',orders:'affiliate_order_attributions',ledger:'affiliate_commission_ledger',refunds:'affiliate_refund_reviews',fulfilment:'affiliate_fulfilment_reviews',risk:'affiliate_risk_flags',settlements:'affiliate_payout_batches',reconciliation:'affiliate_outbox',audit:'affiliate_audit_log',settings:'affiliate_program_settings' };
+    const relation: Record<View,string> = { applications:'affiliate_applications',partners:'affiliate_accounts',products:'affiliate_product_rules',links:'affiliate_links',orders:'affiliate_order_attributions',ledger:'affiliate_commission_ledger',refunds:'affiliate_refund_reviews',fulfilment:'affiliate_fulfilment_reviews',risk:'affiliate_risk_flags',settlements:'affiliate_payout_batches',reconciliation:'affiliate_outbox',audit:'affiliate_audit_log',policies:'affiliate_release_policies',clearances:'affiliate_partner_clearances',worker:'affiliate_worker_runs',alerts:'affiliate_alert_deliveries',settings:'affiliate_program_settings' };
     const selection: Record<View,string> = {
       applications:'id,auth_user_id,partner_type,country_code,preferred_language,contact_name,contact_email,business_name,channels,status,review_reason,created_at',
       partners:'id,auth_user_id,application_id,partner_type,status,approved_at,created_at',
@@ -46,9 +46,14 @@ export default function AffiliateCenter() {
       settlements:'id,period_start,period_end,currency,status,total_minor,idempotency_key,created_by,approved_by,created_at,transfer_reference,evidence_reference,reason',
       reconciliation:'id,event_key,event_type,aggregate_id,status,attempts,available_at,last_error,created_at',
       audit:'id,actor_id,action,entity_type,entity_id,reason,prior_value,new_value,created_at',
+      policies:'id,kind,country_code,version,status,effective_at,expires_at,evidence_reference,decision,submitted_by,reviewed_by,created_at',
+      clearances:'partner_id,country_policy_id,status,submitted_by,reviewed_by,updated_at',
+      worker:'id,source,started_at,finished_at,status,claimed,processed,deferred,error_code',
+      alerts:'id,alert_id,kind,status,attempts,provider_reference,last_error,received_at,acknowledged_by',
       settings:'id,program_public,applications_open,link_creation_enabled,attribution_enabled,direct_commission_enabled,indirect_commission_enabled,campaigns_enabled,payout_requests_enabled,cross_device_enabled,international_payouts_enabled,b2b_quote_attribution_enabled,policy_version,default_direct_rate_bps,default_indirect_rate_bps,attribution_window_hours,minimum_payout_minor,settlement_currency,settlement_timezone,commission_return_hold_days,updated_at',
     };
-    const result = await supabase.from(relation[view] as never).select(selection[view]).order(view==='applications'?'created_at':'id',{ascending:false}).limit(100);
+    const orderBy = view==='applications' || view==='fulfilment' || view==='policies' ? 'created_at' : view==='worker'?'started_at':view==='clearances'?'updated_at':'id';
+    const result = await supabase.from(relation[view] as never).select(selection[view]).order(orderBy,{ascending:false}).limit(100);
     if (result.error) { setError('Affiliate operations data could not be loaded. Confirm administrator access and migration status.'); setRows([]); }
     else {
       const values=(result.data || []) as unknown as Row[]; setRows(values); setError('');
@@ -113,8 +118,13 @@ export default function AffiliateCenter() {
     {view==='refunds'&&<form onSubmit={event=>void submitRefundAllocation(event)} className="grid gap-3 border border-line p-4 sm:grid-cols-2 xl:grid-cols-6"><label className="grid gap-1 text-xs">Completed refund ID<input required value={refundId} onChange={event=>setRefundId(event.target.value)} className="h-10 border border-line-strong px-2 text-sm" /></label><label className="grid gap-1 text-xs">Order line ID<input required type="number" min="1" value={refundLineId} onChange={event=>setRefundLineId(event.target.value)} className="h-10 border border-line-strong px-2 text-sm" /></label><label className="grid gap-1 text-xs">Product principal (JPY)<input required type="number" min="1" value={refundAmount} onChange={event=>setRefundAmount(event.target.value)} className="h-10 border border-line-strong px-2 text-sm" /></label><label className="grid gap-1 text-xs">Allocation basis<select value={refundBasis} onChange={event=>setRefundBasis(event.target.value)} className="h-10 border border-line-strong bg-white px-2 text-sm"><option value="provider_item_detail">Provider item detail</option><option value="admin_verified_invoice">Verified invoice</option><option value="return_receipt">Return receipt</option></select></label><label className="grid gap-1 text-xs xl:col-span-2">Evidence reference<input required minLength={3} value={refundEvidence} onChange={event=>setRefundEvidence(event.target.value)} className="h-10 border border-line-strong px-2 text-sm" /></label><button className="min-h-10 bg-ink-900 px-3 text-sm text-white xl:col-span-6">Submit allocation for independent review</button></form>}
     {view==='settlements'&&<><form onSubmit={event=>void createBatch(event)} className="grid gap-3 border border-line p-4 sm:grid-cols-[180px_minmax(180px,1fr)_auto]"><label className="grid gap-1 text-xs">Closed month<input required type="date" value={period} onChange={event=>setPeriod(event.target.value)} className="h-10 border border-line-strong px-2 text-sm" /></label><label className="grid gap-1 text-xs">Reason<input required minLength={3} value={reason} onChange={event=>setReason(event.target.value)} className="h-10 border border-line-strong px-2 text-sm" /></label><button className="mt-auto min-h-10 bg-ink-900 px-3 text-sm text-white">Create monthly batch</button></form><div className="grid gap-3 border border-line p-4 sm:grid-cols-2"><label className="grid gap-1 text-xs">Transfer reference<input value={transferReference} onChange={event=>setTransferReference(event.target.value)} className="h-10 border border-line-strong px-2 text-sm" /></label><label className="grid gap-1 text-xs">Evidence reference<input value={evidenceReference} onChange={event=>setEvidenceReference(event.target.value)} className="h-10 border border-line-strong px-2 text-sm" /></label></div></>}
     {view==='settings'&&settings&&<form onSubmit={event=>void saveFlags(event)} className="grid gap-3 sm:grid-cols-2">{flags.map(flag=><label key={flag} className="flex min-h-11 items-center justify-between border-b border-line px-2 text-sm"><span>{flag.replaceAll('_',' ')}</span><input type="checkbox" checked={Boolean(settings[flag])} onChange={event=>setFlag(flag,event.target.checked)} /></label>)}<label className="grid gap-1 text-xs sm:col-span-2">Change reason<input required minLength={3} value={reason} onChange={event=>setReason(event.target.value)} className="h-10 border border-line-strong px-2 text-sm" /></label><button className="min-h-10 justify-self-start bg-ink-900 px-4 text-sm text-white">Save feature flags</button><p className="text-xs text-ink-500">Return-hold days remain unset until operations approval. This screen does not enable a return window.</p></form>}
+    {view==='policies'&&<ReleasePolicyForms onAction={act} />}
+    {view==='clearances'&&<PartnerClearanceForm onAction={act} />}
     {!loading&&rows.length===0&&view!=='settings'&&<p className="border border-line p-5 text-sm text-ink-500">No records found.</p>}
     {!loading&&rows.length>0&&<div className="overflow-x-auto border-y border-line"><table className="w-full min-w-[800px] text-left text-xs"><thead><tr>{Object.keys(rows[0]).map(key=><th key={key} className="whitespace-nowrap py-3 pr-4 font-medium text-ink-500">{key.replaceAll('_',' ')}</th>)}<th className="py-3 font-medium text-ink-500">Actions</th></tr></thead><tbody className="divide-y divide-line">{rows.map((row,index)=><tr key={String(row.id||index)}>{Object.entries(row).map(([key,value])=><td key={key} className="max-w-64 whitespace-pre-wrap break-words py-3 pr-4">{key.includes('amount_minor')||key==='total_minor'||key==='refunded_product_minor'?jpy(value):typeof value==='object'&&value!==null?JSON.stringify(value):String(value??'—')}</td>)}<td className="py-3"><div className="flex flex-wrap gap-2">
+      {view==='policies'&&<>{row.status==='pending'&&<button className="underline" onClick={()=>{const reason=window.prompt('Independent policy approval evidence and reason');if(reason?.trim())void act('admin_review_affiliate_release_policy',{p_policy_id:row.id,p_decision:'approved',p_reason:reason});}}>Approve policy</button>}{row.status==='approved'&&<button className="underline" onClick={()=>{const reason=window.prompt('Policy suspension reason');if(reason?.trim())void act('admin_review_affiliate_release_policy',{p_policy_id:row.id,p_decision:'suspended',p_reason:reason});}}>Suspend policy</button>}</>}
+      {view==='clearances'&&row.status==='pending'&&<button className="underline" onClick={()=>{const reason=window.prompt('Independent tax and payout profile review');if(reason?.trim())void act('admin_review_affiliate_partner_clearance',{p_partner_id:row.partner_id,p_decision:'approved',p_reason:reason});}}>Approve clearance</button>}
+      {view==='alerts'&&row.status==='sent'&&!row.received_at&&<button className="underline" onClick={()=>{const reason=window.prompt('Confirm receipt in the intended inbox');if(reason?.trim())void act('acknowledge_affiliate_alert',{p_delivery_id:row.id,p_reason:reason});}}>Confirm receipt</button>}
       {view==='applications'&&row.status==='submitted'&&<><button onClick={()=>void applicationReview(row,'approved')} className="underline">Approve</button><button onClick={()=>void applicationReview(row,'rejected')} className="underline">Reject</button><button onClick={()=>void applicationReview(row,'changes_requested')} className="underline">Request changes</button></>}
       {view==='partners'&&row.status==='active'&&<button onClick={()=>{const why=window.prompt('Suspension reason');if(why?.trim())void act('admin_set_affiliate_partner_status',{p_partner_id:row.id,p_status:'suspended',p_reason:why});}} className="underline">Suspend</button>}
       {view==='refunds'&&row.status==='submitted'&&<button onClick={()=>{const why=window.prompt('Independent reviewer reason');if(why?.trim())void act('approve_affiliate_refund_allocation',{p_review_id:row.id,p_reason:why});}} className="underline">Approve allocation</button>}
@@ -124,4 +134,34 @@ export default function AffiliateCenter() {
       {view==='settlements'&&row.status==='reconciliation_required'&&<><button onClick={()=>void settlementAction(row,'reconcile_paid')} className="underline">Reconcile as paid</button><button onClick={()=>void settlementAction(row,'reconcile_failed')} className="underline">Reconcile as failed</button></>}
       </div></td></tr>)}</tbody></table></div>}
   </section>;
+}
+
+
+type Action = (name:string,args:Record<string,unknown>)=>Promise<void>;
+function ReleasePolicyForms({onAction}:{onAction:Action}) {
+ const [error,setError]=useState('');
+ return <form className="grid gap-3 border border-line p-4 sm:grid-cols-2" onSubmit={event=>{
+  event.preventDefault();const f=new FormData(event.currentTarget);let decision:unknown;
+  try{decision=JSON.parse(String(f.get('decision')));}catch{setError('Enter a valid decision object.');return;}
+  if(!decision||typeof decision!=='object'||Array.isArray(decision)){setError('Enter a decision object.');return;}setError('');
+  void onAction('admin_submit_affiliate_release_policy',{p_kind:f.get('kind'),p_country:f.get('country')||'',p_version:f.get('version'),
+    p_effective_at:new Date(String(f.get('effective'))).toISOString(),p_expires_at:f.get('expires')?new Date(String(f.get('expires'))).toISOString():null,
+    p_evidence:f.get('evidence'),p_decision:decision});
+ }}>
+ <p className="text-sm sm:col-span-2">Submit documented approval evidence for independent review. Submission alone does not activate a policy. Do not enter bank account numbers or tax documents here; use private evidence references.</p>
+ <label className="grid gap-1 text-xs">Policy kind<select name="kind" className="h-10 border p-2">{['country','privacy','disclosure','tax','return_hold','settlement'].map(k=><option key={k}>{k}</option>)}</select></label>
+ <label className="grid gap-1 text-xs">Country (blank for global)<input name="country" pattern="[A-Z]{2}" maxLength={2} className="h-10 border p-2"/></label>
+ <label className="grid gap-1 text-xs">Version<input name="version" required maxLength={80} className="h-10 border p-2"/></label>
+ <label className="grid gap-1 text-xs">Effective at<input name="effective" required type="datetime-local" className="h-10 border p-2"/></label>
+ <label className="grid gap-1 text-xs">Expires at<input name="expires" type="datetime-local" className="h-10 border p-2"/></label>
+ <label className="grid gap-1 text-xs">Approval evidence reference<input name="evidence" required minLength={3} maxLength={2000} className="h-10 border p-2"/></label>
+ <label className="grid gap-1 text-xs sm:col-span-2">Decision JSON<textarea name="decision" required defaultValue="{}" className="border p-2"/></label>
+ {error&&<p role="alert">{error}</p>}<button className="h-10 border px-3">Submit policy for independent approval</button>
+ </form>;
+}
+function PartnerClearanceForm({onAction}:{onAction:Action}) {
+ return <form className="grid gap-3 border p-4 sm:grid-cols-2" onSubmit={event=>{event.preventDefault();const f=new FormData(event.currentTarget);
+ void onAction('admin_submit_affiliate_partner_clearance',{p_partner_id:f.get('partner'),p_country_policy_id:f.get('policy'),p_tax_reference:f.get('tax'),p_payout_reference:f.get('payout')});}}>
+ {['partner','policy','tax','payout'].map(k=><label key={k} className="grid gap-1 text-xs">{k==='partner'?'Partner ID':k==='policy'?'Country policy ID':k==='tax'?'Private tax evidence reference':'Private payout profile reference'}<input name={k} required minLength={3} className="h-10 border p-2"/></label>)}
+ <button className="h-10 border px-3">Submit clearance for independent review</button></form>;
 }

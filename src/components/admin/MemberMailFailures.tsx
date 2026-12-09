@@ -31,7 +31,8 @@ export default function MemberMailFailures() {
     setRows((data ?? []) as Failure[]);
   };
   useEffect(() => {
-    void refresh();
+    const timer = window.setTimeout(() => void refresh(), 0);
+    return () => window.clearTimeout(timer);
   }, []);
   return (
     <div className="mb-4 rounded border bg-white p-4 text-sm">
