@@ -1,0 +1,27 @@
+name: Affiliate watchdog unit tests
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/affiliate-watchdog.mjs
+      - scripts/lib/affiliate-watchdog.mjs
+      - tests/affiliate-watchdog.test.mjs
+      - .github/workflows/affiliate-watchdog-test.yml
+  push:
+    paths:
+      - scripts/affiliate-watchdog.mjs
+      - scripts/lib/affiliate-watchdog.mjs
+      - tests/affiliate-watchdog.test.mjs
+      - .github/workflows/affiliate-watchdog-test.yml
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/affiliate-watchdog.test.mjs
