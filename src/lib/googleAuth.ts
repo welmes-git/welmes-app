@@ -5,7 +5,8 @@ import { safeReturnTo } from './authFlow';
 const STORAGE_KEY = 'welmes-google-oauth';
 const ATTEMPT_KEY = `${STORAGE_KEY}-attempt`;
 let googleClient: SupabaseClient | undefined;
-let completion: Promise<string> | undefined;
+type GoogleAuthentication = { destination: string; userId: string };
+let completion: Promise<GoogleAuthentication> | undefined;
 
 export const googleSignInEnabled = import.meta.env.VITE_GOOGLE_AUTH_ENABLED === 'true';
 
@@ -49,7 +50,7 @@ export async function startGoogleSignIn(returnTo: string | null = null) {
   window.location.assign(target.toString());
 }
 
-export function completeGoogleSignIn(): Promise<string> {
+export function completeGoogleSignIn(): Promise<GoogleAuthentication> {
   // React StrictMode and callback retries share one exchange. PKCE codes are
   // one-use, so a duplicate render must not consume or overwrite the result.
   if (!completion) {
@@ -58,6 +59,10 @@ export function completeGoogleSignIn(): Promise<string> {
     void task.then(() => { if (completion === task) completion = undefined; }, () => { if (completion === task) completion = undefined; });
   }
   return completion;
+}
+
+export function clearGoogleSignInAttempt() {
+  clearAttempt();
 }
 
 async function finishGoogleSignIn() {
@@ -87,6 +92,5 @@ async function finishGoogleSignIn() {
   const { error: sessionError } = await supabase.auth.setSession({ access_token: data.session.access_token, refresh_token: data.session.refresh_token });
   if (sessionError) throw sessionError;
   const destination = safeReturnTo(attempt.returnTo || null) || '/';
-  clearAttempt();
-  return destination;
+  return { destination, userId: data.session.user.id };
 }

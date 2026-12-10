@@ -1,29 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { completeGoogleSignIn } from '../lib/googleAuth';
-import { useStore, type Member } from '../store/useStore';
-
-async function waitForAuthenticatedProfile() {
-  const current = useStore.getState().currentUser;
-  if (current) return current;
-  return new Promise<Member>((resolve, reject) => {
-    let unsubscribe = () => {};
-    const timeout = window.setTimeout(() => { unsubscribe(); reject(new Error('PROFILE_UNAVAILABLE')); }, 10000);
-    unsubscribe = useStore.subscribe(state => {
-      if (!state.currentUser) return;
-      window.clearTimeout(timeout);
-      unsubscribe();
-      resolve(state.currentUser);
-    });
-    const afterSubscribe = useStore.getState().currentUser;
-    if (afterSubscribe) {
-      window.clearTimeout(timeout);
-      unsubscribe();
-      resolve(afterSubscribe);
-    }
-  });
-}
+import { clearGoogleSignInAttempt, completeGoogleSignIn } from '../lib/googleAuth';
+import { useStore } from '../store/useStore';
 
 export default function AuthCallback() {
   const { t } = useTranslation();
@@ -35,9 +14,12 @@ export default function AuthCallback() {
     let live = true;
     void (async () => {
       try {
-        const destination = await completeGoogleSignIn();
-        const member = await waitForAuthenticatedProfile();
+        const { destination, userId } = await completeGoogleSignIn();
+        await useStore.getState().initAuth();
         if (!live) return;
+        const member = useStore.getState().currentUser;
+        if (!member || member.authId !== userId) throw new Error('PROFILE_UNAVAILABLE');
+        clearGoogleSignInAttempt();
         if (member.isAdmin) navigate('/admin', { replace: true });
         else if (member.status === 'pending' && member.applicationState !== 'submitted') navigate('/register', { replace: true });
         else if (member.status !== 'approved') navigate('/pending', { replace: true });

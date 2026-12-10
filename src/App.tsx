@@ -76,6 +76,7 @@ function App() {
       if (event === 'SIGNED_IN') {
         // Run outside the auth callback so Supabase's session lock is released.
         setTimeout(() => {
+          if (window.location.pathname === '/auth/callback') return;
           void useStore.getState().initAuth();
           if (session?.access_token && window.location.pathname !== '/auth/callback') void fetch('/api/affiliate-signup', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json', authorization: `Bearer ${session.access_token}` }, body: JSON.stringify({ action: 'complete' }) }).catch(() => {});
         }, 0);
