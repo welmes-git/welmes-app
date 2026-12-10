@@ -36,7 +36,9 @@ export async function startGoogleSignIn(returnTo: string | null = null) {
   if (!prepared.ok) throw new Error('REFERRAL_VERIFICATION_UNAVAILABLE');
   sessionStorage.setItem(ATTEMPT_KEY, JSON.stringify({ startedAt: Date.now(), returnTo: safeReturnTo(returnTo) }));
   const { data, error } = await client().auth.signInWithOAuth({ provider: 'google', options: {
-    redirectTo: new URL('/auth/callback', import.meta.env.VITE_PUBLIC_SITE_URL || window.location.origin).toString(), skipBrowserRedirect: true,
+    // PKCE verifier and referral cookie belong to this exact origin. Sending a
+    // preview host back to a canonical host would lose both credentials.
+    redirectTo: `${window.location.origin}/auth/callback`, skipBrowserRedirect: true,
     queryParams: { prompt: 'select_account' },
   } });
   if (error || !data.url) { clearAttempt(); throw error || new Error('GOOGLE_AUTH_UNAVAILABLE'); }
