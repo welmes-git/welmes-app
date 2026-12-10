@@ -75,6 +75,13 @@ test('safe runner forwards only dedicated loopback PostgreSQL test databases', (
   const lifetime=safeTestEnvironment({PATH:'/usr/bin',LIFETIME_TEST_DATABASE_URL:'postgres://tester@127.0.0.1:55437/welmes_lifetime_test_20261210'});
   assert.equal(lifetime.WELMES_LIFETIME_DATABASE_URL,'postgres://tester@127.0.0.1:55437/welmes_lifetime_test_20261210');
   assert.equal(lifetime.WELMES_LIFETIME_POSTGRES_TEST,'1');
+  const release = safeTestEnvironment({
+    LIFETIME_TEST_DATABASE_URL:'postgres://postgres@127.0.0.1:55438/welmes_lifetime_release_20261210',
+    SUPPORT_TEST_DATABASE_URL:'postgres://postgres@127.0.0.1:55438/welmes_support_test_release_20261210',
+  });
+  assert.equal(release.WELMES_LIFETIME_DATABASE_URL,'postgres://postgres@127.0.0.1:55438/welmes_lifetime_release_20261210');
+  assert.equal(release.SUPPORT_TEST_DATABASE_URL,'postgres://postgres@127.0.0.1:55438/welmes_support_test_release_20261210');
+  assert.throws(() => safeTestEnvironment({SUPPORT_TEST_DATABASE_URL:'postgres://postgres@127.0.0.1:55438/postgres'}), /UNSAFE_TEST_DATABASE_URL/);
   assert.throws(() => safeTestEnvironment({LIFETIME_TEST_DATABASE_URL:'postgres://tester@evil.example:55437/welmes_lifetime_test_20261210'}), /UNSAFE_TEST_DATABASE_URL/);
   assert.throws(() => safeTestEnvironment({ AFFILIATE_TEST_DATABASE_URL: 'postgres://user:pass@db.prod:5432/postgres' }), /UNSAFE_TEST_DATABASE_URL/);
 });

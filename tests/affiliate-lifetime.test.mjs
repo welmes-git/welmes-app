@@ -33,6 +33,16 @@ test('real SQL: first touch, verified signup, immutable lifetime ownership, exis
   await assert.rejects(rpc('affiliate_lifetime_metrics',[partners[1]]),/FORBIDDEN/);
   await assert.rejects(rpc('_affiliate_base_place_order',[null,null,'bank_transfer',null,null,'JPY',null,'forbidden-key']),/permission denied/);
   await as(ids.partnerA);const metrics=await rpc('affiliate_lifetime_metrics',[partners[0]]);assert.equal(metrics.referrals,1);assert.doesNotMatch(JSON.stringify(metrics),/example.test|member_id|email|phone|address/);
+  await as(ids.admin);
+  const adminReport=await rpc('affiliate_lifetime_admin_report',[]);
+  assert.equal(adminReport.affiliates,2);assert.deepEqual(adminReport.by_affiliate,[],'global report does not eagerly calculate every partner detail');
+  const firstPage=await rpc('affiliate_lifetime_admin_partners',[1,0]);
+  const secondPage=await rpc('affiliate_lifetime_admin_partners',[1,1]);
+  assert.equal(firstPage.total,2);assert.equal(firstPage.rows.length,1);assert.equal(secondPage.rows.length,1);
+  assert.notEqual(firstPage.rows[0].partner_id,secondPage.rows[0].partner_id,'partner pages do not repeat rows');
+  await assert.rejects(rpc('affiliate_lifetime_admin_partners',[101,0]),/INVALID_AFFILIATE_REPORT_PAGE/);
+  await as(ids.buyer);await assert.rejects(rpc('affiliate_lifetime_admin_partners',[50,0]),/ADMIN_REQUIRED/);
+  await as(ids.partnerA);
   assert.equal(await rpc('set_affiliate_link_status',[links[0].invitation.id,'disabled']),'disabled');
   assert.equal(await rpc('set_affiliate_link_status',[links[0].invitation.id,'active']),'active');
   await db.exec('reset role');await db.query('update auth.users set email=$2,email_confirmed_at=now() where id=$1',[customer(1),'changed@example.test']);

@@ -14,7 +14,8 @@ before(async()=>{server=spawn(process.execPath,['node_modules/vite/bin/vite.js',
 after(async()=>{await browser?.close();server?.kill('SIGTERM');});
 
 test('admin Affiliate Center reads applications and records approval through server RPC',async()=>{
- const page=await browser.newPage();const calls=[];const reviewQueries=[];const adminProfile={id:uid,auth_id:uid,email:user.email,company_name:'WELMES Finance',representative:'Finance Admin',status:'approved',is_admin:true,application_state:'approved'};
+ const page=await browser.newPage();const calls=[];const reviewQueries=[];const lifetimeRequests={report:[],partners:[],metrics:[]};const adminProfile={id:uid,auth_id:uid,email:user.email,company_name:'WELMES Finance',representative:'Finance Admin',status:'approved',is_admin:true,application_state:'approved'};
+ const lifetimeMetrics=earned=>({referrals:1,product_signups:1,invitation_signups:0,purchasing_members:1,repeat_purchasing_members:0,eligible_sales_minor:10000,product_commission_minor:0,lifetime_commission_minor:earned,product_referral_touches:1,invitation_referral_touches:0,affiliate_eligible_sales_minor:10000,referral_cohort_commission_minor:earned,total_earned_minor:earned,current_month_earned_minor:earned,by_source_link:[],monthly:[],monthly_sales:[],members:[]});
  await page.addInitScript(({key,session})=>{localStorage.setItem(key,JSON.stringify(session));localStorage.setItem('welmes-admin-language','en');},{key,session:{access_token:token,refresh_token:'fixture',expires_at:Math.floor(Date.now()/1000)+3600,token_type:'bearer',user}});
  await page.route('**/api/traffic**',route=>route.fulfill({status:200,contentType:'application/json',body:'{"enabled":false}'}));
  await page.route('**/*.supabase.co/**',route=>{
@@ -28,6 +29,15 @@ test('admin Affiliate Center reads applications and records approval through ser
    body=[{order_id:'ORD-FIXTURE-REVIEW',payment_status:'refunded',paid_amount:10000,refunded_amount:10000,refund_currency:'JPY',payment_error:'PayPal refund requires fulfilment review',payment_review_required:true,created_at:new Date().toISOString(),paid_at:new Date().toISOString(),partner_id:'partner-fixture',link_id:'link-fixture'}];
   }
   else if(path==='/rest/v1/rpc/review_affiliate_application'){calls.push({name:'review_affiliate_application',args:route.request().postDataJSON()});body={status:'approved',partner_id:'partner-fixture'};}
+  else if(path==='/rest/v1/rpc/affiliate_lifetime_admin_report'){
+   lifetimeRequests.report.push(route.request().postDataJSON());body={...lifetimeMetrics(200),affiliates:2,deduplicated_order_retries:0,attribution_conflicts:0,fraud_reviews:0,qualified_referral_touches:2};
+  }
+  else if(path==='/rest/v1/rpc/affiliate_lifetime_admin_partners'){
+   lifetimeRequests.partners.push(route.request().postDataJSON());body={total:2,rows:[{partner_id:'00000000-0000-0000-0000-000000000101'},{partner_id:'00000000-0000-0000-0000-000000000102'}]};
+  }
+  else if(path==='/rest/v1/rpc/affiliate_lifetime_metrics'){
+   lifetimeRequests.metrics.push(route.request().postDataJSON());body=lifetimeMetrics(100);
+  }
   else if(path.startsWith('/rest/v1/rpc/'))body={generated_at:new Date().toISOString(),queues:{},catalogue:{},members:{},sections:{},daily:[],customers:[]};
   return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
  });
@@ -48,6 +58,15 @@ test('admin Affiliate Center reads applications and records approval through ser
   assert.ok(reviewQueries.at(-1).select.split(',').includes('paid_amount'));
   assert.equal(await page.getByRole('alert').count(),0);
   assert.equal(await page.getByRole('button',{name:'Close review',exact:true}).count(),1);
+  await page.getByRole('button',{name:'Lifetime Referrals',exact:true}).click();
+  await page.getByRole('heading',{name:'Affiliate lifetime details'}).waitFor();
+  await page.getByText('Affiliate 00000000-0000-0000-0000-000000000101',{exact:true}).waitFor();
+  assert.ok(lifetimeRequests.report.length>=1);assert.ok(lifetimeRequests.partners.length>=1);
+  assert.ok(lifetimeRequests.partners.every(args=>JSON.stringify(args)===JSON.stringify({p_limit:50,p_offset:0})));
+  assert.equal(lifetimeRequests.metrics.length,0,'the initial report does not fetch every partner detail');
+  await page.getByText('Affiliate 00000000-0000-0000-0000-000000000101',{exact:true}).click();
+  await page.getByText('¥100',{exact:true}).first().waitFor();
+  assert.deepEqual(lifetimeRequests.metrics,[{p_partner:'00000000-0000-0000-0000-000000000101'}]);
   await page.setViewportSize({width:390,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }finally{await page.close();}
 });

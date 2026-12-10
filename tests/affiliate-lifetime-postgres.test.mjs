@@ -9,7 +9,8 @@ const enabled=process.env.WELMES_LIFETIME_POSTGRES_TEST==='1';
 test('PostgreSQL independent sessions: first touch, signup receipt replay, order retry and worker claims', {skip:!enabled},async()=>{
  const raw=process.env.WELMES_LIFETIME_DATABASE_URL;
  const u=new URL(raw||'http://invalid');
- if(!['postgres:','postgresql:'].includes(u.protocol)||u.hostname!=='127.0.0.1'||u.port!=='55437'||u.pathname!=='/welmes_lifetime_test_20261210'||u.username!=='postgres'||u.password||u.search||u.hash)throw Error('UNSAFE_LIFETIME_DATABASE_TARGET');
+ const allowedTargets=[['55437','/welmes_lifetime_test_20261210'],['55438','/welmes_lifetime_release_20261210']];
+ if(!['postgres:','postgresql:'].includes(u.protocol)||u.hostname!=='127.0.0.1'||!allowedTargets.some(([port,pathname])=>u.port===port&&u.pathname===pathname)||u.username!=='postgres'||u.password||u.search||u.hash)throw Error('UNSAFE_LIFETIME_DATABASE_TARGET');
  const sql=postgres(raw,{max:8,onnotice:()=>{}});const seed=await sql.reserve();let f;
  const jsonArgs=args=>args.map(v=>{if(typeof v==='string'&&/^[\[{]/.test(v)){try{return sql.json(JSON.parse(v));}catch{/* Plain text. */}}return v;});
  const query=async(text,args=[])=>{const result=await seed.unsafe(text,jsonArgs(args));const big=new Set((result.columns||[]).filter(c=>c.type===20).map(c=>c.name));return {rows:Array.from(result,r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k,big.has(k)?Number(v):v])))};};

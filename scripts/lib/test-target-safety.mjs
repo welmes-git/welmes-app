@@ -73,9 +73,12 @@ function isolatedDatabaseUrl(source, key, databaseName) {
   if (!raw) return undefined;
   let url;
   try { url = new URL(raw); } catch { throw new Error(`UNSAFE_TEST_DATABASE_URL:${key}`); }
+  const allowedTargets = [{ port: '55437', pathname: `/${databaseName}` }];
+  if (key === 'SUPPORT_TEST_DATABASE_URL') allowedTargets.push({ port: '55438', pathname: '/welmes_support_test_release_20261210' });
+  if (key === 'LIFETIME_TEST_DATABASE_URL') allowedTargets.push({ port: '55438', pathname: '/welmes_lifetime_release_20261210' });
   if (!['postgres:', 'postgresql:'].includes(url.protocol)
     || !['127.0.0.1', 'localhost'].includes(url.hostname)
-    || url.port !== '55437' || url.pathname !== `/${databaseName}`
+    || !allowedTargets.some(target => url.port === target.port && url.pathname === target.pathname)
     || url.password || url.search || url.hash) {
     throw new Error(`UNSAFE_TEST_DATABASE_URL:${key}`);
   }
