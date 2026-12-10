@@ -1,0 +1,18 @@
+✔ real SQL: first touch, verified signup, immutable lifetime ownership, existing-member/replay/permission boundaries (1552.602542ms)
+✔ real SQL: audited activation normalizes future 1–3% rules, then fixes the 1% rate and boundary (949.866541ms)
+✔ real SQL: A–L product priority per item, one accrual, repeat and ten-year purchases, flags preserve existing contracts (958.3025ms)
+✔ real SQL: lifetime delivery, Tokyo close, uncertain payout reconciliation and post-payout refund preserve one ledger (912.964083ms)
+✔ real SQL: direct-only referral chain, no signup cash, forged receipt, self and duplicate-business risk review (867.385459ms)
+✔ signup boundary verifies origin and signed HttpOnly token; completion uses verified auth identity (5.318625ms)
+Pilot simulation: 12 evidence-matched SKUs, 59 pieces accepted, 108 routed to RFQ, 1,080 requested; 180 pieces of demand, 100 assigned once; revised quotation accepted and original reconciled.
+Catalog simulation: 5192 SKUs, 11 pages, 5187 normalized. Prices/options unchanged, stale batch rejected, used order protected on rollback.
+Installed baseline, foundation and 122 migrations; exercised RLS, RFQ/wire shipping, separate PayPal capture/refund, and restored replay/IDOR in a fresh local database.
+✔ baseline, fresh-install foundation and every migration install in order with final security contracts (14898.042209ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15059.242334

@@ -1,0 +1,21 @@
+✔ canonical product URL returns complete server HTML without private price fields (251.339458ms)
+✔ legacy and incorrect slug routes return permanent canonical redirects (2.721375ms)
+✔ unknown product returns a real HTTP 404 with noindex (1.212208ms)
+✔ inactive review-required product is rendered noindex and excluded from sitemap (6.548792ms)
+✔ sitemap and robots expose only canonical crawl routes (1.923792ms)
+✔ home, brand directory, brand shop and buying guide expose useful content without JavaScript (37.800542ms)
+✔ static landing pages are in the sitemap and missing brands return real 404s (1.895125ms)
+✔ llms is a text resource, and account pages are explicitly excluded from indexing (0.982583ms)
+✔ localized pages are rendered in their URL language, preserve English aliases and cache by URL (16.6045ms)
+✔ language sitemap index and language-only files expose translated landings and omit incomplete products (1.178125ms)
+✔ concurrent locale renders do not leak another request language into shared SSR state (73.362917ms)
+✔ unknown localized pages and products return real 404 with matching language and recovery destinations (3.622834ms)
+✔ buyer and admin quotation and trade-document routes survive direct navigation as private SPA shells (6.968875ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 531.239041

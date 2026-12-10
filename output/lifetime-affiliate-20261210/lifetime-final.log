@@ -1,0 +1,13 @@
+✔ real SQL: first touch, verified signup, immutable lifetime ownership, existing-member/replay/permission boundaries (1399.799084ms)
+✔ real SQL: audited activation normalizes future 1–3% rules, then fixes the 1% rate and boundary (1208.50825ms)
+✔ real SQL: A–L product priority per item, one accrual, repeat and ten-year purchases, flags preserve existing contracts (1074.1695ms)
+✔ real SQL: lifetime delivery, Tokyo close, uncertain payout reconciliation and post-payout refund preserve one ledger (1084.355583ms)
+✔ real SQL: direct-only referral chain, no signup cash, forged receipt, self and duplicate-business risk review (1162.766292ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6089.923541

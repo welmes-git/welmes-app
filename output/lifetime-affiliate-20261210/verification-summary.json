@@ -1,0 +1,83 @@
+{
+  "readiness": "NO GO",
+  "production_mutations": false,
+  "production_deployment": false,
+  "remote_push": false,
+  "actual_funds": false,
+  "actual_customer_notifications": false,
+  "regression": {
+    "pass": 701,
+    "fail": 0,
+    "skip": 2,
+    "scope": "safe loopback-only test runner; optional external database tests excluded"
+  },
+  "focused_integration": {
+    "pass": 7,
+    "fail": 0,
+    "migrations_installed": 122
+  },
+  "independent_postgres": {
+    "pass": 1,
+    "fail": 0,
+    "dedicated_loopback_database": true,
+    "signup_relation_rows": 1,
+    "order_retry_requests": 4,
+    "orders": 1,
+    "economic_lines": 2,
+    "accrual_rows": 2,
+    "accrual_minor": 300
+  },
+  "browser": {
+    "local_real_sql_golden_paths": 1,
+    "affiliate_regression": 3,
+    "registration_regression": 4,
+    "hosted_auth_delivery": false,
+    "hosted_oauth": false,
+    "provider_sandbox_new_feature": false
+  },
+  "ssr_http": {
+    "pass": 13,
+    "fail": 0
+  },
+  "lint": true,
+  "typescript": true,
+  "production_build": true,
+  "staging": {
+    "project_ref": "zkzxrpfmoskwhitkaudu",
+    "rolled_back": true,
+    "product_signup": true,
+    "invitation_signup": true,
+    "ten_year_purchase": true,
+    "product_priority": true,
+    "shipment_confirmation": true,
+    "monthly_settlement_synthetic_payout": true,
+    "payout_minor": 2000,
+    "post_payout_refund_adjustment_minor": -500,
+    "final_net_minor": -500,
+    "preservation": {
+      "counts": true,
+      "tables": true,
+      "settings": true,
+      "source_functions": true,
+      "product_rates": true
+    }
+  },
+  "workspace_preservation": {
+    "commit_files_equal_working_files": true,
+    "untouched_preexisting_files_preserved": 112,
+    "unexpected_differences": [],
+    "shared_index_preserved": true,
+    "working_head_preserved": true,
+    "legacy_screenshots_restored": 16,
+    "remote_push": false
+  },
+  "remaining": [
+    "Hosted email verification and OAuth provider callbacks on deployed candidate",
+    "New-feature provider Sandbox browser golden path and webhook redelivery",
+    "Persistent Staging deployment, worker/alert observation and performance acceptance",
+    "Privacy retention/deletion and existing lifetime contract rights approval",
+    "B2B duplicate identity and correction operating procedures",
+    "Legal, tax, disclosure and payout approval",
+    "Release-source provenance and explicit production authorization"
+  ]
+}

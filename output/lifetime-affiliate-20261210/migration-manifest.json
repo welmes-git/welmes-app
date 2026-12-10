@@ -1,0 +1,6 @@
+{
+  "supabase/migrations/20270114_affiliate_lifetime_acquisition.sql": "4b6476fcd4333055e2b103902afadc743e2a61f0d9049df0c60d9379168b0171",
+  "supabase/migrations/20270115_affiliate_lifetime_commission.sql": "c433d44b6c9c74472eb59a74edce419581fcf49ccaa15ee5feb0f0ca65fdb9cd",
+  "supabase/migrations/20270116_affiliate_lifetime_reporting.sql": "8851e1cc7a37769d2038f2a1bb489fb14f9555484d24bd6c0e76cd31cf1a5fa2",
+  "supabase/migrations/20270117_affiliate_lifetime_rate_boundary.sql": "7a7ebdbbc87f568d8ec04d9e63123e3e8c0a8b1705e8dbcb5152c91138393c71"
+}

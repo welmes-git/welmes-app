@@ -1,0 +1,16 @@
+
+> my-app@0.0.0 test:registration:browser
+> node scripts/safe-test-runner.mjs tests/member-registration.browser.mjs
+
+✔ email confirmation can be resumed without storing a password or submitting a business application (3326.807125ms)
+✔ saved draft resumes; failed certificate upload never submits; retry submits the stored certificate and consents (1524.5945ms)
+✔ signup stores the selected email language for all four supported email translations (4186.383292ms)
+✔ product options hidden by membership approval never appear as genuinely missing options (4946.398459ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14231.862666

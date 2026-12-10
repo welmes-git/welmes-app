@@ -1,0 +1,197 @@
+
+> my-app@0.0.0 build
+> tsc -b && npm run build:client && npm run build:server && npm run build:catalog && node server/build-seo-assets.mjs
+
+
+> my-app@0.0.0 build:client
+> vite build --outDir dist/client
+
+vite v7.3.7 building client environment for production...
+transforming...
+node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 2898 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/index.html                                       2.95 kB │ gzip:   1.12 kB
+dist/client/assets/AdminPager-BfobSJia.css                   1.11 kB │ gzip:   0.41 kB
+dist/client/assets/index-CPL6l8dc.css                      139.99 kB │ gzip:  24.87 kB
+dist/client/assets/accountOrders-N42Zk1_O.js                 0.16 kB │ gzip:   0.15 kB
+dist/client/assets/CustomerSupport-GQjlT2jn.js               0.28 kB │ gzip:   0.20 kB
+dist/client/assets/Login-DdPz2c-g.js                         0.34 kB │ gzip:   0.26 kB
+dist/client/assets/Brands-XPTIVJD5.js                        0.73 kB │ gzip:   0.42 kB
+dist/client/assets/AdminLanguageProvider-DkcTJMmT.js         0.86 kB │ gzip:   0.50 kB
+dist/client/assets/businessCountryCodes-tF_b5ZjN.js          1.28 kB │ gzip:   0.57 kB
+dist/client/assets/WiseTransferInstructions-DlTjfs6A.js      1.90 kB │ gzip:   1.01 kB
+dist/client/assets/paypal-DihZEmBq.js                        2.12 kB │ gzip:   1.15 kB
+dist/client/assets/BuyingGuide-CZtVUOJc.js                   2.26 kB │ gzip:   0.95 kB
+dist/client/assets/Wishlist-B_HoBdzl.js                      2.99 kB │ gzip:   1.09 kB
+dist/client/assets/ResetPassword-BD712wkQ.js                 5.14 kB │ gzip:   1.97 kB
+dist/client/assets/Wholesale-BReOBXOf.js                     7.13 kB │ gzip:   2.14 kB
+dist/client/assets/BuyerProductDetails-DI5J7fGm.js           7.44 kB │ gzip:   2.24 kB
+dist/client/assets/About-DVzbdrZ5.js                         8.08 kB │ gzip:   2.15 kB
+dist/client/assets/PendingApproval-CWiNbzX7.js               8.33 kB │ gzip:   2.16 kB
+dist/client/assets/AdminPager-CBPHboNW.js                   10.12 kB │ gzip:   4.08 kB
+dist/client/assets/OperationsHealth-D2pCYauh.js             11.16 kB │ gzip:   4.31 kB
+dist/client/assets/ProductReview-qqgYW1oY.js                11.30 kB │ gzip:   3.76 kB
+dist/client/assets/OrderPrint-E9OvB4O9.js                   11.38 kB │ gzip:   3.34 kB
+dist/client/assets/BrandShop-B7q3oxjY.js                    12.80 kB │ gzip:   4.51 kB
+dist/client/assets/TradeDocuments-rGjSg5PN.js               14.19 kB │ gzip:   4.74 kB
+dist/client/assets/Register-DZnJlD8L.js                     14.97 kB │ gzip:   4.54 kB
+dist/client/assets/vendor-icons-C_mFkGgU.js                 17.51 kB │ gzip:   6.36 kB
+dist/client/assets/productReviews-BIDcn3iq.js               17.78 kB │ gzip:   7.27 kB
+dist/client/assets/CommerceMetrics-B2qOewZp.js              18.57 kB │ gzip:   6.11 kB
+dist/client/assets/Quotations-CZgC_JXr.js                   20.10 kB │ gzip:   6.34 kB
+dist/client/assets/Fulfilments-BeWWEBuH.js                  25.80 kB │ gzip:   9.05 kB
+dist/client/assets/vendor-ui-DjvygMIG.js                    32.72 kB │ gzip:  10.99 kB
+dist/client/assets/AdminSupply-Bs2StDUk.js                  35.38 kB │ gzip:  11.50 kB
+dist/client/assets/MyAccount-ChfSko7J.js                    36.00 kB │ gzip:   9.23 kB
+dist/client/assets/locale-id-DAz-skCE.js                    44.45 kB │ gzip:  15.73 kB
+dist/client/assets/Legal-Cme15Lu6.js                        46.08 kB │ gzip:  15.65 kB
+dist/client/assets/locale-es-BwmbS2Qt.js                    47.66 kB │ gzip:  16.81 kB
+dist/client/assets/locale-de-CalOM75Q.js                    47.87 kB │ gzip:  17.08 kB
+dist/client/assets/Checkout-CEwVnoPh.js                     48.72 kB │ gzip:  13.69 kB
+dist/client/assets/locale-zh-pIrPoVtg.js                    49.01 kB │ gzip:  19.93 kB
+dist/client/assets/locale-zh-TW-DV0hiRVj.js                 49.10 kB │ gzip:  20.09 kB
+dist/client/assets/locale-fr-v6bpVwUF.js                    49.40 kB │ gzip:  17.15 kB
+dist/client/assets/locale-en-D5Ke7xUA.js                    52.50 kB │ gzip:  18.50 kB
+dist/client/assets/locale-vi-B53rxDfT.js                    53.46 kB │ gzip:  16.61 kB
+dist/client/assets/locale-fil-DMy0zjDD.js                   55.32 kB │ gzip:  17.74 kB
+dist/client/assets/SupplyEvidence-B8AXlmC2.js               55.82 kB │ gzip:  17.18 kB
+dist/client/assets/locale-ko-CScLfbRF.js                    63.40 kB │ gzip:  21.93 kB
+dist/client/assets/locale-ja-BmwkUjc5.js                    66.66 kB │ gzip:  22.41 kB
+dist/client/assets/locale-ru-BeyvcPzC.js                    69.44 kB │ gzip:  20.06 kB
+dist/client/assets/SmilyProductDrafts-5YQvdtJk.js           70.21 kB │ gzip:  10.71 kB
+dist/client/assets/locale-th-BqOoBrWI.js                    88.89 kB │ gzip:  19.33 kB
+dist/client/assets/admin-locales-CRnjk3-4.js                94.38 kB │ gzip:  31.11 kB
+dist/client/assets/ProductList-BH5IP5a8.js                 114.56 kB │ gzip:  32.90 kB
+dist/client/assets/registrationPhone-1v20N_Ov.js           119.61 kB │ gzip:  29.69 kB
+dist/client/assets/ProductDetail-MMn8qh9W.js               182.80 kB │ gzip:  58.19 kB
+dist/client/assets/vendor-supabase-CPBQX_2L.js             209.99 kB │ gzip:  54.72 kB
+dist/client/assets/vendor-react-CMX9qEAp.js                232.55 kB │ gzip:  74.48 kB
+dist/client/assets/index-D7MGN2GH.js                       585.03 kB │ gzip: 195.01 kB
+dist/client/assets/AdminDashboard-Bp5HCPDg.js              621.71 kB │ gzip: 176.59 kB
+dist/client/assets/cn2t-DDyjQPTw.js                      1,100.39 kB │ gzip: 451.88 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.37s
+
+> my-app@0.0.0 build:server
+> vite build --ssr src/entry-server.tsx --outDir dist/server
+
+vite v7.3.7 building ssr environment for production...
+transforming...
+✓ 227 modules transformed.
+rendering chunks...
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/locales/ja/translation.json is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/i18n.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/locales/zh/translation.json is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/i18n.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/locales/zh-TW/translation.json is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/i18n.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/locales/ko/translation.json is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/i18n.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/locales/es/translation.json is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/i18n.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/locales/fr/translation.json is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/i18n.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/locales/de/translation.json is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/i18n.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/locales/vi/translation.json is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/i18n.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/locales/th/translation.json is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/i18n.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/locales/id/translation.json is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/i18n.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/locales/fil/translation.json is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/i18n.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/locales/ru/translation.json is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/i18n.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/pages/ProductDetail.tsx is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/context/PublicRouteComponents.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/components/SmilyProductDrafts.tsx, /Users/kimmingyu/Developer/WELMES/app/src/entry-server.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/components/SmilyProductDrafts.tsx is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/context/PublicRouteComponents.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/entry-server.tsx, /Users/kimmingyu/Developer/WELMES/app/src/pages/BrandShop.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/pages/Brands.tsx is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/context/PublicRouteComponents.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/entry-server.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/pages/BrandShop.tsx is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/context/PublicRouteComponents.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/entry-server.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/pages/BuyingGuide.tsx is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/context/PublicRouteComponents.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/entry-server.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/pages/Wholesale.tsx is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/context/PublicRouteComponents.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/entry-server.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /Users/kimmingyu/Developer/WELMES/app/src/pages/About.tsx is dynamically imported by /Users/kimmingyu/Developer/WELMES/app/src/context/PublicRouteComponents.ts but also statically imported by /Users/kimmingyu/Developer/WELMES/app/src/entry-server.tsx, dynamic import will not move module into another chunk.
+
+dist/server/assets/accountOrders-CTHEXqbG.js                 0.28 kB
+dist/server/assets/CustomerSupport-DkvUO7kQ.js               0.56 kB
+dist/server/assets/Login-C555mX5K.js                         0.61 kB
+dist/server/assets/registrationPhone-BeMITEBR.js             1.20 kB
+dist/server/assets/businessCountryCodes-C4jSqK9m.js          1.57 kB
+dist/server/assets/WiseTransferInstructions-DASPUsgP.js      2.87 kB
+dist/server/assets/paypal-Ba9zyh93.js                        3.36 kB
+dist/server/assets/Wishlist-B4kHU55P.js                      4.64 kB
+dist/server/assets/ResetPassword-BSEYP4wH.js                 8.95 kB
+dist/server/assets/PendingApproval-BzzE8Q4u.js              12.22 kB
+dist/server/assets/OperationsHealth-B0x3-hbO.js             15.10 kB
+dist/server/assets/AdminPager-dqnHbIv-.js                   16.72 kB
+dist/server/assets/ProductReview-Br84PP8t.js                18.48 kB
+dist/server/assets/OrderPrint-B6exvrW9.js                   19.77 kB
+dist/server/assets/productReviews-CvzBxpIC.js               20.80 kB
+dist/server/assets/TradeDocuments-cp8bBT8q.js               21.82 kB
+dist/server/assets/CommerceMetrics-VRtjBFOa.js              24.94 kB
+dist/server/assets/Register-DawknIJJ.js                     25.40 kB
+dist/server/assets/Quotations-Cy_AkRv3.js                   31.95 kB
+dist/server/assets/Fulfilments-yqo4rNSy.js                  37.00 kB
+dist/server/assets/ProductList-CixI1Rit.js                  47.19 kB
+dist/server/assets/Legal-Vb8SZAQg.js                        47.65 kB
+dist/server/assets/MyAccount-C_hD0tqV.js                    62.56 kB
+dist/server/assets/AdminSupply-D2AT7v1J.js                  62.67 kB
+dist/server/assets/Checkout-B4WZ_9gP.js                     65.17 kB
+dist/server/assets/SupplyEvidence-C5KYbByp.js               81.18 kB
+dist/server/assets/AdminLanguageProvider-DehTTk6M.js       102.38 kB
+dist/server/assets/AdminDashboard-DnijqX7G.js              387.01 kB
+dist/server/entry-server.js                              1,853.76 kB
+✓ built in 668ms
+
+> my-app@0.0.0 build:catalog
+> vite build --ssr src/lib/catalogQuery.ts --outDir dist/catalog
+
+vite v7.3.7 building ssr environment for production...
+transforming...
+✓ 6 modules transformed.
+rendering chunks...
+dist/catalog/entry-server.js  47.43 kB
+✓ built in 92ms
+{"seoManifest":"preserved","reason":"Public catalogue environment unavailable"}
+{"sourceCacheBuckets":60,"compressedBytes":9195632}

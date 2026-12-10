@@ -1,0 +1,14 @@
+{
+  "status": "PASS_LOCAL_SIMULATION",
+  "product_signup": true,
+  "invitation_signup": true,
+  "cross_device_checkout": true,
+  "product_priority": true,
+  "cookie_deleted_direct_purchase": true,
+  "lifetime_order": "ORD-20261210-BF600",
+  "conflict_order": "ORD-20261210-D7E30",
+  "subsequent_order": "ORD-20261210-0F3FB",
+  "suppressed_mail": 1,
+  "auth_delivery": "local fixture; hosted Auth not exercised",
+  "settlement": "separate real-SQL integration test; no transfer"
+}
