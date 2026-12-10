@@ -871,6 +871,11 @@
     "browseCollection": "Weitere Produkte entdecken"
   },
   "authFlow": {
+    "googleContinue": "Mit Google fortfahren",
+    "googleTitle": "Anmeldung mit Google",
+    "googleFailed": "Die Anmeldung mit Google ist fehlgeschlagen. Bitte erneut versuchen oder per E-Mail anmelden.",
+    "googleRetry": "Erneut versuchen",
+
     "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein.",
     "unconfirmed": "Bestätigen Sie Ihre E-Mail-Adresse vor der Anmeldung.",
     "rateLimited": "Zu viele Anfragen. Bitte warten Sie und versuchen Sie es erneut.",

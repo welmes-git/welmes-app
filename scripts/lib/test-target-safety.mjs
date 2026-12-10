@@ -90,6 +90,8 @@ export function safeTestEnvironment(source = process.env) {
   env.WELMES_TEST_MODE = '1';
   env.VITE_SUPABASE_URL = 'https://fixture-project000000000000.supabase.co';
   env.VITE_SUPABASE_ANON_KEY = 'test-only-public-key';
+  env.VITE_GOOGLE_AUTH_ENABLED = source.WELMES_TEST_GOOGLE_OAUTH === '1' ? 'true' : 'false';
+  env.VITE_PUBLIC_SITE_URL = 'http://127.0.0.1:4297';
   env.VITE_PAYPAL_CLIENT_ID = '';
   env.VITE_TRAFFIC_ANALYTICS_ENABLED = '0';
   env.SUPABASE_URL = 'http://127.0.0.1:54321';
@@ -107,5 +109,6 @@ export function safeTestEnvironment(source = process.env) {
     env.WELMES_LIFETIME_DATABASE_URL = lifetimeDatabase;
     env.WELMES_LIFETIME_POSTGRES_TEST = '1';
   }
+  if (source.WELMES_TEST_GOOGLE_OAUTH === '1') env.WELMES_TEST_GOOGLE_OAUTH = '1';
   return env;
 }

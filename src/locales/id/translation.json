@@ -869,6 +869,11 @@
     "browseCollection": "Jelajahi produk lainnya"
   },
   "authFlow": {
+    "googleContinue": "Lanjutkan dengan Google",
+    "googleTitle": "Masuk dengan Google",
+    "googleFailed": "Tidak dapat menyelesaikan login Google. Coba lagi atau masuk dengan email.",
+    "googleRetry": "Coba lagi",
+
     "invalidEmail": "Masukkan alamat email yang valid.",
     "unconfirmed": "Konfirmasikan email sebelum masuk.",
     "rateLimited": "Terlalu banyak permintaan. Tunggu dan coba lagi.",

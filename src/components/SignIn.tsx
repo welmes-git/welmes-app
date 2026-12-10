@@ -8,6 +8,7 @@ import { useStore } from '../store/useStore';
 import Logo from './Logo';
 import * as db from '../lib/db';
 import { validEmail, safeReturnTo, authErrorKey } from '../lib/authFlow';
+import GoogleSignIn from './GoogleSignIn';
 
 // Faire Slate form field: 14/20 label, 40px field, 1px #dadada, 4px radius, 16px padding
 const labelCls = 'text-[14px] leading-5 text-ink-700';
@@ -18,14 +19,14 @@ const fieldCls =
  * Faire sign-in sheet, measured on faire.com (1440px): 420px column, 40px padding (24/40/64 on mobile),
  * 88px logo on desktop, 32 → 30/38 serif title, 24 → email, 16 → password, a 20px slot that reveals
  * the secondary action once an email is typed, 16 → 48px Sign in, "or" divider, 48px outlined Sign up.
- * Faire's Google/Apple buttons are omitted — those sign-in providers aren't set up.
+ * Google sign-in shares the existing verified account and business application.
  *
  * `inModal`: signed-in approved buyers stay on the page they were browsing (Faire), instead of going home.
  */
 export function SignInForm({ inModal = false, onDone }: { inModal?: boolean; onDone?: () => void }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { login, showToast } = useStore();
+  const { login, showToast, isAuthenticated } = useStore();
   const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -87,6 +88,8 @@ export function SignInForm({ inModal = false, onDone }: { inModal?: boolean; onD
         <Logo />
       </Link>
       <h1 id="signin-title" className="font-serif text-[30px] font-normal leading-[38px] tracking-normal md:mt-8">{t('signin.title')}</h1>
+
+      {!isAuthenticated && <div className="mt-6"><GoogleSignIn returnTo={new URLSearchParams(location.search).get('returnTo')} /></div>}
 
       <form onSubmit={handleSubmit} className="contents">
         <div className="mt-6 flex flex-col">

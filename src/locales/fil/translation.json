@@ -471,6 +471,11 @@
     "signUp": "Mag-sign up"
   },
   "authFlow": {
+    "googleContinue": "Magpatuloy sa Google",
+    "googleTitle": "Nagsa-sign in gamit ang Google",
+    "googleFailed": "Hindi nakumpleto ang pag-sign in gamit ang Google. Subukan muli o mag-sign in gamit ang email.",
+    "googleRetry": "Subukan muli",
+
     "invalidEmail": "Maglagay ng wastong email address.",
     "unconfirmed": "Kumpirmahin muna ang email address bago mag-log in.",
     "rateLimited": "Masyadong maraming kahilingan. Maghintay muna at subukan muli.",

@@ -28,6 +28,7 @@
     "reprice": "node scripts/reprice-products.mjs",
     "collect:cost": "node scripts/collect-source-prices.mjs",
     "test:registration:browser": "node scripts/safe-test-runner.mjs tests/member-registration.browser.mjs",
+    "test:google-oauth:browser": "node scripts/safe-test-runner.mjs tests/google-oauth.browser.mjs",
     "test:brands:browser": "node scripts/safe-test-runner.mjs tests/brands.browser.mjs",
     "test:affiliate:integration": "node scripts/safe-test-runner.mjs tests/full-schema-install.test.mjs tests/affiliate-commission.test.mjs tests/affiliate-outbox.test.mjs tests/environment-safety.test.mjs",
     "test:affiliate:watchdog": "node scripts/safe-test-runner.mjs tests/affiliate-watchdog.test.mjs",

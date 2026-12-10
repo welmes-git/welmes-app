@@ -1039,6 +1039,11 @@
     }
   },
   "authFlow": {
+    "googleContinue": "Continue with Google",
+    "googleTitle": "Signing in with Google",
+    "googleFailed": "Google sign-in could not be completed. Try again or use email sign-in.",
+    "googleRetry": "Try again",
+
     "invalidEmail": "Enter a valid email address.",
     "unconfirmed": "Confirm your email address before signing in.",
     "rateLimited": "Too many requests. Please wait and try again.",

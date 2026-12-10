@@ -5,7 +5,7 @@ export function safeReturnTo(value: string | null): string | null {
   if (!value || !value.startsWith('/') || value.startsWith('//') || (value.includes('\\') || Array.from(value).some(char => char.charCodeAt(0) < 32))) return null;
   const url = new URL(value, 'https://welmes.invalid');
   const path=localeRoute(url.pathname).path;
-  if (url.origin !== 'https://welmes.invalid' || /^\/(login|register|reset-password)(\/|$)/.test(path)) return null;
+  if (url.origin !== 'https://welmes.invalid' || /^\/(login|register|reset-password|auth\/callback)(\/|$)/.test(path)) return null;
   return path + url.search + url.hash;
 }
 export function authErrorKey(error: unknown): string {

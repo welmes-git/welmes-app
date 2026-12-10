@@ -40,6 +40,7 @@ const Wishlist = lazy(() => import('./pages/Wishlist'));
 const PendingApproval = lazy(() => import('./pages/PendingApproval'));
 const OrderPrint = lazy(() => import('./pages/OrderPrint'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
+const AuthCallback = lazy(() => import('./pages/AuthCallback'));
 
 /**
  * Legacy `/product/:id` → canonical `/products/{id}/{slug}` redirect.
@@ -76,7 +77,7 @@ function App() {
         // Run outside the auth callback so Supabase's session lock is released.
         setTimeout(() => {
           void useStore.getState().initAuth();
-          if (session?.access_token) void fetch('/api/affiliate-signup', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json', authorization: `Bearer ${session.access_token}` }, body: JSON.stringify({ action: 'complete' }) }).catch(() => {});
+          if (session?.access_token && window.location.pathname !== '/auth/callback') void fetch('/api/affiliate-signup', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json', authorization: `Bearer ${session.access_token}` }, body: JSON.stringify({ action: 'complete' }) }).catch(() => {});
         }, 0);
       }
       if (event === 'SIGNED_OUT') {
@@ -111,6 +112,7 @@ function App() {
         <Route path="/admin/trade-documents" element={<AdminLanguageProvider><TradeDocuments admin /><Toast /></AdminLanguageProvider>} />
         {/* Sign-up is a full-screen flow with its own compact header (Faire) */}
         <Route path="/register" element={<><Register /><Toast /></>} />
+        <Route path="/auth/callback" element={<AuthCallback />} />
 
         {/* Public routes with header/footer */}
         <Route

@@ -871,6 +871,11 @@
     "browseCollection": "Explorar otros productos"
   },
   "authFlow": {
+    "googleContinue": "Continuar con Google",
+    "googleTitle": "Iniciando sesión con Google",
+    "googleFailed": "No se pudo iniciar sesión con Google. Inténtalo de nuevo o usa tu correo electrónico.",
+    "googleRetry": "Volver a intentar",
+
     "invalidEmail": "Introduzca un correo electrónico válido.",
     "unconfirmed": "Confirme su correo antes de iniciar sesión.",
     "rateLimited": "Demasiadas solicitudes. Espere y vuelva a intentarlo.",

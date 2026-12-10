@@ -147,3 +147,11 @@ test('buyer and admin quotation and trade-document routes survive direct navigat
   const r=await fetch(origin+route);assert.equal(r.status,200,route);assert.match(r.headers.get('cache-control'),/private, no-store/);assert.match(r.headers.get('x-robots-tag'),/noindex/);assert.match(await r.text(),/id="root"/);
  }
 });
+
+test('Google OAuth callback is served as a private no-store route shell',async()=>{
+ const r=await fetch(`${origin}/auth/callback?code=synthetic`);
+ assert.equal(r.status,200);
+ assert.match(r.headers.get('cache-control'),/private, no-store/);
+ assert.match(r.headers.get('x-robots-tag'),/noindex/);
+ assert.match(await r.text(),/id="root"/);
+});

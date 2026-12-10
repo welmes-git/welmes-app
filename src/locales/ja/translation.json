@@ -1020,6 +1020,11 @@
     }
   },
   "authFlow": {
+    "googleContinue": "Google で続行",
+    "googleTitle": "Google ログインを確認中",
+    "googleFailed": "Google ログインを完了できませんでした。もう一度お試しいただくか、メールでログインしてください。",
+    "googleRetry": "もう一度試す",
+
     "invalidEmail": "有効なメールアドレスを入力してください。",
     "unconfirmed": "ログイン前にメールアドレスをご確認ください。",
     "rateLimited": "リクエストが多すぎます。しばらく待ってから再試行してください。",

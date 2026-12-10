@@ -5,6 +5,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useStore } from '../store/useStore';
 import { useTranslation } from 'react-i18next';
 import Logo from '../components/Logo';
+import GoogleSignIn from '../components/GoogleSignIn';
 import * as db from '../lib/db';
 import { BUSINESS_COUNTRIES, validBusinessNumber, validateCertificate, type BusinessCountry } from '../lib/memberRegistration';
 import { PHONE_COUNTRIES, getCountryCallingCode, phoneCountry, splitPhone, internationalPhone, phoneForDraft, type CountryCode } from '../lib/registrationPhone';
@@ -189,6 +190,7 @@ function RegistrationForm() {
           {currentUser?.reviewReason && step < 4 && <div role="status" className="rounded-sm border border-amber-300 bg-amber-50 p-4"><strong>{t('signup.changesRequested')}</strong><p>{currentUser.reviewReason}</p></div>}
           {step === 1 && (
             <>
+              {!isAuthenticated && <GoogleSignIn />}
               <div className="flex flex-col">
                 <label htmlFor="signup-name" className={labelCls}>{t('auth.representative')}</label>
                 <input id="signup-name" autoComplete="name" value={representative} onChange={(e) => setRepresentative(e.target.value)} className={fieldCls} />

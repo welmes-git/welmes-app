@@ -1008,6 +1008,11 @@
     }
   },
   "authFlow": {
+    "googleContinue": "使用 Google 继续",
+    "googleTitle": "正在使用 Google 登录",
+    "googleFailed": "无法完成 Google 登录。请重试或使用邮箱登录。",
+    "googleRetry": "重试",
+
     "invalidEmail": "请输入有效的电子邮箱地址。",
     "unconfirmed": "登录前请验证您的邮箱。",
     "rateLimited": "请求过多，请稍后重试。",

@@ -342,7 +342,7 @@ export function createSsrHandler({
         }
       }
       const clientRoutes =
-        /^\/(?:products|support|terms|privacy|login|register|pending|reset-password|account|wishlist|checkout|quotations|trade-documents|supply-availability|product-reviews|fulfilments|partners\/(?:apply|dashboard|products|links|referrals|earnings|analytics|payouts|resources|settings)|admin(?:\/(?:supply|quotations|trade-documents|operations|supply-evidence|commerce-metrics|product-reviews|fulfilments))?|order\/[^/]+\/print|brands\/smily-method\/products\/\d+)\/?$/;
+        /^\/(?:products|support|terms|privacy|login|register|auth\/callback|pending|reset-password|account|wishlist|checkout|quotations|trade-documents|supply-availability|product-reviews|fulfilments|partners\/(?:apply|dashboard|products|links|referrals|earnings|analytics|payouts|resources|settings)|admin(?:\/(?:supply|quotations|trade-documents|operations|supply-evidence|commerce-metrics|product-reviews|fulfilments))?|order\/[^/]+\/print|brands\/smily-method\/products\/\d+)\/?$/;
       if (clientRoutes.test(pathname)) {
         const html = (await template()).replace(
           '<!--ssr-head-->',

@@ -869,6 +869,11 @@
     "browseCollection": "Khám phá sản phẩm khác"
   },
   "authFlow": {
+    "googleContinue": "Tiếp tục với Google",
+    "googleTitle": "Đang đăng nhập bằng Google",
+    "googleFailed": "Không thể hoàn tất đăng nhập bằng Google. Vui lòng thử lại hoặc đăng nhập bằng email.",
+    "googleRetry": "Thử lại",
+
     "invalidEmail": "Nhập địa chỉ email hợp lệ.",
     "unconfirmed": "Xác nhận email trước khi đăng nhập.",
     "rateLimited": "Có quá nhiều yêu cầu. Vui lòng chờ rồi thử lại.",

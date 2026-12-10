@@ -1008,6 +1008,11 @@
     }
   },
   "authFlow": {
+    "googleContinue": "使用 Google 繼續",
+    "googleTitle": "正在使用 Google 登入",
+    "googleFailed": "無法完成 Google 登入。請重試或使用電子郵件登入。",
+    "googleRetry": "重試",
+
     "invalidEmail": "請輸入有效的電子郵箱地址。",
     "unconfirmed": "登錄前請驗證您的郵箱。",
     "rateLimited": "請求過多，請稍後重試。",

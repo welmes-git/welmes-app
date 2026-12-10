@@ -9,6 +9,11 @@ const guard = path.join(root, 'scripts/test-network-guard.mjs');
 const env = safeTestEnvironment();
 env.NODE_OPTIONS = `--import=${guard}`;
 
+if (process.env.WELMES_TEST_GOOGLE_OAUTH === '1' || process.argv.includes('tests/google-oauth.browser.mjs') || process.argv.includes('--browser-audit')) {
+  env.WELMES_TEST_GOOGLE_OAUTH = '1';
+  env.VITE_GOOGLE_AUTH_ENABLED = 'true';
+}
+
 function run(command, args) {
   const result = spawnSync(command, args, { cwd: root, env, stdio: 'inherit' });
   if (result.error) throw result.error;
@@ -29,6 +34,7 @@ if (args[0] === '--all') {
 } else if (args[0] === '--browser-audit') {
   testFiles = [
     'tests/member-registration.browser.mjs', 'tests/auth-recovery.browser.mjs',
+    'tests/google-oauth.browser.mjs',
     'tests/account.browser.mjs', 'tests/brands.browser.mjs', 'tests/traffic-consent.browser.mjs',
     'tests/order-print.browser.mjs', 'tests/cart-dialog.browser.mjs', 'tests/checkout-recovery.browser.mjs',
     'tests/locale-loading.browser.mjs', 'tests/commercial-workflow.browser.mjs',

@@ -871,6 +871,11 @@
     "browseCollection": "Découvrir d’autres produits"
   },
   "authFlow": {
+    "googleContinue": "Continuer avec Google",
+    "googleTitle": "Connexion avec Google",
+    "googleFailed": "La connexion avec Google a échoué. Réessayez ou connectez-vous par e-mail.",
+    "googleRetry": "Réessayer",
+
     "invalidEmail": "Saisissez une adresse e-mail valide.",
     "unconfirmed": "Confirmez votre adresse e-mail avant de vous connecter.",
     "rateLimited": "Trop de demandes. Patientez avant de réessayer.",

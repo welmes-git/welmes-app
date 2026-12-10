@@ -62,6 +62,15 @@ test('safe test runner environment excludes inherited production credentials and
   assert.equal(env.PAYPAL_CLIENT_SECRET, '');
   assert.equal(env.WELMES_ADMIN_PASSWORD, undefined);
   assert.equal(env.VITE_SUPABASE_URL.includes('production-project'), false);
+  assert.equal(env.VITE_GOOGLE_AUTH_ENABLED, 'false');
+});
+
+test('Google OAuth is disabled by default and only enabled by the explicit local browser-test switch',()=>{
+ const enabled=safeTestEnvironment({WELMES_TEST_GOOGLE_OAUTH:'1'});
+ assert.equal(enabled.VITE_GOOGLE_AUTH_ENABLED,'true');
+ assert.equal(enabled.WELMES_TEST_GOOGLE_OAUTH,'1');
+ assert.equal(enabled.SUPABASE_SERVICE_ROLE_KEY,'');
+ assert.equal(enabled.VITE_SUPABASE_URL,'https://fixture-project000000000000.supabase.co');
 });
 
 test('safe runner forwards only dedicated loopback PostgreSQL test databases', () => {
