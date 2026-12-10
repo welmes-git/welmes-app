@@ -1,11 +1,13 @@
 # Lifetime Affiliate 전환·복구 Runbook
 
-2026-12-10 · 현재 상태: 비공개 개발 후보, 운영 공개 NO GO.
+2026-12-11 후속 기록 · reviewed Staging Release Candidate · 운영 공개 NO GO.
+
+최종 코드 `2e20ff7063b5bc6c217859acc00451d76bbcd425`, Staging migration `20270119`. 실제 Hosted Google/이메일 인증 및 Sandbox 캡처·부분 환불·수수료 조정 증거를 추가했다. 신규 획득·초대는 닫혀 있고 실제 생성된 관계 2건/원장과 불변 1% 경계는 보존한다. 자세한 상태와 미검증은 [최신 보고서](LIFETIME_AFFILIATE_REPORT_2026-12-10.md)를 따른다.
 
 ## 적용 전
 
 1. [검증 보고서](LIFETIME_AFFILIATE_REPORT_2026-12-10.md)와 남은 출시 차단 조건을 검토한다. 원격 운영 배포·DB 쓰기·실제 결제/환불/송금/알림은 별도 승인 대상이다.
-2. 기존 `20270113`까지의 실제 함수·권한·데이터와 신규 4개 SQL 해시를 비교한다. 운영에는 migration ledger가 없으므로 전체 디렉터리를 무조건 push/reset/replay하지 않는다.
+2. 기존 `20270113`까지의 실제 함수·권한·데이터와 신규 SQL `20270114`–`20270119` 해시를 비교한다. 운영에는 migration ledger가 없으므로 전체 디렉터리를 무조건 push/reset/replay하지 않는다.
 3. 원본 계정·링크·상품 규칙·귀속·원장·정산·정책·설정과 백업/복구 방법을 확보한다. 기존 코드 후보의 Git 출처를 정리한다. 이번 작업의 기본 브랜치나 미커밋 전체를 즉시 운영 소스로 사용하지 않는다.
 4. `(order_item_id)`의 기존 중복, accrual/confirmation 중복, null/잘못된 FK를 조회한다. 중복이 있으면 금융 데이터를 삭제·재계산하지 말고 근거를 검토한다. UNIQUE 추가 실패는 전체 트랜잭션을 롤백한다.
 5. 신규 획득·초대 플래그 false 상태로 승인된 Staging에 설치한다. 설치 SQL은 선행 스키마를 요구한다. 이미 적용된 migration을 강제로 재실행하지 않는다.
@@ -60,3 +62,72 @@
 `output/lifetime-affiliate-20261210/`에 코드/마이그레이션 manifest, 로컬 SQL·브라우저·PostgreSQL 결과, 정확한 Staging SQL과 결과를 보관했다. Staging SQL은 최종 ROLLBACK을 포함하며 운영 프로젝트에서 실행하지 않는다. 합성 정책 승인과 가입·주문·지급 기록은 운영 승인이 아니다.
 
 Staging 전후 계정·링크·원장 건수/합계, 기존 설정, 기존 함수 해시가 같고 신규 Lifetime 테이블이 없는지 확인한다. 변경이 남으면 새 작업을 진행하지 말고 해당 트랜잭션·환경·동시 작업을 조사한다. 운영에서는 읽기 전용 조사만 수행했다.
+
+
+## Final Staging deployment and safety state
+
+Code deployment `dpl_EpEJCLmVYF2AAPHL2LQFcHFgksxa` is READY and the stable Staging alias points to it. The 577 regular upload files match commit `2e20ff7`; credentials, QA scripts and evidence are excluded. Database migrations `20270118` and `20270119` are additive. Never infer Production schema equivalence from the Staging ledger.
+
+Google OAuth uses the business-owned `welmes-staging-oauth` project and `mingyu@welmes.business` support contact. Its audience is External/Testing with the approved test account only. Google secrets belong in Supabase Auth, never VITE variables. `VITE_GOOGLE_AUTH_ENABLED=true` applies only to Staging. Actual provider signup and final-commit re-login pass; the remaining identity scenarios stay open.
+
+The Hosted Sandbox order `ORD-20261210-EF05F` has captured ¥200,000 and refunded ¥50,000 through actual provider events. It has one +¥2,000 accrual, one −¥500 independent adjustment and net ¥1,500; its unconfirmed/review state must not be manually marked paid out. Shipment/confirmation and month-close/no-transfer payout rehearsals were synthetic transactions that rolled back. Retain those labels.
+
+The QA close procedure disables acquisition/invitations, suspends only the synthetic QA policies using the existing independent review RPC, and keeps the existing policy boundary and referral/financial records. The current operating return hold is NULL, not a test-approved zero. The legacy ledger remains 20 rows/¥4,280 excluding the two new Sandbox rows. Do not delete the test member referrals or recompute legacy earnings to make staging counts look unchanged.
+
+## Deployment Runbook
+
+1. Resolve the P0 items in the report and attach final acceptance evidence to the single checklist below. Confirm code SHA, dependency migrations and expected current Production behavior.
+2. Review the diff on `codex/lifetime-affiliate-20261210`, protect the original main worktree/index, and approve the source merge/push separately. No force merge, reset, clean, or remote push is implicit.
+3. Immediately before an approved Production change, take an approved current backup, verify restore capability, and record the current financial totals, relationship counts, source function hashes, grants/RLS, indexes and FK/unique preflight. Production has historically lacked a migration ledger; never `supabase db push` the entire history blindly.
+4. On an isolated current-schema copy, rehearse only the exact reviewed additive bundle. Verify counts and financial totals before/after, and validate that old code and new schema coexist. Investigate duplicate economic lines/accruals instead of deleting or recalculating them.
+5. After separate Production approval, apply compatible schema, deploy the exact reviewed code with acquisition/invitations disabled, and verify old product links, checkout, signed payment events, admin/partner views and role denials.
+6. Configure approved country/legal/privacy/tax/return-hold and partner clearance evidence using the independent approval UI/RPC. Google Production provider/consent/redirect credentials are a separate authorization; a Staging test client must not be silently promoted.
+7. With separate pilot approval, activate new acquisition through `admin_set_affiliate_flags`, which establishes the irreversible forward 100bps boundary. The existing orders remain at their snapshotted rate. Confirm first-touch signup, product priority, direct-repeat fallback and ledger reconciliation for internal accounts.
+8. Observe worker/monitor, referral finalization, commission/delivery/refund queues and payouts. Reconcile before broadening pilot volume. Only the operator can approve customer-facing activation.
+
+## Rollback Runbook
+
+| Trigger | Immediate action | Recover without data loss |
+| --- | --- | --- |
+| Code/Google or email Callback outage | Stop new acquisition/invitation offering; retain original error/event IDs | Roll back compatible UI/server code, keep Lifetime DB wrappers and callback allowlists needed by in-flight attempts; replay verified pending claims through worker |
+| Incorrect new referrer or suspected hijack | Stop new acquisition; open audited fraud/correction case; pause affected payout | Preserve immutable referral and touch/claim evidence; require approved legal/finance correction, no direct reassignment/delete |
+| Commission omission or duplicate suspicion | Hold affected payout/confirmation; compare order item/source snapshot/idempotency key | Replay saved financial events through existing worker after forward fix; unique constraints reject duplicate accrual; use authorized append adjustment only |
+| Payment/refund outage | Preserve provider event ID, signature result and pending outbox | Repair endpoint/configuration and redeliver actual provider event; reconcile provider GET, order/refund reviews and one ledger delta |
+| Migration failure | Abort the transaction and stop code activation | Preserve old code/schema compatibility; compare preflight vs actual objects and apply a reviewed forward fix. Never force replay a partial schema |
+| DB performance regression | Close acquisition and pause expensive reporting/payout scheduling as needed | Revert query/UI or add reviewed compatible index; retain orders, contracts and queue events; drain after SLO recovers |
+| Uncertain payout result | Leave reconciliation-required and reservations intact | Independent reviewer checks transfer evidence before paid/failed outcome; never retry a transfer merely because a request timed out |
+
+A full DB backup restore after legitimate new trades is not the normal rollback strategy. It would erase valid relationships, purchases and finance events. Acquisition pause, compatible code rollback, forward fix and evidence-based replay take precedence.
+
+## Incident Response Runbook
+
+All incidents preserve correlation IDs (provider event/order/line, claim/referral ID, ledger idempotency key, policy version) and use audit reasons without customer contacts, auth tokens or bank details. Record detection time, affected IDs/period, current balances, first action, restoration check and postmortem owner.
+
+| Incident | Detection and triage | Safe recovery and reconciliation |
+| --- | --- | --- |
+| Referral missing after Auth success | Match verified new Auth INSERT claim, server receipt and first touch; compare worker finalization failure/revocation/policy | Keep in-flight claim; repair callback/worker and rerun bounded finalizer. Never assign by email alone or create retroactive referrals for old members |
+| Wrong referrer | Inspect immutable first touch, source link, signup creation/verification and account identity | Stop acquisition, audited case and affected payout hold; protected correction process requires approved reason/authority; maintain evidence |
+| Missing/duplicate commission | Compare immutable order item → attribution → line UNIQUE → ledger event keys; check failed/exhausted queue | Repair forward, replay original outbox, reconcile accrual/adjustment/reversal once. Do not delete ledger entries |
+| Webhook failure or delay | Provider delivery/signature status vs DB event/outcome and paid/refund state; pending age | Restore endpoint/service secret and request provider redelivery; GET provider evidence and reconcile one economic result |
+| Refund adjustment failure | Compare COMPLETED refund amount/currency, approved principal allocation, separate reviewers, ledger target | Retain financial review/payout hold; finish independent allocation and worker retry, then confirm net commission equals floor(eligible remaining × rate) |
+| Settlement balance mismatch | Check batch health, reservation totals, confirmed timestamp vs JST cutoff, post-close negative carry | Halt approval/start, compare ledger allocations and requests; approved append adjustment or forward query fix; independent recheck |
+| Unclear/failed payout | Result/evidence and reservation held state | Independent reconciliation, no automatic resend; paid/failed audit plus after-payout refund negative adjustment |
+| OAuth outage | Provider consent, redirect URI, PKCE origin/verifier, Callback error code and server completion HTTP | Keep email login available; disable Google flag if necessary, restore exact allowlist/secret; no relaxed origin or signature checks |
+| New deployment/migration incident | Identify deployed SHA/source-manifest and latest compatible DB objects | Use the rollback runbook; retain immutable contracts and provider events; re-run smoke, role checks and financial comparison |
+
+Existing monitoring does not yet prove complete automated detection of every verified Auth-without-referral case. Add acceptance evidence and an operational owner before launch; a clean single snapshot is not long-term reliability evidence.
+
+## Operator Approval Checklist
+
+This is the single source for remaining operator actions. Checkboxes represent missing approvals or execution; none are presumed approved by a synthetic Staging fixture.
+
+- [ ] **RC-FIN-01 — P0:** approve a safe test return-hold/calendar plan and complete one final-deployment Hosted provider order from actual Auth through Sandbox webhook, fulfilment confirmation, JST close, no-transfer payout and post-payout provider refund. Keep current separate rollback-only payout evidence distinct. Do not change historical timestamps or move real funds.
+- [ ] **RC-AUTH-02:** identify additional approved Google test identities and authorize their Testing allowlist entries for invitation-first signup, email/Google auto-merge, no-referral account and provider cancellation/retry. Verify old-member claim absence and unchanged existing referrer.
+- [ ] **RC-OPS-01:** accept measured response/concurrency/queue/settlement SLOs, run Hosted capacity safely in isolation, verify missing-referral/commission monitoring and external watchdog scheduled alert receipt, assign primary/backup and response time. No Production load test.
+- [ ] **RC-LEGAL-01:** company and legal/privacy/tax experts approve effective lifetime terms (1%, no time expiry, existing rights), country eligibility, advertising disclosure, withholding/payout requirements, return/claim hold, deletion/retention/withdrawal, corporate succession, program/service termination and contract changes. Attach actual written evidence, versions and effective dates.
+- [ ] **Google Production:** approve business-owned Production project/provider credentials, final consent branding/privacy URLs/review and exact redirect URIs. Staging Google is Testing only; never reuse private personal-account projects or publish unapproved terms.
+- [ ] **RC-UX-01:** review required Affiliate languages and Google-only account security/password onboarding; approve the stated scope of cost/margin reporting and absence of immutable COGS data.
+- [ ] **RC-REL-01:** approve source reconciliation/merge/push, current Production backup/restore verification, exact additive migration bundle, pre/post financial baseline, compatible rollback and pilot limit/stop conditions.
+- [ ] **Final Production action:** explicitly authorize Production DB change, code deployment and separately feature activation/customer disclosure after the readiness verdict changes. GO alone does not authorize the deployment.
+
+Current verdict is **NO GO** while RC-FIN-01/core Hosted acceptance and other required gates remain open. Production DB, actual payment/refund/funds/payout, customer notifications and terms publication remain outside authorization.

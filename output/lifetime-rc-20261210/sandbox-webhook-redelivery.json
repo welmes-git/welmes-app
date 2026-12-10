@@ -1,0 +1,8 @@
+{
+  "environment": "sandbox",
+  "event_id": "WH-1TX30410CG8608216-7XC68513P6583822L",
+  "status": 202,
+  "body_excerpt": "{\"id\":\"WH-1TX30410CG8608216-7XC68513P6583822L\",\"create_time\":\"2026-12-10T16:20:27.519Z\",\"resource_type\":\"capture\",\"event_type\":\"PAYMENT.CAPTURE.COMPLETED\",\"summary\":\"Payment completed for ¥ 200000.0 JPY\",\"resource\":{\"amount\":{\"currency_code\":\"JPY\",\"value\":\"200000\"},\"seller_protection\":{\"status\":\"ELIGIBLE\",\"dispute_categories\":[\"ITEM_NOT_RECEIVED\",\"UNAUTHORIZED_TRANSACTION\"]},\"create_time\":\"2026-12-10T16:20:23Z\",\"custom_id\":\"ORD-20261210-EF05F\",\"payee\":{\"email_address\":\"sb-fo1t520557540@business.",
+  "observed_at": "2026-12-10T16:28:59.709Z",
+  "real_funds": false
+}

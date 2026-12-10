@@ -1,5 +1,9 @@
 # WELMES Partners Phase II production readiness
 
+## Final Lifetime RC follow-up — 2026-12-11
+
+[Latest report](LIFETIME_AFFILIATE_REPORT_2026-12-10.md) records final code `2e20ff7`, 706/706 tests (0 skips), SSR 14/14, actual Hosted Google/product and email/invitation signup, Sandbox capture/signed redelivery/refund and one independent commission adjustment. Staging schema is `20270119`; acquisition is closed, contracts and finance history are preserved. **NO GO remains:** same-order provider-to-payout Golden Path, the remaining OAuth identity cases, Hosted performance/observability acceptance and legal/operator approvals are open. All operator actions are consolidated in the [Operator Approval Checklist](LIFETIME_AFFILIATE_RUNBOOK.md#operator-approval-checklist). Earlier GO/rollback-only/provider-only claims below are historical.
+
 ## Lifetime 통합 최신 기록 — 2026-12-10
 
 평생 1% 회원 추천은 별도 프로젝트 변경이다. [구현·검증 보고서](LIFETIME_AFFILIATE_REPORT_2026-12-10.md)와 [운영 전환 절차](LIFETIME_AFFILIATE_RUNBOOK.md)를 따른다. 기존 기록의 GO는 신규 Lifetime 공개 승인이 아니다. 로컬·독립 PostgreSQL·브라우저 및 hosted Staging 롤백 금융 검증을 기록했으며, 운영 공개 판정은 **NO GO**다. 운영 변경·배포·자금·알림·활성화는 수행하지 않았다.

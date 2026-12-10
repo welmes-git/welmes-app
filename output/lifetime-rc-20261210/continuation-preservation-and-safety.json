@@ -1,0 +1,12 @@
+{
+  "review_worktree": "/private/tmp/welmes-lifetime-rc-20261210",
+  "review_branch": "codex/lifetime-affiliate-20261210",
+  "shared_head": "1902ea7bf4a64c048525993066315f8d892a6f8a",
+  "shared_branch": "main",
+  "shared_index_changed_by_continuation": false,
+  "remote_push": false,
+  "production_changed": false,
+  "sensitive_value_scan_passed": true,
+  "temporary_admin_hash_restored": true,
+  "qa_flags_closed": true
+}

@@ -1,0 +1,17 @@
+✔ invalid reset access and expired callbacks show a request form, and invalid emails never call recovery (4384.302ms)
+✔ recovery callback navigates from login, rejects mismatches, saves once and globally signs out (1288.387333ms)
+✔ approved login restores the requested internal page and trims email; backend errors allow retry (1122.02925ms)
+✔ a normal signed-in session cannot use the recovery form; delayed auth restore cannot undo logout (984.569875ms)
+✔ membership states route to their own workflows; unconfirmed emails can be resent (5468.650292ms)
+✔ email confirmation can be resumed without storing a password or submitting a business application (3064.986041ms)
+✔ saved draft resumes; failed certificate upload never submits; retry submits the stored certificate and consents (1591.90175ms)
+✔ signup stores the selected email language for all four supported email translations (4232.190709ms)
+✔ product options hidden by membership approval never appear as genuinely missing options (4913.315792ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27407.4665

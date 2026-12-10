@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-12-10T16:30:00.398Z",
+  "environment": "sandbox",
+  "id": "24135848AT251291H",
+  "status": "COMPLETED",
+  "amount": {
+    "currency_code": "JPY",
+    "value": "200000"
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://api.sandbox.paypal.com/v2/payments/captures/24135848AT251291H"
+    },
+    {
+      "rel": "refund",
+      "href": "https://api.sandbox.paypal.com/v2/payments/captures/24135848AT251291H/refund"
+    },
+    {
+      "rel": "up",
+      "href": "https://api.sandbox.paypal.com/v2/checkout/orders/3BX31619LN519962M"
+    }
+  ]
+}

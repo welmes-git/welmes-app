@@ -1,0 +1,24 @@
+{
+  "id": "dpl_EpEJCLmVYF2AAPHL2LQFcHFgksxa",
+  "readyState": "READY",
+  "url": "welmes-82vgmcydd-welmes0001-8815s-projects.vercel.app",
+  "alias": [
+    "welmes-app-env-staging-welmes0001-8815s-projects.vercel.app"
+  ],
+  "target": null,
+  "customEnvironment": {
+    "id": "env_tdmxRpXGTMeu4fLbjUnLYZqYFPdg",
+    "slug": "staging"
+  },
+  "meta": {
+    "gitCommitAuthorName": "KIM MINGYU",
+    "gitCommitAuthorEmail": "milk45453@gmail.com",
+    "gitCommitMessage": "Run browser fixtures sequentially and enable isolated analytics SSR validation",
+    "gitCommitRef": "codex/lifetime-affiliate-20261210",
+    "gitCommitSha": "2e20ff7063b5bc6c217859acc00451d76bbcd425",
+    "gitDirty": "1",
+    "gitRootDirectory": "",
+    "actor": "codex",
+    "lambdaRuntimeStats": "{\"nodejs\":14}"
+  }
+}

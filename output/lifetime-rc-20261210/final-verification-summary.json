@@ -1,0 +1,225 @@
+{
+  "source_commit": "2e20ff7063b5bc6c217859acc00451d76bbcd425",
+  "readiness": "NO GO",
+  "deployment": {
+    "id": "dpl_EpEJCLmVYF2AAPHL2LQFcHFgksxa",
+    "readyState": "READY",
+    "url": "welmes-82vgmcydd-welmes0001-8815s-projects.vercel.app",
+    "alias": [
+      "welmes-app-env-staging-welmes0001-8815s-projects.vercel.app"
+    ],
+    "target": null,
+    "customEnvironment": {
+      "id": "env_tdmxRpXGTMeu4fLbjUnLYZqYFPdg",
+      "slug": "staging"
+    },
+    "meta": {
+      "gitCommitAuthorName": "KIM MINGYU",
+      "gitCommitAuthorEmail": "milk45453@gmail.com",
+      "gitCommitMessage": "Run browser fixtures sequentially and enable isolated analytics SSR validation",
+      "gitCommitRef": "codex/lifetime-affiliate-20261210",
+      "gitCommitSha": "2e20ff7063b5bc6c217859acc00451d76bbcd425",
+      "gitDirty": "1",
+      "gitRootDirectory": "",
+      "actor": "codex",
+      "lambdaRuntimeStats": "{\"nodejs\":14}"
+    }
+  },
+  "local_tests": [
+    {
+      "name": "Full regression incl. real PostgreSQL",
+      "status": "VERIFIED_LOCAL",
+      "counts": {
+        "tests": 706,
+        "pass": 706,
+        "fail": 0,
+        "skip": 0
+      },
+      "command": "LIFETIME_TEST_DATABASE_URL=postgres://postgres@127.0.0.1:55438/welmes_lifetime_release_20261210 SUPPORT_TEST_DATABASE_URL=postgres://postgres@127.0.0.1:55438/welmes_support_test_release_20261210 /opt/homebrew/opt/node@24/bin/node scripts/safe-test-runner.mjs --all",
+      "evidence": "regression-release-final.log",
+      "source_commit": "2e20ff7063b5bc6c217859acc00451d76bbcd425",
+      "scope": "Local fixtures/provider simulation remain distinct from Hosted and Sandbox results."
+    },
+    {
+      "name": "SSR HTTP plus production build",
+      "status": "VERIFIED_LOCAL",
+      "counts": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "skip": 0
+      },
+      "command": "npm run test:ssr",
+      "evidence": "ssr-release-final.log",
+      "source_commit": "2e20ff7063b5bc6c217859acc00451d76bbcd425",
+      "scope": "Local fixtures/provider simulation remain distinct from Hosted and Sandbox results."
+    },
+    {
+      "name": "Affiliate admin/partner browser",
+      "status": "VERIFIED_LOCAL",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skip": 0
+      },
+      "command": "npm run test:affiliate:browser",
+      "evidence": "affiliate-browser-final.log",
+      "source_commit": "2e20ff7063b5bc6c217859acc00451d76bbcd425",
+      "scope": "Local fixtures/provider simulation remain distinct from Hosted and Sandbox results."
+    },
+    {
+      "name": "Google PKCE browser",
+      "status": "VERIFIED_LOCAL",
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skip": 0
+      },
+      "command": "npm run test:google-oauth:browser",
+      "evidence": "google-browser-final.log",
+      "source_commit": "2e20ff7063b5bc6c217859acc00451d76bbcd425",
+      "scope": "Local fixtures/provider simulation remain distinct from Hosted and Sandbox results."
+    },
+    {
+      "name": "Lifetime browser plus real local SQL",
+      "status": "VERIFIED_LOCAL",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skip": 0
+      },
+      "command": "node scripts/safe-test-runner.mjs tests/affiliate-lifetime.browser.mjs",
+      "evidence": "lifetime-browser-final.log",
+      "source_commit": "2e20ff7063b5bc6c217859acc00451d76bbcd425",
+      "scope": "Local fixtures/provider simulation remain distinct from Hosted and Sandbox results."
+    },
+    {
+      "name": "Email/password regression browser",
+      "status": "VERIFIED_LOCAL",
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skip": 0
+      },
+      "command": "node scripts/safe-test-runner.mjs tests/member-registration.browser.mjs tests/auth-recovery.browser.mjs",
+      "evidence": "auth-regression-final.log",
+      "source_commit": "2e20ff7063b5bc6c217859acc00451d76bbcd425",
+      "scope": "Local fixtures/provider simulation remain distinct from Hosted and Sandbox results."
+    },
+    {
+      "name": "Full browser audit, prior Google commit",
+      "status": "VERIFIED_LOCAL",
+      "counts": {
+        "tests": 132,
+        "pass": 131,
+        "fail": 0,
+        "skip": 1
+      },
+      "command": "npm run test:browser:audit",
+      "evidence": "browser-audit-google-final.log",
+      "source_commit": "cad6919 plus tested callback follow-up in focused Google suite",
+      "scope": "Local fixtures/provider simulation remain distinct from Hosted and Sandbox results."
+    },
+    {
+      "name": "Optional analytics SSR build variant",
+      "status": "VERIFIED_LOCAL",
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skip": 0
+      },
+      "command": "WELMES_TEST_TRAFFIC_SSR=1; safeTestEnvironment; npm run build; node scripts/safe-test-runner.mjs tests/traffic-consent.browser.mjs",
+      "evidence": "analytics-ssr-variant.log",
+      "source_commit": "2e20ff7063b5bc6c217859acc00451d76bbcd425",
+      "scope": "Local fixtures/provider simulation remain distinct from Hosted and Sandbox results."
+    }
+  ],
+  "external_tests": [
+    {
+      "name": "Google product signup",
+      "status": "VERIFIED_HOSTED",
+      "commit": "0a663c7",
+      "evidence": "hosted-google-signup.json"
+    },
+    {
+      "name": "Google existing login on final deployment",
+      "status": "VERIFIED_HOSTED",
+      "commit": "2e20ff7063b5bc6c217859acc00451d76bbcd425",
+      "evidence": "hosted-google-final-commit-relogin.json"
+    },
+    {
+      "name": "Email invitation signup and actual inbox confirmation",
+      "status": "VERIFIED_HOSTED",
+      "commit": "cad6919",
+      "evidence": "hosted-email-and-google-referrals.json"
+    },
+    {
+      "name": "PayPal Sandbox capture + signed webhook",
+      "status": "VERIFIED_SANDBOX",
+      "commit": "0a663c7",
+      "evidence": "sandbox-capture-db.json"
+    },
+    {
+      "name": "PayPal webhook redelivery and one accrual",
+      "status": "VERIFIED_SANDBOX",
+      "commit": "0a663c7",
+      "evidence": "sandbox-webhook-redelivery-db.json"
+    },
+    {
+      "name": "PayPal partial refund + two-admin adjustment",
+      "status": "VERIFIED_SANDBOX",
+      "commit": "0a663c7",
+      "evidence": "sandbox-financial-evidence.json"
+    },
+    {
+      "name": "Sandbox-backed synthetic delivery/confirmation",
+      "status": "VERIFIED_STAGING",
+      "commit": "2e20ff7063b5bc6c217859acc00451d76bbcd425",
+      "evidence": "sandbox-shipment-confirmation-rehearsal.json",
+      "limitation": "Fulfilment and zero-day hold synthetic, transaction rolled back."
+    },
+    {
+      "name": "Final-schema month-close, no-transfer payout, after-payout adjustment",
+      "status": "VERIFIED_STAGING",
+      "commit": "2e20ff7063b5bc6c217859acc00451d76bbcd425",
+      "evidence": "staging-release-financial-rehearsal.json",
+      "limitation": "Synthetic rollback-only; separate from actual provider order."
+    },
+    {
+      "name": "100k referral / 37.5k purchase benchmark",
+      "status": "VERIFIED_DATABASE",
+      "evidence": "lifetime-scale-admin-report.json",
+      "limitation": "Five runs per endpoint, one concentrated partner, local PostgreSQL, all fixtures rolled back. Not hosted capacity."
+    }
+  ],
+  "static_checks": {
+    "lint": "lint-release-final.log",
+    "api_types": "api-types-release-final.log",
+    "migration_preflight": "migrations-release-final.log",
+    "migrations": 124
+  },
+  "financial": {
+    "actual_funds": false,
+    "provider_order": "ORD-20261210-EF05F",
+    "capture_minor": 200000,
+    "refund_minor": 50000,
+    "accrual_minor": 2000,
+    "adjustment_minor": -500,
+    "net_commission_minor": 1500,
+    "one_accrual": true,
+    "one_adjustment": true,
+    "actual_payout": false
+  },
+  "limitations": [
+    "The newly captured provider order has no persisted shipment confirmation, month-close payout, or after-payout provider refund. Those remain separate rollback-only Staging evidence.",
+    "Hosted Google invitation-first signup and Google/email automatic merge need additional approved test identities.",
+    "Legal/privacy/tax, return hold, Google Production branding/provider setup, performance thresholds, and final release authorization remain pending."
+  ],
+  "production_changed": false,
+  "remote_push": false
+}

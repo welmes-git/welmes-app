@@ -1,0 +1,5 @@
+
+> my-app@0.0.0 check:migrations
+> node scripts/check-migrations.mjs
+
+Migration preflight passed: 124 ordered migrations (20260707_notifications_and_chat_unread.sql .. 20270119_member_review_status_grant.sql)

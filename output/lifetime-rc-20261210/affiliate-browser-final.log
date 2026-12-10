@@ -1,0 +1,15 @@
+
+> my-app@0.0.0 test:affiliate:browser
+> node scripts/safe-test-runner.mjs tests/partners-portal.browser.mjs tests/affiliate-admin.browser.mjs
+
+✔ admin Affiliate Center reads applications and records approval through server RPC (2686.118333ms)
+✔ authenticated partner pages show database-backed metrics and connected controls across viewports (8784.092125ms)
+✔ CSV serializer prefixes formula and control-leading values and emits real CSV delimiters (390.023125ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12291.919583

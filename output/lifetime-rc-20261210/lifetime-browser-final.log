@@ -1,0 +1,10 @@
+2:14:47 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+✔ local browser + real SQL: product and invitation signup, page navigation, cross-device lifetime checkout, product conflict and partner dashboard (7484.564584ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7740.917709

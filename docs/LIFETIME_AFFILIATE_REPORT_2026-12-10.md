@@ -1,164 +1,164 @@
-# WELMES Lifetime Affiliate — 구현·검증 보고서
+# WELMES Lifetime Affiliate — Final Release Candidate Readiness
 
-2026-12-10 · 최종 운영 공개 판정: **NO GO**
+최종 판정: **NO GO** · 2026-12-11 후속 기록. 실제 증거의 UTC/JST 시각은 각 JSON/로그를 따른다.
 
-핵심 통합 구현, 실제 SQL 통합, 독립 PostgreSQL 동시성, 로컬 브라우저와 Supabase Staging 롤백 금융 검증을 수행했다. 운영 DB는 읽기 전용으로 조사했으며 변경·배포·기능 공개·실제 결제·환불·송금·고객 알림을 실행하지 않았다. Staging의 신규 스키마와 합성 금융 기록도 커밋하지 않았다. 실제 hosted Auth 이메일/OAuth와 새 기능을 배포한 Sandbox 전체 브라우저 경로, 운영 정책·법률·개인정보 승인이 남아 있으므로 운영 공개를 승인할 수 없다.
+운영 배포·운영 DB 변경·원격 Push·실제 결제/환불/송금은 수행하지 않았다. 로컬·실제 PostgreSQL·Hosted Staging·PayPal Sandbox를 구분해 검증했다. 기존 `main` 작업 트리와 staged 변경은 보존했고 검토 작업은 `/private/tmp/welmes-lifetime-rc-20261210`의 `codex/lifetime-affiliate-20261210`에서 진행했다.
 
-## 1. 실제 기존 구현 상태
+## 1. 이전 NO GO 원인과 이번 해결 범위
 
-소스와 최종 설치 SQL을 직접 조사했다. 기존 계정은 `affiliate_accounts`이며 고객·주문 주체는 `members` / `orders.member_id`다. `affiliate_links`의 `/r/:code`가 상품으로 이동하고, 별도 동의 후 서명된 HttpOnly 쿠키와 `affiliate_click_events`를 연결한다. 상품 구매 귀속은 24시간 내 마지막 유효 클릭 하나를 주문에 고정하고 링크 상품에 일치하는 주문 라인만 적립한다.
+이전에는 Hosted 이메일/Google 인증, 배포된 후보의 Sandbox 수수료 연결, 두 PostgreSQL SKIP, 성능·관측, 법률·정책 승인 및 소스 출처가 남아 있었다. 이번에 실제 이메일 초대 가입, Google 상품 유입 가입·재로그인, Sandbox 캡처·서명 웹훅·중복 재전송·부분 환불·독립 원장 조정, 관리자 승인 권한 결함, 관리자 반복 집계 및 두 SKIP을 해결했다. 전체 제공자 구매부터 월 정산·가상 지급·지급 후 제공자 환불까지 **동일 신규 주문을 하나의 Hosted 브라우저 흐름으로 완주한 것은 아니다**. 이 핵심 한계를 조건부 GO로 바꾸지 않는다.
 
-수수료는 실제 서버 주문 스냅샷의 세전 도매 상품단가 × 구매수량이며 `floor(net_minor × bps / 10000)`로 JPY 정수를 계산한다. 배송비·세금·관세는 이 상품 기준에 포함하지 않는다. 현재 엔진에 없는 별도 쿠폰 배분·환율·마진 정책을 새로 만들지 않았다. 가격에 이미 반영된 할인은 주문 가격 스냅샷을 따른다.
+## 2. 최종 코드와 배포 출처
 
-검증된 PayPal/은행 입금 → 기존 적립 원장 → 배송 증빙·분할 배송·반품 보류 → 월 마감 → 예약·독립 승인·지급 증빙·불명확 결과 대사가 연결되어 있다. 환불은 상품별 독립 승인 후 목표 수수료와 기존 누적 원장의 차이를 새 Adjustment로 적는다. 기존 기준선 8개 테스트와 118개 마이그레이션 설치를 먼저 통과시켰다.
+- 배포된 최종 코드: `2e20ff7063b5bc6c217859acc00451d76bbcd425`.
+- 실제 Hosted Staging: `dpl_EpEJCLmVYF2AAPHL2LQFcHFgksxa`, `https://welmes-82vgmcydd-welmes0001-8815s-projects.vercel.app`, READY.
+- 기존 stable alias: `https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app`.
+- Staging Supabase: `zkzxrpfmoskwhitkaudu`, migration `20270119`까지 124개. Production ref를 대신 사용하지 않았다.
+- [배포 source](../output/lifetime-rc-20261210/staging-release-final-source.json), [source manifest](../output/lifetime-rc-20261210/release-source-manifest.json)에 577개 실제 업로드 파일이 커밋 내용과 일치함을 기록했다. Vercel `gitDirty=1`은 업로드에서 제외된 QA/증거 파일 때문이며, 업로드 대상의 불일치는 0개다.
 
-## 2. 발견한 차이와 문제
+## 3. 기존 구현 감사와 직접 발견한 문제
 
-- 1%라는 확정 사업 정책과 달리 기존 DB 기본값·Staging 상품 규칙·화면·테스트에는 2% 및 1~3% 파일럿이 남아 있었다. 최초 Lifetime 활성화 때 향후 상품 정책을 100bps로 전환하고 감사 기록을 남긴다. 이미 고정된 주문 요율과 원장은 변경하지 않는다.
-- 운영과 Staging의 기존 핵심 함수 해시는 같지만 상태는 다르다. 운영은 계정·링크·원장 0건, 모든 Affiliate 플래그 false, 반품 보류 NULL이다. Staging은 Affiliate 2개, 링크 3개, 귀속 10개, 원장 20건, 실제 지급 원장 0건이며 기존 상품 규칙은 200bps다.
-- 운영에는 Supabase migration ledger가 없었다. 전체 migrations 재실행을 금지하고 정확한 기존 릴리스와 신규 변경의 해시를 별도로 대조해야 한다.
-- 양 환경 모두 Organization/Business Account 관계가 없다. 사업자별 직원·권한 이전 모델이 지원되는 것으로 가정하지 않았다.
-- Supabase의 pgcrypto는 `extensions`, 로컬 설치는 `public`에 존재할 수 있다. 신규 함수도 설치 시 실제 스키마로 고정했다.
-- 기존 UI는 일반 초대 링크를 상품 링크처럼 재활성화할 수 없었다. 링크 유형에 따른 검증을 추가했다.
-- 기존 법률 문서는 시행일·운영 정보·국외 처리·보관 기간이 미확정인 한국어 초안이다. 기존 보고서의 GO 문구를 법률 승인으로 사용하지 않았다.
+계정은 `affiliate_accounts`, 주문 주체는 `members`/`orders.member_id`다. 조직/직원 소속 모델은 없으며 별도 Organization이 있는 것으로 가정하지 않았다. 기존 상품 추적은 `/r/:code`, 동의·서명 HttpOnly 쿠키, 기존 24시간 마지막 적격 클릭이다. 첫 유효 회원 추천 후보는 이 정책과 분리해 보존한다.
 
-## 3. 최종 아키텍처
+관리자 보고서는 전체 집계를 Affiliate마다 반복 호출하고 있었다. 전역 집계 1회, 50개 ID 페이지, 펼친 계정 상세만 로딩하도록 바꿨다. 기존 관리자 사업자 승인 버튼은 Hosted `members.status` UPDATE 권한 누락으로 403이었다. 해당 열만 additive grant하고 자기 승인/RLS/정지 전용 RPC 경계를 실제 SQL로 검증한 뒤 Hosted 버튼 승인을 확인했다.
 
-```mermaid
-flowchart LR
-  P[기존 상품 링크 /r/code] --> T[동의와 서명 쿠키]
-  I[WELMES 초대 /r/code] --> T
-  T --> C[서버 검증 최초 유효 추천 후보]
-  C --> S[불투명 가입 증표 → 신규 Auth INSERT]
-  S --> R[인증 완료 → 영구 회원 추천]
-  R --> O[서버 주문 시 상품 우선 · 추천 보완]
-  T --> O
-  O --> L[상품 라인당 하나의 불변 귀속]
-  L --> F[기존 수수료 · 원장 · 배송 · 환불]
-  F --> M[기존 JPY 월 마감 · 지급 · 대사]
-```
+이전 성능 스크립트는 합성 주문 시각이 추천 확정 이전이라 구매 코호트에서 빠졌다. 날짜를 수정하고 추천 회원 수·첫 구매·반복 구매·총액 assertion을 추가했다. 827ms 이전 측정값은 수정 후 결과와 직접적인 성능 개선 비율로 비교하지 않는다.
 
-하나의 Affiliate 계정·원장·잔액·지급 계좌·정산 경로를 사용한다. 추천 관계는 금융 이벤트가 아니며 가입 보상도 발생시키지 않는다.
+## 4. 최종 아키텍처와 재사용
 
-## 4. 기존 인프라 재사용
+상품 링크 / 일반 초대 → 기존 동의·서명 추적 → 첫 유효 추천 후보 → 신규 Auth claim과 인증 완료 → 영구 회원 추천 → 상품 귀속 우선/추천 보완 → 기존 상품 라인 수수료 엔진 → append-only 원장 → 기존 JPY 월 정산·독립 승인·증빙·대사.
 
-계정/참여 승인, 상품 검색·규칙·링크, 쿠키 서명·동의 철회, 실제 주문 가격·재고·멱등성, 결제 검증, 수수료 정수 계산, append-only 원장, 배송·환불 검토, 월 마감·예약·독립 승인·지급·불명확 결과 대사, 위험 플래그, 감사 로그, 기존 대시보드와 관리자 UI를 재사용했다. 새로운 금융 엔진·지갑·출금 시스템·가입 폼·랜딩 페이지는 만들지 않았다.
+계정·지갑·지급 계좌·정산 엔진을 추가하지 않았다. 기존 주문 가격·재고·멱등성·배송·환불·worker·위험 검토를 재사용한다. 수수료는 서버 스냅샷의 적격 상품 금액 × 100bps를 기존 JPY 내림 방식으로 계산한다. 배송비·세금·관세를 임의로 새 산정 대상에 넣지 않았다.
 
-## 5. 신규 구현
+## 5. 영구 관계·기존 링크·중복 방지
 
-최초 추천 후보, 서버 가입 증표, 신규 Auth 가입 시점의 후보 결합, 이메일 확인 후 관계 확정과 워커 재시도, 영구 회원 추천, 일반 초대 링크, 상품 우선·평생 추천 보완 귀속, 중복 적립 방지 제약, 고정 1% 활성화 경계, 집계·유입·월별·링크별 기여, 직접 추천 보상, 개인정보 제한, 기존 위험 검토 연계를 추가했다.
+기존 `/r/:code` URL과 코드를 유지하고 `affiliate_links`에 invitation 유형을 추가한다. `affiliate_member_referrals.member_id` UNIQUE와 UPDATE/DELETE 거절 트리거가 추천인을 보호한다. 시간 만료 열·휴면 만료 로직은 없다. 기존 회원/과거 클릭 backfill도 없다.
 
-## 6. 기존 상품 링크
+상품 우선 귀속을 라인 단위로 적용한다. `affiliate_order_lines(order_item_id)` UNIQUE, accrual/confirmation 라인당 partial UNIQUE, 기존 이벤트/idempotency key와 잠금이 유형 간 중복을 차단한다. 상품 링크 B의 유효한 해당 상품에는 B만 지급하며 추천인 A 관계는 계속 남는다. 가입 현금·간접 추천 수수료는 없다. 5년·10년 로컬 및 10년 Hosted SQL 구매는 통과했다.
 
-기존 `/r/:code`와 코드·토큰 형식은 유지한다. 상품의 마지막 클릭 정책을 바꾸지 않고 별도의 불변 최초 추천 후보를 기록한다. 상품·홈·다른 페이지·장바구니를 탐색한 뒤 가입해도 서명 쿠키를 서버가 확인한다. 과거 클릭을 신규 영구 추천 데이터로 backfill하지 않는다.
+## 6. Google OAuth 설정·검증
 
-## 7. 일반 초대 링크
+사용자가 Google만 추가하도록 확정하고, `mingyu@welmes.business` 계정으로 설정·필요 시 프로젝트 생성·Google API User Data Policy 수락을 명시적으로 승인했다. 개인 Gmail 계정의 `gen-lang-client-0026075006`는 조사만 했으며 설정하지 않았다. 업무 계정의 `welmes.business` 조직 아래 `welmes-staging-oauth`를 생성했다. 외부 Testing, 승인 테스트 사용자 1명, Staging Supabase Callback만 설정했다. 처음 생성된 비밀값은 교체 후 비활성화·삭제했다. 현 비밀값은 Supabase Staging과 저장소 밖 0600 임시 파일에만 있다.
 
-같은 `affiliate_links`에 `invitation` 유형을 추가하고 파트너당 하나의 링크를 발급한다. `/r/:code`가 기존 홈 `/`으로 연결된다. 서버가 활성 파트너, 승인 정책, Lifetime 약관 수락, 신규 링크/획득 플래그를 검증한다. 비활성화·재활성화도 기존 링크 제어를 사용한다. 별도 회원 추천 계정은 없다.
+Google PKCE 전용 tab sessionStorage와 짧은 HttpOnly 추천 증표를 사용한다. 최종 Callback은 시작 origin에 남고, 서버 getUser로 확인한 신원만 기존 completion RPC에 전달한다. 기존 이메일 인증 흐름은 유지한다. [설정·세부 증거](GOOGLE_OAUTH_STAGING_SETUP.md).
 
-## 8. 영구 관계
+`VERIFIED_HOSTED`: 상품 링크 → Google 계정 선택·동의 → PKCE 200 → completion 200 → 사업자 신청. `mingyu@welmes.business`에는 상품 `990991` 정보와 A 추천·100bps 관계 1건이 생성됐다. 재로그인/다른 링크/잘못된 Callback 재실행 후 관계는 그대로다. 최종 `2e20ff7` 배포에서 새 브라우저 origin으로 기존 Google 로그인을 다시 확인했다. [최초 가입](../output/lifetime-rc-20261210/hosted-google-signup.json), [최종 커밋 재로그인](../output/lifetime-rc-20261210/hosted-google-final-commit-relogin.json).
 
-`affiliate_member_referrals.member_id`는 UNIQUE이며 추천인·고정 100bps·정책 버전·유입·최초 상품·가입/확정 시점을 저장한다. **만료 열이나 미구매 기간 종료 로직이 없다.** UPDATE/DELETE는 불변 트리거로 거절한다. 일반 관리자에게 추천인 재배정·삭제 API를 제공하지 않는다.
+미검증: 별도 신규 Google 계정의 초대-first 가입, 이메일/Google 자동 계정 병합, 실제 제공자 동의 취소·재시도와 no-referral 신규 Google 계정. 로컬 PKCE·취소·replay·기존 로그인 테스트는 별도 4/4이며 이를 Hosted PASS로 옮기지 않는다.
 
-인증 전에는 서버 난수 증표의 해시를 최초 후보에 결합한다. 신규 Auth INSERT가 없던 기존 계정은 claim을 만들 수 없으므로 로그인·OAuth 재시도로 소급 귀속되지 않는다. 증표와 claim의 행 잠금·UNIQUE로 중복 요청을 처리한다. 후보 만료 전 가입에 결합했다면 이메일 확인이 나중에 이뤄져도 계약 확정에서 후보의 시간 만료를 다시 적용하지 않는다. 워커는 미확정 인증 완료 claim을 재처리한다.
+## 7. 실제 이메일·일반 초대 검증
 
-현재 주문 주체는 회원 계정이다. 기존 사업 국가·번호가 같은 다중 계정이나 Affiliate 자신의 사업자와 일치하면 사람의 검토와 기존 파트너 지급 보류를 요구한다. IP·주소만으로 자동 거절하지 않는다. 조직별 단일 계약·직원 이관 기능을 새로 구현한 것으로 간주하면 안 된다. 동일 사업자의 복수 계정 승인/이관 운영 기준을 공개 전에 확정해야 한다.
+`VERIFIED_HOSTED`: 일반 초대 링크 → 승인된 테스트 주소 `welmes0001@gmail.com` 회원가입 → 실제 Supabase 메일 수신 → 다른 탭에서 인증 링크 → 사업자 신청 화면 → invitation 유형 A 추천·100bps 관계 생성. 메일은 Gmail 연결 도구로 수신 확인했고 토큰은 보고서에 보관하지 않았다. Google product와 email invitation을 합쳐 2건이며 [DB 증거](../output/lifetime-rc-20261210/hosted-email-and-google-referrals.json)에 기록한다. 최초 Google 가입과 이메일 가입 시 커밋, 최종 follow-up 커밋의 차이를 evidence matrix에 구분했다.
 
-## 9. 귀속 우선순위
+## 8. 새 Hosted Payment Sandbox
 
-유효한 기존 상품 귀속 → 일치하지 않은 나머지 적격 라인에 영구 직접 추천 → 귀속 없음 순이다. 주문당 상품 귀속 하나를 선택하는 기존 범위는 유지한다. 하나의 복수 상품 주문에 상품 귀속과 Lifetime 보완 귀속이 함께 있을 수 있지만 경제적 상품 라인은 겹치지 않는다. 같은 Affiliate가 양쪽 원인이어도 한 라인에 하나만 적립한다. 상품 클릭으로 기존 영구 추천인을 바꾸지 않는다.
+`VERIFIED_SANDBOX`: 실제 Hosted Google 가입 회원이 정상 사업자 신청·합성 인증서 제출 후 관리자 UI 승인을 거쳐 다른 상품 `990992`를 checkout했다. 정상 가격은 ¥200,000, 주문 `ORD-20261210-EF05F`, PayPal 주문 `3BX31619LN519962M`, 캡처 `24135848AT251291H`다. Sandbox 구매자의 실제 승인을 받은 capture API 200과 DB paid/JPY 금액을 대조했다. [캡처 DB](../output/lifetime-rc-20261210/sandbox-capture-db.json), [제공자 GET](../output/lifetime-rc-20261210/sandbox-capture-provider.json).
 
-## 10. 중복 방지 근거
+서명 캡처 이벤트 `WH-1TX30410CG8608216-7XC68513P6583822L` outcome=paid를 확인했다. PayPal 재전송 API 202 후 캡처 이벤트 1건/적립 1건 ¥2,000을 유지했다. [재전송](../output/lifetime-rc-20261210/sandbox-webhook-redelivery.json), [DB 불변조건](../output/lifetime-rc-20261210/sandbox-webhook-redelivery-db.json).
 
-`affiliate_order_lines(order_item_id)` UNIQUE가 유형과 무관한 경제적 단위를 보호한다. 원장에는 라인당 accrual 하나, confirmation 하나를 강제하는 partial UNIQUE를 추가했다. 기존 이벤트/원장 idempotency key와 주문 재시도 잠금을 유지한다. `affiliate_order_attributions(order_id, commission_type)`가 유형별 스냅샷 하나를 보장하며 라인-주문 및 원장-파트너 일치도 DB 트리거가 검사한다. 기존 Adjustment/Reversal은 별도 append 이벤트로 계속 허용한다.
+실제 Sandbox ¥50,000 부분 환불 `37331606DG609644A`가 201 COMPLETED, 서명 이벤트 `WH-4HR4628203716130A-6U864066FH5943231` outcome=partially_refunded로 반영됐다. 관리자 A가 정상 UI로 배분을 제출하고 합성 관리자 B가 독립 승인해 −¥500 append-only Adjustment가 생성됐다. 재승인은 duplicate=true다. [최종 금융 증거](../output/lifetime-rc-20261210/sandbox-financial-evidence.json).
 
-## 11. 마이그레이션
+## 9. 금융 무결성과 검증의 한계
 
-| 파일 | 내용 |
-| --- | --- |
-| `20270114_affiliate_lifetime_acquisition.sql` | 꺼진 획득/초대 플래그, 최초 후보·증표·신규 claim·영구 관계, RLS/권한, 초대, Auth 결합/재시도, pgcrypto 위치, 링크 제어 |
-| `20270115_affiliate_lifetime_commission.sql` | 귀속 유형·추천 FK, 라인/원장 UNIQUE, 주문 래퍼, 기존 엔진 재사용, 스냅샷 검증 |
-| `20270116_affiliate_lifetime_reporting.sql` | 개인정보 제한 집계, 유형별 이력, 월·링크·Affiliate별 실적, 원장 중복 집계 방지 |
-| `20270117_affiliate_lifetime_rate_boundary.sql` | 최초 활성화의 향후 1% 정책 전환·감사·경계 보호, 직접 추천 고정, 사업자 검토, 안정적인 파트너 잠금 순서 |
+확인된 경제적 라인은 하나, 요율 1%, 원장은 +¥2,000/−¥500, 순수수료 ¥1,500다. 유형 간 중복 accrual 0건이며 두 관리자의 maker/checker ID가 다르다. 기존 원장 20건/¥4,280은 별도 비교에서 보존됐다. 추가 두 원장 행을 합친 현재 총액은 22건/¥5,780이다. Confirmation/payout을 수익에 한 번 더 더하지 않는다.
 
-기존 테이블을 삭제·재생성하지 않는다. 기존 주문·수수료를 재계산하거나 과거 가입자를 이전하지 않는다. 기존 one-order UNIQUE는 두 귀속 헤더를 지원하도록 교체하고 더 강한 경제적 라인 UNIQUE를 추가한다. 동일 SQL의 무단 재실행 대신 migration ledger/릴리스 해시와 선행 조건을 확인한다. 실패/재적용을 강행하지 말고 전체 트랜잭션을 롤백해야 한다.
+제공자 거래와 같은 주문에서 합성 공급·배송·수수료 확정까지 실제 Hosted RPC로 리허설하고 **전체 ROLLBACK**했다. NULL 운영 보류일은 확정을 차단했고, rollback-only 합성 0일 정책에서만 confirmation 1건이 생성됐다. 운영 hold는 NULL 그대로며 실제 배송은 없다. [리허설](../output/lifetime-rc-20261210/sandbox-shipment-confirmation-rehearsal.json).
 
-## 12. 원장·정산 통합
+최종 스키마에서 월 마감·예약·독립 승인·가상 지급 ¥2,000·지급 후 환불 −¥500/최종 음수 잔액을 다시 검증하고 전부 롤백했다. [월 정산 리허설](../output/lifetime-rc-20261210/staging-release-financial-rehearsal.json). 이는 제공자 결제 주문의 끝까지 연결된 payout 증거가 아니다. 현재 제공자 주문의 배송/반품 검토 hold와 미확정 수수료는 의도적으로 남아 있다.
 
-새 유형도 기존 `affiliate_order_lines.direct_rate_bps=100`을 소비한다. 별도 원장 유형으로 금액을 한 번 더 더하지 않는다. confirmation·payout은 추가 수익이 아니라 상태/정산 이벤트다. 로컬과 hosted Staging에서 ¥200,000 적격 상품 → ¥2,000 적립·배송 확정·월 마감·가상 지급 → ¥50,000 부분 환불 → −¥500 Adjustment → 지급 ¥2,000 보존·잔액 −¥500을 확인했다. Staging은 전부 롤백, 실제 자금 이동은 없다.
+## 10. Test Evidence Matrix
 
-## 13. 보안·Fraud
+전체 명령·대상 SHA·환경·통계는 [기계 판독 증거](../output/lifetime-rc-20261210/final-verification-summary.json)에 있다. 별도 테스트 실행 수를 중복 합산해 부풀리지 않는다.
 
-클라이언트가 추천인 ID/요율을 지정하지 않는다. 가입 API는 정확한 Origin과 서명 쿠키를 검사하고, OAuth용 완료 API는 서버 `getUser`로 확인한 신원만 사용한다. 난수 증표는 일회 결합하고 동일 touch 발급은 20개로 제한한다. bot/preview/prefetch는 추적하지 않는다. 원시 claim·touch·증표는 일반 사용자/서비스 역할에 직접 공개하지 않고 필요한 서버 RPC만 허용한다. 파트너에게 raw 회원 관계, 연락처, 구매 상품 목록을 공개하지 않는다. 신규 추천 생성 권한은 서비스 전용이며 기존 계정의 강제 소급 귀속·다단계 수수료가 거절된다.
+| 검사 | 결과 | 증거 |
+| --- | --- | --- |
+| 전체 회귀, PGlite 및 실제 PostgreSQL 포함 | 706 PASS / 0 FAIL / 0 SKIP | [로그](../output/lifetime-rc-20261210/regression-release-final.log) |
+| SSR/production build | 14/14, build 성공 | [로그](../output/lifetime-rc-20261210/ssr-release-final.log) |
+| lint, API/project types, migration preflight | 성공, 124 migrations | [lint](../output/lifetime-rc-20261210/lint-release-final.log), [types](../output/lifetime-rc-20261210/api-types-release-final.log), [migration](../output/lifetime-rc-20261210/migrations-release-final.log) |
+| Affiliate 관리자/파트너 브라우저 | 3/3 | [로그](../output/lifetime-rc-20261210/affiliate-browser-final.log) |
+| Google PKCE 브라우저 | 4/4 | [로그](../output/lifetime-rc-20261210/google-browser-final.log) |
+| Lifetime local browser + real SQL | 1/1 | [로그](../output/lifetime-rc-20261210/lifetime-browser-final.log) |
+| 이메일/비밀번호/회원 신청 회귀 브라우저 | 9/9 | [로그](../output/lifetime-rc-20261210/auth-regression-final.log) |
+| broader browser audit, Google 초안 commit 기준 | 131 PASS / 0 FAIL / SSR 변형 1 SKIP | [로그](../output/lifetime-rc-20261210/browser-audit-google-final.log) |
+| 그 SSR 변형을 별도 enabled build로 실행 | 4/4, 해당 변형 PASS | [로그](../output/lifetime-rc-20261210/analytics-ssr-variant.log) |
 
-## 14. 기존 Regression
+## 11. 이전 SKIP 2건
 
-전체 회귀 최종 확장 실행은 **701 PASS / 0 FAIL / 2 SKIP**였다. 선택적 실제 DB 테스트 2개 중 이번 Lifetime 독립 세션 테스트는 별도 전용 실행에서 PASS했다. 다른 기존 지원 DB 선택 테스트는 미실행이다. 샌드박스에서 로컬 지원 서버 테스트가 Node native assertion으로 실패했으나 동일 안전 러너를 localhost 실행 권한으로 재실행해 14개 모두 통과했고 전체 회귀도 재실행했다. 소스 변경으로 이 실패를 숨기지 않았다.
+`PostgreSQL independent sessions: first touch, signup receipt replay, order retry and worker claims`: 명시적 `LIFETIME_TEST_DATABASE_URL`가 없어 skip됐다. `real PostgreSQL serializes trash against replies and concurrent initial submissions`: `SUPPORT_TEST_DATABASE_URL`가 없어 skip됐다. 전자는 추천/구매 race에 직접 관련된 출시 게이트, 후자는 지원함 동시성 회귀다. 둘 다 별도 localhost PostgreSQL 55438/명시된 전용 DB에서 실행했고 최종 706에 포함돼 PASS다. 외부 자격증명은 필요 없다. 기존 55437 DB는 임의 reset하지 않았다.
 
-기존 Affiliate 사용자/관리자 브라우저 3개, 가입 브라우저 4개, 최종 SSR/HTTP 13개가 통과했다. SSR의 과거 3% 문구 기대값을 새 1% 설명으로 갱신했다. lint, API·앱 TypeScript, production build, migration 순서 검사도 통과했다. 122개 전체 SQL 설치와 기존 결제·배송·부분 환불·지급 후 환불·정산·권한 통합 테스트가 통과했다.
+초기 실행의 Node native assertion은 support HTTP 테스트 종료 시 연결을 닫아 해결했다. 브라우저 병렬 Vite cache 경쟁은 순차 실행으로 해결했다. assertion 삭제나 실패 test skip 전환은 하지 않았다.
 
-## 15. 실제 브라우저 검증 범위
+## 12. Security & Privacy
 
-격리 Chromium과 실제 체크인 SQL을 연결해 기존 파트너 로그인·초대 복사, 상품 링크 동의·쿠키, 다른 상품/홈 탐색 후 가입, 인증 후 관계, 새 브라우저에서 다른 상품 체크아웃, 다른 Affiliate 상품 우선과 Lifetime 보완, 쿠키 삭제 후 직접 구매, 파트너 익명 집계를 확인했다. 모바일 390px와 데스크톱 1440px 화면을 저장·검토했다.
+서버 Origin·서명·Auth 신원 검증, RLS/IDOR, 기존 회원 소급 등록 거절, self-referral·1단계 추천, duplicate receipts, append-only 원장·불변 관계·한 라인 한 수수료 제약을 실제 SQL/로컬 테스트에서 확인했다. 관리자 status grant는 해당 열만 허용하고 자기 승인 및 is_admin 변경은 거절된다. suspend 경로는 전용 audited RPC를 유지한다.
 
-이 로컬 서버는 Supabase Auth 전송과 세션만 합성한다. 주문·추천·원장·RLS 조회는 실제 SQL이다. 메일은 로컬에서 억제했고 외부 네트워크를 차단했다. 실제 hosted 이메일 수신/OAuth 제공자/PayPal Sandbox 결제까지 하나의 브라우저로 검증한 결과로 해석하지 않는다. 기존 Chrome 확장 환경은 제공되지 않았고 시도한 `@openai/cua` import는 `Module not found`였다. 기존 로그인 프로필은 건드리지 않았다.
+Affiliate 보고서는 연락처·배송지·결제정보·상세 상품 목록 대신 불투명 추천 ID와 집계만 제공한다. Google secret은 브라우저 환경 변수에 넣지 않았고 업로드 manifest에서 secret/QA 경로를 제외했다. Google 지원 계정/조직/프로젝트를 업무 계정으로 재확인했다. 임시 합성 관리자 B 해시는 백업 후 테스트용으로 바꿨다가 원복·확인했고 해당 브라우저는 로그아웃했다. [복원](../output/lifetime-rc-20261210/admin-b-password-restored.json).
 
-## 16. 장기 지속성
+## 13. Performance Benchmark
 
-로컬 안전 테스트 데이터로 가입·확정 시각을 5년·10년 전으로 설정한 뒤 별도 주문을 생성했고, 쿠키와 획득 플래그 없이 100bps 스냅샷을 확인했다. hosted Staging에서는 10년 전 관계의 실제 주문·배송·수수료를 검증했다. 이는 시간 만료 조건 부재의 검증이며 향후 10년간의 서비스 가동 보장은 아니다.
+실제 로컬 PostgreSQL에 추천 1k/10k/100k 및 주문 375/3,750/37,500, 정확한 25% 구매/12.5% 반복 코호트를 만들고 전부 rollback했다. 100k에서 p95는 전역 관리자 404ms, Lifetime 상세 436ms, 기존 partner report 1,012ms다(각 5회). [재현 script](../scripts/measure-lifetime-affiliate.mjs), [측정](../output/lifetime-rc-20261210/lifetime-scale-admin-report.json). 관리자 초기 화면은 모든 계정의 상세 report를 호출하지 않으며 목록은 50개/최대 100개로 제한한다.
 
-## 17. Supabase Staging
+이는 Hosted capacity, 100개 Affiliate 동시 접속, DB pool/메모리/lock/deadlock 전 범위 인증이 아니다. 운영 부하 시험은 하지 않았다. Hosted 출시 임계치·동시성·대시보드/월 정산 SLO 수락은 아직 필요하다.
 
-정확한 격리 ref `zkzxrpfmoskwhitkaudu`에서 신규 SQL을 단일 트랜잭션으로 적용하고 합성 Auth 사용자·파트너·상품·정책을 생성해 상품/초대 가입, 우선순위, 직접 재구매, 배송, 확정, JPY 월별 정산·독립 승인·가상 지급과 지급 후 환불을 확인했다. **모든 합성 승인·테이블·주문·금융 이벤트는 ROLLBACK**했다. 기존 계정·링크·원장 건수/합계, 설정, 핵심 함수 해시가 이전과 일치하는 후속 읽기를 확인했다. Staging에 새 기능을 영구 설치하거나 공개 배포한 것은 아니다.
+## 14. Observability 및 장애 대응
+
+기존 worker/monitor cron, lease/재시도·exhaustion, queue age, batch mismatch, delivery receipt 경보를 재사용한다. Staging 최종 snapshot은 due/exhausted/mismatch/consecutive failures 0이며 예약 worker 성공이 이어진다. [현재 상태](../output/lifetime-rc-20261210/staging-release-final-state.json). 과거 상품 제휴 알림 수신 증거를 Lifetime 인증 이상 알림 검증으로 바꾸지 않는다. 추천/commission/정산은 기존 audit ID·order/line/event key로 대사한다. 인증 성공 뒤 추천 누락 탐지·외부 watchdog의 실제 schedule/receipt·장기간 관측은 최종 운영 수락 전 추가 검증 대상이다.
+
+## 15. Feature Flag와 QA 종료 상태
+
+Staging의 `lifetime_acquisition_enabled=false`, `invitation_links_enabled=false`, QA approved 정책 0건, hold=NULL로 종료했다. 최초 1% policy boundary는 되돌리지 않으며 기존 2% 주문 snapshot/원장은 그대로다. 관계 2건·실제 Sandbox 주문/원장 2건·독립 환불 검토를 삭제하지 않았다. 새 획득을 꺼도 기존 계약·금융 이벤트는 유지한다. [QA 종료](../output/lifetime-rc-20261210/staging-hosted-qa-close.json).
+
+Google provider와 Google 버튼은 승인된 Staging Testing 설정으로 남아 있다. Lifetime 획득 닫힘과 Google 일반 로그인은 별개다. Production Google 기능은 기본 false이고 배포/자격증명 변경이 없었다.
+
+## 16. UI·다국어·Commercial readiness
+
+Google 버튼은 로그인/가입에만 추가하고 기존 사업자 신청·승인을 재사용한다. 13개 기존 locale에 Google 문구를 추가했다. 관리자 lazy detail·일반 초대 복사·개인정보 집계·모바일/desktop local regression은 통과했다. 모든 기존 Affiliate 문구를 13개 언어로 완역했다고 주장하지 않는다. Google-only 계정의 비밀번호 설정·수동 identity linking UX는 별도 보강 검토 대상이다.
+
+## 17. 약관·법률 준비
+
+평생 1%, 시간 만료 없음, 적격 구매, 상품 우선·중복 제한, 환불/차지백, 배송·JPY 정산·지급 자격과 기존 권리 보존을 안내 초안에 반영했다. 아직 시행본 법률 승인·필요 번역이 아니다. 일본 APPI/국외 처리·보관과 삭제/탈퇴·사업자 승계·프로그램/서비스 종료·기존 계약 변경·세무/원천징수·광고 표시·지급 국가·반품 보류에 경영진/전문가의 승인 증거가 필요하다. Google 정책 수락은 Affiliate 프로그램 법률 승인과 별개다.
 
 ## 18. Unit Economics
 
-Affiliate 고객 획득·구매 전환·반복 구매, 유입별 가입 수, 적격 구매액, 월별 매출, 상품/Lifetime 비용, 링크별 장기 기여, 관측 구매액/추천 회원, 관측 수수료/획득 회원, 수수료/귀속 적격 매출을 집계한다. 획득비용 지표는 관측 제휴 수수료만 포함하며 광고·운영비 전체 CAC나 미래 CLV 예측이 아니다. 기준이 다른 전체 매출·회계 순매출로 표기하지 않는다.
+수수료 비용/적격 상품 매출은 분석 가능하며 원가·마진의 검증된 불변 주문 스냅샷이 없어 GP/contribution margin 실증은 미확정이다. 매출 1%는 총이익률 5%에서 총이익의 20%, 2%에서 50%, 1%에서 100%를 소비한다. 가격·요율·적격 상품 제외 정책을 임의 변경하지 않았다. 신규 대규모 BI를 만들지 않았고 실제 원가 데이터 연결을 미완료로 기록한다.
 
-검증된 원가·공헌이익의 불변 스냅샷은 없으므로 gross profit 및 contribution margin은 미확정으로 둔다. 제공자 원가나 과거 공급 가격을 실제 주문 원가로 추정하지 않았다. 1% 매출 수수료는 매출총이익률 5%일 때 총이익의 20%, 2%일 때 50%, 1%일 때 100%를 소진한다. 1% 미만이면 다른 비용 전에도 손실 가능성이 있다. 가격 변경이나 새 저마진 제외 조건을 도입하지 않았다. 확정된 원가·물류·결제비용 수집과 대량/특가 주문 분석이 후속 과제다.
+## 19. Migration·데이터 보존
 
-## 19. 화면
+`20270118`: 전역 관리자 집계와 제한된 ID paging RPC. `20270119`: 기존 승인 UI용 UPDATE(status) 열 grant. 원장/관계 재작성·delete·backfill이 없다. 124개 fresh schema 설치는 전체 회귀에 포함된다. Staging 기존 원장 20건/¥4,280은 보존됐고 이번 Sandbox 이력은 별도다. Production migration ledger가 없다는 기존 감사 결과 때문에 124개 전체 push/replay는 금지한다. 최신 운영 schema와 정확한 dependency bundle 비교·백업/restore rehearsal 및 rollout review를 승인 전 다시 수행해야 한다.
 
-기존 Partners 안에 Share & Earn(상품/초대), Lifetime Referrals, 유입·구매·반복·월별·링크별 실적, 유형 필터와 주문/원장 근거를 추가했다. 기존 잔액·지급 화면을 사용한다. Lifetime 이력에서 상품 ID를 숨긴다. 관리자에는 관계·Affiliate별 지표·전환·반복·비용과 기존 위험/감사/보류/정산 기능을 연결했다. 새 패널은 en/ja/ko와 기존 영어 fallback을 사용한다. 전체 기존 Affiliate 화면이 13개 언어로 완전 번역됐다고 보고하지 않는다.
+## 20. Deployment·Rollback rehearsal
 
-## 20. 약관·개인정보
+구체 실행/Incident 절차와 모든 운영자 항목은 [통합 runbook](LIFETIME_AFFILIATE_RUNBOOK.md)을 따른다. Staging은 schema → code → flags closed → smoke → 합성 QA → 대사 → 신규 획득 종료를 실행했다. 정상 관계/원장 생성 뒤 schema drop이나 전체 DB 과거 복원은 일반 rollback으로 사용하지 않는다. 전 단계 UI로 되돌리더라도 Lifetime DB wrapper와 raw order function 권한 차단을 보존한다. 운영의 최신 backup·schema reconcile은 별도 승인 전 실행하지 않는다.
 
-Partners 설명과 기존 한국어 약관/개인정보 초안에 Lifetime 의미, 1%, 성립·적격 산정, 상품 우선·중복 제한, 환불/차지백, 직접 추천, 광고 표시, 추적·영구 관계, 개인정보 제한과 기존 권리 보호를 추가했다. 시행본·법률 판단으로 표시하지 않았다.
+## 21. Blocker Registry
 
-일본 APPI와 적용 거래국 규정, 국외 처리·수탁, trace/claim 삭제 주기, 영구 계약·회계 기록 보존 근거, 동의 철회와 이미 성립한 계약의 관계, 계정 삭제/탈퇴, 사망·법인 승계·자격 종료, 정책/프로그램/회사 종료와 기존 권리, 세무·원천징수·송금 국가·광고 표시·우선 언어에 전문가 승인이 필요하다. 현재 관계 FK는 임의 삭제를 막으므로 삭제 요청은 익명화/계약 권리 보존 절차를 확정한 뒤 처리해야 한다.
+| ID | 상태·출시 영향 | 실제 원인/시도·남은 작업 |
+| --- | --- | --- |
+| RC-FIN-01 | NOT_VERIFIED · P0 | 새 Hosted provider 주문의 배송→확정→월 마감→가상 지급→지급 후 제공자 환불 연속 경로는 미완료. 실제 capture/refund와 별도 SQL rollback 지급 리허설은 통과. 승인된 hold·닫힌 월/virtual-time test 계획으로 동일 주문의 연속 검증 필요 |
+| RC-AUTH-02 | NOT_VERIFIED · P0 범위 확인 필요 | Google product 신규 가입/최종 재로그인과 email invitation 성공. 추가 승인 Google identity 없이 invitation-first Google/자동 email merge/실제 cancellation·무추천 신규 계정 matrix는 미완료. 승인 테스트 계정을 추가해 실제 제공자 검증 |
+| RC-OPS-01 | NOT_VERIFIED · 출시 gate | 최종 hosted 부하·연결 풀·lock/메모리 SLO, Lifetime 추천 누락 경보와 외부 watchdog·장기 관측 수락이 없음. 로컬 100k benchmark와 정상 worker snapshot은 통과 |
+| RC-LEGAL-01 | PENDING_APPROVAL · 출시 차단 | 시행 약관·평생 기존 권리·개인정보 보관/탈퇴·국가/세무/광고·hold 정책 전문가/회사 승인 없음. 승인 초안·문구 준비 완료 |
+| RC-REL-01 | PENDING_APPROVAL · 운영 배포 차단 | reviewed branch는 원격 main 미병합/미Push. 최종 code SHA 확인·현재 Production schema 맞춤 bundle·backup/rollback·운영 배포 및 pilot 공개의 별도 승인 필요 |
+| RC-UX-01 | NOT_VERIFIED · 범위 제한 | 전체 Affiliate 13개 언어 완역, Google-only password/security UX, 검증된 원가/마진 리포트는 미완료. 운영 정책과 범위를 분명히 표시해야 함 |
 
-## 21. Feature Flag·활성화
+권한을 반복 요청하지 않고 직접 가능한 변경·실제 Staging 설정·테스트를 수행했다. 추가 테스트 사용자의 본인 인증/최종 법률·운영 권한 승인은 자동화로 대체하지 않는다.
 
-`lifetime_acquisition_enabled`와 `invitation_links_enabled`는 기본 false다. 승인된 Lifetime 정책과 `lifetime-1` 수락이 신규 획득을 막는다. 최초 활성화 RPC가 향후 상품 요율을 100bps로 맞추고 신규 주문의 고정 요율 경계를 감사한다. 이후 요율·직접 단계·경계를 설정만으로 소급 변경할 수 없다. 자세한 절차는 [운영 전환 Runbook](LIFETIME_AFFILIATE_RUNBOOK.md)에 기록했다.
+## 22. Git 이력
 
-## 22. 롤백·복구
+원래 기능 커밋 `b5a30e5`, `31e560b`, `ad8a4d4`를 유지했다. 후속: `50e1fec` safe PostgreSQL runner, `e4b9cc3` 관리자 report, `1589a59` 배포 제외, `cad6919` Google PKCE, `0a663c7` same-origin Callback, `faa9175` 승인 열 grant, `5f924ad` 프로필 복원, `2e20ff7` browser/SSR test 격리. 문서/증거 커밋은 별도로 추가한다. 원격 push/main merge는 없다.
 
-신규 획득과 새 링크 제공을 중단하고 관계·주문 스냅샷·원장·정산은 보존한다. 상품 귀속 플래그나 신규 가입 플래그를 끄더라도 기존 Lifetime 주문 스냅샷은 DB에서 계속 처리한다. 지급은 기존 보류/정산 플래그로 통제하고 위험 검토·재처리 근거를 남긴다. 기존 raw 주문 함수를 다시 공개하거나 신규 DB 스키마를 삭제하는 다운 마이그레이션은 사용하지 않는다. 원장 재작성·운영 DB 전체 복원은 일반 코드 롤백 방법이 아니다.
+## 23. 주요 파일
 
-## 23. 남은 위험·미완료와 NO GO 조건
+`supabase/migrations/20270118_affiliate_admin_report_load.sql`, `20270119_member_review_status_grant.sql`; `src/lib/googleAuth.ts`, `src/pages/AuthCallback.tsx`, `src/components/GoogleSignIn.tsx`, `SignIn.tsx`, `Register.tsx`, `src/App.tsx`; `server/affiliate-signup.mjs`, `server/runtime.mjs`; `tests/google-oauth.browser.mjs`, `affiliate-signup.test.mjs`, `affiliate-lifetime.test.mjs`, `affiliate-admin.browser.mjs`; `scripts/safe-test-runner.mjs`, `scripts/lib/test-target-safety.mjs`, `scripts/measure-lifetime-affiliate.mjs`; 기존 locale 13개 및 `.env.example`.
 
-1. 실제 hosted Auth 이메일 확인과 OAuth 가입을 새 배포에서 검증해야 한다. 현재 소스에 기존 OAuth 제공자 UI가 없으며, 추가한 완료 어댑터를 제공자 설정 검증으로 간주하지 않는다.
-2. 새 버전의 hosted 브라우저 → 결제 Sandbox → 배송 → Dashboard → 정산 전체 흐름과 제공자 webhook 재전송을 수행하지 않았다. 기존 보고서의 provider 결과는 이번 버전의 PASS가 아니다.
-3. Staging은 롤백 리허설이다. 영구 설치/배포·실제 스케줄 워커·재시도 관측·경보·대표 데이터량 성능 검증이 남아 있다.
-4. 사업자 다중 직원/동일 업체의 기준, 정당한 정정·이의제기, 개인정보 삭제/보존과 기존 계약 권리 보호 절차가 필요하다.
-5. 원가/마진 실증, 국제 세무·광고·지급·계약·보관 정책과 시행본·필요 번역 승인이 없다.
-6. 시작 작업 트리는 광범위한 기존 미커밋 수정과 이전 릴리스 의존 파일을 포함한다. 현재 `main`은 `1902ea7`이고 배포 문서의 `f40ac796...` 객체는 로컬에 없다. 운영 후보 소스·이전 수정과의 병합/출처 대조 없이는 배포하지 않는다.
+## 24. 최종 상태·증거 관리
 
-## 24. 주요 파일·증거
+코드 구현은 IMPLEMENTED, 위 명시된 로컬·DB·Hosted·Sandbox·Staging 증거만 각각 해당 VERIFIED 상태다. Mock/provider simulation과 ROLLBACK을 실제 외부 지급 PASS로 표현하지 않는다. [final-verification-summary.json](../output/lifetime-rc-20261210/final-verification-summary.json)에 명령·통계·SHA를 모았고 [Source manifest](../output/lifetime-rc-20261210/release-source-manifest.json)에 업로드 일치 증거가 있다. 이전 증거는 역사적 의미로 보존하며 테스트가 다시 만든 옛 screenshot 파일은 원본을 복원하고 최신 산출물은 별도 evidence 경로에 보관했다.
 
-- DB: [획득 기반](../supabase/migrations/20270114_affiliate_lifetime_acquisition.sql), [수수료 통합](../supabase/migrations/20270115_affiliate_lifetime_commission.sql), [보고서](../supabase/migrations/20270116_affiliate_lifetime_reporting.sql), [요율·보안 경계](../supabase/migrations/20270117_affiliate_lifetime_rate_boundary.sql)
-- 서버/가입: [affiliate-signup API](../api/affiliate-signup.ts), [서버 처리](../server/affiliate-signup.mjs), [기존 링크](../server/affiliate-click.mjs), [가입 연결](../src/lib/db.ts), [인증 callback](../src/App.tsx)
-- 화면: [통합 Partners](../src/pages/Partners.tsx), [Lifetime UI](../src/components/LifetimeAffiliate.tsx), [관리자](../src/components/admin/AffiliateCenter.tsx), [관리자 지표](../src/components/admin/LifetimeAffiliateReport.tsx)
-- 테스트: [실제 SQL](../tests/affiliate-lifetime.test.mjs), [독립 PostgreSQL](../tests/affiliate-lifetime-postgres.test.mjs), [SQL 연결 브라우저](../tests/affiliate-lifetime.browser.mjs), [API 경계](../tests/affiliate-signup.test.mjs)
-- 증거: [Staging 금융](../output/lifetime-affiliate-20261210/staging-golden-rehearsal.json), [Staging 보존](../output/lifetime-affiliate-20261210/staging-rollback-preservation.json), [브라우저 결과](../output/lifetime-affiliate-20261210/browser/result.json), [전체 회귀](../output/lifetime-affiliate-20261210/regression-unsandboxed.log), [PostgreSQL](../output/lifetime-affiliate-20261210/postgres-final.log), [마이그레이션 해시](../output/lifetime-affiliate-20261210/migration-manifest.json)
-- 화면 증거: [데스크톱 공유](../output/lifetime-affiliate-20261210/browser/share-desktop.png), [추천 모바일](../output/lifetime-affiliate-20261210/browser/referrals-mobile.png)
+## 25. 운영자의 실행 순서
 
-## 25. Git 이력
+단일 [Operator Approval Checklist](LIFETIME_AFFILIATE_RUNBOOK.md#operator-approval-checklist)에 남은 승인과 구체 후속 작업을 모았다. RC-FIN/AUTH/OPS 기술 게이트를 통과시키고 정책·법률·운영 승인 후 정확한 schema bundle, 백업/복구 지점, flags closed 코드 배포, 기존 상품 smoke, 제한 pilot·대사·관측 순으로 진행한다. 이번 Staging QA 승인·가상 정책은 운영 승인이 아니다.
 
-검토 브랜치: `codex/lifetime-affiliate-20261210`. 기준점 `f1a3488`은 시작 당시의 기존 작업과 선행 의존 파일을 보존한 로컬 스냅샷이다. 이번 금융 기반 커밋은 `b5a30e5`, 화면·약관·보고서 커밋은 `31e560b`이다. 비교 범위는 `f1a3488..31e560b`다.
+## 26. Production Readiness
 
-로컬 검토용 커밋과 브랜치, 기존 작업/인덱스 보존 검증은 [Git 기록](../output/lifetime-affiliate-20261210/git-commits.json)에 기록한다. 기존 변경을 스냅샷한 기준점과 이번 기능 커밋을 구분한다. 원격 push·main 전환·merge·배포를 수행하지 않는다.
-
-## 26. 운영자의 최종 승인 사항
-
-정확한 릴리스 소스·해시, 마이그레이션 적용 계획/백업/복구, 실제 hosted/Sandbox 최종 기술 수락, 사업자 중복·정정·부정행위 검토 담당자, 개인정보 처리/삭제/보관, 기존 평생 권리의 보호·종료·계약 변경·승계, 국가·세무·광고·지급·반품 보류 정책, 시행 약관·필요 번역, 파일럿 대상·한도·담당자·관측·중단 조건을 승인해야 한다. **운영 DB 변경, 운영 배포, 실제 자금 및 고객 알림, 실제 기능 공개는 별도 명시적 승인 전 실행하지 않는다.**
+**NO GO.** 이번에 주요 인증·수수료·실제 Sandbox 경로와 기술 결함을 해결했지만 RC-FIN-01의 연속 provider 금융 Golden Path와 나머지 검증·승인이 열려 있다. GO/CONDITIONAL GO 기준을 완화하거나 실제 운영 공개·금융 작업의 승인을 추론하지 않는다.
