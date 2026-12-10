@@ -23,3 +23,10 @@ translate-next.mjs
 
 
 .local-support/
+
+# Local release validation artifacts and test-account scripts.
+benchmark-lifetime.mjs
+hosted-auth-signup.mjs
+cleanup-hosted-auth-qa.mjs
+performance/
+staging-preflight.json
