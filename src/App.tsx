@@ -74,7 +74,10 @@ function App() {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_IN') {
         // Run outside the auth callback so Supabase's session lock is released.
-        setTimeout(() => { void useStore.getState().initAuth(); }, 0);
+        setTimeout(() => {
+          void useStore.getState().initAuth();
+          if (session?.access_token) void fetch('/api/affiliate-signup', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json', authorization: `Bearer ${session.access_token}` }, body: JSON.stringify({ action: 'complete' }) }).catch(() => {});
+        }, 0);
       }
       if (event === 'SIGNED_OUT') {
         clearRecovery();
@@ -126,6 +129,7 @@ function App() {
                   <Route path="/partners/apply" element={<Partners />} />
                   <Route path="/partners/dashboard" element={<Partners />} />
                   <Route path="/partners/products" element={<Partners />} />
+                  <Route path="/partners/referrals" element={<Partners />} />
                   <Route path="/partners/links" element={<Partners />} />
                   <Route path="/partners/earnings" element={<Partners />} />
                   <Route path="/partners/analytics" element={<Partners />} />

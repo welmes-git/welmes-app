@@ -60,7 +60,7 @@ test('baseline, fresh-install foundation and every migration install in order wi
   const migrations=(await fs.readdir(new URL('supabase/migrations/',root))).filter(name=>name.endsWith('.sql')).sort();
   for(const migration of migrations)await apply('supabase/migrations/'+migration);
   assert.equal((await db.query('select payment_integrity_version() as version')).rows[0].version,1);
-  assert.match((await db.query("select pg_get_functiondef('public.place_order(jsonb,jsonb,text,text,text,text,numeric,text)'::regprocedure) source")).rows[0].source,/encode\(public\.gen_random_bytes\(8\),/);
+  assert.match((await db.query("select pg_get_functiondef('public._affiliate_base_place_order(jsonb,jsonb,text,text,text,text,numeric,text)'::regprocedure) source")).rows[0].source,/encode\(public\.gen_random_bytes\(8\),/);
   for(const relation of ['cart_items','reviews','paypal_refunds','paypal_disputes','payment_reconciliation_events','commercial_rfqs','commercial_quotations','supply_condition_records','order_shipments','order_return_cases','product_review_records']){
    assert.ok((await db.query('select to_regclass($1) as relation',[relation])).rows[0].relation,relation);
   }

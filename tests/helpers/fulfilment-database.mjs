@@ -4,10 +4,14 @@ import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
 import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
 export const ids={admin:'00000000-0000-0000-0000-000000000001',buyer:'00000000-0000-0000-0000-000000000002',other:'00000000-0000-0000-0000-000000000003'};
 const root=new URL('../../',import.meta.url);
-export async function fulfilmentDatabase(){
-const db=new PGlite({extensions:{pg_trgm,pgcrypto}});const applied=[];const read=path=>fs.readFile(new URL(path,root),'utf8');
+export async function fulfilmentDatabase({database}={}){
+const db=database??new PGlite({extensions:{pg_trgm,pgcrypto}});const applied=[];const read=path=>fs.readFile(new URL(path,root),'utf8');
 const apply=async path=>{try{await db.exec(await read(path));applied.push(path);}catch(e){throw Error(path+': '+e.message+' '+(e.where??''));}};
-  await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;
+  await db.exec(`do $$begin
+   if not exists(select 1 from pg_roles where rolname='anon') then create role anon;end if;
+   if not exists(select 1 from pg_roles where rolname='authenticated') then create role authenticated;end if;
+   if not exists(select 1 from pg_roles where rolname='service_role') then create role service_role bypassrls;end if;
+   end $$;
    create schema auth;create schema storage;create schema extensions;
    create extension pgcrypto;
    create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.sub',true),'')::uuid$$;

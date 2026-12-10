@@ -37,11 +37,25 @@ export async function signUp(
     address: string;
   }
 ) {
+  let affiliateReceipt: string | null = null;
+  // Resolve the signed HttpOnly cookie on our server before Auth creates the
+  // account. The opaque receipt survives email confirmation on another device.
+  try {
+    const response = await fetch('/api/affiliate-signup', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      credentials: 'same-origin', body: JSON.stringify({ action: 'prepare' }),
+    });
+    if (!response.ok) throw new Error('Referral verification is temporarily unavailable. Please try again.');
+    affiliateReceipt = (await response.json()).receipt || null;
+  } catch (error) {
+    return { data: { user: null, session: null }, error: error as Error };
+  }
   return supabase.auth.signUp({
     email,
     password,
     options: { emailRedirectTo: `${window.location.origin}/register`, data: {
       company_name: meta.companyName,
+      ...(affiliateReceipt ? { affiliate_signup_receipt: affiliateReceipt } : {}),
       language: ['en', 'ko', 'ja', 'zh', 'es', 'fr', 'de', 'vi', 'th', 'id', 'fil', 'ru'].includes(i18n.language.split('-')[0]) ? i18n.language.startsWith('zh-TW') ? 'zh-TW' : i18n.language.split('-')[0] : 'en',
     } },
   });

@@ -43,6 +43,12 @@ const mime = { '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png'
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url || '/', `http://127.0.0.1:${port}`);
+    if (url.pathname === '/api/affiliate-signup') {
+      const { handleAffiliateSignupRequest } = await import('./affiliate-signup.mjs');
+      const chunks=[];for await(const chunk of req)chunks.push(chunk);
+      const result=await handleAffiliateSignupRequest(new Request(url,{method:req.method,headers:req.headers,...(!['GET','HEAD'].includes(req.method)?{body:Buffer.concat(chunks)}:{})}));
+      res.writeHead(result.status,Object.fromEntries(result.headers));res.end(await result.text());return;
+    }
     if(url.pathname==='/api/catalog'){
       const {createCatalogHandler}=await import('../api/catalog.ts');
       const response=await createCatalogHandler()(new Request(url,{method:req.method}));

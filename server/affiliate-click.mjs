@@ -24,7 +24,7 @@ function admin() {
 }
 
 function destination(value) {
-  return typeof value === 'string' && /^\/products(?:\/\d+)?$/.test(value) ? value : '/products';
+  return typeof value === 'string' && /^(?:\/|\/products(?:\/\d+)?)$/.test(value) ? value : '/products';
 }
 
 export async function handleAffiliateClickRequest(request) {
@@ -49,9 +49,13 @@ export async function handleAffiliateClickRequest(request) {
     const { data: decision, error } = await supabase.rpc('affiliate_redirect_destination', { p_code: selectedCode });
     if (error || !decision) return json({ code: 'LINK_LOOKUP_UNAVAILABLE' }, 503);
     const next = destination(decision.destination);
-    if (request.method === 'GET') return json({ valid: Boolean(decision.valid), trackable: Boolean(decision.trackable), destination: next });
+    if (request.method === 'GET') return json({ valid: Boolean(decision.valid), trackable: Boolean(decision.trackable), lifetime: Boolean(decision.lifetime), destination: next });
     if (body.consent !== 'granted' && body.consent !== 'denied') return json({ code: 'CONSENT_REQUIRED' }, 400);
     if (!decision.valid) return json({ valid: false, destination: next });
+    if (/bot|crawler|spider|facebookexternalhit|slackbot|telegrambot|whatsapp|discordbot|preview/i.test(request.headers.get('user-agent') || '')
+      || /prefetch|preview/i.test(`${request.headers.get('purpose') || ''} ${request.headers.get('sec-purpose') || ''}`)) {
+      return json({ valid: true, tracked: false, destination: next });
+    }
     const cookieHash = affiliateCookieToken(request.headers, env('AFFILIATE_COOKIE_SECRET'));
     if (body.consent === 'denied') {
       if (cookieHash) {

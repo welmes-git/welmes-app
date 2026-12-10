@@ -3,11 +3,12 @@ import react from "@vitejs/plugin-react"
 import { defineConfig, loadEnv } from "vite"
 import { createLocalSupport } from "./server/local-support.mjs"
 import { inspectAttr } from 'kimi-plugin-inspect-react'
+import { localAffiliateSignup } from './server/local-affiliate.mjs'
 
 // https://vite.dev/config/
 export default defineConfig(({ isSsrBuild, mode, command }) => ({
   base: '/',
-  plugins: [{ name: "welmes-local-support", configureServer(server) { server.middlewares.use(createLocalSupport({root:process.env.WELMES_LOCAL_SUPPORT_ROOT || process.cwd(),env:loadEnv(mode,process.cwd(),"VITE_")})); } }, react(), ...(command === 'serve' && !isSsrBuild ? [inspectAttr()] : [])],
+  plugins: [{ name: "welmes-local-support", configureServer(server) { server.middlewares.use(localAffiliateSignup); server.middlewares.use(createLocalSupport({root:process.env.WELMES_LOCAL_SUPPORT_ROOT || process.cwd(),env:loadEnv(mode,process.cwd(),"VITE_")})); } }, react(), ...(command === 'serve' && !isSsrBuild ? [inspectAttr()] : [])],
   server: {
     port: 3000,
     host: '127.0.0.1',
