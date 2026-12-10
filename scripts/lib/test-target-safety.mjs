@@ -97,7 +97,12 @@ export function safeTestEnvironment(source = process.env) {
   env.PAYPAL_CLIENT_SECRET = '';
   const affiliateDatabase = isolatedDatabaseUrl(source, 'AFFILIATE_TEST_DATABASE_URL', 'welmes_affiliate_test');
   const supportDatabase = isolatedDatabaseUrl(source, 'SUPPORT_TEST_DATABASE_URL', 'welmes_support_test');
+  const lifetimeDatabase = isolatedDatabaseUrl(source, 'LIFETIME_TEST_DATABASE_URL', 'welmes_lifetime_test_20261210');
   if (affiliateDatabase) env.AFFILIATE_TEST_DATABASE_URL = affiliateDatabase;
   if (supportDatabase) env.SUPPORT_TEST_DATABASE_URL = supportDatabase;
+  if (lifetimeDatabase) {
+    env.WELMES_LIFETIME_DATABASE_URL = lifetimeDatabase;
+    env.WELMES_LIFETIME_POSTGRES_TEST = '1';
+  }
   return env;
 }
