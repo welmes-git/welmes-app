@@ -68,5 +68,7 @@ for (const testFile of testFiles) {
 }
 
 const testArgs = ['--test'];
-if (args[0] === '--browser-audit') testArgs.push('--test-concurrency=1');
+// Browser files start Vite against shared build/cache outputs. Run them in
+// sequence so a second fixture cannot race dependency optimization or builds.
+if (testFiles.some(file => file.endsWith('.browser.mjs'))) testArgs.push('--test-concurrency=1');
 process.exit(run(process.execPath, [...testArgs, ...testFiles]));

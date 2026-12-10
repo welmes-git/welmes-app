@@ -92,8 +92,12 @@ export function safeTestEnvironment(source = process.env) {
   env.VITE_SUPABASE_ANON_KEY = 'test-only-public-key';
   env.VITE_GOOGLE_AUTH_ENABLED = source.WELMES_TEST_GOOGLE_OAUTH === '1' ? 'true' : 'false';
   env.VITE_PUBLIC_SITE_URL = 'http://127.0.0.1:4297';
+  if (source.WELMES_TEST_TRAFFIC_SSR === '1') {
+    env.VITE_TRAFFIC_ANALYTICS_ENABLED = '1';
+    env.TEST_TRAFFIC_SSR_ENABLED = '1';
+  }
   env.VITE_PAYPAL_CLIENT_ID = '';
-  env.VITE_TRAFFIC_ANALYTICS_ENABLED = '0';
+  env.VITE_TRAFFIC_ANALYTICS_ENABLED = source.WELMES_TEST_TRAFFIC_SSR === '1' ? '1' : '0';
   env.SUPABASE_URL = 'http://127.0.0.1:54321';
   env.SUPABASE_ANON_KEY = 'test-only-public-key';
   env.SUPABASE_SERVICE_ROLE_KEY = '';
