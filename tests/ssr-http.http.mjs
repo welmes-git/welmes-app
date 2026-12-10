@@ -93,7 +93,7 @@ test('home, brand directory, brand shop and buying guide expose useful content w
     if (path === '/') assert.match(html, /Biore UV Aqua Rich Watery Essence/);
     if (path === '/partners') {
       assert.match(html, /<h1[^>]*>WELMES Partners<\/h1>/);
-      assert.match(html, /earn up to 3% on qualifying, paid orders/);
+      assert.match(html, /Earn 1% lifetime commission on eligible repeat purchases/);
     }
     if (path === '/brands') assert.ok(html.includes(`href="${bioreBrandPath}"`));
     if (path === '/buying-guide') assert.match(html, /FAQPage/);
