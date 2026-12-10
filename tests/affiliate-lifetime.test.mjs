@@ -5,6 +5,26 @@ import { lifetimeDatabase, lifetimeIds as ids } from './helpers/lifetime-affilia
 const customer = n => `10000000-0000-0000-0000-${String(n).padStart(12,'0')}`;
 const hash = n => n.toString(16).padStart(64,'0');
 
+test('hosted member review column grant restores administrator approval while customer self-approval remains forbidden',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const f=await lifetimeDatabase();const {db,as}=f;
+ try{
+  await db.exec('reset role');
+  await db.exec('revoke update on public.members from authenticated');
+  await db.exec(await readFile(new URL('../supabase/migrations/20270119_member_review_status_grant.sql',import.meta.url),'utf8'));
+  await db.query("update members set status='pending',application_state='submitted' where auth_id=$1",[ids.buyer]);
+  const approvalMailBefore=(await db.query("select count(*)::int n from member_mail_outbox where event='approved' and member_id=(select id from members where auth_id=$1)",[ids.buyer])).rows[0].n;
+  await as(ids.buyer);
+  await assert.rejects(db.query("update members set status='approved' where auth_id=$1",[ids.buyer]),/FORBIDDEN_MEMBER_STATE/);
+  await assert.rejects(db.query("update members set is_admin=true where auth_id=$1",[ids.buyer]),/permission denied/);
+  await as(ids.admin);
+  assert.equal((await db.query("update members set status='approved' where auth_id=$1 returning status",[ids.buyer])).rows[0].status,'approved');
+  await db.query("update members set status='approved' where auth_id=$1",[ids.buyer]);
+  await db.exec('reset role');
+  assert.equal((await db.query("select count(*)::int n from member_mail_outbox where event='approved' and member_id=(select id from members where auth_id=$1)",[ids.buyer])).rows[0].n,approvalMailBefore+1);
+ }finally{await db.close();}
+});
+
 test('real SQL: first touch, verified signup, immutable lifetime ownership, existing-member/replay/permission boundaries', async () => {
  const f=await lifetimeDatabase();const {db,as,partners,links,click,prepare,signup,rpc}=f;
  try {
