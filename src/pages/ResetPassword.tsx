@@ -8,7 +8,7 @@ import { useStore } from '../store/useStore';
 import { MIN_PASSWORD_LENGTH, authErrorKey, validEmail } from '../lib/authFlow';
 import { clearRecovery, recoveryCallbackError, usePasswordRecovery } from '../lib/passwordRecovery';
 
-export default function ResetPassword() {
+function ResetPasswordForm() {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { showToast, logout } = useStore();
@@ -25,7 +25,6 @@ export default function ResetPassword() {
 
   useEffect(() => {
     let active = true;
-    setState('checking');
     void (async () => {
       try {
         const { data: { session }, error } = await db.getSession();
@@ -105,4 +104,9 @@ export default function ResetPassword() {
       <div className="border-t border-line bg-[#fafafa] px-6 py-6 text-center text-xs text-ink-500"><Link to="/support" className="underline">{t('footer.support')}</Link><p className="mt-2">Welmes株式会社 · WELMES</p></div>
     </section>
   </div>;
+}
+
+export default function ResetPassword() {
+  const recovery = usePasswordRecovery(state => state.recovery);
+  return <ResetPasswordForm key={`${recovery?.userId}:${recovery?.expiresAt}`} />;
 }

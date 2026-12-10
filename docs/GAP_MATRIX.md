@@ -1,5 +1,28 @@
 # WELMES Partners Phase II gap matrix
 
+## 출시 전 구현·검증 최신 기록 — 2026-12-09
+
+이하 과거 checkpoint와 GO/NO GO 문구보다 [최신 출시 전 구현·검증 기록](AFFILIATE_RELEASE_IMPLEMENTATION_2026-12-09.md)이 우선합니다. 월 마감/국가별 정책/독립 승인/경보 운영을 구현했고, 새 Sandbox 결제·전액/부분 환불 및 실제 Gmail 장애·복구 알림을 확인했습니다. 실제 결제 검증에서 발견한 귀속 복구 이벤트 누락과 보고서 성능 병목도 수정했습니다.
+
+Implementation Completeness는 구현·통합 완료, Technical Readiness는 장시간 시험·24시간 정상 관측·hosted 성능·독립 외부 감시의 최종 수락 대기, Production Launch Readiness는 실제 운영 정책 및 별도 운영 배포 승인 대기입니다. 미승인 정책과 기술 미완료를 구분하며 아직 무조건적인 Technical GO를 선언하지 않습니다. [실행 상태 및 증거](../output/affiliate-release/release-status.json), [정책 승인 패킷](AFFILIATE_POLICY_APPROVALS.md)을 확인하세요.
+
+## Current disposition — 2026-12-09
+
+This table supersedes the older classifications below. [Evidence and scope](affiliate-staging-completion-2026-12-09.md).
+
+| Item | Current classification | Evidence / next condition |
+|---|---|---|
+| Migration history and admin queue | IMPLEMENTED_AND_VERIFIED_ON_STAGING | 108 aligned migrations, actual admin queue read, scoped RLS, buyer/partner/anon denial regression. |
+| Full refund and partial-refund recovery | IMPLEMENTED_AND_VERIFIED_ON_STAGING | DA041 Sandbox evidence closure; premature partial close rejected; approved partial fulfilment resumed with explicit QA delivery evidence before closure. |
+| Normal and recovery settlement/payout | VERIFIED_WITH_SYNTHETIC_TRANSFER_EVIDENCE | Real partner portal request and admin approval/processing/no-transfer reconciliation; both paid-ledger paths verified inside a rolled-back staging transaction. No actual transfer is claimed. |
+| Stale refund outbox / worker auth | IMPLEMENTED_AND_VERIFIED_ON_STAGING | 5/5 worker events processed, repeat zero, unauthorized 401, no reopened risk hold. |
+| React Hooks / regression | RESOLVED_AND_VERIFIED | Zero lint diagnostics; PostgreSQL 675/675 without skips; browser audit 127 pass/0 fail with one optional variant skipped; SSR/build/types passed. |
+| Final-deployment PayPal/provider ordering | TECHNICAL_ACCEPTANCE_PENDING | Existing Sandbox records and local capture/replay tests are preserved; a fresh provider run on the final staging deployment is still needed. |
+| Scheduler, alert delivery, representative performance | TECHNICAL_ACCEPTANCE_PENDING | Direct authenticated worker is verified. Scheduled execution, alert delivery and agreed service thresholds are not certified by it. |
+| Return hold, tax, countries, disclosure/privacy | POLICY_APPROVAL_REQUIRED | Return hold is NULL. No company policy was invented to obtain a GO. |
+| Monthly cycle versus earnings cutoff | POLICY_DECISION_AND_POTENTIAL_IMPLEMENTATION | Current RPCs use available confirmed balance at processing time. The closed-month label does not impose an earnings-date cutoff. Approve that cycle model or require a dated cutoff implementation before launch. |
+| Production rollout / real transfer | DEFERRED_BY_USER_BOUNDARY | Explicitly forbidden in this task; no production change or money movement occurred. |
+
 ## Independent Architecture Review — 2026-12-07
 
 **Root Cause Analysis Complete.** Previous NO GO verdicts caused by missing operations workflow layer, now implemented.

@@ -1,5 +1,22 @@
 # WELMES Partners Phase II production readiness
 
+## 출시 전 구현·검증 최신 기록 — 2026-12-09
+
+이하 과거 checkpoint와 GO/NO GO 문구보다 [최신 출시 전 구현·검증 기록](AFFILIATE_RELEASE_IMPLEMENTATION_2026-12-09.md)이 우선합니다. 월 마감/국가별 정책/독립 승인/경보 운영을 구현했고, 새 Sandbox 결제·전액/부분 환불 및 실제 Gmail 장애·복구 알림을 확인했습니다. 실제 결제 검증에서 발견한 귀속 복구 이벤트 누락과 보고서 성능 병목도 수정했습니다.
+
+Implementation Completeness는 `IMPLEMENTED_AND_INTEGRATED`, Technical Readiness는 기능·보안·migration·read-only staging smoke 기준 `CONDITIONAL_GO_FUNCTIONAL_ONLY`, Production Launch는 `POLICY_AND_ROLLOUT_APPROVAL_PENDING`입니다. 24시간 관측, 부하, hosted capacity 및 실제 외부 watchdog schedule/alert 수신은 통과로 세지 않습니다. [실행 상태 및 증거](../output/affiliate-release/release-status.json), [정책 승인 패킷](AFFILIATE_POLICY_APPROVALS.md), [production rollout review checklist](AFFILIATE_PRODUCTION_ROLLOUT_CHECKLIST.md)을 확인하세요.
+
+## Current assessment — 2026-12-09
+
+Earlier decisions below are historical. The [independent completion record](affiliate-staging-completion-2026-12-09.md) contains the current evidence and limitations.
+
+- **Implementation Completeness:** core affiliate/review/settlement functions integrated and verified after structural fixes; latest staging smoke confirms 118 aligned migrations and local lint passes.
+- **Technical Readiness:** **CONDITIONAL GO — FUNCTIONAL ONLY.** Existing local PostgreSQL, affiliate/browser/SSR, lint, TypeScript and build results pass, and the 2026-12-09 read-only staging smoke confirms 118 aligned migrations, public status RPC 200, active worker/monitor schedules and empty operational queues/reviews. The payout ledger remains empty; rollback-only and failed reconciliation evidence does not represent a real transfer. The admin screen smoke awaits Chrome host/auth recovery.
+- **Explicitly excluded or unverified:** clean 24-hour observation and load testing are `skipped_by_user`; hosted capacity and external watchdog schedule/alert receipt remain unverified. These are not passes or capacity/reliability claims.
+- **Production Launch Readiness:** NO GO / approval pending. Return-hold, payout-country/tax and disclosure/privacy policy remain unapproved. Production deployment and actual funds were explicitly excluded.
+
+The 2026-12-09 read-only smoke shows no open/high-risk reviews, no undelivered alerts, all 20 outbox rows processed, no paid ledger entries and no transfer reference. One batch remains `failed` after a no-transfer rollback/reconciliation. Its presence is retained as evidence; it is not counted as a payout or as an active paid batch. The worker/monitor schedules remain active.
+
 ## Final staging acceptance, 2026-12-07
 
 Hosted Sandbox capture and partial refund passed on the corrected staging deployment. DA041 allocation review is cleared. The separate fulfilment hold still blocks November reservations. Both readiness decisions are NO GO. See the latest [verification evidence](VERIFICATION.md).

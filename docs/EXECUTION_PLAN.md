@@ -1,5 +1,17 @@
 # WELMES Partners Phase II execution plan
 
+## 출시 전 구현·검증 최신 기록 — 2026-12-09
+
+이하 과거 checkpoint와 GO/NO GO 문구보다 [최신 출시 전 구현·검증 기록](AFFILIATE_RELEASE_IMPLEMENTATION_2026-12-09.md)이 우선합니다. 월 마감/국가별 정책/독립 승인/경보 운영을 구현했고, 새 Sandbox 결제·전액/부분 환불 및 실제 Gmail 장애·복구 알림을 확인했습니다. 실제 결제 검증에서 발견한 귀속 복구 이벤트 누락과 보고서 성능 병목도 수정했습니다.
+
+Implementation Completeness는 구현·통합 완료, Technical Readiness는 장시간 시험·24시간 정상 관측·hosted 성능·독립 외부 감시의 최종 수락 대기, Production Launch Readiness는 실제 운영 정책 및 별도 운영 배포 승인 대기입니다. 미승인 정책과 기술 미완료를 구분하며 아직 무조건적인 Technical GO를 선언하지 않습니다. [실행 상태 및 증거](../output/affiliate-release/release-status.json), [정책 승인 패킷](AFFILIATE_POLICY_APPROVALS.md)을 확인하세요.
+
+## Current execution checkpoint — 2026-12-09
+
+The [independent staging completion](affiliate-staging-completion-2026-12-09.md) supersedes the historical milestones below. Code/design audit, guarded review closure, hold-scope verification, both simulated staging payout Golden Paths, React Hooks repair, authenticated outbox recovery and regression execution are complete for this change set.
+
+Remaining acceptance work is explicitly bounded: fresh final-deployment PayPal Sandbox/provider ordering, observed scheduler/alert delivery and agreed performance criteria. Company policy approval and production rollout authorization are separate launch gates. Existing return hold remains NULL; no production API or actual transfer was used.
+
 ## Final staging acceptance, 2026-12-07
 
 Hosted Sandbox capture and partial refund passed on the corrected staging deployment. DA041 allocation review is cleared. The separate fulfilment hold still blocks November reservations. Both readiness decisions are NO GO. See the latest [verification evidence](VERIFICATION.md).

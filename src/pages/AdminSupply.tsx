@@ -346,7 +346,7 @@ function SuppliersTab({
             ))}
             {suppliers.length === 0 && (
               <tr>
-                <td className={`${td} text-[#888]`} colSpan={6}>{a("No suppliers — run supabase/migrations/20260916_supply_pilot.sql first.")}</td>
+                <td className={`${td} text-[#888]`} colSpan={6}>{a("No suppliers — run supabase/migrations/202609169999_supply_pilot.sql first.")}</td>
               </tr>
             )}
           </tbody>

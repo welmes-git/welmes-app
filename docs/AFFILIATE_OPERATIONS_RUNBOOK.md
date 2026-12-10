@@ -1,5 +1,21 @@
 # WELMES Partners operations runbook
 
+## 출시 전 구현·검증 최신 기록 — 2026-12-09
+
+이하 과거 checkpoint와 GO/NO GO 문구보다 [최신 출시 전 구현·검증 기록](AFFILIATE_RELEASE_IMPLEMENTATION_2026-12-09.md)이 우선합니다. 월 마감/국가별 정책/독립 승인/경보 운영을 구현했고, 새 Sandbox 결제·전액/부분 환불 및 실제 Gmail 장애·복구 알림을 확인했습니다. 실제 결제 검증에서 발견한 귀속 복구 이벤트 누락과 보고서 성능 병목도 수정했습니다.
+
+Implementation Completeness는 구현·통합 완료, Technical Readiness는 장시간 시험·24시간 정상 관측·hosted 성능·독립 외부 감시의 최종 수락 대기, Production Launch Readiness는 실제 운영 정책 및 별도 운영 배포 승인 대기입니다. 미승인 정책과 기술 미완료를 구분하며 아직 무조건적인 Technical GO를 선언하지 않습니다. [실행 상태 및 증거](../output/affiliate-release/release-status.json), [정책 승인 패킷](AFFILIATE_POLICY_APPROVALS.md)을 확인하세요.
+
+## Current handoff — 2026-12-09
+
+Use the [current staging completion record](affiliate-staging-completion-2026-12-09.md), not the historical checkpoint below. Staging is at 108 aligned migrations, fulfilment/high-risk queues are clear and all 18 outbox events were processed by the authenticated worker. Do not replay the root-level recovery installers or the one-time synthetic fixture scripts against an already advanced fixture.
+
+Physical and financial state are separate. Independently verified partial refunds can expose the dispatch form while the payment review remains held. Record the remaining goods' delivery before closing partial fulfilment review. The worker consumes approved refund allocations without reopening their risk review. Return-hold NULL still prevents new operational commission confirmations.
+
+The payout lifecycle uses: one batch preparer, a different approver, a processing/result operator different from that approver, and for uncertain results a reconciler different from both the approver and result reporter. An ambiguous result therefore requires a third authorized administrator. Do not weaken those checks when only two accounts are available. Final statuses are `paid`, `failed`, or `reconciliation_required`; there is no separate `completed` batch status or submit-to-approval RPC in this implementation.
+
+The latest QA batch is `failed` because no external transfer was initiated. Reservation net is zero and there are no persisted payout ledger entries. Keep its audit evidence. The verified paid-result paths were rolled back and must not be described as actual payments. Staging worker Secret is configured and direct invocation/authentication is verified; scheduled delivery and alert delivery remain separate acceptance checks.
+
 ## November staging settlement checkpoint
 
 The hosted November request is under review, with a zero-item draft and no reservation. A browser retry rejected the outstanding refund/fulfilment hold. Empty-batch recovery was tested locally and applied to staging. Temporary payout and return-hold settings were restored to false and NULL. See the latest staging settlement entry in [VERIFICATION.md](VERIFICATION.md) for identifiers, role checks and resumption conditions. Release remains NO GO.

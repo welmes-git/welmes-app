@@ -1,5 +1,25 @@
 # WELMES Partners Phase II verification log
 
+## 출시 전 구현·검증 최신 기록 — 2026-12-09
+
+이하 과거 checkpoint와 GO/NO GO 문구보다 [최신 출시 전 구현·검증 기록](AFFILIATE_RELEASE_IMPLEMENTATION_2026-12-09.md)이 우선합니다. 월 마감/국가별 정책/독립 승인/경보 운영을 구현했고, 새 Sandbox 결제·전액/부분 환불 및 실제 Gmail 장애·복구 알림을 확인했습니다. 실제 결제 검증에서 발견한 귀속 복구 이벤트 누락과 보고서 성능 병목도 수정했습니다.
+
+Implementation Completeness는 `IMPLEMENTED_AND_INTEGRATED`, Technical Readiness는 기능 회귀·보안·migration·read-only staging smoke 기준 `CONDITIONAL_GO_FUNCTIONAL_ONLY`, Production Launch는 `POLICY_AND_ROLLOUT_APPROVAL_PENDING`입니다. 24시간 관측·부하시험·hosted capacity·외부 watchdog schedule/alert 수신은 통과로 세지 않습니다. [실행 상태 및 증거](../output/affiliate-release/release-status.json), [정책 승인 패킷](AFFILIATE_POLICY_APPROVALS.md), [production rollout review checklist](AFFILIATE_PRODUCTION_ROLLOUT_CHECKLIST.md)을 확인하세요.
+
+## Current verified checkpoint — 2026-12-09
+
+The current release disposition is conditional functional-only GO. The read-only staging smoke confirms all 118 migration versions align, public affiliate status returns HTTP 200, both schedules are active, and there are no unprocessed outbox items, open/undelivered alerts, refund/fulfilment reviews, high-risk reviews, paid batches or reconciliation-required batches. The payout ledger is empty and reservation net is zero. The existing failed rollback-only reconciliation is not a real payment. See [the machine-readable smoke](../output/affiliate-release/staging-readonly-smoke-2026-12-09.json). The signed-in admin browser smoke is deferred because the Chrome access host is unavailable and saved admin login previously returned HTTP 401.
+
+The independent watchdog mock suite passes 10/10. The existing draft PR's `npm run verify` step passed; its separate browser audit step failed, so that failure is not attributed to the watchdog. The 24-hour observation, load testing, hosted capacity and external watchdog schedule/alert receipt are explicitly excluded or unverified. None is counted as a pass. Production remains NO GO pending policy and separate rollout approval.
+
+The [completion record](affiliate-staging-completion-2026-12-09.md) supersedes all older verdicts below. Raw logs and the final staging DB snapshot are in [the evidence directory](../output/affiliate-phase-iii/2026-12-09-final/verification-summary.json).
+
+Observed: 118 staging migrations; final local `npm test` 695 passed / 0 failed / 1 environment-dependent skip; affiliate integration 9/9; affiliate browser 3/3; watchdog unit 10/10; migration preflight, lint, API/project TypeScript and production build passed. The earlier general browser audit recorded 127 passed / 0 failed / 1 optional analytics build-variant skip. The Chrome access host is unavailable in this checkpoint, so no new signed-in admin browser observation is claimed.
+
+Normal and refund-recovery payout transitions, independent approval, rejected self-approval/missing evidence and idempotent paid-result recording passed inside a staging transaction followed by ROLLBACK. Separately, browser request/approval/processing/ambiguous-result and independent no-transfer failure reconciliation were committed with explicit QA evidence. There was no actual transfer; persisted paid ledger count and reservation net are zero.
+
+The deployed authenticated worker returned 200 and processed 5/5; repeat 200 processed zero; unauthenticated 401. Final hosted state: all 18 outbox rows processed, fulfilment review count zero, open high-risk count zero, return-hold policy NULL. Production scheduler/alerts and a fresh final-deployment provider run remain unverified; policy approval remains a separate launch gate.
+
 ## Independent Architecture Review — 2026-12-07
 
 **Root Cause Analysis Complete.** Previous repeated NO GO verdicts caused by three architectural defects:
@@ -267,3 +287,11 @@ The functional PostgreSQL EXPLAIN observations in the prior evidence use only th
 - A synthetic WELMES order was attributed to the affiliate in hosted Supabase and a repeated order request returned the same ID. The Sandbox buyer approved a ¥10,000 wallet order. PayPal capture and full refund both completed. The hosted order became `paid` and then `refunded` after the corresponding signed Sandbox deliveries. The original direct card test was rejected with `PAYEE_NOT_ENABLED_FOR_CARD_PROCESSING`; the successful test used the standard Sandbox wallet.
 - The ledger accrued ¥200 once. A buyer and the submitting admin could not approve the refund allocation. A separate admin approved it and produced one −¥200 adjustment. Retrying approval returned a duplicate result. This verifies hosted RPC role separation and reconciliation from a real Sandbox refund. It does not establish provider event redelivery behavior or complete the financial browser flow.
 - Vercel staging, isolated Supabase and PayPal Sandbox were the only targets. No production payment, refund or transfer was made. Launch remains NO GO pending the remaining technical checks and approvals.
+
+## Independent continuation checkpoint — 2026-12-08
+
+The isolated staging ref `zkzxrpfmoskwhitkaudu` was rechecked. Migration history now reaches `20261231`; `supabase db push --dry-run` reports no pending migration. The browser admin queue rendered the Fulfilment review records, and the full-refund DA041 recovery was closed through the audited admin RPC.
+
+The closure guard was exercised against a partial-refund order without shipment evidence and correctly returned `FULFILMENT_DELIVERY_EVIDENCE_REQUIRED`, leaving the hold in place. Local fresh-schema coverage now includes the pre-shipment rejection, approved-refund fulfilment resume, delivery evidence, independent review, and final closure sequence. Affiliate integration passed 9/9 and the affiliate browser suite passed 3/3.
+
+This is evidence for implementation and staging technical behavior. It does not establish a production launch approval, an approved return-hold duration, a live transfer, or a completed Golden Path A/B settlement on a real staging partner session.

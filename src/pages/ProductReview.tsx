@@ -31,7 +31,10 @@ export default function ProductReview({ admin = false }: { admin?: boolean }) {
     catch (e) { if (owner.current === identity && selection.current === product && sequence.current === request) { setState({ owner: identity }); setError(reviewError(e)); } }
     finally { if (owner.current === identity && selection.current === product && sequence.current === request) setBusy(false); }
   }, [identity, permitted, product]);
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => void load(), 0);
+    return () => window.clearTimeout(timer);
+  }, [load]);
   useEffect(() => {
     let active = true;
     if (admin && permitted) void productReviewRequest<{ items: typeof queue; total: number }>({ action: 'queue', offset, limit: 25 }).then(result => { if (active && owner.current === identity) { setQueue(result.items); setTotal(result.total); } }).catch(e => { if (active && owner.current === identity) { setQueue([]); setTotal(0); setError(reviewError(e)); } });

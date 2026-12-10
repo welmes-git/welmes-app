@@ -1,5 +1,32 @@
 # WELMES Partners Phase II progress
 
+## 출시 전 구현·검증 최신 기록 — 2026-12-09
+
+이하 과거 checkpoint와 GO/NO GO 문구보다 [최신 출시 전 구현·검증 기록](AFFILIATE_RELEASE_IMPLEMENTATION_2026-12-09.md)이 우선합니다. 월 마감/국가별 정책/독립 승인/경보 운영을 구현했고, 새 Sandbox 결제·전액/부분 환불 및 실제 Gmail 장애·복구 알림을 확인했습니다. 실제 결제 검증에서 발견한 귀속 복구 이벤트 누락과 보고서 성능 병목도 수정했습니다.
+
+Implementation Completeness는 `IMPLEMENTED_AND_INTEGRATED`, Technical Readiness는 기능 회귀·보안·migration·read-only staging smoke 기준 `CONDITIONAL_GO_FUNCTIONAL_ONLY`, Production Launch는 `POLICY_AND_ROLLOUT_APPROVAL_PENDING`입니다. 24시간 관측·부하시험·hosted capacity·외부 watchdog schedule/alert 수신은 `skipped_by_user` 또는 미검증으로 남기며 통과로 세지 않습니다. [실행 상태 및 증거](../output/affiliate-release/release-status.json), [정책 승인 패킷](AFFILIATE_POLICY_APPROVALS.md), [production rollout review checklist](AFFILIATE_PRODUCTION_ROLLOUT_CHECKLIST.md)을 확인하세요.
+
+## Current checkpoint — 2026-12-09
+
+This section supersedes earlier GO/complete statements. See [independent staging completion](affiliate-staging-completion-2026-12-09.md) for the three separate readiness assessments and remaining acceptance work.
+
+- Isolated staging has 118 aligned migrations through 20270113. The existing staging alias is deployed and Ready; production was not changed.
+- Admin RLS/view compatibility, guarded review closure, pre-shipment partial-refund recovery, admin dispatch visibility, notifications SELECT, late refund outbox reconciliation and all remaining 30 Hooks diagnostics were fixed. Wholesale prices no longer show `NaN` for absent comparison prices.
+- DA041 was closed against the existing completed Sandbox refund and approved net-zero ledger. Two partial-refund fixtures completed recovery using explicitly simulated physical evidence. The malformed visibility fixture was retained, corrected and audited. Hosted review and open high-risk queues are empty.
+- Partner link/consent/cart/checkout, JPY 1,000 confirmed balance, portal payout request, batch reservation, independent approval, processing, ambiguity hold and independent no-transfer failure reconciliation were executed on staging. Both normal and refund-recovery paid-ledger Golden Paths also passed inside a rollback-only staging transaction. No actual funds moved or paid-result rows persisted.
+- Staging worker Secret configured; authenticated invocation processed 5/5, repeat processed zero, missing authorization returned 401. All 18 outbox records are processed. Return-hold policy remains NULL and reservation net is zero.
+- Latest local rerun: `npm test` 695 passed / 0 failed / 1 environment-dependent skip; affiliate fresh-schema integration 9/9; affiliate browser 3/3; watchdog unit 10/10; lint, API/project TypeScript, migration preflight and production build passed. The earlier full browser audit was 127 passed / 0 failed / 1 optional variant skipped.
+- Read-only staging smoke confirmed public status RPC 200, worker/monitor schedules active, and no pending queue, open/undelivered alert, review or high-risk item. There is no paid batch, transfer reference or payout ledger entry. The admin screen smoke awaits Chrome host/auth recovery. Technical readiness is conditional functional-only; 24-hour observation, load, hosted capacity and external watchdog schedule/alert receipt are not passes. Production launch separately requires policy approvals and explicit rollout authorization.
+
+## Independent continuation checkpoint — 2026-12-08
+
+- The isolated staging project `zkzxrpfmoskwhitkaudu` now reports 105 ordered migrations through `20261231_partial_refund_fulfilment_resume.sql`. The CLI dry run is up to date; no production project was touched.
+- The exact staging admin deployment was checked in the signed-in browser. The Affiliate Center Fulfilment review queue displayed `TEST-FR-20261208`, `ORD-20261207-8BFFD`, `ORD-20261207-E8FCC`, and the original `ORD-20261206-DA041` before closure.
+- `ORD-20261206-DA041` was closed through the admin RPC after checking the completed JPY 10,000 PayPal Sandbox refund, independent allocation approval, net-zero commission adjustment, cancelled order state, and zero shipment rows. The audit log contains `fulfilment_review_closed`; `payment_review_required=false`.
+- A new guarded closure path rejects disposition/payment mismatches, missing PayPal refund evidence, missing independent refund allocation approval, open return cases, and partial-refund closure without delivery evidence. A verified partial refund can resume physical fulfilment while the financial review remains held until delivery is recorded.
+- Staging verified the new guard: attempting to close `ORD-20261207-8BFFD` before delivery returned `FULFILMENT_DELIVERY_EVIDENCE_REQUIRED`. The two partial-refund orders remain held, as required; `partial_refund_fulfilment_ready` becomes true only after the approved refund evidence is present.
+- Local verification passed after the change: all 105 migrations installed in order, affiliate integration 9/9, affiliate browser 3/3, and the targeted migration preflight passed. Production launch remains conditional on a real staging Golden Path A/B settlement run with a separate partner session, two distinct admins, approved return-hold policy, and non-financial transfer evidence.
+
 ## Independent Architecture Review and Final Completion — 2026-12-07
 
 **Root Cause Analysis Complete:** Three critical defects identified and resolved:

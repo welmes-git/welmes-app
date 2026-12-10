@@ -1,5 +1,11 @@
 # Fulfilment Review Operations Runbook
 
+## Current implementation checkpoint — 2026-12-09
+
+The [staging completion record](affiliate-staging-completion-2026-12-09.md) supersedes the original examples below. DA041 and the two partial-refund QA orders were closed and the malformed visibility fixture was retired with an audit correction. An empty queue now means no pending review was returned, rather than the former missing attribution RLS policy.
+
+The server validates the requested disposition against paid/refunded values, provider evidence, unresolved disputes/capture, independent product refund allocations, ledger target and applicable shipment/return evidence. A reason alone cannot override these checks. For approved partial refunds awaiting delivery, record the remaining dispatch and delivery through the fulfilment screen while the financial hold remains. Closing that review is a subsequent operation. No-refund delivery exceptions require complete evidenced delivery; full refunds after dispatch require recorded return receipt and closure.
+
 ## Purpose
 
 After a refund or delivery exception, the system automatically sets `payment_review_required=true` on the order. This runbook documents the administrator workflow to verify fulfilment, approve the disposition, and close the review to unblock settlement.

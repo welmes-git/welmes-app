@@ -42,7 +42,7 @@ test('checked-in RLS isolates member/order rows and approved wholesale prices ac
       revoke all on products from anon,authenticated;
       insert into products(id,name,original_price,wholesale_price,set_options) values(7,'Fixture',200,100,'[{"id":"S","wholesalePrice":100,"sourcePrice":50}]');
     `);
-    await db.exec(await read('supabase/migrations/20261003_hide_source_price_from_buyers.sql'));
+    await db.exec(await read('supabase/migrations/202610039999_hide_source_price_from_buyers.sql'));
     await db.exec('grant select on product_prices_approved to authenticated');
     for (const who of ['buyerA', 'buyerB']) {
       await db.query("insert into orders(id,member_id,member_name,total) values($1,$2,$1,100)", [who, users[who]]);

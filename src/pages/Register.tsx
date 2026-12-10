@@ -34,14 +34,22 @@ const fieldCls =
  * 120px/64px padding on desktop — serif 30/38 title, 14/20 subtitle, fields, full-width 48px Next.
  * Next stays disabled until the step is valid, so errors never need a toast.
  */
-export default function Register() {
+function RegistrationForm() {
   const { registerMember, showToast, currentUser, isAuthenticated, initAuth } = useStore();
-  const [draft] = useState(readDraft);
+  const [draft] = useState(() => {
+    const saved = readDraft();
+    if (!currentUser) return saved;
+    const own = saved.email === currentUser.email ? saved : {};
+    return { ...own, email: currentUser.email, representative: currentUser.representative || own.representative || '',
+      companyName: currentUser.companyName || own.companyName || '', businessNumber: currentUser.businessNumber || own.businessNumber || '',
+      phone: currentUser.phone || own.phone || '', phoneCountry: currentUser.businessCountry || own.phoneCountry || 'JP',
+      address: currentUser.address || own.address || '', businessCountry: currentUser.businessCountry || 'OTHER', waitingForEmail: 'false' };
+  });
   const [waitingForEmail, setWaitingForEmail] = useState(draft.waitingForEmail === 'true');
   const [resendAt, setResendAt] = useState(0);
   const { t,i18n } = useTranslation();
   const location = useLocation();
-  const [step, setStep] = useState<Step>(1);
+  const [step, setStep] = useState<Step>(currentUser ? currentUser.applicationState === 'submitted' || currentUser.status === 'approved' ? 4 : 2 : 1);
   const [showPassword, setShowPassword] = useState(false);
 
   // Prefilled from the product sign-up modal (router state)
@@ -62,23 +70,6 @@ export default function Register() {
   const [submitting, setSubmitting] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const authId = currentUser?.authId;
-  useEffect(() => {
-    if (!authId || !currentUser) return;
-    setWaitingForEmail(false);
-    setEmail(currentUser.email);
-    setRepresentative(currentUser.representative || (draft.email === currentUser.email ? draft.representative : '') || '');
-    setCompanyName(currentUser.companyName || (draft.email === currentUser.email ? draft.companyName : '') || '');
-    setBusinessNumber(currentUser.businessNumber || (draft.email === currentUser.email ? draft.businessNumber : '') || '');
-    const restoredPhone = splitPhone(currentUser.phone || (draft.email === currentUser.email ? draft.phone : '') || '', phoneCountry(currentUser.businessCountry || draft.phoneCountry || 'JP'));
-    setPhone(restoredPhone.number);
-    setPhoneRegion(restoredPhone.country);
-    setAddress(currentUser.address || (draft.email === currentUser.email ? draft.address : '') || '');
-    setBusinessCountry(currentUser.businessCountry || 'OTHER');
-    setStep(currentUser.applicationState === 'submitted' || currentUser.status === 'approved' ? 4 : 2);
-    // Only restore when the signed-in identity changes; draft saves must not reset edits.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authId]);
 
   useEffect(() => {
     try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ email, representative, companyName, businessNumber, phone: phoneForDraft(phone, phoneRegion), phoneCountry: phoneRegion, address, businessCountry, waitingForEmail: String(waitingForEmail) })); } catch { /* Storage may be unavailable. */ }
@@ -370,4 +361,9 @@ export default function Register() {
       </form>}
     </div>
   );
+}
+
+export default function Register() {
+  const authId = useStore(state => state.currentUser?.authId);
+  return <RegistrationForm key={authId ?? "guest"} />;
 }

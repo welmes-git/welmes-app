@@ -174,13 +174,13 @@ Vercel은 build 후 client index.html을 SSR template로 이동시킨다. 함수
 | `search_queries` | [supabase/migrations/20260709_search_trends.sql:8](../../supabase/migrations/20260709_search_trends.sql) |
 | `sd_product_changes` | [supabase/migrations/20260915_sd_monitor.sql:14](../../supabase/migrations/20260915_sd_monitor.sql) |
 | `sd_watchlist` | [supabase/migrations/20260916_sd_watchlist.sql:11](../../supabase/migrations/20260916_sd_watchlist.sql) |
-| `suppliers` | [supabase/migrations/20260916_supply_pilot.sql:12](../../supabase/migrations/20260916_supply_pilot.sql) |
-| `product_supply` | [supabase/migrations/20260916_supply_pilot.sql:37](../../supabase/migrations/20260916_supply_pilot.sql) |
-| `purchase_orders` | [supabase/migrations/20260916_supply_pilot.sql:46](../../supabase/migrations/20260916_supply_pilot.sql) |
-| `purchase_order_items` | [supabase/migrations/20260916_supply_pilot.sql:61](../../supabase/migrations/20260916_supply_pilot.sql) |
+| `suppliers` | [supabase/migrations/202609169999_supply_pilot.sql:12](../../supabase/migrations/202609169999_supply_pilot.sql) |
+| `product_supply` | [supabase/migrations/202609169999_supply_pilot.sql:37](../../supabase/migrations/202609169999_supply_pilot.sql) |
+| `purchase_orders` | [supabase/migrations/202609169999_supply_pilot.sql:46](../../supabase/migrations/202609169999_supply_pilot.sql) |
+| `purchase_order_items` | [supabase/migrations/202609169999_supply_pilot.sql:61](../../supabase/migrations/202609169999_supply_pilot.sql) |
 | `product_name_enrichment_runs` | [supabase/migrations/20260919_product_name_enrichment.sql:35](../../supabase/migrations/20260919_product_name_enrichment.sql) |
 | `brand_official_sources` | [supabase/migrations/20260920_product_name_enrichment_worker.sql:15](../../supabase/migrations/20260920_product_name_enrichment_worker.sql) |
-| `product_name_quality_samples` | [supabase/migrations/20260920_product_name_review.sql:36](../../supabase/migrations/20260920_product_name_review.sql) |
+| `product_name_quality_samples` | [supabase/migrations/202609209999_product_name_review.sql:36](../../supabase/migrations/202609209999_product_name_review.sql) |
 | `product_publication_settings` | [supabase/migrations/20260922_product_publication_seo.sql:63](../../supabase/migrations/20260922_product_publication_seo.sql) |
 | `product_description_translation_runs` | [supabase/migrations/20260924_product_description_translation.sql:62](../../supabase/migrations/20260924_product_description_translation.sql) |
 | `fx_rates` | [supabase/migrations/20260928_server_fx_rates.sql:25](../../supabase/migrations/20260928_server_fx_rates.sql) |
@@ -216,7 +216,7 @@ Vercel은 build 후 client index.html을 SSR template로 이동시킨다. 함수
 |---|---|
 | `product_name_queue_health` | [supabase/migrations/20260921_product_naming_backfill_guardrails.sql:246](../../supabase/migrations/20260921_product_naming_backfill_guardrails.sql) |
 | `products_public` | [supabase/migrations/20261103_public_product_source_cache.sql:4](../../supabase/migrations/20261103_public_product_source_cache.sql) |
-| `product_prices_approved` | [supabase/migrations/20261003_hide_source_price_from_buyers.sql:24](../../supabase/migrations/20261003_hide_source_price_from_buyers.sql) |
+| `product_prices_approved` | [supabase/migrations/202610039999_hide_source_price_from_buyers.sql:24](../../supabase/migrations/202610039999_hide_source_price_from_buyers.sql) |
 | `products_admin` | [supabase/migrations/20261002_close_products_base_table.sql:33](../../supabase/migrations/20261002_close_products_base_table.sql) |
 | `product_name_pilot_metrics` | [supabase/migrations/20260922_product_publication_seo.sql:81](../../supabase/migrations/20260922_product_publication_seo.sql) |
 | `catalog_seo_public` | [supabase/migrations/20261102_product_seo_publication.sql:69](../../supabase/migrations/20261102_product_seo_publication.sql) |
@@ -236,9 +236,9 @@ Vercel은 build 후 client index.html을 SSR template로 이동시킨다. 함수
 | `claim_product_name_enrichments` | [supabase/migrations/20260921_product_naming_backfill_guardrails.sql:186](../../supabase/migrations/20260921_product_naming_backfill_guardrails.sql) |
 | `complete_product_name_enrichment` | [supabase/migrations/20260921_product_naming_backfill_guardrails.sql:70](../../supabase/migrations/20260921_product_naming_backfill_guardrails.sql) |
 | `fail_product_name_enrichment` | [supabase/migrations/20260920_product_name_enrichment_worker.sql:329](../../supabase/migrations/20260920_product_name_enrichment_worker.sql) |
-| `contains_japanese` | [supabase/migrations/20260920_product_name_review.sql:28](../../supabase/migrations/20260920_product_name_review.sql) |
-| `approve_product_name_review` | [supabase/migrations/20260920_product_name_review.sql:52](../../supabase/migrations/20260920_product_name_review.sql) |
-| `request_product_name_regeneration` | [supabase/migrations/20260920_product_name_review.sql:163](../../supabase/migrations/20260920_product_name_review.sql) |
+| `contains_japanese` | [supabase/migrations/202609209999_product_name_review.sql:28](../../supabase/migrations/202609209999_product_name_review.sql) |
+| `approve_product_name_review` | [supabase/migrations/202609209999_product_name_review.sql:52](../../supabase/migrations/202609209999_product_name_review.sql) |
+| `request_product_name_regeneration` | [supabase/migrations/202609209999_product_name_review.sql:163](../../supabase/migrations/202609209999_product_name_review.sql) |
 | `sync_product_name_manual_lock` | [supabase/migrations/20260921_product_naming_backfill_guardrails.sql:41](../../supabase/migrations/20260921_product_naming_backfill_guardrails.sql) |
 | `touch_product_updated_at` | [supabase/migrations/20260922_product_publication_seo.sql:8](../../supabase/migrations/20260922_product_publication_seo.sql) |
 | `auto_publish_eligible_products` | [supabase/migrations/20260922_product_publication_seo.sql:104](../../supabase/migrations/20260922_product_publication_seo.sql) |
@@ -278,7 +278,7 @@ Vercel은 build 후 client index.html을 SSR template로 이동시킨다. 함수
 | `admin_product_page` | [supabase/migrations/20261005_catalog_pagination.sql:257](../../supabase/migrations/20261005_catalog_pagination.sql) |
 | `guard_member_application` | [supabase/migrations/20261006_member_application.sql:46](../../supabase/migrations/20261006_member_application.sql) |
 | `save_member_application` | [supabase/migrations/20261006_member_application.sql:61](../../supabase/migrations/20261006_member_application.sql) |
-| `request_member_changes` | [supabase/migrations/20261026_member_information_requests.sql:4](../../supabase/migrations/20261026_member_information_requests.sql) |
+| `request_member_changes` | [supabase/migrations/202610269999_member_information_requests.sql:4](../../supabase/migrations/202610269999_member_information_requests.sql) |
 | `member_application_events` | [supabase/migrations/20261030_member_mail_delivery.sql:31](../../supabase/migrations/20261030_member_mail_delivery.sql) |
 | `claim_member_mail` | [supabase/migrations/20261030_member_mail_delivery.sql:52](../../supabase/migrations/20261030_member_mail_delivery.sql) |
 | `retry_member_mail` | [supabase/migrations/20261030_member_mail_delivery.sql:65](../../supabase/migrations/20261030_member_mail_delivery.sql) |

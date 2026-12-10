@@ -39,7 +39,8 @@ export function SupportConversation({embedded=false}:{embedded?:boolean}) {
   const snapshotRef=useRef(snapshot);
   useEffect(()=>{snapshotRef.current=snapshot;},[snapshot]);
   const [thread,setThread]=useState<string|null>(context.items?.length || context.orderId?'':null),[loading,setLoading]=useState(true),[error,setError]=useState(''),[success,setSuccess]=useState(false),[sending,setSending]=useState(false);
-  const [historyDone,setHistoryDone]=useState(false),[olderLoading,setOlderLoading]=useState(false);
+  const [historyScope,setHistoryScope]=useState<string|null|undefined>(undefined),[olderLoading,setOlderLoading]=useState(false);
+  const historyDone=historyScope===thread;
   const [files,setFiles]=useState<{file:File;id?:string}[]>([]);
   const inputRef=useRef<HTMLTextAreaElement>(null),fileRef=useRef<HTMLInputElement>(null),endRef=useRef<HTMLDivElement>(null);
   useSupportRead(thread,snapshot.messages,endRef);
@@ -56,8 +57,11 @@ export function SupportConversation({embedded=false}:{embedded?:boolean}) {
     void update();const timer=setInterval(()=>{if(document.visibilityState==='visible')void update();},5000);
     return()=>{active=false;clearInterval(timer);};
   },[thread,copy.connection,i18n.language]);
-  useEffect(()=>{setHistoryDone(false);},[thread]);
-  useEffect(()=>{if(context.items?.length || context.orderId){setDraft(prev=>({...prev,context}));setThread('');}},[context]);
+  useEffect(()=>{
+    if(!context.items?.length && !context.orderId)return;
+    const timer=window.setTimeout(()=>{setDraft(prev=>({...prev,context}));setThread('');},0);
+    return()=>window.clearTimeout(timer);
+  },[context]);
   useEffect(()=>{try{localStorage.setItem(storageKey,JSON.stringify(draft));}catch{/* The in-memory draft remains usable. */}},[draft,storageKey]);
   useEffect(()=>{
     const token=new URLSearchParams(window.location.hash.slice(1)).get('resume') || new URLSearchParams(window.location.search).get('resume');if(!token || resumeRef.current)return;resumeRef.current=true;
@@ -65,7 +69,7 @@ export function SupportConversation({embedded=false}:{embedded?:boolean}) {
   },[copy.error]);
   // Scroll only for a first load or while the buyer is already near the latest message.
   useEffect(()=>{const node=endRef.current?.parentElement;if(node && (node.scrollHeight-node.scrollTop-node.clientHeight<160 || !snapshot.messages.length))endRef.current?.scrollIntoView({block:'nearest'});},[snapshot.messages.length]);
-  async function older(){if(!thread || olderLoading)return;setOlderLoading(true);try{const data=await supportRequest(`?thread=${encodeURIComponent(thread)}&before=${encodeURIComponent(snapshot.messages[0]?.id || '')}`);setSnapshot(prev=>({...prev,messages:mergeSupportMessages(data.messages,prev.messages)}));if(!data.hasOlder)setHistoryDone(true);}catch{setError(copy.connection);}finally{setOlderLoading(false);}}
+  async function older(){if(!thread || olderLoading)return;setOlderLoading(true);try{const data=await supportRequest(`?thread=${encodeURIComponent(thread)}&before=${encodeURIComponent(snapshot.messages[0]?.id || '')}`);setSnapshot(prev=>({...prev,messages:mergeSupportMessages(data.messages,prev.messages)}));if(!data.hasOlder)setHistoryScope(thread);}catch{setError(copy.connection);}finally{setOlderLoading(false);}}
   const room=snapshot.rooms.find(item=>item.id===thread);
   const patch=(value:Partial<Draft>)=>{setDraft(prev=>({...prev,...value}));setSuccess(false);};
   async function send(e?:React.FormEvent) {

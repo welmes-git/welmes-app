@@ -435,7 +435,8 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
                     {product.setOptions.map((opt: SetOption) => {
                       const qty = setQty[opt.id] ?? 0;
                       const unitWholesale = Math.round(optionPrice(opt) / opt.unitsPerSet);
-                      const unitOriginal = Math.round(opt.originalPrice / opt.unitsPerSet);
+                      const originalSetPrice = Number.isFinite(opt.originalPrice) && opt.originalPrice > 0 ? opt.originalPrice : null;
+                      const unitOriginal = originalSetPrice === null ? null : Math.round(originalSetPrice / opt.unitsPerSet);
                       return (
                         <div key={opt.id} className={`rounded-sm border border-line p-3 transition-colors ${qty > 0 ? selectedRow : 'bg-canvas'}`}>
                           <div className="mb-2 flex items-center gap-2">
@@ -449,7 +450,7 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
                               <p className="text-[10px] font-semibold text-ink-500">{t('productDetail.unitPrice')}</p>
                               {canSeePrice ? (
                                 <>
-                                  <p className="text-[11px] tabular-nums text-ink-300 line-through">{formatPrice(unitOriginal)}</p>
+                                  {unitOriginal !== null && <p className="text-[11px] tabular-nums text-ink-300 line-through">{formatPrice(unitOriginal)}</p>}
                                   <p className="text-[13px] font-semibold tabular-nums text-ink-700">{formatPrice(unitWholesale)} <span className="text-[10px] font-normal text-ink-500">/ {t('productDetail.units')}</span></p>
                                 </>
                               ) : (
@@ -460,7 +461,7 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
                               <p className="text-[10px] font-semibold text-ink-500">{t('productDetail.setTotal')}</p>
                               {canSeePrice ? (
                                 <>
-                                  <p className="text-[11px] tabular-nums text-ink-300 line-through">{formatPrice(opt.originalPrice)}</p>
+                                  {originalSetPrice !== null && <p className="text-[11px] tabular-nums text-ink-300 line-through">{formatPrice(originalSetPrice)}</p>}
                                   <p className="text-[15px] font-bold tabular-nums text-ink-900">{formatPrice(optionPrice(opt))}</p>
                                 </>
                               ) : (
@@ -490,7 +491,8 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
                       {product.setOptions.map((opt: SetOption) => {
                         const qty = setQty[opt.id] ?? 0;
                         const unitWholesale = Math.round(optionPrice(opt) / opt.unitsPerSet);
-                        const unitOriginal = Math.round(opt.originalPrice / opt.unitsPerSet);
+                        const originalSetPrice = Number.isFinite(opt.originalPrice) && opt.originalPrice > 0 ? opt.originalPrice : null;
+                        const unitOriginal = originalSetPrice === null ? null : Math.round(originalSetPrice / opt.unitsPerSet);
                         return (
                           <div key={opt.id} className={`grid grid-cols-[1fr_92px_112px_auto] gap-x-3 items-center px-3 py-3 transition-colors ${qty > 0 ? selectedRow : 'hover:bg-sunken'}`}>
                             <div className="min-w-0">
@@ -501,7 +503,7 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
                             <div className="text-right">
                               {canSeePrice ? (
                                 <>
-                                  <p className="text-[11px] tabular-nums text-ink-300 line-through">{formatPrice(unitOriginal)}</p>
+                                  {unitOriginal !== null && <p className="text-[11px] tabular-nums text-ink-300 line-through">{formatPrice(unitOriginal)}</p>}
                                   <p className="text-[13px] font-semibold tabular-nums text-ink-700">{formatPrice(unitWholesale)}</p>
                                 </>
                               ) : (
@@ -512,7 +514,7 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
                             <div className="text-right">
                               {canSeePrice ? (
                                 <>
-                                  <p className="text-[11px] tabular-nums text-ink-300 line-through">{formatPrice(opt.originalPrice)}</p>
+                                  {originalSetPrice !== null && <p className="text-[11px] tabular-nums text-ink-300 line-through">{formatPrice(originalSetPrice)}</p>}
                                   <p className="text-[15px] font-bold tabular-nums text-ink-900">{formatPrice(optionPrice(opt))}</p>
                                 </>
                               ) : (

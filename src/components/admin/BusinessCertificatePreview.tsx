@@ -3,7 +3,7 @@ import { Download, ExternalLink, Loader2, RefreshCw } from 'lucide-react';
 import { certificateSignedUrl } from '../../lib/db';
 import { useAdminLanguage } from '../../context/AdminLanguageContext';
 
-export default function BusinessCertificatePreview({ path }: { path?: string }) {
+function CertificatePreview({ path }: { path?: string }) {
   const { language } = useAdminLanguage();
   const t = (ko: string, ja: string) => language === 'ja' ? ja : ko;
   const [revision, setRevision] = useState(0);
@@ -15,9 +15,7 @@ export default function BusinessCertificatePreview({ path }: { path?: string }) 
   useEffect(() => {
     const controller = new AbortController();
     let objectUrl: string | undefined;
-    setDocument(null); setZoom(100); setOpenError(false);
     if (!path) return;
-    setState('loading');
     void (async () => {
       try {
         const { data, error } = await certificateSignedUrl(path);
@@ -63,7 +61,7 @@ export default function BusinessCertificatePreview({ path }: { path?: string }) 
     <p className="mt-2 text-xs leading-relaxed text-[#77776F]">{t('회사명·등록번호·대표자 등 신청 정보와 서류를 비교해 주세요. 서류의 진위는 관리자가 직접 확인합니다.', '会社名・登録番号・代表者など、申請情報と書類の内容を照合してください。書類の真正性は担当者が確認してください。')}</p>
     {!path ? <p className="my-12 text-center text-sm text-[#77776F]">{t('첨부된 사업자 서류가 없습니다.', '事業者書類が添付されていません。')}</p> : <>
       <div className="my-4 flex flex-wrap gap-2">
-        <button className={button} onClick={() => setRevision(v => v + 1)} disabled={state === 'loading'}><RefreshCw size={14}/>{t('다시 불러오기', '再読み込み')}</button>
+        <button className={button} onClick={() => { setDocument(null); setZoom(100); setOpenError(false); setState('loading'); setRevision(v => v + 1); }} disabled={state === 'loading'}><RefreshCw size={14}/>{t('다시 불러오기', '再読み込み')}</button>
         <button className={button} onClick={() => void openOriginal()} disabled={opening}><ExternalLink size={14}/>{t('새 탭에서 열기', '別のタブで開く')}</button>
         {document && <a className={button} href={document.url} download={`business-certificate.${document.extension}`}><Download size={14}/>{t('다운로드', 'ダウンロード')}</a>}
       </div>
@@ -82,4 +80,8 @@ export default function BusinessCertificatePreview({ path }: { path?: string }) 
       <p className="mt-3 text-xs text-[#77776F]">{t('관리자 권한으로만 열람합니다. 새 탭 링크는 5분간 유효하며 열 때마다 갱신됩니다.', '管理者権限で閲覧します。別タブ用のリンクは開くたびに更新され、有効期限は5分です。')}</p>
     </>}
   </section>;
+}
+
+export default function BusinessCertificatePreview({ path }: { path?: string }) {
+  return <CertificatePreview key={path ?? "none"} path={path} />;
 }

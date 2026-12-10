@@ -43,9 +43,11 @@ export function useCachedQuery<T>(key: string | null, load: () => Promise<T>, { 
     if (!key) return;
     const cached = peekCached<T>(key);
     if (cached.hit) {
-      setPreviousKey(key);
-      setState(current => current.key === key && current.data === cached.value && !current.error ? current : { key, data: cached.value });
-      return;
+      const timer = window.setTimeout(() => {
+        setPreviousKey(key);
+        setState(current => current.key === key && current.data === cached.value && !current.error ? current : { key, data: cached.value });
+      }, 0);
+      return () => window.clearTimeout(timer);
     }
     let alive = true;
     let timer: ReturnType<typeof setTimeout> | undefined;

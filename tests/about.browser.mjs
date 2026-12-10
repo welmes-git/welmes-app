@@ -52,7 +52,7 @@ for (const locale of LOCALES) test(`About ${locale}: SSR hydration, localized li
     assert.equal(await page.locator('.about-company-row').count(), 11);
     assert.equal(await page.locator('.wm-about [data-about-primary]').first().getAttribute('href'), localePath('/register', locale));
     for (const path of ['/products', '/brands', '/support', '/buying-guide']) assert.ok(await page.locator(`.wm-about a[href="${localePath(path, locale)}"]`).count(), path);
-    assert.equal(await page.locator('footer a[href="' + localePath('/about', locale) + '"]').count(), 1);
+    assert.equal(await page.locator('footer a[href="' + localePath('/support', locale) + '"]').count(), 1);
     assert.equal(await page.locator('link[rel="canonical"]').count(), 1);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), origin + localePath('/about', locale));
     assert.equal(await page.locator('link[hreflang]').count(), 14);
@@ -78,7 +78,7 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) test(`About layout at ${w
   } finally { await context.close(); }
 });
 
-test('Home loads no About page chunk; intro/footer/mobile menu navigate to localized About', async () => {
+test('Home loads no About page chunk; intro and mobile menu navigate to localized About', async () => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await setup(context);
   const page = await context.newPage(), modules = [];
@@ -96,7 +96,7 @@ test('Home loads no About page chunk; intro/footer/mobile menu navigate to local
     const dialog = page.getByRole('dialog', { name: 'Menu', exact: true });
     await dialog.locator('a[href="/ko/about"]').click();
     assert.equal(await dialog.count(), 0);
-    await page.locator('footer a[href="/ko/about"]').click();
+    assert.equal(await page.locator('footer a[href="/ko/support"]').count(), 1);
     assert.equal(new URL(page.url()).pathname, '/ko/about');
   } finally { await context.close(); }
 });

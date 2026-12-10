@@ -1,4 +1,6 @@
 .git/
+.github/
+.claude/
 .vercel/
 node_modules/
 dist/
@@ -12,7 +14,8 @@ output/
 tests/
 supabase/
 tmp/
-.tmp*.mjs
+.tmp*
+*.sql
 tmp-*.mjs
 translate-next.mjs
 *.log

@@ -383,7 +383,7 @@ PASS 검사 ID DATA-001/002/005/008/009/010은 현재 결함이 없어 등록하
 ### DATA-014
 
 - **ID:** DATA-014 · **Severity:** P1 · **Category:** 다중 공급처/offer
-- **Affected Page/API:** /admin/supply·PO 생성 · **RelatedFiles:** `supabase/migrations/20260916_supply_pilot.sql`, `src/lib/supply.ts`
+- **Affected Page/API:** /admin/supply·PO 생성 · **RelatedFiles:** `supabase/migrations/202609169999_supply_pilot.sql`, `src/lib/supply.ts`
 - **Description:** product_supply.product_id 단일 PK로 상품당 공급처/원가 하나만 표현. **Evidence:** [상품 원문](PRODUCT_DATA_AUDIT.md) · schema/code 정적검토
 - **BusinessImpact:** 복수 source·통화·MOQ·원가유효기간·공급중단 처리의 한계. **RootCause:** 상품 master와 supplier offer를 일대일로 결합.
 - **ProposedFix:** supplier SKU별 offer/통화/MOQ/case/lead time/valid_until 모델과 예외 큐. **Complexity:** 높음 · **Dependencies:** 공급계약·BIZ-002·BIZ-008·기존 PO 호환
@@ -394,7 +394,7 @@ PASS 검사 ID DATA-001/002/005/008/009/010은 현재 결함이 없어 등록하
 ### DATA-015
 
 - **ID:** DATA-015 · **Severity:** P1 · **Category:** 입고 원자성/원장
-- **Affected Page/API:** receivePurchaseOrder·/admin/supply · **RelatedFiles:** `src/lib/supply.ts`, `supabase/migrations/20260916_supply_pilot.sql`
+- **Affected Page/API:** receivePurchaseOrder·/admin/supply · **RelatedFiles:** `src/lib/supply.ts`, `supabase/migrations/202609169999_supply_pilot.sql`
 - **Description:** 입고행을 순차 UPDATE한 뒤 PO received 변경; 일부 저장 실패·원장 연결 공백. **Evidence:** [상품 원문](PRODUCT_DATA_AUDIT.md) · src/lib/supply.ts:197 정적검토
 - **BusinessImpact:** 부분 저장을 완료입고로 오해하거나 재고·정산이 어긋날 수 있음. **RootCause:** 클라이언트 다중 요청; qty_received>=0 외 상한/입고 이벤트·원장 증거 부족.
 - **ProposedFix:** 멱등 단일 DB transaction 입고 RPC·부분입고 이벤트·재고원장 대사. **Complexity:** 높음 · **Dependencies:** DATA-013/014·입고/초과입고 정책·정산 연계

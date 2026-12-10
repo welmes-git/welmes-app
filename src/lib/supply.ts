@@ -1,6 +1,6 @@
 /**
  * Brand supply pilot — suppliers, purchase prices, purchase orders, monthly settlement.
- * Every table behind this file is admin-only (RLS); see supabase/migrations/20260916_supply_pilot.sql.
+ * Every table behind this file is admin-only (RLS); see supabase/migrations/202609169999_supply_pilot.sql.
  */
 import { supabase } from './supabase';
 import { fetchAllRows } from './fetchAllRows';

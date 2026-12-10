@@ -242,7 +242,7 @@
   "Invoice no.": "登録番号",
   "Bank": "振込先",
   "own stock · no POs": "自社在庫 · 発注不要",
-  "No suppliers — run supabase/migrations/20260916_supply_pilot.sql first.": "仕入先が登録されていません。仕入先の登録と管理機能の設定をご確認ください。",
+  "No suppliers — run supabase/migrations/202609169999_supply_pilot.sql first.": "仕入先が登録されていません。仕入先の登録と管理機能の設定をご確認ください。",
   "Cost must be a number ≥ 0": "仕入価格は0以上の数値で入力してください。",
   "Some selected products have no cost yet — enter a cost to assign them": "仕入価格が未設定の商品があります。仕入価格を入力してから割り当ててください。",
   "Updated {0} products": "{0}件の商品を更新しました。",

@@ -133,7 +133,7 @@ node --test tests/product-data-audit.test.mjs
 - `scripts/finalize-seo-public-assets.mjs:11`: snapshot에 다른 시점의 SEO 상태 합성.
 - `scripts/lib/sd-core.mjs:32`, `:665`, `:693`: 기본 재고 50, 첫 JAN 채택, 여러 세트 재고의 최솟값 선택. 세트별 JAN/가용성의 구조화 검토 필요.
 - `supabase/migrations/20260912_sd_source.sql:7`: 공급처 페이지 ID 고유 인덱스.
-- `supabase/migrations/20260916_supply_pilot.sql:36`, `:61`: 단일 상품 공급처 매핑·입고 수량 구조.
+- `supabase/migrations/202609169999_supply_pilot.sql:36`, `:61`: 단일 상품 공급처 매핑·입고 수량 구조.
 - `supabase/migrations/20261024_smily_stocked_trial_supply.sql:17`: 현재 저장소의 발주 대상 선택 조건.
 - `src/lib/supply.ts:197`: 순차 입고 UPDATE 흐름.
 - `supabase/migrations/20261025_smily_initial_inventory.sql:1`: 독립 검증하지 않은 초기 재고 근거.
