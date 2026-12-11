@@ -1,5 +1,13 @@
-const stagingProjectRef = 'zkzxrpfmoskwhitkaudu';
-const expectedTarget = `https://${stagingProjectRef}.supabase.co/functions/v1/affiliate-worker`;
+const targets = {
+  staging: {projectRef: 'zkzxrpfmoskwhitkaudu', site: 'https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app'},
+  production: {projectRef: 'thookpcnwjbtjoiyzesh', site: 'https://www.welmes.business'},
+};
+function targetFor(env) {
+  const environment = env.WELMES_AFFILIATE_WATCHDOG_ENVIRONMENT || 'staging';
+  const selected = targets[environment];
+  if (!selected) throw new AffiliateWatchdogError('WATCHDOG_ENVIRONMENT_REJECTED');
+  return {environment, ...selected, worker: `https://${selected.projectRef}.supabase.co/functions/v1/affiliate-worker`, anonKey: env[environment === 'production' ? 'WELMES_PRODUCTION_ANON_KEY' : 'WELMES_STAGING_ANON_KEY']};
+}
 
 export class AffiliateWatchdogError extends Error {
   constructor(code) {
@@ -21,9 +29,10 @@ function errorCode(error) {
 }
 
 export async function checkAffiliateWatchdog({env = process.env, fetchImpl = fetch, timeoutMs = 15_000, now = Date.now} = {}) {
+  const config = targetFor(env);
   const target = env.WELMES_AFFILIATE_WORKER_URL;
-  if (target !== expectedTarget) throw new AffiliateWatchdogError('WATCHDOG_TARGET_REJECTED');
-  if (!env.WELMES_AFFILIATE_WORKER_SECRET || !env.WELMES_STAGING_ANON_KEY) {
+  if (target !== config.worker) throw new AffiliateWatchdogError('WATCHDOG_TARGET_REJECTED');
+  if (!env.WELMES_AFFILIATE_WORKER_SECRET || !config.anonKey) {
     throw new AffiliateWatchdogError('WATCHDOG_CONFIGURATION_REQUIRED');
   }
 
@@ -33,7 +42,7 @@ export async function checkAffiliateWatchdog({env = process.env, fetchImpl = fet
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        authorization: `Bearer ${env.WELMES_STAGING_ANON_KEY}`,
+        authorization: `Bearer ${config.anonKey}`,
         'x-worker-secret': env.WELMES_AFFILIATE_WORKER_SECRET,
       },
       body: JSON.stringify({mode: 'health'}),
@@ -77,7 +86,8 @@ export async function checkAffiliateWatchdog({env = process.env, fetchImpl = fet
 // These probes run on GitHub, independently of Vercel and the Supabase worker.
 // They read configuration/health only and never create accounts or orders.
 export async function checkAffiliateSurfaces({env = process.env, fetchImpl = fetch, timeoutMs = 15_000, now = Date.now} = {}) {
-  const site = 'https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app';
+  const config = targetFor(env);
+  const site = config.site;
   if (env.WELMES_AFFILIATE_SITE_URL !== site) throw new AffiliateWatchdogError('WATCHDOG_SITE_TARGET_REJECTED');
   const probe = async (name, work) => {
     try { await work(); return {name, healthy: true}; }
@@ -91,8 +101,8 @@ export async function checkAffiliateSurfaces({env = process.env, fetchImpl = fet
       if (!response.ok || !(await response.text()).includes('Refer Once. Earn for a Lifetime.')) throw new AffiliateWatchdogError('WATCHDOG_WEBSITE_UNAVAILABLE');
     }),
     probe('auth_configuration', async () => {
-      const response = await fetchImpl(`https://${stagingProjectRef}.supabase.co/auth/v1/settings`, {redirect: 'error', signal: AbortSignal.timeout(timeoutMs),
-        headers: {apikey: env.WELMES_STAGING_ANON_KEY || ''}});
+      const response = await fetchImpl(`https://${config.projectRef}.supabase.co/auth/v1/settings`, {redirect: 'error', signal: AbortSignal.timeout(timeoutMs),
+        headers: {apikey: config.anonKey || ''}});
       if (!response.ok || typeof (await response.json())?.disable_signup !== 'boolean') throw new AffiliateWatchdogError('WATCHDOG_AUTH_UNAVAILABLE');
     }),
   ]);
@@ -130,7 +140,7 @@ export async function deliverWatchdogNotification(notification, checks, {env = p
     headers: {authorization: `Bearer ${env.WELMES_WATCHDOG_RESEND_API_KEY}`, 'content-type': 'application/json',
       'idempotency-key': `welmes-watchdog-${notification.incident_id}-${notification.kind}`},
     body: JSON.stringify({from: 'WELMES Operations <alerts@welmes.business>', to: ['welmes0001@gmail.com'],
-      subject: `[WELMES staging watchdog] ${notification.kind}`,
+      subject: `[WELMES ${targetFor(env).environment} watchdog] ${notification.kind}`,
       text: `Independent GitHub watchdog: ${notification.kind}\nIncident: ${notification.incident_id}\nOpened: ${notification.opened_at}\n` + checks.map(check => `${check.name}: ${check.healthy ? 'healthy' : check.error_code}`).join('\n') + '\nSee GitHub Actions → Affiliate staging heartbeat and the Lifetime Affiliate incident runbook. No automatic financial replay or transfer was performed.'}),
   });
   if (!response.ok || typeof (await response.json())?.id !== 'string') throw new AffiliateWatchdogError('WATCHDOG_ALERT_DELIVERY_FAILED');

@@ -1,4 +1,4 @@
-name: Affiliate staging heartbeat
+name: Affiliate external watchdog
 on:
   workflow_dispatch:
   schedule:
@@ -6,13 +6,17 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: affiliate-staging-watchdog
+  group: affiliate-external-watchdog
   cancel-in-progress: false
 jobs:
   heartbeat:
     if: ${{ vars.WELMES_AFFILIATE_WATCHDOG_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [production, staging]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,19 +25,22 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: .watchdog/state.json
-          key: affiliate-watchdog-${{ github.ref_name }}-${{ github.run_id }}
-          restore-keys: affiliate-watchdog-${{ github.ref_name }}-
+          key: affiliate-watchdog-v2-${{ matrix.environment }}-${{ github.run_id }}
+          restore-keys: affiliate-watchdog-v2-${{ matrix.environment }}-
       - run: node scripts/affiliate-watchdog.mjs
         env:
           WELMES_WATCHDOG_STATE_FILE: .watchdog/state.json
-          WELMES_AFFILIATE_SITE_URL: https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app
-          WELMES_AFFILIATE_WORKER_URL: https://zkzxrpfmoskwhitkaudu.supabase.co/functions/v1/affiliate-worker
-          WELMES_AFFILIATE_WORKER_SECRET: ${{ secrets.WELMES_AFFILIATE_WORKER_SECRET }}
+          WELMES_AFFILIATE_WATCHDOG_ENVIRONMENT: ${{ matrix.environment }}
+          WELMES_WATCHDOG_STAGING_DRILL: ${{ matrix.environment == 'staging' && vars.WELMES_AFFILIATE_WATCHDOG_STAGING_DRILL == 'true' && 'true' || 'false' }}
+          WELMES_AFFILIATE_SITE_URL: ${{ matrix.environment == 'production' && 'https://www.welmes.business' || 'https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app' }}
+          WELMES_AFFILIATE_WORKER_URL: ${{ matrix.environment == 'production' && 'https://thookpcnwjbtjoiyzesh.supabase.co/functions/v1/affiliate-worker' || 'https://zkzxrpfmoskwhitkaudu.supabase.co/functions/v1/affiliate-worker' }}
+          WELMES_AFFILIATE_WORKER_SECRET: ${{ matrix.environment == 'production' && secrets.WELMES_PRODUCTION_AFFILIATE_WORKER_SECRET || secrets.WELMES_AFFILIATE_WORKER_SECRET }}
+          WELMES_PRODUCTION_ANON_KEY: ${{ secrets.WELMES_PRODUCTION_ANON_KEY }}
           WELMES_STAGING_ANON_KEY: ${{ secrets.WELMES_STAGING_ANON_KEY }}
-          WELMES_STAGING_PROTECTION_BYPASS: ${{ secrets.WELMES_STAGING_PROTECTION_BYPASS }}
+          WELMES_STAGING_PROTECTION_BYPASS: ${{ matrix.environment == 'staging' && secrets.WELMES_STAGING_PROTECTION_BYPASS || '' }}
           WELMES_WATCHDOG_RESEND_API_KEY: ${{ secrets.WELMES_WATCHDOG_RESEND_API_KEY }}
       - uses: actions/cache/save@v4
         if: ${{ always() && hashFiles('.watchdog/state.json') != '' }}
         with:
           path: .watchdog/state.json
-          key: affiliate-watchdog-${{ github.ref_name }}-${{ github.run_id }}
+          key: affiliate-watchdog-v2-${{ matrix.environment }}-${{ github.run_id }}
