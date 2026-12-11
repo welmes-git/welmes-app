@@ -2,7 +2,7 @@
 
 ## 2026-12-11 Production Optimization & Commercial Readiness
 
-최종 코드 RC: **de72d5136936e8ab6d1503645c94d356bcb81430**. 최종 READY Staging: **dpl_BjYxWmRsWJGPfLvb1vNX7MCfcZCA**, custom environment staging, SSR hnd1. [최종 release manifest](../output/lifetime-rc-20261210/commercial-release-manifest.json).
+최종 코드 RC: **09a0441a496f8c096935e2fdb6d480bef1f157a1**. 최종 READY Staging: **dpl_9VvDXV5oEDYbvcvxW3hjLhwiDFLq**, custom environment staging, SSR hnd1, exact source SHA matching this RC. [최종 release manifest](../output/lifetime-rc-20261210/commercial-release-manifest.json).
 최신 구현은 공개 상품 SSR의 bounded per-instance cache와 조회 통합, product load/render Server-Timing, 도쿄 Vercel region, Lifetime dashboard 13개 언어, “Refer Once. Earn for a Lifetime.”, 실제 데이터 금액 예시 제거를 반영한다. 최신 소스는 운영의 f40ac79와 비교 후 운영에 포함된 미커밋 관리자 UI도 통합했다. 원격 Production 변경은 하지 않았다.
 
 ### 독립 출시 판정
@@ -21,7 +21,7 @@
 |---|---:|---:|---:|---:|---:|
 | dd3c02f, iad1 원래 배치 | 12 | 2,202 ms | 5,077 ms | 5,077 ms | 0 |
 | cache + iad1 | 12 | 244 ms | 3,297 ms | 3,297 ms | 0 |
-| cache + hnd1, final integrated SHA de72d51 | 30 | 79 ms | 1,419 ms | 1,836 ms | 0 |
+| cache + hnd1, final integrated SHA 09a0441 | 30 | 88 ms | 1,945 ms | 2,187 ms | 0 |
 
 마지막 30개 요청 중 신규 instance/cache miss는 2개이며 Server-Timing의 product-load가 332 ms와 746 ms, cache hit는 약 0.1 ms였다. 첫 배포 직후 별도 cold miss는 TTFB 2,157 ms / server product-load 659 ms였다. warm SSR render는 약 4–23 ms다. 30개 최종 표본의 p95는 2초 이내지만 Staging에 indexable 실제 상품이 없어 공개 CDN 캐시·실제 SEO 상품·현장 LCP/INP/CLS·모바일 글로벌망을 수락하지 않는다. 소표본 cold miss가 여전히 p95에 영향을 준다. /partners TTFB p50/p95/p99는 final 12회에서 52/66/66 ms, OAuth shell 55/68/68 ms, product consent 110/278/278 ms, invitation consent 80/118/118 ms였다. consent는 no-store였고 초대 링크 정상 302다.
 
@@ -45,7 +45,7 @@ Production read-only snapshot: 123 public tables, Lifetime schema/function 없�
 
 ### 검증 상태 및 다음 조치
 
-최종 통합 소스 전체 회귀는 **713 PASS / 0 FAIL / 0 SKIP**이다. SSR14/14, admin browser13, Watchdog13, build/lint/API types 및125 migration preflight가 통과했다. 이전 최적화 후보709/0/0과 기존707 PASS 증거도 보존했다.
+최종 후보 **09a0441a496f8c096935e2fdb6d480bef1f157a1**의 전체 회귀는 **713 PASS / 0 FAIL / 0 SKIP**이다. SSR14/14, admin browser13, Watchdog13, policy/operations16, SSR/cache25, mobile Partner browser1, build/lint/API types, 125 migration preflight와 정확한 7-file delta upgrade rehearsal이 통과했다. 기존 707 PASS 및 SSR14 증거도 그대로 보존했다.
 
 정확한 최종 SHA와 READY Staging deployment, final regression count, 모든 운영자 action 및 재해복구 순서는 [단일 Production Runbook](LIFETIME_AFFILIATE_RUNBOOK.md#operator-approval-checklist)에 적는다. Existing Production/main/index와 미커밋 작업은 별도 보존한다. Production migration/app 배포, feature activation, customer notice, terms publication, actual payment는 하지 않는다.
 

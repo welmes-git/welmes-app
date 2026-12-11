@@ -17,9 +17,10 @@ const db=new PGlite({extensions:{pg_trgm,pgcrypto}});
 const migrationFiles=(await fs.readdir(new URL('supabase/migrations/',root)))
  .filter(name=>name.endsWith('.sql')).sort();
 const delta=migrationFiles.filter(name=>/^202701(?:1[4-9]|20)_/.test(name));
-const baseline=migrationFiles.filter(name=>/^202701(?:1[0-3])_/.test(name));
+const baseline=migrationFiles.filter(name=>!/^202701(?:1[4-9]|20)_/.test(name));
 assert.equal(delta.length,7,'expected exactly 20270114–20270120');
 assert.equal(baseline.at(-1),'20270113_server_read_grants.sql');
+assert.equal(baseline.length,118,'expected every pre-Lifetime migration through 20270113');
 const row=async sql=>(await db.query(sql)).rows[0];
 const migrationHash=async name=>createHash('sha256').update(await read('supabase/migrations/'+name)).digest('hex');
 
@@ -97,7 +98,7 @@ try{
  assert.equal(Number(migrated.product_rate_bps),200,'migration alone must not rewrite historical product rate rules');
  assert.equal(migrated.acquisition_enabled,false);assert.equal(migrated.invitation_enabled,false);
  assert.equal(Number(migrated.lifetime_relations),0);assert.equal(Number(migrated.lifetime_policies),0);
- const evidence={observed_at:new Date().toISOString(),scope:'Isolated PGlite upgrade simulation; fresh WELMES schema through 20270113 plus synthetic legacy affiliate/account/product/rule/ledger rows; apply exact 20270114–20270120 delta only; no remote URL or credentials used.',baseline_migrations:baseline,delta_migrations:await Promise.all(delta.map(async file=>({file,sha256:await migrationHash(file)}))),before:original,after:migrated,existing_application_account_rule_and_ledger_hashes_preserved:true,activation_flags_remain_closed:true,legacy_product_rate_remains_200bps_until_explicit_activation:true,lifetime_relations_created:0,lifetime_policy_created:0,passed:true,limitations:['This exercises the known local 20270113 migration baseline, not a fresh restore of the current Production database.','A fresh encrypted Production backup, exact current remote function/grant/RLS/index comparison and restore/forward bundle rehearsal remain mandatory before deployment.','PGlite and synthetic historical rows do not certify PostgreSQL 17 Production scale.']};
+ const evidence={observed_at:new Date().toISOString(),scope:'Isolated PGlite upgrade simulation; fresh WELMES schema through 20270113 plus synthetic legacy affiliate/account/product/rule/ledger rows; apply exact 20270114–20270120 delta only; no remote URL or credentials used.',baseline_migration_count:baseline.length,baseline_first:baseline[0],baseline_latest:baseline.at(-1),delta_migrations:await Promise.all(delta.map(async file=>({file,sha256:await migrationHash(file)}))),before:original,after:migrated,existing_application_account_rule_and_ledger_hashes_preserved:true,activation_flags_remain_closed:true,legacy_product_rate_remains_200bps_until_explicit_activation:true,lifetime_relations_created:0,lifetime_policy_created:0,passed:true,limitations:['This exercises the known local 20270113 migration baseline, not a fresh restore of the current Production database.','A fresh encrypted Production backup, exact current remote function/grant/RLS/index comparison and restore/forward bundle rehearsal remain mandatory before deployment.','PGlite and synthetic historical rows do not certify PostgreSQL 17 Production scale.']};
  const out=new URL('output/lifetime-rc-20261210/commercial-migration-upgrade-rehearsal.json',root);
  await fs.writeFile(out,JSON.stringify(evidence,null,2)+'\n');console.log(JSON.stringify(evidence,null,2));
 }finally{await db.close();}

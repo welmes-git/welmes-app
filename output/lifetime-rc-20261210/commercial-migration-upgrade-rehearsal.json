@@ -1,12 +1,9 @@
 {
-  "observed_at": "2026-12-11T07:30:21.961Z",
+  "observed_at": "2026-12-11T07:50:23.688Z",
   "scope": "Isolated PGlite upgrade simulation; fresh WELMES schema through 20270113 plus synthetic legacy affiliate/account/product/rule/ledger rows; apply exact 20270114–20270120 delta only; no remote URL or credentials used.",
-  "baseline_migrations": [
-    "20270110_affiliate_cutoff_negative_carry.sql",
-    "20270111_affiliate_snapshot_recovery.sql",
-    "20270112_affiliate_report_time_ranges.sql",
-    "20270113_server_read_grants.sql"
-  ],
+  "baseline_migration_count": 118,
+  "baseline_first": "20260707_notifications_and_chat_unread.sql",
+  "baseline_latest": "20270113_server_read_grants.sql",
   "delta_migrations": [
     {
       "file": "20270114_affiliate_lifetime_acquisition.sql",
@@ -44,9 +41,9 @@
     "product_rate_bps": 200,
     "ledger_rows": 1,
     "ledger_net_minor": 100,
-    "ledger_digest": "0d99e0bc3393c4808795d1d5d8e60360",
-    "accounts_digest": "b02daf87ace100ba21504987f7c80b90",
-    "product_rules_digest": "d24ed3d1f6d5abce3bea2654b5fc5455"
+    "ledger_digest": "c2f269dc6e3bdb44d9695d92f72e7411",
+    "accounts_digest": "ab5f585366a9e7735325e9919d77cf02",
+    "product_rules_digest": "8909ce23d870046733d655b46f969d2d"
   },
   "after": {
     "applications": 1,
@@ -55,9 +52,9 @@
     "product_rate_bps": 200,
     "ledger_rows": 1,
     "ledger_net_minor": 100,
-    "ledger_digest": "0d99e0bc3393c4808795d1d5d8e60360",
-    "accounts_digest": "b02daf87ace100ba21504987f7c80b90",
-    "product_rules_digest": "d24ed3d1f6d5abce3bea2654b5fc5455",
+    "ledger_digest": "c2f269dc6e3bdb44d9695d92f72e7411",
+    "accounts_digest": "ab5f585366a9e7735325e9919d77cf02",
+    "product_rules_digest": "8909ce23d870046733d655b46f969d2d",
     "acquisition_enabled": false,
     "invitation_enabled": false,
     "lifetime_relations": 0,

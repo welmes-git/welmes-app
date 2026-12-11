@@ -1,15 +1,15 @@
 {
   "observed_at": "2026-12-11T06:55:57.682Z",
-  "code_sha": "de72d5136936e8ab6d1503645c94d356bcb81430",
+  "code_sha": "09a0441a496f8c096935e2fdb6d480bef1f157a1",
   "branch": "codex/lifetime-commercial-readiness-20261211",
   "feature_freeze": true,
   "staging": {
-    "deployment_id": "dpl_BjYxWmRsWJGPfLvb1vNX7MCfcZCA",
-    "url": "https://welmes-dmxtdg69x-welmes0001-8815s-projects.vercel.app",
+    "deployment_id": "dpl_9VvDXV5oEDYbvcvxW3hjLhwiDFLq",
+    "url": "https://welmes-6winhdnam-welmes0001-8815s-projects.vercel.app",
     "environment": "staging",
     "ready_state": "READY",
     "ssr_region": "hnd1",
-    "source_sha_metadata": "de72d51",
+    "source_sha_metadata": "09a0441a496f8c096935e2fdb6d480bef1f157a1",
     "source_ref_metadata": "codex/lifetime-commercial-readiness-20261211",
     "git_dirty_metadata": "1",
     "note": "Untracked local browser output only; docs/tests/output excluded from Vercel upload."
@@ -60,7 +60,7 @@
       "skip": 0
     },
     "ssr_cache_privacy": {
-      "pass": 23,
+      "pass": 25,
       "fail": 0,
       "skip": 0
     },
@@ -81,19 +81,28 @@
       "pass": true,
       "files": 125,
       "pending_production": 7
+    },
+    "migration_rehearsal": {
+      "pass": true,
+      "environment": "isolated PGlite",
+      "legacy_rows_and_hashes_preserved": true,
+      "old_product_rate_bps_preserved": 200,
+      "new_acquisition_and_invitation_flags_closed": true,
+      "evidence": "commercial-migration-upgrade-rehearsal.json",
+      "does_not_replace_current_production_restore": true
     }
   },
   "performance": {
     "route": "/products/990992/synthetic-product-b-990992",
-    "deployment_id": "dpl_BjYxWmRsWJGPfLvb1vNX7MCfcZCA",
+    "deployment_id": "dpl_9VvDXV5oEDYbvcvxW3hjLhwiDFLq",
     "region": "hnd1",
     "count": 30,
     "concurrency": 2,
     "errors": 0,
-    "ttfb_p50_ms": 78.5,
-    "ttfb_p95_ms": 1419,
-    "ttfb_p99_ms": 1836.4,
-    "total_p95_ms": 1422.6,
+    "ttfb_p50_ms": 88,
+    "ttfb_p95_ms": 1944.7,
+    "ttfb_p99_ms": 2186.8,
+    "total_p95_ms": 1967.9,
     "evidence": "commercial-final-integrated-hosted-ssr.json",
     "limits": [
       "Synthetic nonindexable product fixture; no public-product CDN/cache hit or field CWV coverage.",
@@ -138,7 +147,9 @@
     "six_production_admin_support_files_identical": true,
     "three_admin_files_integrated_for_lifetime": true,
     "dry_merge_conflicts": 13,
-    "main_or_original_worktree_changed": false
+    "main_or_original_worktree_changed": false,
+    "dry_merge_expected_conflicts": 13,
+    "exact_final_production_upload_manifest_reviewed": false
   },
   "migration_delta_rehearsal": {
     "environment": "isolated PGlite, exact local baseline through 20270113; synthetic historical affiliate account, 200bps product rule, and +¥100 append-only ledger",
@@ -164,6 +175,10 @@
     "limitations": [
       "Does not restore the current Production native backup.",
       "Production current-schema function/grant/RLS/index compare and fresh backup restore rehearsal remain open."
-    ]
-  }
+    ],
+    "baseline_migration_count": 118,
+    "baseline_first": "20260707_notifications_and_chat_unread.sql",
+    "baseline_latest": "20270113_server_read_grants.sql"
+  },
+  "source_commit": "09a0441a496f8c096935e2fdb6d480bef1f157a1"
 }

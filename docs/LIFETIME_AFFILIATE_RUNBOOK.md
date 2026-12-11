@@ -1,8 +1,8 @@
 # Lifetime Affiliate 전환·복구 Runbook
 
-2026-12-11 Commercial Readiness final code RC de72d5136936e8ab6d1503645c94d356bcb81430. Staging dpl_BjYxWmRsWJGPfLvb1vNX7MCfcZCA, READY, custom staging, SSR hnd1.
+2026-12-11 Commercial Readiness final application-source SHA 09a0441a496f8c096935e2fdb6d480bef1f157a1. Final Staging deployment dpl_9VvDXV5oEDYbvcvxW3hjLhwiDFLq is READY at https://welmes-6winhdnam-welmes0001-8815s-projects.vercel.app, custom environment staging, SSR hnd1.
 
-Full regression713/0/0, SSR14/0/0, admin browser13, Watchdog13, build/lint/API types and125 migration preflight passed. Acquisition/invitations remain closed and existing referral/ledger history is preserved. Normal month-close/virtual payout/after-payout provider refund remains DEFERRED — FIRST PAYOUT GATE. See the current report and release manifest.
+Full regression713/0/0, SSR14/0/0, admin browser13, Watchdog13, migration upgrade rehearsal, build/lint/API types and125 migration preflight passed. Acquisition/invitations remain closed and existing referral/ledger history is preserved. Normal month-close/virtual payout/after-payout provider refund remains DEFERRED — FIRST PAYOUT GATE.
 
 ## Current release
 
@@ -12,18 +12,18 @@ Full regression713/0/0, SSR14/0/0, admin browser13, Watchdog13, build/lint/API t
 
 Independent verdicts: **Deployment NO GO / Commercial Launch NO GO / First Payout NO GO — DEFERRED — FIRST PAYOUT GATE**. The 2027-01-01 time-dependent payout exercise is deferred by the user, does not stop other release work, and must pass before the first real commission payout.
 
-Final integrated RC: de72d5136936e8ab6d1503645c94d356bcb81430. Staging deployment dpl_BjYxWmRsWJGPfLvb1vNX7MCfcZCA at https://welmes-dmxtdg69x-welmes0001-8815s-projects.vercel.app. See [release manifest](../output/lifetime-rc-20261210/commercial-release-manifest.json).
+The application-source RC is 09a0441a496f8c096935e2fdb6d480bef1f157a1; the evidence/documentation commit may follow without changing deployed app source. [Release manifest](../output/lifetime-rc-20261210/commercial-release-manifest.json).
 
 - Latest verified Production Vercel deployment: dpl_HnqViYdcFvyg3mtDVarguWNcxCrZ; source SHA f40ac79627dd9fb268b18b8aedf3093ecedcfb3d; source branch work/affiliate-admin-staging-20261210. The Production upload included Administrator UI changes that were uncommitted in the preserved release checkout. The Lifetime candidate began at common parent 1902ea7 and has 18 later commits. The candidate now integrates that Administrator UI and must be compared against the exact Production upload manifest.
 - The active Production source SHA was recovered from Vercel deployment metadata and the local preserved release checkout; the remote Git host does not advertise the old SHA. The old checkout also contains a separate worktree with uncommitted admin changes.
 - Last read-only Production database baseline: Supabase thookpcnwjbtjoiyzesh, 123 public tables, no migration ledger, Lifetime schema/functions absent, approved policies0, all affiliate flags closed, hold NULL and ledger0/¥0. Staging is zkzxrpfmoskwhitkaudu in Tokyo ap-northeast-1, with preserved referrals3 and ledger22/net ¥5,780; Lifetime acquisition and invitations remain false, approved policies0 and hold NULL.
 - Exact additive Production migration set is 20270114–20270120 (7 files); the existing 32-file bundle through 20270113 is already applied per the prior deployment record. Compare exact file SHA, prerequisites, current object/function hashes and grants, then create a fresh encrypted Production backup and current-schema restore/rehearsal. The 2026-12-09 backup/rehearsal is historical. Do not re-run all SQL or invent a migration ledger.
-- Staging final SSR function hnd1 matches Supabase Tokyo. The 30-read synthetic product fixture p50/p95/p99 TTFB is 79/1,419/1,836ms, zero errors, at concurrency2. There is no indexable catalogue item in Staging; public CDN behavior, real public product SEO page, sustained 50-user/3x peak, global field LCP and mobile purchase remain open.
-- Before integration the complete isolated PostgreSQL regression was 709 PASS / 0 FAIL / 0 SKIP. Post-integration focused admin browser13, Watchdog13, policy/ops16, SSR/cache23, mobile public route1, build/lint/API types and migration preflight passed. The final integrated source regression is now 713 PASS / 0 FAIL / 0 SKIP; SSR14/14, build/lint/API types and migration preflight also passed.
+- Staging final SSR function hnd1 matches Supabase Tokyo. The 30-read synthetic product fixture p50/p95/p99 TTFB is 88/1,945/2,187ms, zero errors, at concurrency2. There is no indexable catalogue item in Staging; public CDN behavior, real public product SEO page, sustained 50-user/3x peak, global field LCP and mobile purchase remain open.
+- The final integrated source regression is 713 PASS / 0 FAIL / 0 SKIP; SSR14/14, admin browser13, Watchdog13, policy/ops16, SSR/cache25, mobile Partner1, migration delta rehearsal, build/lint/API types and125 migration preflight passed. Earlier707/14 evidence is preserved.
 
 | Operator action | Required completion evidence |
 |---|---|
-| RC-REL-01 source integration | Compare active f40ac79 production code and deployed-but-uncommitted admin UI with the final integrated candidate. Review conflicts with protected main plus its dirty/staged work, commit the approved merge, compare exact Vercel upload hashes. Do not deploy old main or a partial Lifetime branch. |
+| RC-REL-01 source integration | Compare active f40ac79 production code and deployed-but-uncommitted admin UI with the final integrated candidate. A read-only dry merge reports13 overlap conflicts across admin, watchdog, policies and release docs. Resolve/review those conflicts with the protected main plus its dirty/staged work before an approved merge. Compare exact Vercel upload hashes. Do not deploy old main or a partial Lifetime branch. |
 | RC-REL-02 current recovery point | Fresh encrypted Production backup, authenticated restore rehearsal, current row/function/grant/RLS and money baseline. Document who can restore and the abort conditions. |
 | RC-REL-03 exact DB change | The exact seven-file delta passed an isolated PGlite exercise with legacy 200bps product rule and +¥100 ledger hashes preserved; see the [rehearsal](../output/lifetime-rc-20261210/commercial-migration-upgrade-rehearsal.json). This is not a current Production restore. Restore the latest encrypted Production snapshot, compare current functions/grants/RLS/indexes, then rehearse only 20270114–20270120 after confirming 20270113. Apply one reviewed transaction with flags off and record hashes. |
 | RC-OPS-01 capacity | Authorized isolated Staging sustained 50-user / 3x peak, Auth/checkout/settlement mutation tests, pool/memory/lock/error/throughput evidence. No Production load. Measure true indexable product and field CWV. |
@@ -96,7 +96,7 @@ The exact Production source comparison preserved six admin support files byte-id
 초기 rollback-only checkpoint에서는 계정·링크·원장/함수/설정 동일성과 신규 테이블 제거를 확인했다. 현재 Hosted 배포에는 Lifetime 스키마와 검증된 관계/금융 기록이 의도적으로 남아 있으므로 테이블 부재를 요구하지 않는다. 최신 baseline과 승인된 delta를 비교하고 설명되지 않은 변경은 조사한다. Production 쓰기나 배포는 수행하지 않았다.
 
 
-## Final Staging deployment and safety state
+## Previous Lifetime Staging deployment and safety state
 
 Final RC `dd3c02f64da9dcad55b0bf9452962e067af404f6` consists of web deployment `dpl_H5uVkNHCETmwLVamoCLPNFEHnRXL` (staging, READY, web SHA `eba6522`), Edge affiliate-worker version8 and migration `20270120`. All577 regular Vercel upload files match final RC; the last commit changes only database/Edge/local tests. [Source closure](../output/lifetime-rc-20261210/final-release-source-closure.json). Use **`--environment staging`**, never generic `preview`: Preview inherits the project's Production public Supabase configuration. An unused erroneous Preview was removed after explicit operator approval; it performed no login/order/payment.
 
