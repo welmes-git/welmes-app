@@ -117,7 +117,7 @@
     "first_payout_gate": "DEFERRED — FIRST PAYOUT GATE"
   },
   "blocked_or_unverified": [
-    "Fresh Production backup/current-schema seven-migration restore rehearsal",
+    "Fresh database backup/native restore+seven-file delta rehearsal passed; complete off-device copy, fresh Storage byte delta and grant/RLS metadata preflight before Production action",
     "Exact Production source upload manifest and approved integration/release action",
     "GitHub external watchdog publish/enable/scheduled failure and mail-receipt acceptance",
     "Public indexable product SSR/CDN, public browser/CWV and actual Hosted mobile customer/admin acceptance",
@@ -149,7 +149,11 @@
     "dry_merge_conflicts": 13,
     "main_or_original_worktree_changed": false,
     "dry_merge_expected_conflicts": 13,
-    "exact_final_production_upload_manifest_reviewed": false
+    "exact_final_production_upload_manifest_reviewed": false,
+    "final_staging_upload_manifest_evidence": "commercial-vercel-upload-manifest.json",
+    "final_staging_upload_regular_files": 578,
+    "final_staging_upload_regular_file_differences": 0,
+    "production_merge_conflicts_resolved": false
   },
   "migration_delta_rehearsal": {
     "environment": "isolated PGlite, exact local baseline through 20270113; synthetic historical affiliate account, 200bps product rule, and +¥100 append-only ledger",
@@ -180,5 +184,22 @@
     "baseline_first": "20260707_notifications_and_chat_unread.sql",
     "baseline_latest": "20270113_server_read_grants.sql"
   },
-  "source_commit": "09a0441a496f8c096935e2fdb6d480bef1f157a1"
+  "source_commit": "09a0441a496f8c096935e2fdb6d480bef1f157a1",
+  "evidence_commit": "5fe36dda089ff16b275beb835267bee4eafa8669",
+  "current_production_native_rehearsal": {
+    "evidence": "commercial-current-production-native-rehearsal.json",
+    "backup_evidence": "commercial-current-production-backup.json",
+    "pass": true,
+    "original_tables": 160,
+    "original_rows": 71864,
+    "all_original_row_hashes_preserved": true,
+    "new_migrations": 7,
+    "single_transaction": true,
+    "source_before_matches_current_production": true,
+    "source_after_matches_staging": true,
+    "no_network_services_started": true,
+    "production_writes": false,
+    "off_device_new_backup": false,
+    "fresh_storage_bytes_verified": false
+  }
 }

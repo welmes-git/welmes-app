@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-12-11T08:31:33Z",
+  "encryption": "AES-256-GCM",
+  "authenticated_decryption_verified": true,
+  "archive": "/Users/kimmingyu/.codex/backups/welmes-lifetime-predeploy-20261211/production-db-current.tar.aes256gcm",
+  "archive_bytes": 25989161,
+  "archive_sha256": "3e5147dca3ccf288afc0990eb074dd3ac41e1fabcd32c46c5453d3e1668238b7",
+  "source_dump_sha256": "2107333dedebcb6ba5c9e6b347552a327e37a12bc14080a89711dade62efb858",
+  "current_snapshot_restore_and_seven_delta_passed": true,
+  "all160_original_tables_preserved": true,
+  "original_rows": 71864,
+  "plaintext_cleanup_complete": true,
+  "off_device_copy": false,
+  "scope": "Current public/auth/storage database metadata/data only; fresh Storage object bytes not captured",
+  "storage_objects_in_database": 8980,
+  "previous_storage_object_byte_backup_count": 8979,
+  "production_writes": false,
+  "limitations": [
+    "Off-device upload not performed in this pass.",
+    "Fresh Storage object byte verification is incomplete; current database contains8980 object metadata rows vs8979 in prior object byte archive.",
+    "Role/grant ownership not restored by no-owner/no-acl pg_dump; compare current Production grants/RLS separately."
+  ]
+}

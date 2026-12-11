@@ -31,7 +31,7 @@ Cache는 anonymous products_public projection만 보유하고 512 entry, 15초 f
 
 ### 운영/정책/소스 비교
 
-운영 Vercel API metadata에서 active production SHA f40ac79627dd9fb268b18b8aedf3093ecedcfb3d를 확인했고 보존된 이전 release checkout에서 해당 object를 복구했다. Production upload에 SHA에는 없던 관리자 UI 변경도 포함돼 있었다. 이 UI의 ko/ja/en 운영 개선을 Lifetime 탭·bounded lazy detail과 합쳤으며, 기존 상품 rule UI에서 생성되는 새 규칙은 현재 1%만 허용한다. 이것은 Historical rules/orders를 바꾸지 않는다. 기존 Product Affiliate 기본 제안 2%, 1–3%는 [구설계](affiliate-program-design.md) 및 [benchmark](AFFILIATE_BENCHMARK.md)에서 과거 제안으로 명확히 표시했다.
+운영 Vercel API metadata에서 active production SHA f40ac79627dd9fb268b18b8aedf3093ecedcfb3d를 확인했고 보존된 이전 release checkout에서 해당 object를 복구했다. Production upload에 SHA에는 없던 관리자 UI 변경도 포함돼 있었다. 최종 Staging Vercel dry-run은 regular files 578개를 evidence commit 5fe36dda089ff16b275beb835267bee4eafa8669와 byte/SHA1 비교해 차이0을 확인했다. Production merge 후의 upload 확인은 별도 남았다. [Staging upload manifest](../output/lifetime-rc-20261210/commercial-vercel-upload-manifest.json). 이 UI의 ko/ja/en 운영 개선을 Lifetime 탭·bounded lazy detail과 합쳤으며, 기존 상품 rule UI에서 생성되는 새 규칙은 현재 1%만 허용한다. 이것은 Historical rules/orders를 바꾸지 않는다. 기존 Product Affiliate 기본 제안 2%, 1–3%는 [구설계](affiliate-program-design.md) 및 [benchmark](AFFILIATE_BENCHMARK.md)에서 과거 제안으로 명확히 표시했다.
 
 Production read-only snapshot: 123 public tables, Lifetime schema/function 없음, migration ledger 없음, approved policies 0, 모든 기존 affiliate flags off, hold NULL, ledger 0건/¥0. Staging snapshot: 127 tables, acquisition/invitation flags off, 3 referral relations 및 22 ledger rows/net ¥5,780 보존. 값/고객 식별자를 보존 보고에 쓰지 않는다. [DB read-only evidence](../output/lifetime-rc-20261210/commercial-current-schema-readonly.json).
 
@@ -42,6 +42,12 @@ Production read-only snapshot: 123 public tables, Lifetime schema/function 없�
 내부 Staging financial monitor에서 fault 503 → 실제 메일 → 정상 재처리 → health 200 → resolved 메일/관리자 수신은 이전 Hosted 증거로 보존됐다. 독립 GitHub Watchdog는 website/auth/worker integrity health, 오래된 heartbeat 거부, 연속 실패 2회 incident, idempotent mail, 복구 2회 후 close를 구현하고 13 unit checks를 통과했다. Workflow는 Staging 전용이며 remote branch에 없고 disabled다. Schedule, secrets, bypass credential, 실제 opened/recovered delivery receipt와 운영자 on-call은 미수락이다. Auth 점검은 Auth settings endpoint를 읽으며 주기적 실제 가입은 하지 않는다. Auth insert가 성공하기 전의 가입 유실·이메일/Google 제공자 전달 실패는 공급자/콜백 로그로 별도 대사해야 한다. Supabase monitor는 provider가 발송했으나 전혀 저장되지 않은 webhook을 직접 식별할 수 없다.
 
 정책 초안은 1% lifetime, 최초 유효 touch, product-line 우선, 중복 방지, 배송/세금/관세 제외, 환불·chargeback 조정, 기존 관계 권리 보호를 설명한다. 법률/개인정보/세무 승인은 pending이고 시행본이 아니다. 동일 사업자 중복 계정, 탈퇴·재가입, 기존 권리와 프로그램 종료, 보관·삭제·국외 처리를 관련 전문가와 회사가 승인해야 한다. Organization/member consolidation은 미지원이며 구현된 것으로 안내하지 않는다.
+
+### Current Production snapshot restore — 2026-12-11
+
+Fresh Production public/auth/storage DB native dump was captured without Production writes, restored into PostgreSQL17.6 ICU en-US on a private Unix socket with no Auth/Storage/cron/HTTP services started, then exactly seven Lifetime migrations applied as one transaction. All160 existing table row hashes and71,864 rows matched before/after; orders13, members31, ledger0 and Storage metadata8,980 stayed unchanged. The7 sampled function hashes before matched the current Production read-only snapshot and after matched Staging. New lifetime flags stayed false; relation/policy0. [Native rehearsal](../output/lifetime-rc-20261210/commercial-current-production-native-rehearsal.json).
+
+The dump was sealed with the existing Keychain recovery key using AES-256-GCM; authenticated decryption verified, archive SHA256 3e5147dca3ccf288afc0990eb074dd3ac41e1fabcd32c46c5453d3e1668238b7. Plaintext dump, restore cluster and short-lived connection file were removed. [Backup evidence](../output/lifetime-rc-20261210/commercial-current-production-backup.json). This pass did not copy the new archive off-device or capture fresh Storage object bytes. Current Storage metadata8,980 vs previous encrypted byte archive8,979 requires delta verification. no-owner/no-acl restore also requires separate current grant/RLS/role metadata preflight. These remain operator release conditions.
 
 ### 검증 상태 및 다음 조치
 

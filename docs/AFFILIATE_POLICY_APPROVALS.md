@@ -26,6 +26,22 @@ Status: **DRAFT / NOT APPROVED**. These proposals are implementation inputs for 
 | Alert ownership | Supplied primary address and verified sender are configured; separate delivery/receipt records | Operations primary and backup (names unassigned) | Gmail receipt evidence exists; backup and response-coverage record not recorded | Not set | Named backup, response time, and escalation coverage | Primary delivery verified; backup/coverage pending |
 | Lifetime/product rate boundary | 100bps on eligible Lifetime purchases; first activation also fixes subsequent eligible product rules at 100bps; historical order rates and ledger stay unchanged | Finance/product owner (name unassigned) | Migration `20270117_affiliate_lifetime_rate_boundary.sql`, SHA recorded in the current release report; decision document/signature absent | Not set | Confirm this forward product-affiliate rate impact, its effective date, affected active rules and partner notice | Pending before activation |
 
+## Final terms review matrix
+
+The existing Korean legal appendix and privacy appendix are the review drafts; do not publish them or assign an effective date until the named owners approve.
+
+| Topic | Current draft / implementation match | Required decision |
+|---|---|---|
+| Lifetime meaning and 1% | No inactivity/time expiry; direct member referral, eligible item amount, JPY line-level floor; shipping/tax/duties excluded | Definition and jurisdiction wording; no unconditional payout on every order |
+| Attribution and duplication | First valid new-account referral, existing-member backfill forbidden, valid product-line attribution first, one economic commission | Exact eligibility/exclusions and link consent copy |
+| Cancel/refund/chargeback | Existing append-only adjustment, holds, independent allocation/review; paid history retained | Contractual offset/recovery and claim window, including negative balances after termination |
+| Account change / re-registration | Auth member identity carries referral; email/device/cookie changes do not reassign it; no business-wide account merger or organization referral exists | Deletion/re-registration, fraud identity review, account transfer/succession, duplicate accounts of one business and appeals |
+| Privacy retention and cross-border processing | Signed first-party cookie, hashed touch, opaque referral IDs and aggregate reports; no customer contact/order contents shown to partners | Data purposes, legal basis, retention/deletion schedule, processors and international transfers, statutory exceptions |
+| Rights / program termination | Existing relation and finance facts remain protected when acquisition is disabled | Surviving lifetime rights if company/program/service ends; termination notice, accrued balances and remedy/appeals |
+| Advertising and overseas payouts | Disclosure examples are drafts; country/type policy and independent tax/account clearance guards exist | Approved channel/language text, launch countries/JPY rail, invoicing, withholding/reporting and private evidence storage |
+
+All rows remain **PENDING HUMAN REVIEW**. UI or database approval fixtures are not legal/privacy/tax approval. The fixed 1% Lifetime policy does not authorize retroactively rewriting a 2% or 1–3% historical order snapshot.
+
 ## Recording approved decisions
 
 Before submitting or approving each policy, complete every register field above: named accountable owner, evidence document/version, effective date, and explicit unresolved exceptions (write “None” only when the reviewer confirms none). Use Affiliate Center → Release policies to submit the kind, country/global scope, version, effective/expiry time, private document reference and decision JSON. Record the human approver and signed evidence in the referenced document. Another administrator approves; self-approval is denied. Country decisions contain `partner_types` and `payout_currency: "JPY"`; settlement basis is `confirmed_before_month_end`; return-hold decision uses `days: 30` only after approval. If a required register field is missing, keep the decision pending and do not infer approval from an RPC record.
