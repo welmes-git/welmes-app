@@ -92,7 +92,7 @@ dist/client/assets/cn2t-DDyjQPTw.js                      1,100.39 kB │ gzip: 4
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 2.88s
+✓ built in 2.80s
 
 > my-app@0.0.0 build:server
 > vite build --ssr src/entry-server.tsx --outDir dist/server
@@ -188,7 +188,7 @@ dist/server/assets/SupplyEvidence-BU_3jxeB.js               81.18 kB
 dist/server/assets/AdminLanguageProvider-CtrJCh8p.js       136.88 kB
 dist/server/assets/AdminDashboard-CS8FUm4r.js              426.88 kB
 dist/server/entry-server.js                              1,885.36 kB
-✓ built in 607ms
+✓ built in 578ms
 
 > my-app@0.0.0 build:catalog
 > vite build --ssr src/lib/catalogQuery.ts --outDir dist/catalog
@@ -198,23 +198,23 @@ transforming...
 ✓ 6 modules transformed.
 rendering chunks...
 dist/catalog/entry-server.js  47.43 kB
-✓ built in 87ms
+✓ built in 83ms
 {"seoManifest":"preserved","reason":"fetch failed"}
 {"sourceCacheBuckets":60,"compressedBytes":9195632}
-✔ canonical product URL returns complete server HTML without private price fields (195.14825ms)
-✔ legacy and incorrect slug routes return permanent canonical redirects (2.741084ms)
-✔ unknown product returns a real HTTP 404 with noindex (1.172542ms)
-✔ inactive review-required product is rendered noindex and excluded from sitemap (5.641375ms)
-✔ sitemap and robots expose only canonical crawl routes (1.72125ms)
-✔ home, brand directory, brand shop and buying guide expose useful content without JavaScript (35.308417ms)
-✔ static landing pages are in the sitemap and missing brands return real 404s (1.976083ms)
-✔ llms is a text resource, and account pages are explicitly excluded from indexing (0.966666ms)
-✔ localized pages are rendered in their URL language, preserve English aliases and cache by URL (15.854667ms)
-✔ language sitemap index and language-only files expose translated landings and omit incomplete products (1.349958ms)
-✔ concurrent locale renders do not leak another request language into shared SSR state (62.009375ms)
-✔ unknown localized pages and products return real 404 with matching language and recovery destinations (4.601625ms)
-✔ buyer and admin quotation and trade-document routes survive direct navigation as private SPA shells (7.582458ms)
-✔ Google OAuth callback is served as a private no-store route shell (0.418083ms)
+✔ canonical product URL returns complete server HTML without private price fields (186.397708ms)
+✔ legacy and incorrect slug routes return permanent canonical redirects (2.500583ms)
+✔ unknown product returns a real HTTP 404 with noindex (1.013833ms)
+✔ inactive review-required product is rendered noindex and excluded from sitemap (5.516375ms)
+✔ sitemap and robots expose only canonical crawl routes (1.915209ms)
+✔ home, brand directory, brand shop and buying guide expose useful content without JavaScript (33.932833ms)
+✔ static landing pages are in the sitemap and missing brands return real 404s (1.885875ms)
+✔ llms is a text resource, and account pages are explicitly excluded from indexing (0.98075ms)
+✔ localized pages are rendered in their URL language, preserve English aliases and cache by URL (15.459667ms)
+✔ language sitemap index and language-only files expose translated landings and omit incomplete products (1.209ms)
+✔ concurrent locale renders do not leak another request language into shared SSR state (57.150125ms)
+✔ unknown localized pages and products return real 404 with matching language and recovery destinations (3.381042ms)
+✔ buyer and admin quotation and trade-document routes survive direct navigation as private SPA shells (7.261083ms)
+✔ Google OAuth callback is served as a private no-store route shell (0.414875ms)
 ℹ tests 14
 ℹ suites 0
 ℹ pass 14
@@ -222,4 +222,4 @@ dist/catalog/entry-server.js  47.43 kB
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 432.547792
+ℹ duration_ms 411.774875

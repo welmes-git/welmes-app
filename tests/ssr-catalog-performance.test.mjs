@@ -36,7 +36,7 @@ test('public product cache coalesces reads, refreshes briefly stale data and nev
  await assert.rejects(load(7,{env}),/database unavailable/);
  fail=false;
  const refreshed=await load(7,{env});
- assert.equal(refreshed.name,'Public item 3');
+ assert.equal(refreshed.name,'Public item 4');
 
  let privateCalls=0;
  const unsafe=createPublicProductLoader({load:async()=>{privateCalls++;return {id:8,wholesalePrice:123};}});

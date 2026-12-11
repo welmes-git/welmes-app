@@ -264,8 +264,8 @@ async function loadPublicProductFromSource(id, options = {}) {
 // A Vercel function instance can serve several requests before it is retired.
 // Keep only the anonymous products_public projection here: prices, member data,
 // referral cookies and attribution never enter this cache. Short freshness
-// limits catalogue staleness; stale data is served only while a refresh is in
-// flight or after a transient database failure.
+// limits catalogue staleness; bounded stale data is served after a refresh
+// fails. Await refreshes so a serverless response never strands background work.
 export function createPublicProductLoader({
   now = Date.now,
   maxEntries = 512,
@@ -318,11 +318,9 @@ export function createPublicProductLoader({
       cache.set(key, entry);
       return entry.value;
     }
-    if (entry?.pending) return entry.value && entry.staleUntil > now() ? entry.value : entry.pending;
+    if (entry?.pending) return entry.pending;
     entry ||= {};
-    const pending = refresh(cache, key, productId, options, entry);
-    if (entry.value && entry.staleUntil > now()) return entry.value;
-    return pending;
+    return refresh(cache, key, productId, options, entry);
   };
 }
 

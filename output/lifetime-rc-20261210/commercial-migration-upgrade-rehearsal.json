@@ -1,0 +1,77 @@
+{
+  "observed_at": "2026-12-11T07:30:21.961Z",
+  "scope": "Isolated PGlite upgrade simulation; fresh WELMES schema through 20270113 plus synthetic legacy affiliate/account/product/rule/ledger rows; apply exact 20270114–20270120 delta only; no remote URL or credentials used.",
+  "baseline_migrations": [
+    "20270110_affiliate_cutoff_negative_carry.sql",
+    "20270111_affiliate_snapshot_recovery.sql",
+    "20270112_affiliate_report_time_ranges.sql",
+    "20270113_server_read_grants.sql"
+  ],
+  "delta_migrations": [
+    {
+      "file": "20270114_affiliate_lifetime_acquisition.sql",
+      "sha256": "4b6476fcd4333055e2b103902afadc743e2a61f0d9049df0c60d9379168b0171"
+    },
+    {
+      "file": "20270115_affiliate_lifetime_commission.sql",
+      "sha256": "c433d44b6c9c74472eb59a74edce419581fcf49ccaa15ee5feb0f0ca65fdb9cd"
+    },
+    {
+      "file": "20270116_affiliate_lifetime_reporting.sql",
+      "sha256": "8851e1cc7a37769d2038f2a1bb489fb14f9555484d24bd6c0e76cd31cf1a5fa2"
+    },
+    {
+      "file": "20270117_affiliate_lifetime_rate_boundary.sql",
+      "sha256": "7a7ebdbbc87f568d8ec04d9e63123e3e8c0a8b1705e8dbcb5152c91138393c71"
+    },
+    {
+      "file": "20270118_affiliate_admin_report_load.sql",
+      "sha256": "7b95e96bad3b1c26c0669b2b5dc0b06df9671ae58c30a3346d83c839cbdd61b0"
+    },
+    {
+      "file": "20270119_member_review_status_grant.sql",
+      "sha256": "6cead086d70bbbe91217d1af2cff1a63cd56185370d285a6359f0718c2c5802e"
+    },
+    {
+      "file": "20270120_affiliate_release_integrity_monitor.sql",
+      "sha256": "5df5e945937fe5263a4b57080f77932e53b5a8526147ad85aea0312fd34f65b6"
+    }
+  ],
+  "before": {
+    "applications": 1,
+    "accounts": 1,
+    "product_rules": 1,
+    "product_rate_bps": 200,
+    "ledger_rows": 1,
+    "ledger_net_minor": 100,
+    "ledger_digest": "0d99e0bc3393c4808795d1d5d8e60360",
+    "accounts_digest": "b02daf87ace100ba21504987f7c80b90",
+    "product_rules_digest": "d24ed3d1f6d5abce3bea2654b5fc5455"
+  },
+  "after": {
+    "applications": 1,
+    "accounts": 1,
+    "product_rules": 1,
+    "product_rate_bps": 200,
+    "ledger_rows": 1,
+    "ledger_net_minor": 100,
+    "ledger_digest": "0d99e0bc3393c4808795d1d5d8e60360",
+    "accounts_digest": "b02daf87ace100ba21504987f7c80b90",
+    "product_rules_digest": "d24ed3d1f6d5abce3bea2654b5fc5455",
+    "acquisition_enabled": false,
+    "invitation_enabled": false,
+    "lifetime_relations": 0,
+    "lifetime_policies": 0
+  },
+  "existing_application_account_rule_and_ledger_hashes_preserved": true,
+  "activation_flags_remain_closed": true,
+  "legacy_product_rate_remains_200bps_until_explicit_activation": true,
+  "lifetime_relations_created": 0,
+  "lifetime_policy_created": 0,
+  "passed": true,
+  "limitations": [
+    "This exercises the known local 20270113 migration baseline, not a fresh restore of the current Production database.",
+    "A fresh encrypted Production backup, exact current remote function/grant/RLS/index comparison and restore/forward bundle rehearsal remain mandatory before deployment.",
+    "PGlite and synthetic historical rows do not certify PostgreSQL 17 Production scale."
+  ]
+}

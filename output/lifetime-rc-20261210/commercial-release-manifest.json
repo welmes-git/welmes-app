@@ -139,5 +139,31 @@
     "three_admin_files_integrated_for_lifetime": true,
     "dry_merge_conflicts": 13,
     "main_or_original_worktree_changed": false
+  },
+  "migration_delta_rehearsal": {
+    "environment": "isolated PGlite, exact local baseline through 20270113; synthetic historical affiliate account, 200bps product rule, and +¥100 append-only ledger",
+    "applied_delta": [
+      "20270114_affiliate_lifetime_acquisition.sql",
+      "20270115_affiliate_lifetime_commission.sql",
+      "20270116_affiliate_lifetime_reporting.sql",
+      "20270117_affiliate_lifetime_rate_boundary.sql",
+      "20270118_affiliate_admin_report_load.sql",
+      "20270119_member_review_status_grant.sql",
+      "20270120_affiliate_release_integrity_monitor.sql"
+    ],
+    "passed": true,
+    "preserved": [
+      "historical application/account counts and hashes",
+      "existing 200bps product rule and hash",
+      "legacy ledger count/net/hash"
+    ],
+    "flags_off": true,
+    "new_lifetime_relations": 0,
+    "new_lifetime_policies": 0,
+    "evidence": "commercial-migration-upgrade-rehearsal.json",
+    "limitations": [
+      "Does not restore the current Production native backup.",
+      "Production current-schema function/grant/RLS/index compare and fresh backup restore rehearsal remain open."
+    ]
   }
 }

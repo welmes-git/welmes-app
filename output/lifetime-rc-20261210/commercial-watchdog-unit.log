@@ -1,16 +1,16 @@
-✔ watchdog accepts the staging health response schema and sends health credentials (0.788583ms)
-✔ watchdog reports a redacted HTTP 401 error (0.176583ms)
-✔ watchdog reports a redacted HTTP 403 error (0.048875ms)
-✔ watchdog maps a timed out request to a redacted timeout code (0.073208ms)
-✔ watchdog rejects an unhealthy worker response (0.076625ms)
-✔ watchdog rejects invalid target URLs before making a request (0.058916ms)
-✔ watchdog requires both staging credentials before making a request (0.0505ms)
-✔ watchdog rejects missing or malformed health timestamps (0.125833ms)
-✔ watchdog hides transport error details (0.082458ms)
-✔ watchdog CLI exits non-zero and prints only a redacted error code (69.665708ms)
-✔ watchdog independently rejects stale, replayed and future healthy heartbeats (0.520833ms)
-✔ independent watchdog opens once, suppresses repeats, retries mail and resolves after two healthy observations (1.031458ms)
-✔ website or Auth failure is detected even when the worker is healthy, with no account writes (0.183042ms)
+✔ watchdog accepts the staging health response schema and sends health credentials (0.77675ms)
+✔ watchdog reports a redacted HTTP 401 error (0.177625ms)
+✔ watchdog reports a redacted HTTP 403 error (0.047708ms)
+✔ watchdog maps a timed out request to a redacted timeout code (0.072417ms)
+✔ watchdog rejects an unhealthy worker response (0.074833ms)
+✔ watchdog rejects invalid target URLs before making a request (0.056959ms)
+✔ watchdog requires both staging credentials before making a request (0.050042ms)
+✔ watchdog rejects missing or malformed health timestamps (0.127417ms)
+✔ watchdog hides transport error details (0.090958ms)
+✔ watchdog CLI exits non-zero and prints only a redacted error code (71.730417ms)
+✔ watchdog independently rejects stale, replayed and future healthy heartbeats (0.460667ms)
+✔ independent watchdog opens once, suppresses repeats, retries mail and resolves after two healthy observations (0.932166ms)
+✔ website or Auth failure is detected even when the worker is healthy, with no account writes (0.167333ms)
 ℹ tests 13
 ℹ suites 0
 ℹ pass 13
@@ -18,4 +18,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 154.749
+ℹ duration_ms 157.523834
