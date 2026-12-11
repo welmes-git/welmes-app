@@ -72,5 +72,13 @@
     "drill_final": false,
     "production_no_fault": true,
     "observer_actual_cron": "14:31/14:33 and14:41/14:43UTCsucceededhealthy"
-  }
+  },
+  "self_monitor_fault_drill": {
+    "evidence": "activation-watchdog-self-monitor-drill.json",
+    "scope": "rollback-onlysyntheticHTTP404; realrequiredProductionjobsnotinterrupted",
+    "result": "oneopen/oneoutboxdelivery;repeatedfaultdedup;realhealthyresponse\u2192resolved/oneoutboxdelivery;allrolledback;nomail",
+    "actual_normal_cron": "14:31/33 and14:41/43succeeded"
+  },
+  "final_jobs_last_observed": "2026-12-11T14:48:06Z; all3enabledlastStatus1; validhealthURLs",
+  "dedup_scope": "Newcorrected503incident exactly1failuremail+1recoverymail; earlierURL404incidentmultiplefaultsonefailuremail; existingResenddedupandobserverrollbackdedupreused."
 }

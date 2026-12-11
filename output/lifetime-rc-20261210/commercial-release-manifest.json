@@ -509,7 +509,7 @@
     "actual_payout": "NO GO \u2014 DEFERRED \u2014 FIRST PAYOUT GATE",
     "source_split": "Website source main1d4dcb1; minimal boolean healthEdge source9c1db2b; legal draft edits local/unpublished",
     "watchdog_result": "ACCEPTED alternate automatic200\u2192Staging503fault\u2192actualfailureinbox\u2192200recovery\u2192actualrecoveryinbox; nativeGitHub0 remains truthful",
-    "completed_at": "2026-12-11T14:44:54.990255+00:00"
+    "completed_at": "2026-12-11T14:48:43.607560+00:00"
   },
   "alternate_watchdog_acceptance": {
     "at": "2026-12-11T14:44:15.665848+00:00",
@@ -585,6 +585,14 @@
       "drill_final": false,
       "production_no_fault": true,
       "observer_actual_cron": "14:31/14:33 and14:41/14:43UTCsucceededhealthy"
-    }
+    },
+    "self_monitor_fault_drill": {
+      "evidence": "activation-watchdog-self-monitor-drill.json",
+      "scope": "rollback-onlysyntheticHTTP404; realrequiredProductionjobsnotinterrupted",
+      "result": "oneopen/oneoutboxdelivery;repeatedfaultdedup;realhealthyresponse\u2192resolved/oneoutboxdelivery;allrolledback;nomail",
+      "actual_normal_cron": "14:31/33 and14:41/43succeeded"
+    },
+    "final_jobs_last_observed": "2026-12-11T14:48:06Z; all3enabledlastStatus1; validhealthURLs",
+    "dedup_scope": "Newcorrected503incident exactly1failuremail+1recoverymail; earlierURL404incidentmultiplefaultsonefailuremail; existingResenddedupandobserverrollbackdedupreused."
   }
 }

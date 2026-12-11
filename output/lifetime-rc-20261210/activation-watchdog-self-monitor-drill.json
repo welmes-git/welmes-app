@@ -1,0 +1,38 @@
+{
+  "scope": "Rollback-only alternative-observer404/faultdedup/recovery; realProductionjobsuntouched; no mail emitted",
+  "rows": [
+    {
+      "evidence": {
+        "dedup": {
+          "open_incidents": 1,
+          "opened_deliveries": 1
+        },
+        "fault": {
+          "healthy": false,
+          "http_status": 404,
+          "observed_at": "2026-12-11T14:48:04.599249+00:00",
+          "required_jobs": 2,
+          "scope": "Independent Supabase observer of cron-job.org production website and financial/Auth health schedules"
+        },
+        "recovery": {
+          "healthy": true,
+          "http_status": 200,
+          "observed_at": "2026-12-11T14:48:04.599249+00:00",
+          "required_jobs": 2,
+          "scope": "Independent Supabase observer of cron-job.org production website and financial/Auth health schedules"
+        },
+        "repeated_fault": {
+          "healthy": false,
+          "http_status": 404,
+          "observed_at": "2026-12-11T14:48:04.599249+00:00",
+          "required_jobs": 2,
+          "scope": "Independent Supabase observer of cron-job.org production website and financial/Auth health schedules"
+        },
+        "resolved": {
+          "open_incidents": 0,
+          "resolved_deliveries": 1
+        }
+      }
+    }
+  ]
+}

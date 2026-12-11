@@ -18,5 +18,7 @@
   "affiliate_cookie_secret_present": false,
   "google_status": "Previously verified disabled; remain outside required pilot if email-only; separate approved activation if offered",
   "google_auth_flag_name": "VITE_GOOGLE_AUTH_ENABLED",
-  "google_auth_flag_present": false
+  "google_auth_flag_present": false,
+  "historical_scope": "Before owner authorization; cookie secret absent at13:41UTC, later registered safely and redeployed",
+  "current_evidence": "activation-cookie-secret-registered.json and activation-cookie-secret-deployment.json"
 }
