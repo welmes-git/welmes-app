@@ -1,8 +1,8 @@
 # Lifetime Affiliate 전환·복구 Runbook
 
-2026-12-11 후속 기록 · reviewed Staging Release Candidate · 운영 공개 NO GO.
+2026-12-11 Commercial Readiness final code RC de72d5136936e8ab6d1503645c94d356bcb81430. Staging dpl_BjYxWmRsWJGPfLvb1vNX7MCfcZCA, READY, custom staging, SSR hnd1.
 
-최종 코드 `dd3c02f64da9dcad55b0bf9452962e067af404f6`, Staging migration `20270120`·Edge worker8. Hosted Google 잔여 사례, 결함 수정, 금융 누락 모니터·실제 장애/복구 알림·규모별 성능을 확인했다. 신규 획득·초대는 닫혀 있고 실제 관계3건·금융 원장과 불변1% 경계를 보존한다. 동일 주문의 정상 월 정산·가상 지급·지급 후 환불 및 운영 수락은 미완료다. 자세한 상태와 미검증은 [최신 보고서](LIFETIME_AFFILIATE_REPORT_2026-12-10.md)를 따른다.
+Full regression713/0/0, SSR14/0/0, admin browser13, Watchdog13, build/lint/API types and125 migration preflight passed. Acquisition/invitations remain closed and existing referral/ledger history is preserved. Normal month-close/virtual payout/after-payout provider refund remains DEFERRED — FIRST PAYOUT GATE. See the current report and release manifest.
 
 ## Current release
 
@@ -12,13 +12,13 @@
 
 Independent verdicts: **Deployment NO GO / Commercial Launch NO GO / First Payout NO GO — DEFERRED — FIRST PAYOUT GATE**. The 2027-01-01 time-dependent payout exercise is deferred by the user, does not stop other release work, and must pass before the first real commission payout.
 
-Current implementation candidate before the integrated admin/Watchdog follow-up: SHA dbdcbd4e68c9773023cd0b4e75f6207620cc7e68. Record the final integrated SHA and READY Staging deployment here after the final full regression.
+Final integrated RC: de72d5136936e8ab6d1503645c94d356bcb81430. Staging deployment dpl_BjYxWmRsWJGPfLvb1vNX7MCfcZCA at https://welmes-dmxtdg69x-welmes0001-8815s-projects.vercel.app. See [release manifest](../output/lifetime-rc-20261210/commercial-release-manifest.json).
 
 - Latest verified Production Vercel deployment: dpl_HnqViYdcFvyg3mtDVarguWNcxCrZ; source SHA f40ac79627dd9fb268b18b8aedf3093ecedcfb3d; source branch work/affiliate-admin-staging-20261210. The Production upload included Administrator UI changes that were uncommitted in the preserved release checkout. The Lifetime candidate began at common parent 1902ea7 and has 18 later commits. The candidate now integrates that Administrator UI and must be compared against the exact Production upload manifest.
 - The active Production source SHA was recovered from Vercel deployment metadata and the local preserved release checkout; the remote Git host does not advertise the old SHA. The old checkout also contains a separate worktree with uncommitted admin changes.
 - Last read-only Production database baseline: Supabase thookpcnwjbtjoiyzesh, 123 public tables, no migration ledger, Lifetime schema/functions absent, approved policies0, all affiliate flags closed, hold NULL and ledger0/¥0. Staging is zkzxrpfmoskwhitkaudu in Tokyo ap-northeast-1, with preserved referrals3 and ledger22/net ¥5,780; Lifetime acquisition and invitations remain false, approved policies0 and hold NULL.
 - Exact additive Production migration set is 20270114–20270120 (7 files); the existing 32-file bundle through 20270113 is already applied per the prior deployment record. Compare exact file SHA, prerequisites, current object/function hashes and grants, then create a fresh encrypted Production backup and current-schema restore/rehearsal. The 2026-12-09 backup/rehearsal is historical. Do not re-run all SQL or invent a migration ledger.
-- Staging final SSR function hnd1 matches Supabase Tokyo. The 30-read synthetic product fixture p50/p95/p99 TTFB is 83/1,542/1,595ms, zero errors, at concurrency2. There is no indexable catalogue item in Staging; public CDN behavior, real public product SEO page, sustained 50-user/3x peak, global field LCP and mobile purchase remain open.
+- Staging final SSR function hnd1 matches Supabase Tokyo. The 30-read synthetic product fixture p50/p95/p99 TTFB is 79/1,419/1,836ms, zero errors, at concurrency2. There is no indexable catalogue item in Staging; public CDN behavior, real public product SEO page, sustained 50-user/3x peak, global field LCP and mobile purchase remain open.
 - Before integration the complete isolated PostgreSQL regression was 709 PASS / 0 FAIL / 0 SKIP. Post-integration focused admin browser13, Watchdog13, policy/ops16, SSR/cache23, mobile public route1, build/lint/API types and migration preflight passed. The final integrated source regression is now 713 PASS / 0 FAIL / 0 SKIP; SSR14/14, build/lint/API types and migration preflight also passed.
 
 | Operator action | Required completion evidence |
@@ -35,6 +35,7 @@ Current implementation candidate before the integrated admin/Watchdog follow-up:
 | First payout gate | After 2027-01-01, verify normal month close, virtual no-transfer payout and provider refund-after-payout on the retained Hosted order or approved equivalent, using the normal calendar/policies/reviews. No date/threshold/reviewer bypass. Block first real payout until PASS. |
 | Separate authorizations | Production code+schema deployment with flags off; limited acquisition activation; public launch/terms publication; and first real payout require separate explicit approvals. |
 
+The exact Production source comparison preserved six admin support files byte-identically; AffiliateCenter and the two admin locale maps integrate Lifetime additions. A dry merge of f40ac79 and the final RC reports13 expected overlap conflicts, concentrated in shared policy/Watchdog/admin sources and documents; the protected main worktree was not merged or modified.
 ## 적용 전
 
 1. [검증 보고서](LIFETIME_AFFILIATE_REPORT_2026-12-10.md)와 남은 출시 차단 조건을 검토한다. 원격 운영 배포·DB 쓰기·실제 결제/환불/송금/알림은 별도 승인 대상이다.
