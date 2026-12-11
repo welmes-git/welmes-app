@@ -29,6 +29,12 @@ test('stale heartbeats, financial anomalies, missing fields and auth outages fai
     assert.equal(r.status, 503); assert.deepEqual(await r.json(), {healthy: false});
   }
 });
+test('synthetic verdict can affect only the explicitly bound isolated Staging project', async () => {
+  const staging = await affiliatePublicHealth(request(), {...setup(), stagingDrill: true, projectRef: 'zkzxrpfmoskwhitkaudu'});
+  assert.equal(staging.status, 503);
+  const production = await affiliatePublicHealth(request(), {...setup(), stagingDrill: true, projectRef: 'thookpcnwjbtjoiyzesh'});
+  assert.equal(production.status, 200);
+});
 test('transport errors and disallowed methods never leak private details or run mutations', async () => {
   const failed = await affiliatePublicHealth(request(), {...setup(), rpc: () => {throw Error('PRIVATE-SECRET');}});
   assert.equal(await failed.text(), '{"healthy":false}');

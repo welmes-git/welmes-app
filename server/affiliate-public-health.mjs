@@ -1,8 +1,12 @@
 // Public boolean-only projection for an independent availability monitor.
 // No worker action, ledger write, identity, count or credential is returned.
-export async function affiliatePublicHealth(request, {rpc, authHealth, now = Date.now}) {
+export async function affiliatePublicHealth(request, {rpc, authHealth, now = Date.now, projectRef, stagingDrill = false}) {
   const headers = {'cache-control': 'no-store', 'x-content-type-options': 'nosniff'};
   if (request.method !== 'GET') return Response.json({healthy: false}, {status: 405, headers: {...headers, allow: 'GET'}});
+  // Operator-controlled synthetic verdict only; never affect Production or work.
+  if (stagingDrill === true && projectRef === 'zkzxrpfmoskwhitkaudu') {
+    return Response.json({healthy: false}, {status: 503, headers});
+  }
   try {
     const [worker, integrity, auth] = await Promise.all([
       rpc('affiliate_worker_health'), rpc('affiliate_integrity_health'), authHealth(),
