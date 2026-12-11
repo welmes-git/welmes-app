@@ -1,0 +1,29 @@
+{
+  "authorization": "User autonomous activation delegation in current session,2026-12-11; business policies explicitly approved; no professional opinion claimed",
+  "production_admin": "285dd21b-4385-43cf-83aa-a8c858f7b707",
+  "policies": {
+    "lifetime_referral": {
+      "rate_bps": 100,
+      "duration": "lifetime",
+      "referral_model": "first_valid_touch",
+      "priority": "product_first",
+      "terms_version": "lifetime-1",
+      "future_eligible_product_rate_bps": 100,
+      "historical_snapshots_preserved": true
+    },
+    "settlement": {
+      "basis": "confirmed_before_month_end",
+      "currency": "JPY",
+      "timezone": "Asia/Tokyo",
+      "minimum_payout_minor": 1000,
+      "scheduled_transfer_day_next_month": 15,
+      "below_minimum": "carry_forward",
+      "jp_bank_fees": "WELMES",
+      "actual_payout": "disabled pending first payout gate and separate approval"
+    },
+    "return_hold": {
+      "days": 30,
+      "basis": "last evidenced delivery; longer mandatory window/dispute holds protected"
+    }
+  }
+}

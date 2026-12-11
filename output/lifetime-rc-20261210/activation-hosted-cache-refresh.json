@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-11T14:15:36.846611+00:00",
+  "change_at": "2026-12-11T14:13:14.76498Z",
+  "new_title_visible": false,
+  "status_ttfb": "200 0.080022",
+  "selected_headers": {
+    "age": "278",
+    "cache-control": "public, max-age=0",
+    "server-timing": "product-load;dur=1126.1, product-render;dur=49.3, product;dur=1175.4",
+    "x-vercel-cache": "HIT"
+  },
+  "purge_performed": false,
+  "interpretation": "At14:15:36 original CDN object still served within300s TTL. At14:16:23 age325 STALE triggered background revalidation; at14:16:49 new title HIT. See expiry/revalidated artifacts. No maximum stale/purge/capacity guarantee."
+}

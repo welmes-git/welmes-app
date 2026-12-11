@@ -1,0 +1,54 @@
+{
+  "reviewed_at": "2026-12-11T14:33:02.498889+00:00",
+  "basis": "Japan WELMES\u682a\u5f0f\u4f1a\u793e; official CAA/PPC/e-Gov sources and existing actual code/terms/privacy; not an external professional opinion",
+  "applied_business_decisions": "activation-business-policy-authority.json",
+  "professional_review_received": false,
+  "effective_terms_published": false,
+  "confirmed_rules": [
+    "Advertiser-directed third-party promotions must be identifiable as advertising; WELMES advertiser responsibility retained",
+    "Contract offer/acceptance, standard-term changes and lawful setoff are subject to CivilCode conditions",
+    "APPI purposes/safeguards/processor supervision/unneeded-data erasure and foreign-processing route must match actual processing",
+    "Covered freelance service remuneration generally has60day due date; inspection/minimum threshold not blanket extension",
+    "IncomeTax withholding depends on recipient/activity/domestic-source classification; no universal0% or10.21% rule assumed"
+  ],
+  "launch_blockers": [
+    {
+      "owner": "Japanese lawyer",
+      "question": "Classify actual affiliate contract/partner types, remuneration service receipt date and applicability of FreelanceAct2-5/termination. Resolve possible30day delivery hold+next-month15th/minimum carry conflict with60day deadline; preserve historical rights."
+    },
+    {
+      "owner": "Japanese lawyer",
+      "question": "Finalize lifetime programme/service termination/succession/death/account deletion, proportional fraud hold/appeal and post-payout offset clauses."
+    },
+    {
+      "owner": "Privacy owner/counsel",
+      "question": "Verify actual providerDPA/subprocessor/support countries and APPI28 route, unused immutable touch/intent retention and practicable deletion/anonymization; do not claim implemented erasure."
+    },
+    {
+      "owner": "Tax adviser/finance",
+      "question": "Classify JP resident individual/corporate activities and invoices/consumption tax/withholding/reporting/recipient clearance; defer foreign cohorts individually."
+    },
+    {
+      "owner": "Company operator",
+      "question": "Provide verified registered address and actual responsible privacy contact/processor facts; assign real independent admin and backup, not more business approval."
+    }
+  ],
+  "minimum_adjustment_proposed": "Apply legally earlier remuneration deadlines to affected classified cohort rather than a general hold/minimum override; keep unclear external cohorts disabled until reviewed. First-payout testing cannot extend a legally due obligation. No major policy switch made without classification.",
+  "country_scope": "No foreign approval assumed; JP is not blocked solely by foreign countries, but currently has unresolved domestic contract/privacy/tax evidence.",
+  "official_source_manifest": "legal-official/source-manifest.json",
+  "source_fetch_limits": [
+    "NTA503; statutory text read viaeGov",
+    "JFTCexplainer403; FreelanceAct text read viaeGov"
+  ],
+  "current_verdict": "Commercial NO GO until genuine prerequisites; delegated conditional launch authority persists",
+  "policies_database_state": {
+    "owner_authorization": "approved",
+    "lifetime_referral": "pending independent review",
+    "settlement": "pending independent review",
+    "return_hold": "pending independent review",
+    "settings_hold_days": null,
+    "active_direct_rate_bps": null,
+    "dormant_pilot_direct_rate_bps": 200,
+    "reason": "Only1realProductionadministrator and existing system requires separate reviewer; no invented identity/bypass"
+  }
+}

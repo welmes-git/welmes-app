@@ -1,0 +1,55 @@
+[
+  {
+    "evidence": {
+      "business_policies": [
+        {
+          "kind": "lifetime_referral",
+          "status": "pending",
+          "version": "OWNER-DECISION-20261211"
+        },
+        {
+          "kind": "return_hold",
+          "status": "pending",
+          "version": "OWNER-DECISION-20261211"
+        },
+        {
+          "kind": "settlement",
+          "status": "pending",
+          "version": "OWNER-DECISION-20261211"
+        }
+      ],
+      "current_settings": {
+        "applications_open": false,
+        "attribution_enabled": false,
+        "attribution_window_hours": 24,
+        "b2b_quote_attribution_enabled": false,
+        "campaigns_enabled": false,
+        "commission_return_hold_days": null,
+        "cross_device_enabled": false,
+        "default_direct_rate_bps": 200,
+        "default_indirect_rate_bps": 100,
+        "direct_commission_enabled": false,
+        "id": true,
+        "indirect_commission_enabled": false,
+        "international_payouts_enabled": false,
+        "invitation_links_enabled": false,
+        "lifetime_acquisition_enabled": false,
+        "lifetime_policy_started_at": null,
+        "link_creation_enabled": false,
+        "minimum_payout_minor": 1000,
+        "payout_requests_enabled": false,
+        "policy_version": "pilot-1",
+        "program_public": false,
+        "settlement_currency": "JPY",
+        "settlement_timezone": "Asia/Tokyo",
+        "updated_at": "2026-12-09T16:16:55.928786+00:00"
+      },
+      "ledger": {
+        "net": 0,
+        "rows": 0
+      },
+      "referrals": 0,
+      "reviewer_count": 1
+    }
+  }
+]

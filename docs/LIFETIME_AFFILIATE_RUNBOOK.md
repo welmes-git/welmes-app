@@ -1,5 +1,12 @@
 # Lifetime Affiliate 전환·복구 Runbook
 
+## Final operational result — 2026-12-11 14:44 UTC
+
+**Alternate external Watchdog ACCEPTED.** cron-job.org automatically executed website and boolean Worker/Auth/finance health probes; actual Staging-only synthetic503 twice→one operator Gmail failure receipt14:41:09UTC→normal200→one recovery receipt14:42:13UTC. No job edit during that corrected incident; repeated-failure notification suppression and recovery passed. Production remained healthy, Staging drill=false and all3jobs restored5min. IndependentSupabaseobserver actual14:31/33 and14:41/43UTCcronruns succeeded and confirmed required2Productionjobs healthy. GitHubnative schedule remains0 and is not claimed repaired; alternate replaces its operating role. [Final acceptance](../output/lifetime-rc-20261210/activation-watchdog-acceptance-summary.json). Existing restrictedResend actual mail evidence remains valid; new provider key/password stored only in GitHubSecrets/Vault, raw values absent.
+
+Production appSHA1d4dcb1, same-source secret redeploy dpl_3KddnQWXSkncHLkgzQr9yhkWUTV9 READY. Minimal Edgehealth source9c1db2b targeted4/4pass. Owner policies approved,3submissions pending real independent-admin review, only1admin currentlyexists. HostedStaging technicalPilot1newemailverified100bpsrelation/ledgerhashpreserved and closed; narrowCDNrevalidation accepted, broadcapacity/actualprice-stockedit/fieldCWV not certified. Commercial **NO GO / DISABLED** because Japan-specific professional/privacy/tax and actual company/processor facts remain unresolved; no generic approval request. First Payout **NO GO — DEFERRED — FIRST PAYOUT GATE**. No effective legal draft published and no funds.
+
+
 2026-12-11 Commercial Readiness final merged RC c5c6ec354689867726f7b0e85151581e30af031d; application-source SHA 09a0441a496f8c096935e2fdb6d480bef1f157a1. Final Staging deployment dpl_9VvDXV5oEDYbvcvxW3hjLhwiDFLq is READY at https://welmes-6winhdnam-welmes0001-8815s-projects.vercel.app, custom environment staging, SSR hnd1.
 
 Full regression713/0/0, SSR14/0/0, admin browser13, Watchdog13, migration upgrade rehearsal, build/lint/API types and125 migration preflight passed. Acquisition/invitations remain closed and existing referral/ledger history is preserved. Normal month-close/virtual payout/after-payout provider refund remains DEFERRED — FIRST PAYOUT GATE.
@@ -7,6 +14,22 @@ Full regression713/0/0, SSR14/0/0, admin browser13, Watchdog13, migration upgrad
 ## Current release
 
 <a id="operator-approval-checklist"></a>
+
+## Autonomous activation execution — 2026-12-11 latest
+
+The owner delegated policy decisions/environment setup/conditional launch. Do not ask again for those authorizations. Business policy now approved: Lifetime/product100bps prospectively, ¥1,000JPY carry, JST month-end, next-month15th planned transfer,30day delivery hold, company-paid JP bank fees, overseas after per-country clearance. Existing records/rates protected. Production three policy submissions `OWNER-DECISION-20261211` are pending **independent administrator review**, not pending business permission. Production has only one administrator; do not add/impersonate a second reviewer or bypass the built-in separation of duties.
+
+Production-only AFFILIATE_COOKIE_SECRET generated384bit and stored sensitive; same app SHA1d4dcb1 redeployed as dpl_3KddnQWXSkncHLkgzQr9yhkWUTV9 READY. Existing credentials unchanged. Homepage/product/partners/login200. Acquisition/invitations/payout/all activation flags remainOFF. No effective legal publication.
+
+GitHub native schedules remain missing; owner authorized an alternative. Free cron-job.org account confirmed via operator inbox, no subscription/purchase. Its terms disallow security-critical job secrets, so jobs fetch only public website or boolean-only Supabase `affiliate-public-health`; no worker key, account identifier, order/ledger count is sent. The tiny adapter reads existing health/integrity and Auth settings, performs no processing/financial action and returns onlyhealthy true/false with no-store. Targeted3tests pass. Both Production and Staging Edge adapters deployed; the website and Production health jobs each had a real automatically scheduled200 at14:10UTC. No dispatch run is relabelled native schedule. Final notification/self-monitor acceptance is recorded in the later artifact; prior GitHub stale alarm is not falsely cleared as native recovery.
+
+Hosted Staging technical Pilot: one existing synthetic issuer,1new mailbox-alias identity (within3member/20visit/3session envelope). Real consent→email signup→actual received confirmation→verification produced immutable invitation referral bc6dd205-eaa9-456b-90f0-e2d1c1bab71d at100bps. Existing ledger22/net¥5,780/hash458b7e6a62f2b988731d5b936a6a67d9 preserved. Existing other-product/repeat/product-first/nonduplication evidence reused. No Production signup/order/payment/refund/payout. Staging acquisition/invitation/payout then closed and synthetic policy fixtures suspended; relation and ledger retained. This is a short technical Pilot, not7day sustained or external commercial Pilot.
+
+Synthetic indexable Staging product990992: initial MISS TTFB1.976s;6subsequent concurrency1HIT samples TTFB p50/p95/p99=58/64/64ms,0errors; no wholesale/original/set-price fields. Title update observed old CDN object within300s, STALE atage325, new titleHIT after background revalidation at14:16:49UTC. Fixture metadata restored; no Production edit/load/purge. Public CDN can serve stale content up to its configured300s+3600s window; an admin needing immediate correction uses approved purge/redeployment, not the15sL1 claim. Project-wide cache purge would affect Production too and was not exercised. This closes narrow caching behavior only; sustained50user/3xpeak/fieldCWV remains unaccepted.
+
+Specific professional blockers from official sources: Freelance Act2..5 applicability/service-receipt clock and60day remuneration deadline vs delivery30day/monthly15th/minimum carry; Civil Code termination/succession/setoff; APPI actual processor/cross-border route and enforceable retention/deletion (append-only unneeded touches are not assumed forever legal); recipient-specific withholding/invoice/tax classification. Terms/privacy drafts incorporate settled policies and visible advertising disclosure, with no invented opinion/effective date. Missing registered address and provider support/subprocessor facts are not fabricated. [Policy register and official citations](AFFILIATE_POLICY_APPROVALS.md) contains the review-ready questions. Source copies/hash inventory are in legal-official/source-manifest.json.
+
+Commercial launch remains NO GO due these unresolved Japan-specific conditions, independent review and capacity acceptance. Overseas unreviewed countries are excluded rather than treated as a blanket reason to block a cleared cohort; no cohort currently has the required Japan classification/processing evidence. First payout stays NO GO — DEFERRED — FIRST PAYOUT GATE. The delegated conditional activation is standing authorization once genuine prerequisites pass; no further generic launch permission is requested.
 
 ## Operator approval checklist — 최종 활성화 승인 (2026-12-11)
 
@@ -33,7 +56,7 @@ Production은 **DEPLOYED**, SHA `1d4dcb14368adeb97746eca711cbd03256341348`. 승�
 
 Resend Sending-only/welmes.business 제한 키, 실제 운영자 Gmail opened1·resolved1 수신, 중복 억제·장애 해제는 기존 증빙을 재사용한다. 새 키·메일·장애 주입은 수행하지 않았다. Supabase 독립 observer는13:33UTC 정상 실행됐고 missing-schedule 경보는 open 상태다. 수동 해제하지 않는다.
 
-### 최종 승인 체크리스트 — 모두 담당자·증거·시행일 기록
+### Historical predelegation checklist — current owner permission supersedes approval requests
 
 - [ ] **ACT-01 운영/Watchdog:** 첫 native schedule가 Production·Staging 모두 success, 독립 observer 복구. 실명 primary/backup, 대응시간·에스컬레이션 확정.
 - [ ] **ACT-02 운영자/재무:** 향후 상품 제휴까지100bps가 되는 최초 활성화 경계, ¥1,000 최소·JPY/JST 월 마감·이월, 송금일/비용, 반품 보류기간 승인. 기존 주문·원장 소급 변경 금지. 활성화 후 OFF로 경계를 되돌릴 수 없음을 수락.

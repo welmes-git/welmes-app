@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-11T14:44:15.665848+00:00",
+  "state": "ACCEPTED \u2014 independent alternate automatic execution and actual fault/dedup/recovery mail; native GitHub remains absent",
+  "provider": "cron-job.org free tier",
+  "account": "welmes0001@gmail.com",
+  "production_jobs": [
+    9058306,
+    9058325
+  ],
+  "staging_acceptance_job": 9058358,
+  "current_cadence": "All3jobs every5min",
+  "target_keys_sent": false,
+  "response_storage": false,
+  "new_api_key_scope": "Provider offers account API key; limited to monitoring-account resources, no app/finance access; store in GithubSecret WELMES_CRONJOB_OBSERVER_API_KEY and ProductionVault welmes_cronjob_observer_api_key",
+  "account_password_store": "GitHubSecret WELMES_CRONJOB_ACCOUNT_PASSWORD",
+  "new_paid_contract": false,
+  "existing_resend_key_altered": false,
+  "existing_resend_evidence_reused": true,
+  "failure_mail": {
+    "id": "1a26581267f69c3e",
+    "at": "2026-12-11T14:28:12Z",
+    "subject": "Cronjob failed: WELMES Staging watchdog acceptance",
+    "gmail_inbox_received": true
+  },
+  "synthetic_scope": "OnlyStagingmonitor URL switched to nonexistent path; actual app/worker/finance never interrupted; restored original URL",
+  "production_healthy_throughout": true,
+  "native_github_schedule": "Still0; not claimed repaired",
+  "independent_observer": "Supabase10min request/check; real14:31/14:33 scheduled success; healthy for required2Productionjobs",
+  "limits": "No uptime guarantee from free provider; recovery mail and long-window behavior distinguished; no automatic financial reprocessing",
+  "provider_edit_behavior": "Public upstream chronos/NodeService.cpp updateJob resets fail_counter/unfiltered_fail_counter on every job edit; URL-change drill produced failure notification but no recovery; not a passed recovery test.",
+  "corrected_drill": "Keep Staging jobURL/config unchanged; toggle only isolated Staging health verdict via guarded AFFILIATE_PUBLIC_HEALTH_STAGING_DRILL; no app/worker/finance outage.",
+  "corrected_failure_mail": {
+    "id": "1a2658d0340b1adc",
+    "at": "2026-12-11T14:41:09Z",
+    "received": "GmailINBOX",
+    "incident": "Stagingbooleanverdict503 after2realautomaticfailures; monitorconfigunchanged"
+  },
+  "corrected_failures": [
+    {
+      "planned": "2026-12-11T14:40:00Z",
+      "actual": "2026-12-11T14:40:21Z",
+      "status": 503
+    },
+    {
+      "planned": "2026-12-11T14:41:00Z",
+      "actual": "2026-12-11T14:41:07Z",
+      "status": 503
+    }
+  ],
+  "staging_drill_final_requested": false,
+  "corrected_recovery_mail": {
+    "id": "1a2658dfda14ed90",
+    "at": "2026-12-11T14:42:13Z",
+    "subject": "Cronjob execution successful: WELMES Staging watchdog acceptance",
+    "gmail_inbox_received": true
+  },
+  "corrected_incident_mail_counts": {
+    "opened": 1,
+    "resolved": 1,
+    "earlier_url_edit_failure_incident": "Separatehistoricalfailuremail; no recoveryPASSclaimed"
+  },
+  "final_staging_drill": false,
+  "final_staging_cadence": "5min",
+  "remaining_limits": "Short acceptance, not long-term uptime guarantee; free provider has no SLA. NativeGitHubabsence preserved as historical issue. API key is account-scoped to monitoring resources, provider offers no finer role; stored securely, no app/customer/financial permission.",
+  "state_transition_proof": {
+    "automatic_healthy": true,
+    "automatic_503_twice": true,
+    "opened_mail_count": 1,
+    "automatic_healthy_twice": true,
+    "resolved_mail_count": 1,
+    "unmodified_monitor_job_during_corrected_incident": true,
+    "drill_final": false,
+    "production_no_fault": true,
+    "observer_actual_cron": "14:31/14:33 and14:41/14:43UTCsucceededhealthy"
+  }
+}

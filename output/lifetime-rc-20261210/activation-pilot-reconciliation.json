@@ -1,0 +1,39 @@
+[
+  {
+    "evidence": {
+      "financial_duplicate_count": 0,
+      "partners": [
+        {
+          "partner_id": "ca8cc32f-ea79-40a6-8f80-41a691465b2c",
+          "ready": false,
+          "referrals": 0
+        },
+        {
+          "partner_id": "828fbd20-e168-4937-9b08-7fcdb76f48c8",
+          "ready": false,
+          "referrals": 0
+        },
+        {
+          "partner_id": "83d91386-2462-4e59-8166-755d8f747410",
+          "ready": false,
+          "referrals": 4
+        },
+        {
+          "partner_id": "d07b7932-9f5e-4a10-af1e-91a46e3b0ba3",
+          "ready": false,
+          "referrals": 0
+        }
+      ],
+      "readiness": {
+        "duplicate_accruals": 0,
+        "failed_payouts": 0,
+        "missing_accruals": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0,
+        "refund_net_mismatches": 0,
+        "stalled_payouts": 0,
+        "unprocessed_webhooks": 0
+      }
+    }
+  }
+]

@@ -1,5 +1,23 @@
 # WELMES Partners operations runbook
 
+## Final operational result — 2026-12-11 14:44 UTC
+
+**Alternate external Watchdog ACCEPTED.** cron-job.org automatically executed website and boolean Worker/Auth/finance health probes; actual Staging-only synthetic503 twice→one operator Gmail failure receipt14:41:09UTC→normal200→one recovery receipt14:42:13UTC. No job edit during that corrected incident; repeated-failure notification suppression and recovery passed. Production remained healthy, Staging drill=false and all3jobs restored5min. IndependentSupabaseobserver actual14:31/33 and14:41/43UTCcronruns succeeded and confirmed required2Productionjobs healthy. GitHubnative schedule remains0 and is not claimed repaired; alternate replaces its operating role. [Final acceptance](../output/lifetime-rc-20261210/activation-watchdog-acceptance-summary.json). Existing restrictedResend actual mail evidence remains valid; new provider key/password stored only in GitHubSecrets/Vault, raw values absent.
+
+Production appSHA1d4dcb1, same-source secret redeploy dpl_3KddnQWXSkncHLkgzQr9yhkWUTV9 READY. Minimal Edgehealth source9c1db2b targeted4/4pass. Owner policies approved,3submissions pending real independent-admin review, only1admin currentlyexists. HostedStaging technicalPilot1newemailverified100bpsrelation/ledgerhashpreserved and closed; narrowCDNrevalidation accepted, broadcapacity/actualprice-stockedit/fieldCWV not certified. Commercial **NO GO / DISABLED** because Japan-specific professional/privacy/tax and actual company/processor facts remain unresolved; no generic approval request. First Payout **NO GO — DEFERRED — FIRST PAYOUT GATE**. No effective legal draft published and no funds.
+
+
+## Lifetime delegated operation — 2026-12-11 latest
+
+Business approval:1% Lifetime and future eligible product;¥1,000JPY minimum/carry;JSTmonth-end;planned next-month15th;30days from evidenced delivery;JPbankfees company-paid;overseas only after country clearance. Existing rights/rates/finance preserved. Monthly cutoff is not automatic transfer authorization. First actual payout staysblocked pending normal-calendar Hosted month-close/no-transfer payout/post-payout-refund test and separate payout approval. No money movement was performed.
+
+Production3policy submissions OWNER-DECISION-20261211 are pending existing independent-admin review, not more business permission. No second administrator is fabricated. Affiliate and Privacy effective versions must not be published while the concrete Freelance Act/CivilCode/APPI/recipient-tax questions in AFFILIATE_POLICY_APPROVALS.md remain unresolved. The possible60day due-date conflict cannot be solved by redefining dates or keeping legally due balances below¥1,000 indefinitely.
+
+Cookie signing secret nowexists as sensitiveProduction env; same-source dpl_3KddnQWXSkncHLkgzQr9yhkWUTV9 READY. FlagsOFF. Minimal public-health adapter is GET-onlyboolean/no-store and reads existingWorker/integrity/Auth; no keys/customer/order/ledgerdetails go to independentcron-job.org. Jobs receive no security-critical secrets. Third-party free service terms do not guarantee availability; independentSupabase observer and namedoperator/backup remain required. GitHubnative schedule hasnot recovered; keep its history truthful when retiring/replacing the old incident.
+
+HostedStaging1issuer/1new synthetic member technicalPilot:real consent/signup/operator-inbox verification/permanent100bpsinvitation relation; ledger22/net5780/hash unchanged;flags andQApolicies closed. No7daycontinuous oractualcustomercommercialpilotclaim. NoProductioncustomer/payment/refund/payout generated.
+
+
 ## 출시 전 구현·검증 최신 기록 — 2026-12-09
 
 이하 과거 checkpoint와 GO/NO GO 문구보다 [최신 출시 전 구현·검증 기록](AFFILIATE_RELEASE_IMPLEMENTATION_2026-12-09.md)이 우선합니다. 월 마감/국가별 정책/독립 승인/경보 운영을 구현했고, 새 Sandbox 결제·전액/부분 환불 및 실제 Gmail 장애·복구 알림을 확인했습니다. 실제 결제 검증에서 발견한 귀속 복구 이벤트 누락과 보고서 성능 병목도 수정했습니다.

@@ -1,0 +1,33 @@
+{
+  "scope": "Hosted Staging technical Pilot only; actual customer commercial Pilot NOT performed",
+  "partner_id": "83d91386-2462-4e59-8166-755d8f747410",
+  "new_test_members": 1,
+  "daily_visit_limit": 20,
+  "maximum_planned_concurrent_sessions": 3,
+  "actual_concurrent_sessions": 1,
+  "duration": "Completed within1day; not7day sustained-operation certification",
+  "consent_signup_email_auth_relation": "PASS; real UI and operator-mailbox alias confirmation",
+  "new_referral_id": "bc6dd205-eaa9-456b-90f0-e2d1c1bab71d",
+  "rate_bps": 100,
+  "existing_finance_preserved": {
+    "rows": 22,
+    "net_minor": 5780,
+    "hash": "458b7e6a62f2b988731d5b936a6a67d9"
+  },
+  "prior_attribution_evidence_reused": [
+    "hosted-email-and-google-referrals.json",
+    "hosted-oauth-existing-login.json",
+    "final-verification-summary.json"
+  ],
+  "new_production_orders": 0,
+  "payments_refunds_payouts": 0,
+  "final_staging_flags": {
+    "acquisition": false,
+    "invitations": false,
+    "payout_requests": false
+  },
+  "professional_approval_fixture": false,
+  "existing_isolated_QA_policies": "Temporarily reapproved solely for synthetic Staging flow, then suspended; never a human legal approval",
+  "public_external_participants": false,
+  "production_global_pilot_rejected": "No buyer allowlist; legal/privacy prerequisites unresolved"
+}

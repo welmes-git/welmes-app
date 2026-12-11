@@ -1,0 +1,10 @@
+begin;
+set local statement_timeout='15s';
+set local role authenticated;
+select set_config('request.jwt.sub','285dd21b-4385-43cf-83aa-a8c858f7b707',true),set_config('request.jwt.claim.sub','285dd21b-4385-43cf-83aa-a8c858f7b707',true);
+select public.admin_submit_affiliate_release_policy('lifetime_referral','','OWNER-DECISION-20261211',now(),null,'User business approval 2026-12-11; see docs/AFFILIATE_POLICY_APPROVALS.md; independent review pending; not expert approval','{"rate_bps":100,"duration":"lifetime","referral_model":"first_valid_touch","priority":"product_first","terms_version":"lifetime-1","future_eligible_product_rate_bps":100,"historical_snapshots_preserved":true}'::jsonb) policy_id;
+select public.admin_submit_affiliate_release_policy('settlement','','OWNER-DECISION-20261211',now(),null,'User business approval 2026-12-11; see docs/AFFILIATE_POLICY_APPROVALS.md; independent review pending; not expert approval','{"basis":"confirmed_before_month_end","currency":"JPY","timezone":"Asia/Tokyo","minimum_payout_minor":1000,"scheduled_transfer_day_next_month":15,"below_minimum":"carry_forward","jp_bank_fees":"WELMES","actual_payout":"disabled pending first payout gate and separate approval"}'::jsonb) policy_id;
+select public.admin_submit_affiliate_release_policy('return_hold','','OWNER-DECISION-20261211',now(),null,'User business approval 2026-12-11; see docs/AFFILIATE_POLICY_APPROVALS.md; independent review pending; not expert approval','{"days":30,"basis":"last evidenced delivery; longer mandatory window/dispute holds protected"}'::jsonb) policy_id;
+reset role;
+select jsonb_build_object('business_policies_submitted',count(*),'status',min(status),'activation_unchanged',(select not lifetime_acquisition_enabled and not invitation_links_enabled and not payout_requests_enabled from public.affiliate_program_settings where id)) evidence from public.affiliate_release_policies where version='OWNER-DECISION-20261211';
+commit;

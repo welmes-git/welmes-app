@@ -1,5 +1,18 @@
 # WELMES Partners Phase II production readiness
 
+## Final operational result — 2026-12-11 14:44 UTC
+
+**Alternate external Watchdog ACCEPTED.** cron-job.org automatically executed website and boolean Worker/Auth/finance health probes; actual Staging-only synthetic503 twice→one operator Gmail failure receipt14:41:09UTC→normal200→one recovery receipt14:42:13UTC. No job edit during that corrected incident; repeated-failure notification suppression and recovery passed. Production remained healthy, Staging drill=false and all3jobs restored5min. IndependentSupabaseobserver actual14:31/33 and14:41/43UTCcronruns succeeded and confirmed required2Productionjobs healthy. GitHubnative schedule remains0 and is not claimed repaired; alternate replaces its operating role. [Final acceptance](../output/lifetime-rc-20261210/activation-watchdog-acceptance-summary.json). Existing restrictedResend actual mail evidence remains valid; new provider key/password stored only in GitHubSecrets/Vault, raw values absent.
+
+Production appSHA1d4dcb1, same-source secret redeploy dpl_3KddnQWXSkncHLkgzQr9yhkWUTV9 READY. Minimal Edgehealth source9c1db2b targeted4/4pass. Owner policies approved,3submissions pending real independent-admin review, only1admin currentlyexists. HostedStaging technicalPilot1newemailverified100bpsrelation/ledgerhashpreserved and closed; narrowCDNrevalidation accepted, broadcapacity/actualprice-stockedit/fieldCWV not certified. Commercial **NO GO / DISABLED** because Japan-specific professional/privacy/tax and actual company/processor facts remain unresolved; no generic approval request. First Payout **NO GO — DEFERRED — FIRST PAYOUT GATE**. No effective legal draft published and no funds.
+
+
+## Autonomous activation latest checkpoint — 2026-12-11
+
+Owner business policies and conditional launch/Pilot/config permissions are approved; do not re-request them. Production cookie-secret registration and same-source redeploy dpl_3KddnQWXSkncHLkgzQr9yhkWUTV9 READY, targeted smoke200 and flagsOFF. GitHub native schedules still0; alternate free independent scheduler has real Production website and boolean worker/Auth health200 scheduled runs. Safe Staging alarm/recovery acceptance is recorded separately. Small no-secret/no-PII health adapter targeted4/4 passed; no financial/schema redesign/full suite.
+
+Short Hosted Staging technical Pilot1issuer/1new test member completed real consent/email-confirmed100bps permanent referral; original ledger22/net5780/hash unchanged, then flags/QA policies closed. Indexable StagingCDNHIT64ms p95 over6sequential reads and normal stale/revalidation demonstrated; capacity50user/3xpeak remains unaccepted. Commercial launch staysNO GO due concrete Japanese freelance-payment/contract/tax and APPIcross-border/retention findings, missing factual company/processor details and existing independent-admin gate. Existing legal sources updated as unpublished review drafts. First payoutNO GO—DEFERRED. Latest policy register/Runbook supersede historical business-approval-pending entries below.
+
 ## Final activation approval checkpoint — 2026-12-11 13:44 UTC
 
 Production remains DEPLOYED at1d4dcb14368adeb97746eca711cbd03256341348; acquisition/invitations/payout and other affiliate flagsOFF. Native Watchdog schedule count still0 after elapsed slots; active main/cron/Actions/variables and GitHub Status normal, underlying cause unproven. Resend opened/resolved/dedup receipts reused, independent observer detects the still-open stale scheduler. No new application code, full regression, alarm drill or performance workload.

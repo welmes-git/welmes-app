@@ -1,0 +1,20 @@
+[
+  {
+    "evidence": {
+      "email_verified": true,
+      "ledger": {
+        "count": 22,
+        "net": 5780
+      },
+      "new_referral": {
+        "confirmed_at": "2026-12-11T14:08:02.80856+00:00",
+        "id": "bc6dd205-eaa9-456b-90f0-e2d1c1bab71d",
+        "partner": "83d91386-2462-4e59-8166-755d8f747410",
+        "rate_bps": 100,
+        "registered_at": "2026-12-11T14:06:49.084586+00:00",
+        "source": "invitation"
+      },
+      "referral_count": 4
+    }
+  }
+]

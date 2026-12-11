@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.welmes.business/",
+    "status": 200,
+    "ttfb_s": 0.10042
+  },
+  {
+    "url": "https://www.welmes.business/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+    "status": 200,
+    "ttfb_s": 0.273413
+  },
+  {
+    "url": "https://www.welmes.business/partners",
+    "status": 200,
+    "ttfb_s": 0.091293
+  },
+  {
+    "url": "https://www.welmes.business/login",
+    "status": 200,
+    "ttfb_s": 0.063314
+  }
+]

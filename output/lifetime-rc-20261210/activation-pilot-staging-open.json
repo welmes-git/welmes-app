@@ -1,0 +1,18 @@
+[
+  {
+    "evidence": {
+      "flags": {
+        "acquisition": true,
+        "invitations": true,
+        "payout": false
+      },
+      "ledger": {
+        "count": 22,
+        "net": 5780
+      },
+      "ready": true,
+      "referrals": 3,
+      "scope": "isolated Staging technical pilot, not legal approval"
+    }
+  }
+]

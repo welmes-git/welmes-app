@@ -1,0 +1,83 @@
+{
+  "at": "2026-12-11T14:43:29.704Z",
+  "staging_cadence_restored_5min": true,
+  "staging_history": [
+    {
+      "planned": 1797000180,
+      "actual": 1797000187,
+      "status": 1,
+      "httpStatus": 200
+    },
+    {
+      "planned": 1797000120,
+      "actual": 1797000129,
+      "status": 1,
+      "httpStatus": 200
+    },
+    {
+      "planned": 1797000060,
+      "actual": 1797000067,
+      "status": 4,
+      "httpStatus": 503
+    },
+    {
+      "planned": 1797000000,
+      "actual": 1797000021,
+      "status": 4,
+      "httpStatus": 503
+    },
+    {
+      "planned": 1796999940,
+      "actual": 1796999947,
+      "status": 1,
+      "httpStatus": 200
+    },
+    {
+      "planned": 1796999880,
+      "actual": 1796999889,
+      "status": 1,
+      "httpStatus": 200
+    },
+    {
+      "planned": 1796999820,
+      "actual": 1796999826,
+      "status": 1,
+      "httpStatus": 200
+    },
+    {
+      "planned": 1796999760,
+      "actual": 1796999770,
+      "status": 1,
+      "httpStatus": 200
+    }
+  ],
+  "jobs": [
+    {
+      "id": 9058325,
+      "title": "WELMES Production financial worker and Auth health",
+      "url": "https://thookpcnwjbtjoiyzesh.supabase.co/functions/v1/affiliate-public-health",
+      "enabled": true,
+      "lastStatus": 1,
+      "lastExecution": 1797000023,
+      "nextExecution": 1797000300
+    },
+    {
+      "id": 9058306,
+      "title": "WELMES Production website availability",
+      "url": "https://www.welmes.business/partners",
+      "enabled": true,
+      "lastStatus": 1,
+      "lastExecution": 1797000021,
+      "nextExecution": 1797000300
+    },
+    {
+      "id": 9058358,
+      "title": "WELMES Staging watchdog acceptance",
+      "url": "https://zkzxrpfmoskwhitkaudu.supabase.co/functions/v1/affiliate-public-health",
+      "enabled": true,
+      "lastStatus": 1,
+      "lastExecution": 1797000187,
+      "nextExecution": 1797000300
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+[
+  {
+    "evidence": {
+      "flags": {
+        "applications_open": true,
+        "attribution_enabled": true,
+        "attribution_window_hours": 24,
+        "b2b_quote_attribution_enabled": false,
+        "campaigns_enabled": false,
+        "commission_return_hold_days": null,
+        "cross_device_enabled": false,
+        "default_direct_rate_bps": 100,
+        "default_indirect_rate_bps": 100,
+        "direct_commission_enabled": true,
+        "id": true,
+        "indirect_commission_enabled": false,
+        "international_payouts_enabled": false,
+        "invitation_links_enabled": false,
+        "lifetime_acquisition_enabled": false,
+        "lifetime_policy_started_at": "2026-12-10T15:49:13.443705+00:00",
+        "link_creation_enabled": true,
+        "minimum_payout_minor": 1000,
+        "payout_requests_enabled": true,
+        "policy_version": "pilot-1",
+        "program_public": true,
+        "settlement_currency": "JPY",
+        "settlement_timezone": "Asia/Tokyo",
+        "updated_at": "2026-12-11T03:13:33.294115+00:00"
+      },
+      "ledger": {
+        "count": 22,
+        "net": 5780
+      },
+      "links": [
+        {
+          "code": "xWKq4izKaW4Amb-8",
+          "id": "9f872d74-f691-4dea-b9b9-ddaff1cced83",
+          "partner": "83d91386-2462-4e59-8166-755d8f747410",
+          "status": "active",
+          "type": "product"
+        },
+        {
+          "code": "kfEdgBdcl3M3sOeN",
+          "id": "3bdf1814-26d1-41d1-8d3d-4bade7e33bf1",
+          "partner": "83d91386-2462-4e59-8166-755d8f747410",
+          "status": "active",
+          "type": "invitation"
+        }
+      ],
+      "partners": [
+        {
+          "application": "5849ecfb-ace7-46fa-a7f4-9c9ceaded0e9",
+          "id": "ca8cc32f-ea79-40a6-8f80-41a691465b2c",
+          "partner_type": "creator",
+          "status": "active"
+        },
+        {
+          "application": "a2386e74-002d-46d2-888c-0f6d208655a2",
+          "id": "828fbd20-e168-4937-9b08-7fcdb76f48c8",
+          "partner_type": "creator",
+          "status": "active"
+        },
+        {
+          "application": "9a4fb07d-0ee6-4cd1-a1e9-68c027ffc723",
+          "id": "83d91386-2462-4e59-8166-755d8f747410",
+          "partner_type": "creator",
+          "status": "active"
+        },
+        {
+          "application": "e7709f73-25e1-460b-9001-7ec1206b21bd",
+          "id": "d07b7932-9f5e-4a10-af1e-91a46e3b0ba3",
+          "partner_type": "creator",
+          "status": "active"
+        }
+      ],
+      "policies": [
+        {
+          "country": "JP",
+          "id": "29b95589-7e66-42fb-869c-c6f9feeb9f9d",
+          "kind": "country",
+          "status": "suspended",
+          "version": "STAGING-HOSTED-AUTH-QA-20261211"
+        },
+        {
+          "country": "",
+          "id": "3dbae878-7c0f-4a73-841e-1aa2647600f6",
+          "kind": "disclosure",
+          "status": "suspended",
+          "version": "STAGING-HOSTED-AUTH-QA-20261211"
+        },
+        {
+          "country": "",
+          "id": "b070c19d-5333-48f9-8816-b19b07333ade",
+          "kind": "lifetime_referral",
+          "status": "suspended",
+          "version": "STAGING-HOSTED-AUTH-QA-20261211"
+        },
+        {
+          "country": "",
+          "id": "a7848544-c4ce-4ad9-a2eb-c6880ed6a3a6",
+          "kind": "privacy",
+          "status": "suspended",
+          "version": "STAGING-HOSTED-AUTH-QA-20261211"
+        },
+        {
+          "country": "",
+          "id": "e7c1ef01-f4c3-4300-8c8a-39d18d767e37",
+          "kind": "settlement",
+          "status": "suspended",
+          "version": "STAGING-HOSTED-AUTH-QA-20261211"
+        },
+        {
+          "country": "",
+          "id": "566993e6-040b-479a-aed8-73d090ddd902",
+          "kind": "tax",
+          "status": "suspended",
+          "version": "STAGING-HOSTED-AUTH-QA-20261211"
+        }
+      ],
+      "referrals": 3
+    }
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "evidence": {
+      "ledger": {
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "net": 5780,
+        "rows": 22
+      },
+      "restored": true,
+      "stock": 999
+    }
+  }
+]

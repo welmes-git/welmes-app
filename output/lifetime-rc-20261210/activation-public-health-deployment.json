@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-11T14:22:53.056336+00:00",
+  "minimal_blocker_fix": "Boolean-only unauthenticated read-only health endpoint for secret-free independent scheduler; existing worker/auth/integrity reused",
+  "application_deployed_sha": "1d4dcb14368adeb97746eca711cbd03256341348",
+  "functions": [
+    {
+      "project": "thookpcnwjbtjoiyzesh",
+      "slug": "affiliate-public-health",
+      "verify_jwt": false
+    },
+    {
+      "project": "zkzxrpfmoskwhitkaudu",
+      "slug": "affiliate-public-health",
+      "verify_jwt": false
+    }
+  ],
+  "permission_boundary": "GET only; no worker secret/no mutating RPC/no financial detail or count; response only healthy:boolean; no-store",
+  "tests": {
+    "pass": 4,
+    "fail": 0,
+    "full_regression_rerun": false
+  },
+  "source_hashes": {
+    "server/affiliate-public-health.mjs": "e9e2e47db096af14890d0dabcc9cf8671e221b77c791fb1a1151a6a6aed3eb56",
+    "supabase/functions/affiliate-public-health/index.ts": "8e25726d8b06e2919d6cc637ff43d9c012aed40caa672b4351a7e93db857e09d",
+    "tests/affiliate-public-health.test.mjs": "f92aa2ffa633708f43ef3a2d571a3d9d4c02ab71aabf8a8a18ba45f436e93755"
+  },
+  "staging_synthetic_verdict_guard": "Can activate only for platform SupabaseURL ref zkzxrpfmoskwhitkaudu; Production cannot be forced unhealthy by drill flag"
+}

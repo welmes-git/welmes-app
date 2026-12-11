@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-11T14:16:23.264110+00:00",
+  "new_title_visible": false,
+  "status_ttfb": "200 0.043769",
+  "headers": "HTTP/2 200 \nage: 325\ncache-control: public, max-age=0\ncontent-type: text/html; charset=utf-8\ndate: Fri, 11 Dec 2026 14:10:58 GMT\nreferrer-policy: strict-origin-when-cross-origin\nserver: Vercel\nserver-timing: product-load;dur=1126.1, product-render;dur=49.3, product;dur=1175.4\nstrict-transport-security: max-age=63072000; includeSubDomains; preload\nx-content-type-options: nosniff\nx-robots-tag: noindex\nx-vercel-cache: STALE\nx-vercel-id: hnd1::hnd1::95rf9-1796998583209-8192b2ac3b02\ncontent-length: 29020\n\n",
+  "note": "First request after TTL can be STALE; a following request confirms normal background revalidation. No purge/Production modification."
+}

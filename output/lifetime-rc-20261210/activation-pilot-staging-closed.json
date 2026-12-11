@@ -1,0 +1,17 @@
+[
+  {
+    "evidence": {
+      "flags": {
+        "acquisition": false,
+        "invitations": false,
+        "payout": false
+      },
+      "ledger": {
+        "count": 22,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "net": 5780
+      },
+      "referrals": 4
+    }
+  }
+]

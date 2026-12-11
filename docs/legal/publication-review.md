@@ -46,3 +46,10 @@
 - Resend DPA: https://resend.com/legal/dpa
 
 법률 문구 초안을 작성했으며 특정 사업모델의 모든 국가 법률 준수나 분쟁 결과를 보장하는 자료가 아니다. 확인되지 않은 정책을 도입·운영 완료한 것으로 설명하지 않는다.
+
+
+## Lifetime continuation — 2026-12-11
+
+The actual Legal component imports `src/content/legal/terms-ko.md` and `privacy-ko.md`; review their Lifetime appendices and confirmed operating-policy additions. The owner approved1% Lifetime/future product,¥1,000JPY carry, JSTmonthly cutoff/next-month15th,30day delivery hold/JPbankfees. Existing historical contracts/rates/ledger remain intact. Do not re-request these business decisions. The source-based legal/privacy/tax review, exact primary-source links and unresolved questions are recorded in AFFILIATE_POLICY_APPROVALS.md. No professional opinion or effective publication is claimed.
+
+Actual blockers: classification/payment due date under Freelance Act vs minimum/hold/monthly cycle, perpetual rights/termination/setoff, recipient tax category/invoice duties, actual APPIforeign-processing route and deletion/retention of immutable unused touches, factual registered address and processor countries. Only one Production administrator exists;3owner policy submissions are pending a real different reviewer. Do not fabricate one. Secret provisioning and same-source deployment are complete; Staging consent/signup/email/referral Pilot passed without funds and is closed. No global commercial activation while these conditions remain.

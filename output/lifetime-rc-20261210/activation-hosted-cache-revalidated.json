@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-11T14:16:49.319055+00:00",
+  "new_title_visible": true,
+  "status_ttfb": "200 0.064761",
+  "headers": "HTTP/2 200 \nage: 25\ncache-control: public, max-age=0\ncontent-type: text/html; charset=utf-8\ndate: Fri, 11 Dec 2026 14:16:24 GMT\nreferrer-policy: strict-origin-when-cross-origin\nserver: Vercel\nserver-timing: product-load;dur=507.8, product-render;dur=57.0, product;dur=564.8\nstrict-transport-security: max-age=63072000; includeSubDomains; preload\nx-content-type-options: nosniff\nx-robots-tag: noindex\nx-vercel-cache: HIT\nx-vercel-id: hnd1::hnd1::lgjjq-1796998609248-f800d63bce14\ncontent-length: 29056\n\n",
+  "elapsed_change_to_observed_new_s": 214.554075,
+  "result": "PASS narrow synthetic CDN freshness: old while fresh then STALE then revalidatedHIT; no max stale or purge guarantee",
+  "body_update_and_privacy_acceptance": "SynthetictitleupdateHITafterrevalidation; wholesale/original/setOptionsnotin6sampleanonSSR. Actualprice/stockedit-refreshandfieldcapacitynotclaimed."
+}

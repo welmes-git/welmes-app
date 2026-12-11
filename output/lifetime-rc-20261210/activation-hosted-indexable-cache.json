@@ -1,0 +1,75 @@
+{
+  "at": "2026-12-11T14:11:40.624906+00:00",
+  "target": "isolated Hosted Staging synthetic indexable990992; global staging noindex retained",
+  "n": 6,
+  "concurrency": 1,
+  "ttfb_ms": {
+    "p50": 58.363,
+    "p95": 64.145,
+    "p99": 64.145
+  },
+  "errors": 0,
+  "observations": [
+    {
+      "status": 200,
+      "ttfb_ms": 64.145,
+      "total_ms": 66.611,
+      "cache": "HIT",
+      "age": "38",
+      "server_timing": "product-load;dur=1126.1, product-render;dur=49.3, product;dur=1175.4",
+      "private_fields_present": false,
+      "seo_index": true
+    },
+    {
+      "status": 200,
+      "ttfb_ms": 58.363,
+      "total_ms": 64.37700000000001,
+      "cache": "HIT",
+      "age": "39",
+      "server_timing": "product-load;dur=1126.1, product-render;dur=49.3, product;dur=1175.4",
+      "private_fields_present": false,
+      "seo_index": true
+    },
+    {
+      "status": 200,
+      "ttfb_ms": 51.621,
+      "total_ms": 55.188,
+      "cache": "HIT",
+      "age": "40",
+      "server_timing": "product-load;dur=1126.1, product-render;dur=49.3, product;dur=1175.4",
+      "private_fields_present": false,
+      "seo_index": true
+    },
+    {
+      "status": 200,
+      "ttfb_ms": 40.557,
+      "total_ms": 45.195,
+      "cache": "HIT",
+      "age": "40",
+      "server_timing": "product-load;dur=1126.1, product-render;dur=49.3, product;dur=1175.4",
+      "private_fields_present": false,
+      "seo_index": true
+    },
+    {
+      "status": 200,
+      "ttfb_ms": 41.711,
+      "total_ms": 44.184,
+      "cache": "HIT",
+      "age": "41",
+      "server_timing": "product-load;dur=1126.1, product-render;dur=49.3, product;dur=1175.4",
+      "private_fields_present": false,
+      "seo_index": true
+    },
+    {
+      "status": 200,
+      "ttfb_ms": 58.963,
+      "total_ms": 63.29,
+      "cache": "HIT",
+      "age": "42",
+      "server_timing": "product-load;dur=1126.1, product-render;dur=49.3, product;dur=1175.4",
+      "private_fields_present": false,
+      "seo_index": true
+    }
+  ],
+  "limitations": "6read targeted CDN acceptance, not50user capacity or fieldCWV. Protection bypass used. No Production load."
+}

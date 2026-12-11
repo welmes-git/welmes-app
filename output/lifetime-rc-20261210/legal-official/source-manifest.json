@@ -1,0 +1,75 @@
+{
+  "retrieved_at": "2026-12-11T14:16:49.475603+00:00",
+  "sources": [
+    {
+      "file": "ppc_general.txt",
+      "sha256": "43f02ffbbc9ff89d7cc5bfd2e4f239b292ff869d34f1abec876013b987528e37",
+      "bytes": 480443
+    },
+    {
+      "file": "ppc_faq_overseas.txt",
+      "sha256": "f76d86893e42c1b04d5d86ed40e310929e0ea9e44b1a7350e9e829847ba7d071",
+      "bytes": 2191
+    },
+    {
+      "file": "ppc_foreign.txt",
+      "sha256": "052f82473280fccbd6fe0a7a0e7fcab154831b6899f77c3ba7893fb6973218ce",
+      "bytes": 164569
+    },
+    {
+      "file": "vercel_dpa.txt",
+      "sha256": "53736e7cdc11adabfddc2644a1ead4b53e2deb420327fa9353fee17ecc1e6869",
+      "bytes": 59292
+    },
+    {
+      "file": "caa_stealth.txt",
+      "sha256": "6fd20562ea7ddf909eb2ad7e72a8adb751d78d4f210c908369ddf5a7116516a5",
+      "bytes": 3422
+    },
+    {
+      "file": "egov_civil.txt",
+      "sha256": "fc94284cda2858e121f56c1741882a74977175a5fd5579a3985e9b8b9e1669fc",
+      "bytes": 5187
+    },
+    {
+      "file": "supabase_dpa.txt",
+      "sha256": "98ca75c6ec3bb27ebedda48b090531c26cccf6b3fb8ee0cea08eb4251e38db0e",
+      "bytes": 47445
+    },
+    {
+      "file": "resend_dpa.txt",
+      "sha256": "a030ffada69ad7857cde97bae13ca2239be96e8d8b94697c05c05063e0b4feb2",
+      "bytes": 44485
+    },
+    {
+      "file": "egov_income.txt",
+      "sha256": "0e0f357532244533527e89c0a5a6f12c6fd2df6a8bd693b1286a209c8f198481",
+      "bytes": 9902
+    },
+    {
+      "file": "egov_freelance.txt",
+      "sha256": "cbc047085b19e270a4ff6f84f743fc881731485da7af9ae4edf268348c36bf3a",
+      "bytes": 11429
+    }
+  ],
+  "official_regulators": [
+    "Consumer Affairs Agency",
+    "Personal Information Protection Commission",
+    "e-Gov Civil Code / Income Tax Act / Freelance Act"
+  ],
+  "provider_dpa": "Public references only; not proof of agreement or actual support country review",
+  "unavailable": [
+    "NTA TaxAnswer2792/2795/2884/5930 HTTP503",
+    "JFTC freelance explanatory pages HTTP403"
+  ],
+  "not_relied_on": [
+    "ppc_cookie.txt (wrong FAQ topic)",
+    "caa_affiliate.txt (general review meeting, not affiliate-specific finding)",
+    "mhlw_freelance.txt (generic telework landing)"
+  ],
+  "no_professional_review_obtained": true,
+  "not_relied_on_removed": [
+    "Wrong-topic FAQ/general landing pages excluded after inspecting actual titles"
+  ],
+  "statute_artifacts": "Relevant article excerpts; complete retrieval hash embedded; full text retained privately."
+}

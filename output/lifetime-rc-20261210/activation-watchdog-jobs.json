@@ -1,0 +1,29 @@
+[
+  {
+    "jobId": 9058325,
+    "title": "WELMES Production financial worker and Auth health",
+    "url": "https://thookpcnwjbtjoiyzesh.supabase.co/functions/v1/affiliate-public-health",
+    "enabled": true,
+    "lastStatus": 1,
+    "lastExecution": 1796999115,
+    "nextExecution": 1796999400
+  },
+  {
+    "jobId": 9058306,
+    "title": "WELMES Production website availability",
+    "url": "https://www.welmes.business/partners",
+    "enabled": true,
+    "lastStatus": 1,
+    "lastExecution": 1796999115,
+    "nextExecution": 1796999400
+  },
+  {
+    "jobId": 9058358,
+    "title": "WELMES Staging watchdog acceptance",
+    "url": "https://zkzxrpfmoskwhitkaudu.supabase.co/functions/v1/affiliate-public-health-acceptance-missing",
+    "enabled": true,
+    "lastStatus": 4,
+    "lastExecution": 1796999226,
+    "nextExecution": 1796999280
+  }
+]

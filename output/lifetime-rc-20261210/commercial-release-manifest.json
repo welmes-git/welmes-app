@@ -15,7 +15,7 @@
     "note": "Untracked local browser output only; docs/tests/output excluded from Vercel upload."
   },
   "production": {
-    "deployment_id": "dpl_8gaCLeEhrWQ5RR7DCv6AGJv8YX3i",
+    "deployment_id": "dpl_3KddnQWXSkncHLkgzQr9yhkWUTV9",
     "source_sha": "1d4dcb14368adeb97746eca711cbd03256341348",
     "source_ref": "main",
     "git_dirty": "1",
@@ -26,7 +26,8 @@
     "approved_policies": 0,
     "activation_flags": "all off",
     "lifetime_schema_present": true,
-    "changes_performed": true
+    "changes_performed": true,
+    "deployment_reason": "Same-source Production-only affiliate cookie secret environment activation; business flagsOFF"
   },
   "tests": {
     "full_regression": {
@@ -118,7 +119,7 @@
   },
   "readiness": {
     "deployment": "GO \u2014 deployed with new acquisition/invitation/payoutOFF",
-    "commercial_launch": "NO GO",
+    "commercial_launch": "NO GO \u2014 concrete Japan contract/privacy/tax and independent-review gates; conditional owner permission already delegated",
     "first_payout": "NO GO \u2014 DEFERRED \u2014 FIRST PAYOUT GATE",
     "first_payout_gate": "DEFERRED \u2014 FIRST PAYOUT GATE",
     "deployment_conditions": [
@@ -126,16 +127,12 @@
     ]
   },
   "blocked_or_unverified": [
-    "First real event=schedule run completed successfully for both Production and Staging; independent Supabase observer naturally resolves scheduler-stale alert. Existing alarm/recovery receipts reused. If still missing, escalate the timestamped valid-workflow/no-run evidence to GitHub Support. Name primary, backup, response time and escalation.",
-    "Approve the prospective 100bps Lifetime and product-affiliate boundary, \u00a51,000 minimum, JPY/JST month-close/carry-forward, actual transfer schedule/fees and return hold (30 days from final evidenced delivery is a proposal only; longer applicable window wins). Historical order rates/ledger stay unchanged; the boundary cannot be undone by disabling acquisition.",
-    "Review lifetime-1 terms, eligible product-first/nonduplicate earnings, refund/chargeback/setoff, holds and appeal, withdrawal/re-registration/same-business accounts, succession and programme/service termination rights; approve disclosure for selected country/channel, governing language/version/effective date and required notice/consent. Publish an effective version only under separate owner approval.",
-    "Approve actual cookie/claim/referral/ledger inventory, consent and withdrawal handling, retention/deletion/accounting/backup exceptions, processors and international transfers, rights-request procedure/contact and launch-language notice. Review src/content/legal/privacy-ko.md and its Lifetime appendix, not only older docs/legal copy.",
-    "Approve explicit country/partner-type list, JPY payout rail and receiving-account clearance, invoicing/withholding/reporting/fees and private document store; no default tax rate or automatic JP approval. File human evidence through Release policies / Partner clearances with independent administrator review.",
-    "Before acquisition, authorize and provision Production-only AFFILIATE_COOKIE_SECRET in secure environment, deploy same frozen app with flagsOFF and perform only targeted consent/signup smoke using approved identities. Do not reuse Staging key. Email-only Pilot may keep GoogleOFF; if Google is offered, separately approve/configure exact Production provider/callback/UI flag and targeted smoke.",
-    "Close only remaining Hosted acceptance: representative indexable product cold/warm SSR/CDN and supply/content freshness/purge after approved isolated edits; real email/consent/referral/mobile partner flow at proposed Pilot envelope. Before broad launch accept the existing 50-concurrent/3x-peak capacity target, pool/error evidence and representative mobile rendering. No Production load, full regression or new optimisation phase.",
-    "Approve named Pilot accounts/country/dates/caps/stop criteria and global-flag exposure. Existing partner approval/clearance restricts issuers; there is no buyer allowlist, automatic signup cap or expiry. If unintended external exposure is unacceptable, keep ProductionOFF and run isolated Staging Pilot only.",
-    "Keep payout_requests_enabled=false and no manual transfer/batch approval/start/funds. Record deferred FIRST PAYOUT GATE and truthful payment timing without an unconditional payout date; legal/business must accept any accrual liability and deferred-payment risk before Pilot/public launch. Normally dated Hosted month close/no-transfer payout/refund-after-payout remains mandatory after 2027-01-01 before first actual payout.",
-    "After ACT-01..09 applicable conditions, separately authorize exact limited Pilot flag change; reconcile Pilot and sign off before a separate public-launch authorization. Code deployment approval is not activation/terms-publication/payout approval."
+    "JapanFreelanceAct applicability/service remuneration date vs30dayhold/monthly15th/JPY1000carry; CivilCode lifetime termination/setoff/succession",
+    "APPIactual provider/access country/legal route and implemented unneeded-data retention/deletion; verified registered address",
+    "Recipient-specific tax/invoice/withholding and country clearance; no foreign approval presumed",
+    "Real independentadministrator review of3owner-approved policies; oneadmin currently exists; no fake identity",
+    "Existing sustained50user/3xpeak/fieldCWV capacity not certified; narrowCDNacceptance passed",
+    "Normal-calendar firstHosted payout lifecycle deferred until2027-01-01+ and before actual funds"
   ],
   "preservation": {
     "new_referral_acquisition": "off",
@@ -491,5 +488,103 @@
     "approval_packet": "watchdog-acceptance-remaining-launch-actions.json",
     "pilot": "PROPOSED ONLY; global flags/no buyer allowlist",
     "watchdog_native_schedule": "NOT ACCEPTED \u2014 0 real schedule events"
+  },
+  "autonomous_activation": {
+    "at": "2026-12-11T14:40:43.637046+00:00",
+    "owner_permissions": "Business1%/JPY1000/JSTmonthend/nextmonth15/30dayhold/JPfees, secret provisioning, alternate scheduler, safe StagingPilot and conditional public launch explicitly delegated; no repeated generic approval needed",
+    "business_policy_submissions": "OWNER-DECISION-20261211;3pending real independent review; only1Productionadministrator",
+    "environment": "activation-cookie-secret-deployment.json",
+    "watchdog": "activation-watchdog-acceptance-summary.json",
+    "technical_pilot": "activation-pilot-summary.json",
+    "legal_privacy_tax": "activation-legal-review-summary.json",
+    "new_minimal_monitor_code_commit": "9c1db2b",
+    "full_regression_repeated": false,
+    "existing_713_and_ssr14_reused": true,
+    "targeted_new_health_tests": {
+      "pass": 4,
+      "fail": 0
+    },
+    "effective_legal_drafts_published": false,
+    "commercial_launch": "DISABLED \u2014 actual Japan professional/privacy/tax and independent-review conditions unresolved",
+    "actual_payout": "NO GO \u2014 DEFERRED \u2014 FIRST PAYOUT GATE",
+    "source_split": "Website source main1d4dcb1; minimal boolean healthEdge source9c1db2b; legal draft edits local/unpublished",
+    "watchdog_result": "ACCEPTED alternate automatic200\u2192Staging503fault\u2192actualfailureinbox\u2192200recovery\u2192actualrecoveryinbox; nativeGitHub0 remains truthful",
+    "completed_at": "2026-12-11T14:44:54.990255+00:00"
+  },
+  "alternate_watchdog_acceptance": {
+    "at": "2026-12-11T14:44:15.665848+00:00",
+    "state": "ACCEPTED \u2014 independent alternate automatic execution and actual fault/dedup/recovery mail; native GitHub remains absent",
+    "provider": "cron-job.org free tier",
+    "account": "welmes0001@gmail.com",
+    "production_jobs": [
+      9058306,
+      9058325
+    ],
+    "staging_acceptance_job": 9058358,
+    "current_cadence": "All3jobs every5min",
+    "target_keys_sent": false,
+    "response_storage": false,
+    "new_api_key_scope": "Provider offers account API key; limited to monitoring-account resources, no app/finance access; store in GithubSecret WELMES_CRONJOB_OBSERVER_API_KEY and ProductionVault welmes_cronjob_observer_api_key",
+    "account_password_store": "GitHubSecret WELMES_CRONJOB_ACCOUNT_PASSWORD",
+    "new_paid_contract": false,
+    "existing_resend_key_altered": false,
+    "existing_resend_evidence_reused": true,
+    "failure_mail": {
+      "id": "1a26581267f69c3e",
+      "at": "2026-12-11T14:28:12Z",
+      "subject": "Cronjob failed: WELMES Staging watchdog acceptance",
+      "gmail_inbox_received": true
+    },
+    "synthetic_scope": "OnlyStagingmonitor URL switched to nonexistent path; actual app/worker/finance never interrupted; restored original URL",
+    "production_healthy_throughout": true,
+    "native_github_schedule": "Still0; not claimed repaired",
+    "independent_observer": "Supabase10min request/check; real14:31/14:33 scheduled success; healthy for required2Productionjobs",
+    "limits": "No uptime guarantee from free provider; recovery mail and long-window behavior distinguished; no automatic financial reprocessing",
+    "provider_edit_behavior": "Public upstream chronos/NodeService.cpp updateJob resets fail_counter/unfiltered_fail_counter on every job edit; URL-change drill produced failure notification but no recovery; not a passed recovery test.",
+    "corrected_drill": "Keep Staging jobURL/config unchanged; toggle only isolated Staging health verdict via guarded AFFILIATE_PUBLIC_HEALTH_STAGING_DRILL; no app/worker/finance outage.",
+    "corrected_failure_mail": {
+      "id": "1a2658d0340b1adc",
+      "at": "2026-12-11T14:41:09Z",
+      "received": "GmailINBOX",
+      "incident": "Stagingbooleanverdict503 after2realautomaticfailures; monitorconfigunchanged"
+    },
+    "corrected_failures": [
+      {
+        "planned": "2026-12-11T14:40:00Z",
+        "actual": "2026-12-11T14:40:21Z",
+        "status": 503
+      },
+      {
+        "planned": "2026-12-11T14:41:00Z",
+        "actual": "2026-12-11T14:41:07Z",
+        "status": 503
+      }
+    ],
+    "staging_drill_final_requested": false,
+    "corrected_recovery_mail": {
+      "id": "1a2658dfda14ed90",
+      "at": "2026-12-11T14:42:13Z",
+      "subject": "Cronjob execution successful: WELMES Staging watchdog acceptance",
+      "gmail_inbox_received": true
+    },
+    "corrected_incident_mail_counts": {
+      "opened": 1,
+      "resolved": 1,
+      "earlier_url_edit_failure_incident": "Separatehistoricalfailuremail; no recoveryPASSclaimed"
+    },
+    "final_staging_drill": false,
+    "final_staging_cadence": "5min",
+    "remaining_limits": "Short acceptance, not long-term uptime guarantee; free provider has no SLA. NativeGitHubabsence preserved as historical issue. API key is account-scoped to monitoring resources, provider offers no finer role; stored securely, no app/customer/financial permission.",
+    "state_transition_proof": {
+      "automatic_healthy": true,
+      "automatic_503_twice": true,
+      "opened_mail_count": 1,
+      "automatic_healthy_twice": true,
+      "resolved_mail_count": 1,
+      "unmodified_monitor_job_during_corrected_incident": true,
+      "drill_final": false,
+      "production_no_fault": true,
+      "observer_actual_cron": "14:31/14:33 and14:41/14:43UTCsucceededhealthy"
+    }
   }
 }

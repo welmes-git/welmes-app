@@ -1,0 +1,147 @@
+{
+  "observed_at": "2026-12-11T14:30:02Z",
+  "provider": "cron-job.org; actual schedules not dispatch",
+  "jobs": [
+    {
+      "id": 9058306,
+      "notification": {
+        "onFailure": true,
+        "onFailureCount": 2,
+        "onSuccess": true,
+        "onDisable": true,
+        "onSslCertExpiry": true,
+        "onSslCertExpirySeconds": 604800,
+        "mode": 2,
+        "selectedChannels": [
+          0
+        ]
+      },
+      "enabled": true,
+      "url": "https://www.welmes.business/partners",
+      "history": [
+        {
+          "planned": 1796999100,
+          "actual": 1796999115,
+          "status": 1,
+          "httpStatus": 200
+        },
+        {
+          "planned": 1796998800,
+          "actual": 1796998822,
+          "status": 1,
+          "httpStatus": 200
+        },
+        {
+          "planned": 1796998500,
+          "actual": 1796998521,
+          "status": 1,
+          "httpStatus": 200
+        },
+        {
+          "planned": 1796998200,
+          "actual": 1796998222,
+          "status": 1,
+          "httpStatus": 200
+        }
+      ]
+    },
+    {
+      "id": 9058325,
+      "notification": {
+        "onFailure": true,
+        "onFailureCount": 2,
+        "onSuccess": true,
+        "onDisable": true,
+        "onSslCertExpiry": true,
+        "onSslCertExpirySeconds": 604800,
+        "mode": 2,
+        "selectedChannels": [
+          0
+        ]
+      },
+      "enabled": true,
+      "url": "https://thookpcnwjbtjoiyzesh.supabase.co/functions/v1/affiliate-public-health",
+      "history": [
+        {
+          "planned": 1796999100,
+          "actual": 1796999115,
+          "status": 1,
+          "httpStatus": 200
+        },
+        {
+          "planned": 1796998800,
+          "actual": 1796998821,
+          "status": 1,
+          "httpStatus": 200
+        },
+        {
+          "planned": 1796998500,
+          "actual": 1796998523,
+          "status": 1,
+          "httpStatus": 200
+        },
+        {
+          "planned": 1796998200,
+          "actual": 1796998241,
+          "status": 1,
+          "httpStatus": 200
+        }
+      ]
+    },
+    {
+      "id": 9058358,
+      "notification": {
+        "onFailure": true,
+        "onFailureCount": 2,
+        "onSuccess": true,
+        "onDisable": true,
+        "onSslCertExpiry": false,
+        "onSslCertExpirySeconds": 604800,
+        "mode": 2,
+        "selectedChannels": [
+          0
+        ]
+      },
+      "enabled": true,
+      "url": "https://zkzxrpfmoskwhitkaudu.supabase.co/functions/v1/affiliate-public-health-acceptance-missing",
+      "history": [
+        {
+          "planned": 1796999340,
+          "actual": 1796999347,
+          "status": 4,
+          "httpStatus": 404
+        },
+        {
+          "planned": 1796999280,
+          "actual": 1796999289,
+          "status": 4,
+          "httpStatus": 404
+        },
+        {
+          "planned": 1796999220,
+          "actual": 1796999226,
+          "status": 4,
+          "httpStatus": 404
+        },
+        {
+          "planned": 1796999160,
+          "actual": 1796999169,
+          "status": 4,
+          "httpStatus": 404
+        },
+        {
+          "planned": 1796999100,
+          "actual": 1796999115,
+          "status": 4,
+          "httpStatus": 404
+        },
+        {
+          "planned": 1796999040,
+          "actual": 1796999049,
+          "status": 4,
+          "httpStatus": 404
+        }
+      ]
+    }
+  ]
+}

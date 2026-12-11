@@ -1,0 +1,35 @@
+[
+  {
+    "evidence": {
+      "observer": {
+        "healthy": true,
+        "http_status": 200,
+        "observed_at": "2026-12-11T14:43:00.170576+00:00",
+        "required_jobs": 2,
+        "scope": "Independent Supabase observer of cron-job.org production website and financial/Auth health schedules"
+      },
+      "runs": [
+        {
+          "jobname": "welmes-alternate-watchdog-check",
+          "start_time": "2026-12-11T14:43:00.170259+00:00",
+          "status": "succeeded"
+        },
+        {
+          "jobname": "welmes-alternate-watchdog-request",
+          "start_time": "2026-12-11T14:41:00.268931+00:00",
+          "status": "succeeded"
+        },
+        {
+          "jobname": "welmes-alternate-watchdog-check",
+          "start_time": "2026-12-11T14:33:00.268953+00:00",
+          "status": "succeeded"
+        },
+        {
+          "jobname": "welmes-alternate-watchdog-request",
+          "start_time": "2026-12-11T14:31:00.543994+00:00",
+          "status": "succeeded"
+        }
+      ]
+    }
+  }
+]

@@ -1,5 +1,29 @@
 # WELMES Lifetime Affiliate — Final Release Candidate Readiness
 
+## Final operational result — 2026-12-11 14:44 UTC
+
+**Alternate external Watchdog ACCEPTED.** cron-job.org automatically executed website and boolean Worker/Auth/finance health probes; actual Staging-only synthetic503 twice→one operator Gmail failure receipt14:41:09UTC→normal200→one recovery receipt14:42:13UTC. No job edit during that corrected incident; repeated-failure notification suppression and recovery passed. Production remained healthy, Staging drill=false and all3jobs restored5min. IndependentSupabaseobserver actual14:31/33 and14:41/43UTCcronruns succeeded and confirmed required2Productionjobs healthy. GitHubnative schedule remains0 and is not claimed repaired; alternate replaces its operating role. [Final acceptance](../output/lifetime-rc-20261210/activation-watchdog-acceptance-summary.json). Existing restrictedResend actual mail evidence remains valid; new provider key/password stored only in GitHubSecrets/Vault, raw values absent.
+
+Production appSHA1d4dcb1, same-source secret redeploy dpl_3KddnQWXSkncHLkgzQr9yhkWUTV9 READY. Minimal Edgehealth source9c1db2b targeted4/4pass. Owner policies approved,3submissions pending real independent-admin review, only1admin currentlyexists. HostedStaging technicalPilot1newemailverified100bpsrelation/ledgerhashpreserved and closed; narrowCDNrevalidation accepted, broadcapacity/actualprice-stockedit/fieldCWV not certified. Commercial **NO GO / DISABLED** because Japan-specific professional/privacy/tax and actual company/processor facts remain unresolved; no generic approval request. First Payout **NO GO — DEFERRED — FIRST PAYOUT GATE**. No effective legal draft published and no funds.
+
+
+## Autonomous activation execution — 2026-12-11 latest
+
+Owner-approved business policies are no longer pending permission:1% Lifetime and future eligible product lines; ¥1,000 carry-forward; JPY/JST monthly cutoff; next-month15th planned remittance;30day delivery hold; WELMES pays JP domestic bank fees; foreign countries after clearance. Three Production policy submissions are recorded with the owner authorization but remain pending the existing **different-admin review**; only one Production admin exists and no separation-of-duties bypass was introduced.
+
+Production-only AFFILIATE_COOKIE_SECRET was safely generated/stored as a sensitive Vercel secret. Same deployed application SHA1d4dcb1 rebuilt to dpl_3KddnQWXSkncHLkgzQr9yhkWUTV9 READY; homepage/product/partners/login200, flagsOFF. No new legal draft was deployed/published as an effective policy.
+
+GitHub schedules remain absent, so delegated alternative setup uses free cron-job.org, without paid membership. No security-critical key or customer/finance details are sent to scheduled jobs. A boolean-only Edge health adapter reuses existing read-only worker/integrity/Auth checks, tested4/4 and deployed to both Supabase projects. Production website and worker/Auth jobs each have actual automatic successful execution at14:10UTC; safe Staging-only missing-path alert/recovery acceptance is recorded separately. Original Resend opened/resolved/dedup evidence is retained and not relabelled as new scheduler evidence.
+
+Hosted Staging technical Pilot completed real consent→email signup→mail confirmation→100bps permanent invitation referral for1new test identity, using1existing synthetic issuer. Relation count3→4; ledger22/net¥5,780/hash unchanged. Payout remainedOFF throughout the Pilot; acquisition/invitations then closed and QA policies suspended. No Production signup/order/payment/refund/funds. Other-product/repeat/product-first/nonduplication evidence reused; no7day sustained or external commercial Pilot is claimed.
+
+Indexable synthetic Staging product990992 yielded oneMISS TTFB1.976s and6concurrency1CDNHITs p50/p95/p99=58/64/64ms with0errors/private price fields absent. Content update stayed old within300s, STALE atage325, new titleHIT after revalidation14:16:49UTC. Original synthetic fields restored. No Production load/edit/project-wide purge. Sustained50user/3xpeak/global fieldCWV remains outside this narrow acceptance; no new optimisation/full regression phase.
+
+Japan official sources (CAA/PPC/e-Gov) identify concrete unresolved professional issues: Freelance Act remuneration clock/60day deadline vs hold/monthly15th/minimum carry; Civil Code perpetual rights/termination/setoff; APPI actual processor/cross-border route and practicable retention/deletion of unnecessary immutable tracking records; recipient/activity-specific withholding/invoice/tax treatment. NTA endpoints returned503; statutory text was obtained via e-Gov without claiming unavailable NTA content. Existing terms/privacy drafts now include settled policies, disclosure and review-ready clauses, with source hashes and exact outstanding questions in the policy register. No counsel/privacy/tax opinion was received. Corporate registered address and actual processor/support-country facts are not invented.
+
+**Commercial Launch NO GO / DISABLED remains justified by Japan-specific professional/privacy and independent-review conditions, not merely unreviewed overseas countries.** Delegated conditional launch approval remains valid once those prerequisites pass. First Payout remains NO GO — DEFERRED — FIRST PAYOUT GATE. Operator remaining work is obtaining the specific professional conclusions and actual company/processor facts, arranging a real independent administrator, and assigning operational backup coverage; generic business/Pilot/launch permission must not be requested again.
+
+
 ## 최종 운영 활성화 승인 검토 — 2026-12-11 13:44 UTC
 
 Feature Freeze 유지. 추가 앱 개발·배포·전체 회귀·성능 최적화·경보 재발송 없이 기존713 PASS/SSR14 PASS와 실제 Resend opened/resolved 수신을 재사용했다. Production 배포 SHA `1d4dcb14368adeb97746eca711cbd03256341348` 유지; 획득·초대·지급 요청과 기타 제휴 활성화 flag 모두 OFF. 법률/개인정보/Pilot/공개 승인을 실행하지 않았다.
