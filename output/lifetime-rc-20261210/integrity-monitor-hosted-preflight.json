@@ -1,0 +1,46 @@
+[
+  {
+    "evidence": {
+      "columns": [
+        {
+          "type": "timestamp with time zone",
+          "table": "affiliate_payout_batches",
+          "column": "paid_at"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "affiliate_payout_batches",
+          "column": "approved_at"
+        },
+        {
+          "type": "uuid",
+          "table": "affiliate_payout_batch_items",
+          "column": "payout_request_id"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "paypal_webhook_events",
+          "column": "received_at"
+        },
+        {
+          "type": "text",
+          "table": "affiliate_payout_batches",
+          "column": "idempotency_key"
+        },
+        {
+          "type": "text",
+          "table": "paypal_webhook_events",
+          "column": "event_id"
+        },
+        {
+          "type": "text",
+          "table": "paypal_webhook_events",
+          "column": "outcome"
+        }
+      ],
+      "open_alerts": 0,
+      "legacy_ledger_rows": 20,
+      "function_definition_sha": "6ccbf83e93c5e78965ed052f929d60aa"
+    }
+  }
+]

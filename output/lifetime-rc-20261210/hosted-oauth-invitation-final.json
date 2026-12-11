@@ -1,0 +1,45 @@
+[
+  {
+    "evidence": {
+      "referrals": [
+        {
+          "id": "6371c672-825f-4b39-ba5c-689b437dbf8c",
+          "source": "product",
+          "rate_bps": 100,
+          "member_id": "182aad07-16b3-4ada-889d-8ae963166060",
+          "partner_id": "83d91386-2462-4e59-8166-755d8f747410",
+          "registered_at": "2026-12-10T15:52:48.039005+00:00"
+        },
+        {
+          "id": "c652438c-5a06-4738-82af-07292a0c6334",
+          "source": "invitation",
+          "rate_bps": 100,
+          "member_id": "58e4c140-5f02-445b-8ee6-691570964201",
+          "partner_id": "83d91386-2462-4e59-8166-755d8f747410",
+          "registered_at": "2026-12-10T15:58:47.807154+00:00"
+        },
+        {
+          "id": "9ab516c3-b5a0-465d-94d6-66912650fd7b",
+          "source": "invitation",
+          "rate_bps": 100,
+          "member_id": "5cac917c-8232-444d-9fd4-bc308dc93ed1",
+          "partner_id": "83d91386-2462-4e59-8166-755d8f747410",
+          "registered_at": "2026-12-11T03:05:28.456314+00:00"
+        }
+      ],
+      "observed_at": "2026-12-11T03:07:49.88861+00:00",
+      "ledger_count": 22,
+      "new_identity_count": 1,
+      "approved_email_account": {
+        "auth_id": "b8b5094e-8da8-4b75-90f7-f191b1177b6a",
+        "member_id": "58e4c140-5f02-445b-8ee6-691570964201",
+        "providers": [
+          "email"
+        ],
+        "partner_id": "83d91386-2462-4e59-8166-755d8f747410",
+        "referral_id": "c652438c-5a06-4738-82af-07292a0c6334",
+        "identity_count": 1
+      }
+    }
+  }
+]

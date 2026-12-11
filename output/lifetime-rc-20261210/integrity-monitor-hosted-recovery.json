@@ -1,0 +1,30 @@
+[
+  {
+    "evidence": {
+      "health": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T03:45:54.797724+00:00",
+        "oldest_due_at": null,
+        "failed_payouts": 0,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T03:45:00.705008+00:00",
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "observed_at": "2026-12-11T03:45:54.797724+00:00",
+      "health_request": 1420,
+      "monitor_request": 1419,
+      "reprocessed_synthetic_event": {
+        "outcome": "QA_NONFINANCIAL_RELEASE_DRILL_COMPLETE",
+        "event_id": "QA-RELEASE-INTEGRITY-20261211"
+      }
+    }
+  }
+]

@@ -1,0 +1,262 @@
+{
+  "updated_at": "2026-12-11T04:23:42.25409+00:00",
+  "verdict": "NO GO",
+  "feature_freeze": true,
+  "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+  "source_manifest": "final-release-source-closure.json",
+  "checks": [
+    {
+      "name": "all regression incl independent PostgreSQL",
+      "command": "LIFETIME_TEST_DATABASE_URL=postgres://postgres@127.0.0.1:55438/welmes_lifetime_release_20261210 SUPPORT_TEST_DATABASE_URL=postgres://postgres@127.0.0.1:55438/welmes_support_test_release_20261210 npm test",
+      "environment": "local fixture/PGlite plus actual isolated PostgreSQL",
+      "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+      "pass": 707,
+      "fail": 0,
+      "skip": 0,
+      "evidence": "regression-integrity-final.log"
+    },
+    {
+      "name": "Google cancellation/fresh retry browser",
+      "command": "npm run test:google-oauth:browser",
+      "environment": "local browser/provider stub",
+      "code_sha": "eba65223431052aaeb25b1450e733e00ac724bff",
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "reuse_reason": "final commit changes no browser app/Google code",
+      "evidence": "google-cancel-retry-fix.log"
+    },
+    {
+      "name": "SSR",
+      "command": "npm run test:ssr",
+      "environment": "local built SSR with isolated public fixtures",
+      "code_sha": "eba65223431052aaeb25b1450e733e00ac724bff",
+      "pass": 14,
+      "fail": 0,
+      "skip": 0,
+      "reuse_reason": "577 web source files identical to final RC",
+      "evidence": "ssr-cancel-retry-fix.log"
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "environment": "local",
+      "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+      "exit_code": 0,
+      "evidence": "lint-integrity-final.log"
+    },
+    {
+      "name": "build and TypeScript project",
+      "command": "npm run build",
+      "environment": "local no external secrets",
+      "code_sha": "eba65223431052aaeb25b1450e733e00ac724bff",
+      "exit_code": 0,
+      "evidence": "build-cancel-retry-fix.log",
+      "reuse_reason": "web sources unchanged"
+    },
+    {
+      "name": "API types",
+      "command": "npm run typecheck:api",
+      "environment": "local",
+      "exit_code": 0,
+      "evidence": "typecheck-cancel-retry-fix.log",
+      "reuse_reason": "API source unchanged"
+    },
+    {
+      "name": "migration order/fresh install",
+      "command": "npm run check:migrations; included full-schema-install test",
+      "environment": "local installed125 migrations",
+      "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+      "exit_code": 0,
+      "evidence": "migrations-integrity-final.log"
+    },
+    {
+      "name": "Hosted Google remaining matrix",
+      "environment": "actual Hosted Staging/Google Testing",
+      "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+      "status": "VERIFIED_HOSTED",
+      "evidence": "hosted-google-remaining-matrix.json"
+    },
+    {
+      "name": "Hosted conflict, uniqueness, acquisition OFF and event replay",
+      "environment": "actual Hosted PostgreSQL normal RPC; synthetic order/wire rollback",
+      "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+      "status": "VERIFIED_DATABASE",
+      "evidence": "hosted-conflict-flags-replay-closure.json"
+    },
+    {
+      "name": "Hosted integrity omissions recovery",
+      "environment": "actual Hosted PostgreSQL synthetic fault rollback",
+      "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+      "status": "VERIFIED_DATABASE",
+      "evidence": "integrity-monitor-hosted-sql-probes.json"
+    },
+    {
+      "name": "Hosted monitor fault/alert/retry/recovery/ack",
+      "environment": "actual Hosted Edge/db/email approved test inbox; no financial event",
+      "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+      "status": "VERIFIED_HOSTED",
+      "evidence": "integrity-monitor-hosted-final.json"
+    },
+    {
+      "name": "Hosted read API180 and bounded burst100",
+      "environment": "actual Hosted Staging small dataset only",
+      "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+      "status": "VERIFIED_HOSTED",
+      "evidence": [
+        "hosted-read-performance-final.json",
+        "hosted-read-burst-final.json"
+      ],
+      "accepted_capacity": false
+    },
+    {
+      "name": "Hosted SSR/link shells",
+      "environment": "actual Hosted Staging",
+      "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+      "status": "VERIFIED_HOSTED",
+      "evidence": "hosted-route-performance-final.json",
+      "product_ssr_accepted": false
+    },
+    {
+      "name": "same actual provider order full payout lifecycle",
+      "environment": "Hosted Staging actual PayPal Sandbox plus synthetic normal-RPC delivery",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": [
+        "sandbox-persisted-delivery-closure.json",
+        "hosted-normal-hold-boundary-closure.json",
+        "hosted-calendar-gates-closure.json"
+      ],
+      "reason": "hold NULL; normal minimum1day; December confirmations not payable until2027-01-01JST; ScenarioB needs distinct unrefunded order"
+    },
+    {
+      "name": "legal/privacy/tax",
+      "status": "PENDING_APPROVAL",
+      "evidence": "../../docs/AFFILIATE_POLICY_APPROVALS.md"
+    }
+  ],
+  "final_state": {
+    "flags": {
+      "hold_days": null,
+      "acquisition": false,
+      "invitations": false
+    },
+    "schema": "20270120",
+    "worker": {
+      "due_count": 0,
+      "observed_at": "2026-12-11T04:23:42.25409+00:00",
+      "oldest_due_at": null,
+      "exhausted_count": 0,
+      "last_success_at": "2026-12-11T04:20:01.428695+00:00",
+      "batch_mismatch_count": 0,
+      "consecutive_failures": 0
+    },
+    "integrity": {
+      "failed_payouts": 0,
+      "stalled_payouts": 0,
+      "missing_accruals": 0,
+      "duplicate_accruals": 0,
+      "unprocessed_webhooks": 0,
+      "refund_net_mismatches": 0,
+      "paid_ledger_mismatches": 0,
+      "pending_verified_referrals": 0
+    },
+    "referrals": 3,
+    "ledger_sum": 5780,
+    "order_line": {
+      "order": "ORD-20261210-EF05F",
+      "line_id": 34,
+      "net_earned": 1500,
+      "confirmation": 0
+    },
+    "approved_QA": 0,
+    "ledger_rows": 22,
+    "observed_at": "2026-12-11T04:23:42.25409+00:00",
+    "open_alerts": 0,
+    "current_jst_month": "2026-12-01",
+    "undelivered_alerts": 0
+  },
+  "blockers": [
+    "RC-FIN-01 normal same-order confirmation/month-close/virtual payout/post-payout provider refund",
+    "RC-OPS-01 sustained capacity/productSSR acceptance/external watchdog schedule/ownership",
+    "RC-LEGAL-01 written legal/privacy/tax/hold approvals",
+    "RC-REL-01 Production backup/schema/source/push/deploy/pilot approval"
+  ],
+  "oauth_remaining_gate": "closed for requested residual cases; original Hosted signup evidence reused",
+  "cautions": [
+    "No real funds moved",
+    "No Production DB/deployment/push",
+    "Nonfinancial synthetic event and rollback fixtures are distinct from provider Sandbox",
+    "11 historical unacknowledged alerts preserved; newly generated drill deliveries acknowledged"
+  ],
+  "tests_total_note": "707 regression includes1 new integrity monitor test; 14SSR and4Google browser are separate suites",
+  "hosted_finance_gate": {
+    "scenario_A": {
+      "order_id": "ORD-20261210-EF05F",
+      "paypal_order_id": "3BX31619LN519962M",
+      "capture_id": "24135848AT251291H",
+      "commission_line_id": 34,
+      "accrual_ledger_id": 75,
+      "refund_id": "37331606DG609644A",
+      "adjustment_ledger_id": 77,
+      "net_minor": 1500,
+      "shipment_id": "f5cd23d2-73d9-46ff-b288-361ea9d1df98",
+      "shipment_evidence": "synthetic normal RPC persisted",
+      "confirmation_id": null,
+      "settlement_id": null,
+      "payout_id": null,
+      "status": "NOT_VERIFIED_FULL_LIFECYCLE"
+    },
+    "scenario_B": {
+      "status": "NOT_VERIFIED",
+      "reason": "distinct actual provider order not yet created; normal month close and payout prerequisite remain blocked"
+    }
+  },
+  "validation_attempts": [
+    {
+      "suite": "regression-eba6522.log",
+      "result": "704pass/2skip",
+      "reason": "first rerun omitted two isolated PG env vars; corrected subsequent final run707/0/0, no assertions removed"
+    },
+    {
+      "suite": "hosted-read-performance-expired-session.json",
+      "result": "72 expected401 denials",
+      "reason": "probe retained stale token closure; current session rerun180/180200; no app auth defect inferred"
+    },
+    {
+      "suite": "hold boundary",
+      "result": "first assertion observed other existing due lines",
+      "reason": "scoped assertion to actual economic line34; normal hold fixture rolls back, no real confirmation changed"
+    },
+    {
+      "suite": "generic Preview",
+      "result": "wrong inherited public DB ref and prepareGoogle503; no account/order/payment",
+      "resolution": "stopped, exact callback removed, user approved removal of that sole deployment, redeployed explicit staging"
+    }
+  ],
+  "log_formatting": [
+    {
+      "file": "output/lifetime-rc-20261210/ssr-cancel-retry-fix.log",
+      "only_trailing_whitespace_normalized": true,
+      "raw_sha256": "0df3fe23d8c4419022a72b10f9dd573d7a1ad78bd71935fa3e595499e27d2684",
+      "committed_sha256": "e3b26c1be367d19fb8e40eec712c5922f468309c4c328f8994c2aa901830a21e"
+    },
+    {
+      "file": "output/lifetime-rc-20261210/lint-integrity-final.log",
+      "only_trailing_whitespace_normalized": true,
+      "raw_sha256": "64d02581f09d78874ae6643ecad602e328ad6bf8a976a76993281fb4f0fa2a42",
+      "committed_sha256": "60142902e8eadd748f8835bd006db9527bb8351e0d55e7efb7ccc33a460aaf6b"
+    },
+    {
+      "file": "output/lifetime-rc-20261210/build-cancel-retry-fix.log",
+      "only_trailing_whitespace_normalized": true,
+      "raw_sha256": "9907307339afba329e4933c26145a40f6df4c72c5b940c2c301a7662175d5f8f",
+      "committed_sha256": "46def2a6c0bbbe657c97601f1273c08391725155a233b9ff7e804edf7c7d4069"
+    },
+    {
+      "file": "output/lifetime-rc-20261210/typecheck-cancel-retry-fix.log",
+      "only_trailing_whitespace_normalized": true,
+      "raw_sha256": "bfec8dfc667b3d7404d0c45a6b74f193753cfd7ef8edc41a698a0033a63a2113",
+      "committed_sha256": "6b7f9bd40d97773f0d35286b6f26dabe9fed7c70c017e3a339faef9b9b723d62"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "observed_at": "2026-12-11T03:48:11.669Z",
+  "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+  "project_ref": "zkzxrpfmoskwhitkaudu",
+  "web_code_sha": "eba65223431052aaeb25b1450e733e00ac724bff",
+  "web_deployment": "dpl_H5uVkNHCETmwLVamoCLPNFEHnRXL",
+  "worker": {
+    "slug": "affiliate-worker",
+    "version": 8,
+    "status": "ACTIVE",
+    "verify_jwt": true,
+    "updated_at": 1796960661210
+  }
+}

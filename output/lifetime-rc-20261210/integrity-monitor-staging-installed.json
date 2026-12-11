@@ -1,0 +1,21 @@
+[
+  {
+    "evidence": {
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "migration": "20270120",
+      "referrals": 3,
+      "ledger_sum": 5780,
+      "ledger_rows": 22,
+      "flags_closed": true
+    }
+  }
+]

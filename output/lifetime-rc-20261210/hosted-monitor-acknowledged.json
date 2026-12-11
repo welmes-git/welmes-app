@@ -1,0 +1,45 @@
+[
+  {
+    "evidence": {
+      "alert": [
+        {
+          "id": "d8485750-843c-49b1-a378-d486bdfd5dbe",
+          "key": "retry_exhausted",
+          "status": "resolved",
+          "opened_at": "2026-12-11T03:00:04.592184+00:00",
+          "resolved_at": "2026-12-11T03:00:59.972537+00:00"
+        }
+      ],
+      "health": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T03:03:16.627274+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T03:00:02.524542+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deliveries": [
+        {
+          "id": "260e3982-b836-494d-956b-9ac0ac48d170",
+          "kind": "opened",
+          "status": "sent",
+          "attempts": 1,
+          "received_at": "2026-12-11T03:03:00.800273+00:00",
+          "acknowledged_by": "4c309c07-3a3e-43ac-aa71-95c2a8588516"
+        },
+        {
+          "id": "c3e7d4d1-beb9-4026-8235-0463170ec9ed",
+          "kind": "resolved",
+          "status": "sent",
+          "attempts": 1,
+          "received_at": "2026-12-11T03:03:15.70901+00:00",
+          "acknowledged_by": "4c309c07-3a3e-43ac-aa71-95c2a8588516"
+        }
+      ],
+      "ledger_sum": 5780,
+      "ledger_count": 22,
+      "referral_count": 2
+    }
+  }
+]

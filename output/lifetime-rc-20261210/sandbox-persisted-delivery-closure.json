@@ -1,0 +1,38 @@
+[
+  {
+    "evidence": {
+      "review": {
+        "ok": true,
+        "evidence": {
+          "status": "shipped",
+          "order_id": "ORD-20261210-EF05F",
+          "attributed": true,
+          "disposition": "partial_refund_verified",
+          "paid_amount": 200000,
+          "payment_status": "paid",
+          "shipment_count": 1,
+          "refunded_amount": 50000
+        },
+        "order_id": "ORD-20261210-EF05F",
+        "disposition": "partial_refund_verified"
+      },
+      "line_id": 34,
+      "delivery": {
+        "reused": false,
+        "event_id": "162f70a4-907f-42c6-9d47-de4bf7363570",
+        "revision": 2
+      },
+      "order_id": "ORD-20261210-EF05F",
+      "shipment": {
+        "reused": false,
+        "revision": 1,
+        "shipment_id": "f5cd23d2-73d9-46ff-b288-361ea9d1df98",
+        "remaining_purchase_quantity": 0
+      },
+      "supply_id": "88e67ffc-5d53-4e2a-a486-0e57cfc6c0d9",
+      "capture_id": "24135848AT251291H",
+      "provider_payment": "actual external Sandbox",
+      "fulfilment_evidence": "synthetic QA persisted using normal fulfilment RPC; no carrier dispatch"
+    }
+  }
+]

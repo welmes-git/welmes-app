@@ -1,0 +1,5 @@
+Uploading asset (affiliate-worker): supabase/functions/affiliate-worker/index.ts
+Uploading asset (affiliate-worker): server/affiliate-worker.mjs
+{"project_ref":"zkzxrpfmoskwhitkaudu","functions":["affiliate-worker"],"dashboard_url":"https://supabase.com/dashboard/project/zkzxrpfmoskwhitkaudu/functions","message":"Deployed Functions."}
+A new version of Supabase CLI is available: v3.6.0 (currently installed v2.117.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli

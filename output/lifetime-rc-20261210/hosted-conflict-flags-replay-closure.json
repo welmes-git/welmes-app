@@ -1,0 +1,36 @@
+[
+  {
+    "evidence": {
+      "scope": "real Hosted Staging PostgreSQL with normal installed RPCs; synthetic order/wire; entire transaction rolled back",
+      "code_sha": "eba65223431052aaeb25b1450e733e00ac724bff",
+      "mixed_lines": [
+        {
+          "type": "product_affiliate",
+          "item_id": 41,
+          "rate_bps": 100,
+          "partner_id": "d07b7932-9f5e-4a10-af1e-91a46e3b0ba3",
+          "product_id": 990991
+        },
+        {
+          "type": "lifetime_referral",
+          "item_id": 42,
+          "rate_bps": 100,
+          "partner_id": "83d91386-2462-4e59-8166-755d8f747410",
+          "product_id": 990992
+        }
+      ],
+      "mixed_order": "ORD-20261211-1DEED",
+      "external_funds": false,
+      "prior_ledger_rows": 22,
+      "mixed_accrual_minor": 3000,
+      "permanent_referrer_preserved": "83d91386-2462-4e59-8166-755d8f747410",
+      "duplicate_line_and_accrual_rejected": true,
+      "actual_saved_provider_event_duplicate": {
+        "outcome": "paid",
+        "duplicate": true
+      },
+      "same_affiliate_product_priority_single_line": true,
+      "existing_lifetime_contract_with_acquisition_off": true
+    }
+  }
+]

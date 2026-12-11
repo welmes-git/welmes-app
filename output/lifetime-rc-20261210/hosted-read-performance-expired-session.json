@@ -1,0 +1,173 @@
+{
+  "observed_at": "2026-12-11T03:49:32.139Z",
+  "origin": "https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app",
+  "project_ref": "zkzxrpfmoskwhitkaudu",
+  "environment": "Hosted Staging authenticated PostgREST reads; real current small dataset",
+  "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+  "elapsed_ms": 1667,
+  "results": [
+    {
+      "name": "admin_lifetime_report",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 12,
+      "statuses": {
+        "401": 12
+      },
+      "p50_ms": 38.7,
+      "p95_ms": 250.2,
+      "p99_ms": 250.2,
+      "samples_ms": [
+        22.9,
+        25.8,
+        26.3,
+        29.5,
+        34.3,
+        38.7,
+        40.6,
+        42.9,
+        49.3,
+        54.9,
+        247.7,
+        250.2
+      ]
+    },
+    {
+      "name": "admin_partner_page",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 12,
+      "statuses": {
+        "401": 12
+      },
+      "p50_ms": 24.3,
+      "p95_ms": 48.3,
+      "p99_ms": 48.3,
+      "samples_ms": [
+        19.4,
+        20,
+        21.8,
+        22.8,
+        23.8,
+        24.3,
+        36.8,
+        40.5,
+        41.3,
+        43.8,
+        44.9,
+        48.3
+      ]
+    },
+    {
+      "name": "lifetime_partner_metrics",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 12,
+      "statuses": {
+        "401": 12
+      },
+      "p50_ms": 25.5,
+      "p95_ms": 35.4,
+      "p99_ms": 35.4,
+      "samples_ms": [
+        22.8,
+        22.8,
+        23.7,
+        24.8,
+        25.2,
+        25.5,
+        25.7,
+        27,
+        28.2,
+        32.1,
+        32.9,
+        35.4
+      ]
+    },
+    {
+      "name": "settlement_balance_closed_month",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 12,
+      "statuses": {
+        "401": 12
+      },
+      "p50_ms": 23.6,
+      "p95_ms": 49.7,
+      "p99_ms": 49.7,
+      "samples_ms": [
+        20.3,
+        22.1,
+        22.2,
+        22.5,
+        23.6,
+        23.6,
+        27,
+        31.2,
+        31.3,
+        40,
+        42.8,
+        49.7
+      ]
+    },
+    {
+      "name": "permanent_referral_lookup",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 12,
+      "statuses": {
+        "401": 12
+      },
+      "p50_ms": 65.6,
+      "p95_ms": 88.2,
+      "p99_ms": 88.2,
+      "samples_ms": [
+        26.6,
+        52.3,
+        56.5,
+        57,
+        59.3,
+        65.6,
+        66.1,
+        67.3,
+        68.3,
+        68.4,
+        73.7,
+        88.2
+      ]
+    },
+    {
+      "name": "admin_financial_outbox",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 12,
+      "statuses": {
+        "401": 12
+      },
+      "p50_ms": 43.9,
+      "p95_ms": 52.7,
+      "p99_ms": 52.7,
+      "samples_ms": [
+        31.6,
+        36,
+        38.2,
+        38.4,
+        40.7,
+        43.9,
+        45.5,
+        46.4,
+        48.5,
+        50.1,
+        52.5,
+        52.7
+      ]
+    }
+  ],
+  "limitations": [
+    "not order/auth mutation throughput",
+    "not 100k Hosted dataset",
+    "p99 from 12 samples is exploratory",
+    "no Production traffic"
+  ],
+  "web_bundle_sha": "eba65223431052aaeb25b1450e733e00ac724bff"
+}

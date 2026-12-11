@@ -1,0 +1,26 @@
+{
+  "preserved_latest_under": "/private/tmp/welmes-lifetime-rc-20261210/output/lifetime-rc-20261210/regenerated-browser-artifacts-final",
+  "restored_only_prior_test_generated_files_in_review_worktree": [
+    "output/affiliate-phase-ii/analytics-desktop.png",
+    "output/affiliate-phase-ii/analytics-mobile.png",
+    "output/affiliate-phase-ii/dashboard-desktop.png",
+    "output/affiliate-phase-ii/dashboard-mobile.png",
+    "output/affiliate-phase-ii/earnings-desktop.png",
+    "output/affiliate-phase-ii/earnings-mobile.png",
+    "output/affiliate-phase-ii/links-desktop.png",
+    "output/affiliate-phase-ii/links-mobile.png",
+    "output/affiliate-phase-ii/payouts-desktop.png",
+    "output/affiliate-phase-ii/payouts-mobile.png",
+    "output/affiliate-phase-ii/products-desktop.png",
+    "output/affiliate-phase-ii/products-mobile.png",
+    "output/affiliate-phase-ii/resources-desktop.png",
+    "output/affiliate-phase-ii/resources-mobile.png",
+    "output/affiliate-phase-ii/settings-desktop.png",
+    "output/affiliate-phase-ii/settings-mobile.png",
+    "output/lifetime-affiliate-20261210/browser/referrals-desktop.png",
+    "output/lifetime-affiliate-20261210/browser/referrals-mobile.png",
+    "output/lifetime-affiliate-20261210/browser/result.json",
+    "output/lifetime-affiliate-20261210/browser/share-desktop.png"
+  ],
+  "original_main_worktree_untouched": true
+}

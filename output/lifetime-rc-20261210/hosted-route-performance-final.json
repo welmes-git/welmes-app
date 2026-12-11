@@ -1,0 +1,84 @@
+{
+  "observed_at": "2026-12-11T04:22:42.320Z",
+  "environment": "Hosted Staging HTTP reads only",
+  "origin": "https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app",
+  "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+  "results": [
+    {
+      "name": "product_ssr",
+      "path": "/products/990992/synthetic-product-b-990992",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 0,
+      "statuses": {
+        "200": 12
+      },
+      "p50_ms": 2201.8,
+      "p95_ms": 5077.4,
+      "p99_ms": 5077.4,
+      "throughput_rps": 0.79
+    },
+    {
+      "name": "product_link_consent",
+      "path": "/r/xWKq4izKaW4Amb-8",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 0,
+      "statuses": {
+        "200": 12
+      },
+      "p50_ms": 923.4,
+      "p95_ms": 1742.8,
+      "p99_ms": 1742.8,
+      "throughput_rps": 1.74
+    },
+    {
+      "name": "invitation_link_consent",
+      "path": "/r/kfEdgBdcl3M3sOeN",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 0,
+      "statuses": {
+        "200": 12
+      },
+      "p50_ms": 872,
+      "p95_ms": 1673,
+      "p99_ms": 1673,
+      "throughput_rps": 2.01
+    },
+    {
+      "name": "affiliate_page_shell",
+      "path": "/partners",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 0,
+      "statuses": {
+        "200": 12
+      },
+      "p50_ms": 57.8,
+      "p95_ms": 248.4,
+      "p99_ms": 248.4,
+      "throughput_rps": 21.53
+    },
+    {
+      "name": "auth_callback_shell",
+      "path": "/auth/callback",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 0,
+      "statuses": {
+        "200": 12
+      },
+      "p50_ms": 374.6,
+      "p95_ms": 460.5,
+      "p99_ms": 460.5,
+      "throughput_rps": 5
+    }
+  ],
+  "limits": [
+    "GET link consent only; no qualified click POST",
+    "callback shell only; actual Google network latency separate",
+    "not capacity or mutation throughput",
+    "small current dataset, 12 samples/route"
+  ]
+}

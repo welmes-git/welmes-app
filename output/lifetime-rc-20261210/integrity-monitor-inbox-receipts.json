@@ -1,0 +1,21 @@
+{
+  "scope": "actual approved QA operations inbox; no customer notification",
+  "emails": [
+    {
+      "message_id": "1a26334183de86e7",
+      "subject": "[WELMES operations] opened: unprocessed_webhooks",
+      "received_at": "2026-12-11T03:44:47+00:00",
+      "approved_QA_recipient": true,
+      "display_url": "https://mail.google.com/mail/u/?authuser=welmes0001%40gmail.com#all/1a26334183de86e7",
+      "matching_delivery_id": "97021d4f-1b90-4c90-bea0-9135bfbdc8c9"
+    },
+    {
+      "message_id": "1a2633520c940436",
+      "subject": "[WELMES operations] resolved: unprocessed_webhooks",
+      "received_at": "2026-12-11T03:45:55+00:00",
+      "approved_QA_recipient": true,
+      "display_url": "https://mail.google.com/mail/u/?authuser=welmes0001%40gmail.com#all/1a2633520c940436",
+      "matching_delivery_id": "aaab0a32-cdcb-4702-a675-b33d80fa42d6"
+    }
+  ]
+}

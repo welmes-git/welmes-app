@@ -1,0 +1,54 @@
+[
+  {
+    "evidence": {
+      "scope": "real Hosted DB normal submit/review policy RPC, two QA admins; all rollback",
+      "hold_days": 1,
+      "same_sandbox_order": "ORD-20261210-EF05F",
+      "earliest_confirmation_at": "2026-12-12T03:04:52.100586+00:00",
+      "zero_day_bypass_rejected": true,
+      "integrity_monitor_query_plan": [
+        {
+          "Plan": {
+            "Node Type": "Result",
+            "Plan Rows": 1,
+            "Plan Width": 32,
+            "Total Cost": 0.26,
+            "Actual Rows": 1,
+            "Actual Loops": 1,
+            "Startup Cost": 0,
+            "Async Capable": false,
+            "Parallel Aware": false,
+            "Local Hit Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Actual Total Time": 11.143,
+            "Local Read Blocks": 0,
+            "Shared Hit Blocks": 1782,
+            "Shared Read Blocks": 0,
+            "Actual Startup Time": 11.143,
+            "Temp Written Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0
+          },
+          "Planning": {
+            "Local Hit Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Local Read Blocks": 0,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0
+          },
+          "Triggers": [],
+          "Planning Time": 0.01,
+          "Execution Time": 11.331
+        }
+      ],
+      "premature_confirmation_blocked": true
+    }
+  }
+]

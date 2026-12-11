@@ -4,6 +4,31 @@
 
 운영 배포·운영 DB 변경·원격 Push·실제 결제/환불/송금은 수행하지 않았다. 로컬·실제 PostgreSQL·Hosted Staging·PayPal Sandbox를 구분해 검증했다. 기존 `main` 작업 트리와 staged 변경은 보존했고 검토 작업은 `/private/tmp/welmes-lifetime-rc-20261210`의 `codex/lifetime-affiliate-20261210`에서 진행했다.
 
+## 2026-12-11 Final Release Gate 후속 검증
+
+이 절은 아래 이전 checkpoint보다 우선한다. 최종 후보 **`dd3c02f64da9dcad55b0bf9452962e067af404f6`**, 판정 **NO GO**. Feature Freeze를 유지했고 출시 결함 두 건만 수정했다: Google 동의 취소 후 재시도 루프(`eba6522`), 정상 worker가 추천/수수료/환불 누락을 감지하지 못하는 관측 공백(`dd3c02f`). 원격 Push·main 병합·Production 배포/DB 변경·실제 자금 이동은 없다.
+
+| Gate | 이번 실행 결과·증거 | 남은 조건 |
+| --- | --- | --- |
+| RC-AUTH-02 | **VERIFIED_HOSTED**: Google 일반 초대 신규 가입, 동의 취소 후 계정 미생성, 새 인증 재시도, A→B 복수 링크 후 A 유지, B 링크를 통한 기존 Google 재로그인, 이메일/Google 자동 연결(동일 Auth ID), 실제 사용된 Callback code 재실행 거절. [matrix](../output/lifetime-rc-20261210/hosted-google-remaining-matrix.json) | Production Google/법률 승인은 별도. 사업자 신청 전 draft인 신규 QA 계정은 구매 승인과 구분 |
+| RC-FIN-01 | 실제 기존 Sandbox 주문에 정상 공급/배송/도착/독립 환불 검토 RPC를 연결해 **합성 배송 증빙을 영속 저장**했다. +¥2,000/−¥500/순¥1,500 유지. [배송](../output/lifetime-rc-20261210/sandbox-persisted-delivery-closure.json), [보존](../output/lifetime-rc-20261210/final-financial-preservation-closure.json) | **P0 미완료**: confirmation·월 마감·가상 지급·지급 후 제공자 환불. 동일 주문 지급 ID/정산 ID는 아직 없다. 실제 운송·배송을 주장하지 않음 |
+| 정상 일정·보류 | 정상 정책 submit/review RPC의 최소 1일 보류·0일 우회 거절·해당 line34 조기 확정 차단을 Hosted SQL rollback으로 확인. earliest synthetic delivery+1day=`2026-12-12T03:04:52.100586Z`. 현재 12월 정산 요청 거절, 11월 해당 금액0. [보류](../output/lifetime-rc-20261210/hosted-normal-hold-boundary-closure.json), [월 경계](../output/lifetime-rc-20261210/hosted-calendar-gates-closure.json) | 실제 설정 hold=NULL·정책 suspended를 유지. 정상 12월 confirmation이 월말 전에 발생할 경우 지급은 **2027-01-01 00:00 JST 이후**. 타임스탬프/불변 트리거/최소 지급 기준을 조작하지 않음 |
+| 귀속·flags·멱등성 | **VERIFIED_DATABASE**: 설치된 Hosted RPC에서 혼합 주문 B 상품/A Lifetime 각각1개, 동일 A 중복 없음, 획득 OFF의 기존 계약 유지, 정상 수수료¥3,000/적격¥300,000, duplicate line/accrual UNIQUE 거절, 실제 저장 제공자 이벤트 replay duplicate. [증거·재현 SQL](../output/lifetime-rc-20261210/hosted-conflict-flags-replay-closure.json) | 합성 주문·가상 wire 전체 rollback. 외부 Sandbox 결제/지급 PASS와 구분 |
+| RC-OPS-01 관측 | 125번째 migration `20270120`로 기존 monitor/메일/관리자 수신 확인을 재사용. verified claim 지연·missing/duplicate accrual·refund net mismatch·미처리 webhook·실패/지연 지급·paid ledger mismatch 검사. **Hosted 장애→health503→실제 경보 메일→정상 RPC 재처리→health200→복구 메일→관리자 수신 확인**. [Hosted](../output/lifetime-rc-20261210/integrity-monitor-hosted-final.json), [누락 탐지·복구 DB](../output/lifetime-rc-20261210/integrity-monitor-hosted-sql-probes.json) | GitHub 외부 watchdog schedule/알림·장기 관측·운영 담당/응답시간 수락 없음. 모든 공격/제공자 장애의 실증을 주장하지 않음 |
+| RC-OPS-01 성능 | Hosted API 180 reads/동시3: 오류0; admin p50/p95/p99=38/573/576ms, 정산30/88/88ms. 동시10·50 각각50 read burst 오류0, p95=459/459ms, 처리량67/102rps. referral Index Scan0.064ms, monitor11.331ms; 관측 시 lock wait0/deadlock0. [API](../output/lifetime-rc-20261210/hosted-read-performance-final.json), [burst](../output/lifetime-rc-20261210/hosted-read-burst-final.json), [계획](../output/lifetime-rc-20261210/hosted-query-plans-closure.json) | 현재 referral3/원장22의 소규모 측정. 기존 목표 50 concurrent users/3x peak의 지속 workload·pool/memory·정산 생성·Auth/결제 쓰기 성능 수락은 미완료. 통계의 p99는 소표본 |
+| 상품 SSR | Hosted12 reads 동시2: 오류0, p50=2,202ms/p95=5,077ms. invitation consent p95=1,673ms, product consent1,743ms, callback shell461ms. [측정](../output/lifetime-rc-20261210/hosted-route-performance-final.json) | **NOT_ACCEPTED**. 합성 상품은 nonindexable/private no-store이며 request region hnd1→function iad1/공개 상품 상세 다단 조회가 관측됨. 기존 실제 상품 단일 probe722ms는 p95 대체 근거가 아님. 기준 완화·무관한 catalogue 리팩터링 없이 소유자 수락/추가 측정 필요 |
+| 회귀 | 최종 후보 **707 PASS / 0 FAIL / 0 SKIP**, PostgreSQL 독립 세션 포함. OAuth browser4/4, SSR14/14, lint/build/API types 통과. [최종 matrix](../output/lifetime-rc-20261210/release-gate-closure-summary.json) | SSR/UI upload source는 `eba6522`와 최종 후보 동일. 통과 후 앱 소스 변경 없음 |
+
+신규 Google QA referral `9ab516c3-b5a0-465d-94d6-66912650fd7b`(member `5cac917c-8232-444d-9fd4-bc308dc93ed1`)는 A/100bps/invitation이다. 이메일 자동 연결은 기존 Auth `b8b5094e…`·referral `c652438c…`에 google identity만 추가했고 관계3개·원장22개를 유지했다. 승인 테스트 사용자 allowlist는 업무 Google Cloud 프로젝트에3명으로 증가했다. 수동 linking은 활성화하지 않았다.
+
+Vercel 전용 **staging** 배포 `dpl_H5uVkNHCETmwLVamoCLPNFEHnRXL` (`welmes-6vx5x0ns7…vercel.app`) READY, upload577개가 최종 후보와 일치한다. Edge worker version8·migration20270120을 함께 사용한다. [소스 매핑](../output/lifetime-rc-20261210/final-release-source-closure.json). 일반 Preview는 Production 공개 URL을 상속하는 것을 로그인 전 발견해 사용 중단했고, 사용자 명시 승인 후 해당 배포1개만 삭제했다. 신규 Staging callback allowlist만 추가했다. 런타임 anon key claims/network가 Staging ref임을 확인했다. 공개 미디어 cache 내 Production URL 문자열을 실제 DB 연결로 오인하지 않는다.
+
+실제 Scenario A는 이미 부분 환불됐으므로 Scenario B의 지급 전¥2,000 주문으로 재해석할 수 없다. B는 **새 Sandbox 주문을 정상 1일 이상 hold·월 마감·최소¥1,000·독립 승인으로 가상 지급한 후** 최초 부분 환불해야 한다. 현재 달력을 우회할 안전한 Hosted clock hook은 없으며 새 infrastructure/production code clock 기능을 도입하지 않았다. 단순 fixture 날짜 변경으로 이 P0를 닫지 않는다.
+
+최종 Staging: acquisition/invitations=false, QA approved0, hold=NULL, referral3, 원장22/¥5,780, 기존 원장20/¥4,280, 실제 Sandbox 경제적 원장2/순¥1,500, 정상 accrual duplicate0, 열린/미전달 경보0. 비금융 장애 outbox1개만 명시적으로 정리했고 경보·수신·실제 제공자/금융 이력을 보존했다. [최종 상태](../output/lifetime-rc-20261210/gate-closure-final-state.json). 테스트 중 만료 토큰을 캡처한 성능 probe가401을 반환한 시도도 별도 증빙으로 남기고, 새 session을 사용한180/180 성공 측정과 구분했다.
+
+법률·약관·개인정보 승인은 **PENDING_APPROVAL**다. 아래 기존 승인 초안을 유지하며 실제 운영 약관은 공개하지 않았다. 모든 남은 조치는 [단일 Operator Approval Checklist](LIFETIME_AFFILIATE_RUNBOOK.md#operator-approval-checklist)에 통합한다.
+
 ## 1. 이전 NO GO 원인과 이번 해결 범위
 
 이전에는 Hosted 이메일/Google 인증, 배포된 후보의 Sandbox 수수료 연결, 두 PostgreSQL SKIP, 성능·관측, 법률·정책 승인 및 소스 출처가 남아 있었다. 이번에 실제 이메일 초대 가입, Google 상품 유입 가입·재로그인, Sandbox 캡처·서명 웹훅·중복 재전송·부분 환불·독립 원장 조정, 관리자 승인 권한 결함, 관리자 반복 집계 및 두 SKIP을 해결했다. 전체 제공자 구매부터 월 정산·가상 지급·지급 후 제공자 환불까지 **동일 신규 주문을 하나의 Hosted 브라우저 흐름으로 완주한 것은 아니다**. 이 핵심 한계를 조건부 GO로 바꾸지 않는다.
@@ -130,7 +155,9 @@ Google 버튼은 로그인/가입에만 추가하고 기존 사업자 신청·�
 
 구체 실행/Incident 절차와 모든 운영자 항목은 [통합 runbook](LIFETIME_AFFILIATE_RUNBOOK.md)을 따른다. Staging은 schema → code → flags closed → smoke → 합성 QA → 대사 → 신규 획득 종료를 실행했다. 정상 관계/원장 생성 뒤 schema drop이나 전체 DB 과거 복원은 일반 rollback으로 사용하지 않는다. 전 단계 UI로 되돌리더라도 Lifetime DB wrapper와 raw order function 권한 차단을 보존한다. 운영의 최신 backup·schema reconcile은 별도 승인 전 실행하지 않는다.
 
-## 21. Blocker Registry
+## 21. Blocker Registry — previous checkpoint
+
+최신 상태는 문서 상단 Final Release Gate 표와 단일 Operator Approval Checklist를 따른다. 아래 표는 이전 작업 당시의 차단 원인을 보존한다.
 
 | ID | 상태·출시 영향 | 실제 원인/시도·남은 작업 |
 | --- | --- | --- |

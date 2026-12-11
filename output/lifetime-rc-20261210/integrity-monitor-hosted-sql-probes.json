@@ -1,0 +1,15 @@
+[
+  {
+    "evidence": {
+      "scope": "real installed Hosted PostgreSQL, synthetic paid order/approval/adjustment fixture, full rollback; no provider or funds",
+      "base_ledger_count": 22,
+      "base_referral_count": 3,
+      "missing_accrual_detected": true,
+      "duplicate_alert_suppressed": true,
+      "normal_outbox_worker_recovered_once": true,
+      "paused_policy_false_positive_excluded": true,
+      "refund_net_mismatch_detected_and_resolved": true,
+      "pending_verified_referral_detected_and_finalized": true
+    }
+  }
+]

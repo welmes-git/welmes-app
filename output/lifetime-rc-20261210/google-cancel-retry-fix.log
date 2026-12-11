@@ -1,0 +1,16 @@
+
+> my-app@0.0.0 test:google-oauth:browser
+> node scripts/safe-test-runner.mjs tests/google-oauth.browser.mjs
+
+✔ Google PKCE signup keeps referral receipt server-side and completes verified new-account attribution once (3721.506916ms)
+✔ cancelled Google consent clears the claim attempt and retry starts fresh provider consent (1910.66525ms)
+✔ Google provider is hidden from an already authenticated member instead of silently linking accounts (970.439625ms)
+✔ existing Google identity logs in without a new signup referral claim (1447.712958ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8265.072292

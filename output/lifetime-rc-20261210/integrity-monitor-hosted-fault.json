@@ -1,0 +1,27 @@
+[
+  {
+    "evidence": {
+      "scope": "synthetic nonfinancial webhook state; actual Hosted monitor/health/alert delivery; no order or money",
+      "health": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T03:44:45.681763+00:00",
+        "oldest_due_at": null,
+        "failed_payouts": 0,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T03:40:02.216671+00:00",
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0,
+        "unprocessed_webhooks": 1,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "observed_at": "2026-12-11T03:44:45.681763+00:00",
+      "health_request": 1417,
+      "monitor_request": 1416
+    }
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "observed_at": "2026-12-11T04:23:42Z",
+  "qa_identities": [
+    "additional approved invitation Google QA identity",
+    "existing approved email QA identity"
+  ],
+  "prior_code_sha": "2e20ff7063b5bc6c217859acc00451d76bbcd425",
+  "current_code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+  "cases": [
+    {
+      "case": "Google invitation first signup",
+      "status": "VERIFIED_HOSTED",
+      "auth_id": "b44534c6-d7da-4ae9-b9f5-c301cdf6df11",
+      "member_id": "5cac917c-8232-444d-9fd4-bc308dc93ed1",
+      "referral_id": "9ab516c3-b5a0-465d-94d6-66912650fd7b",
+      "partner_id": "83d91386-2462-4e59-8166-755d8f747410",
+      "source": "invitation",
+      "evidence": "hosted-oauth-invitation-final.json"
+    },
+    {
+      "case": "Google consent cancellation before signup",
+      "status": "VERIFIED_HOSTED",
+      "new_user_count": 0,
+      "referral_count": 2,
+      "evidence": "hosted-oauth-cancellation-state.json"
+    },
+    {
+      "case": "multiple affiliates before signup; invitation A then product B",
+      "status": "VERIFIED_HOSTED",
+      "result": "first valid A retained; invitation source and one relationship",
+      "evidence": "hosted-oauth-invitation-final.json"
+    },
+    {
+      "case": "existing referred Google account returns through B product link",
+      "status": "VERIFIED_HOSTED",
+      "result": "same auth account and immutable A referral; relation count stays3",
+      "evidence": "hosted-oauth-existing-login.json"
+    },
+    {
+      "case": "callback replay",
+      "status": "VERIFIED_HOSTED",
+      "note": "Actual consumed callback code navigated again; OAUTH_ATTEMPT_INVALID, cleared attempt, zero completion calls on replay, same referral3/ledger22",
+      "evidence": "hosted-eba6522-callback-replay-state.json"
+    },
+    {
+      "case": "cancel retry",
+      "status": "VERIFIED_HOSTED",
+      "note": "Actual Google cancellation then Try again restarts provider chooser and completes identity login on eba6522",
+      "evidence": "hosted-eba6522-email-linked.json"
+    },
+    {
+      "case": "existing email and Google auto-link",
+      "status": "VERIFIED_HOSTED",
+      "note": "Same AuthID b8b5094e, member58e4c140, referral c652438c, providers email/google, identities2; no new referral",
+      "evidence": "hosted-eba6522-email-linked.json"
+    }
+  ],
+  "web_bundle_sha": "eba65223431052aaeb25b1450e733e00ac724bff",
+  "updated_at": "2026-12-11T04:23:42Z"
+}

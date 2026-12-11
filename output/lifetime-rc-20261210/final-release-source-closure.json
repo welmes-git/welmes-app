@@ -1,0 +1,32 @@
+{
+  "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+  "web_deployment": {
+    "id": "dpl_H5uVkNHCETmwLVamoCLPNFEHnRXL",
+    "url": "https://welmes-6vx5x0ns7-welmes0001-8815s-projects.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/welmes0001-8815s-projects/welmes-app/H5uVkNHCETmwLVamoCLPNFEHnRXL",
+    "readyState": "READY",
+    "target": null,
+    "environment": "staging",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_H5uVkNHCETmwLVamoCLPNFEHnRXL",
+    "buildMachine": {
+      "cores": 4,
+      "memory": 8192,
+      "machine": "standard",
+      "selectionType": "elastic",
+      "selectionSource": "elastic-algorithm"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "web_bundle_sha": "eba65223431052aaeb25b1450e733e00ac724bff",
+  "web_sources_identical_to_final_rc": true,
+  "uploaded_regular_files": 577,
+  "source_mismatches": [],
+  "edge_worker_sha256": "dd76330a042b0e60c521139caebae24c98013ca8cc7963332c0cecd724132ad8",
+  "migration_sha256": "5df5e945937fe5263a4b57080f77932e53b5a8526147ad85aea0312fd34f65b6",
+  "database_migration": "20270120",
+  "edge_worker_version": 8,
+  "split_deployment_reason": "final commit changes only DB migration, edge worker and local tests; Vercel upload sources identical"
+}

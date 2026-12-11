@@ -1,0 +1,213 @@
+[
+  {
+    "evidence": {
+      "plans": [
+        {
+          "name": "permanent_referral_lookup",
+          "plan": [
+            {
+              "Plan": {
+                "Alias": "affiliate_member_referrals",
+                "Node Type": "Index Scan",
+                "Plan Rows": 1,
+                "Index Cond": "(member_id = '182aad07-16b3-4ada-889d-8ae963166060'::uuid)",
+                "Index Name": "affiliate_member_referrals_member_id_key",
+                "Plan Width": 180,
+                "Total Cost": 2.37,
+                "Actual Rows": 1,
+                "Actual Loops": 1,
+                "Startup Cost": 0.15,
+                "Async Capable": false,
+                "Relation Name": "affiliate_member_referrals",
+                "Parallel Aware": false,
+                "Scan Direction": "Forward",
+                "Local Hit Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Actual Total Time": 0.037,
+                "Local Read Blocks": 0,
+                "Shared Hit Blocks": 2,
+                "Shared Read Blocks": 0,
+                "Actual Startup Time": 0.036,
+                "Temp Written Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Rows Removed by Index Recheck": 0
+              },
+              "Planning": {
+                "Local Hit Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Local Read Blocks": 0,
+                "Shared Hit Blocks": 94,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0
+              },
+              "Triggers": [],
+              "Planning Time": 0.269,
+              "Execution Time": 0.064
+            }
+          ]
+        },
+        {
+          "name": "admin_lifetime_report",
+          "plan": [
+            {
+              "Plan": {
+                "Node Type": "Result",
+                "Plan Rows": 1,
+                "Plan Width": 32,
+                "Total Cost": 0.26,
+                "Actual Rows": 1,
+                "Actual Loops": 1,
+                "Startup Cost": 0,
+                "Async Capable": false,
+                "Parallel Aware": false,
+                "Local Hit Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Actual Total Time": 57.713,
+                "Local Read Blocks": 0,
+                "Shared Hit Blocks": 2412,
+                "Shared Read Blocks": 0,
+                "Actual Startup Time": 57.712,
+                "Temp Written Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Shared Dirtied Blocks": 1,
+                "Shared Written Blocks": 0
+              },
+              "Planning": {
+                "Local Hit Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Local Read Blocks": 0,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0
+              },
+              "Triggers": [],
+              "Planning Time": 0.014,
+              "Execution Time": 57.731
+            }
+          ]
+        },
+        {
+          "name": "closed_month_settlement_balance",
+          "plan": [
+            {
+              "Plan": {
+                "Node Type": "Result",
+                "Plan Rows": 1,
+                "Plan Width": 32,
+                "Total Cost": 0.26,
+                "Actual Rows": 1,
+                "Actual Loops": 1,
+                "Startup Cost": 0,
+                "Async Capable": false,
+                "Parallel Aware": false,
+                "Local Hit Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Actual Total Time": 15.459,
+                "Local Read Blocks": 0,
+                "Shared Hit Blocks": 1530,
+                "Shared Read Blocks": 0,
+                "Actual Startup Time": 15.459,
+                "Temp Written Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0
+              },
+              "Planning": {
+                "Local Hit Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Local Read Blocks": 0,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0
+              },
+              "Triggers": [],
+              "Planning Time": 0.007,
+              "Execution Time": 15.47
+            }
+          ]
+        }
+      ],
+      "scope": "Hosted Staging actual PostgreSQL READ ONLY queries in rolled-back transaction",
+      "dataset": {
+        "ledger": 22,
+        "referrals": 2,
+        "order_lines": 10
+      },
+      "indexes": [
+        {
+          "name": "affiliate_commission_ledger_pkey",
+          "definition": "CREATE UNIQUE INDEX affiliate_commission_ledger_pkey ON public.affiliate_commission_ledger USING btree (id)"
+        },
+        {
+          "name": "affiliate_commission_ledger_idempotency_key_key",
+          "definition": "CREATE UNIQUE INDEX affiliate_commission_ledger_idempotency_key_key ON public.affiliate_commission_ledger USING btree (idempotency_key)"
+        },
+        {
+          "name": "affiliate_ledger_partner_date_idx",
+          "definition": "CREATE INDEX affiliate_ledger_partner_date_idx ON public.affiliate_commission_ledger USING btree (partner_id, created_at DESC, id DESC)"
+        },
+        {
+          "name": "affiliate_ledger_line_idx",
+          "definition": "CREATE INDEX affiliate_ledger_line_idx ON public.affiliate_commission_ledger USING btree (order_line_id, created_at DESC)"
+        },
+        {
+          "name": "affiliate_confirmed_ledger_line_idx",
+          "definition": "CREATE INDEX affiliate_confirmed_ledger_line_idx ON public.affiliate_commission_ledger USING btree (order_line_id, created_at DESC) WHERE (transaction_type = 'confirmation'::text)"
+        },
+        {
+          "name": "affiliate_confirmation_cutoff",
+          "definition": "CREATE INDEX affiliate_confirmation_cutoff ON public.affiliate_commission_ledger USING btree (partner_id, created_at, order_line_id) WHERE (transaction_type = 'confirmation'::text)"
+        },
+        {
+          "name": "affiliate_one_accrual_per_line",
+          "definition": "CREATE UNIQUE INDEX affiliate_one_accrual_per_line ON public.affiliate_commission_ledger USING btree (order_line_id) WHERE (transaction_type = 'accrual'::text)"
+        },
+        {
+          "name": "affiliate_one_confirmation_per_line",
+          "definition": "CREATE UNIQUE INDEX affiliate_one_confirmation_per_line ON public.affiliate_commission_ledger USING btree (order_line_id) WHERE (transaction_type = 'confirmation'::text)"
+        },
+        {
+          "name": "affiliate_member_referrals_pkey",
+          "definition": "CREATE UNIQUE INDEX affiliate_member_referrals_pkey ON public.affiliate_member_referrals USING btree (id)"
+        },
+        {
+          "name": "affiliate_member_referrals_member_id_key",
+          "definition": "CREATE UNIQUE INDEX affiliate_member_referrals_member_id_key ON public.affiliate_member_referrals USING btree (member_id)"
+        },
+        {
+          "name": "affiliate_member_referrals_partner",
+          "definition": "CREATE INDEX affiliate_member_referrals_partner ON public.affiliate_member_referrals USING btree (partner_id, confirmed_at)"
+        }
+      ],
+      "connections": {
+        "all": 9,
+        "active": 1,
+        "waiting_locks": 0
+      },
+      "db_counters": {
+        "conflicts": 0,
+        "deadlocks": 0,
+        "temp_bytes": 27416071387,
+        "stats_reset": "2026-11-19T16:32:01.457779+00:00"
+      },
+      "observed_at": "2026-12-11T03:01:59.167162+00:00"
+    }
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "evidence": {
+      "flags": {
+        "hold_days": null,
+        "acquisition": false,
+        "invitations": false
+      },
+      "schema": "20270120",
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T04:23:42.25409+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T04:20:01.428695+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 3,
+      "ledger_sum": 5780,
+      "order_line": {
+        "order": "ORD-20261210-EF05F",
+        "line_id": 34,
+        "net_earned": 1500,
+        "confirmation": 0
+      },
+      "approved_QA": 0,
+      "ledger_rows": 22,
+      "observed_at": "2026-12-11T04:23:42.25409+00:00",
+      "open_alerts": 0,
+      "current_jst_month": "2026-12-01",
+      "undelivered_alerts": 0
+    }
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "evidence": {
+      "flags": {
+        "hold_days": null,
+        "acquisition": false,
+        "invitations": false,
+        "direct_commission": true,
+        "existing_product_attribution": true
+      },
+      "order": {
+        "id": "ORD-20261210-EF05F",
+        "paid_minor": 200000,
+        "payment_status": "paid",
+        "refunded_minor": 50000,
+        "review_required": false,
+        "fulfilment_revision": 2
+      },
+      "health": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T04:21:37.874202+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T04:20:01.428695+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "ledger": {
+        "rows": 22,
+        "sum_minor": 5780,
+        "legacy_sum": 4280,
+        "legacy_rows": 20,
+        "normal_accrual_duplicates": 0
+      },
+      "line34": [
+        {
+          "id": 77,
+          "type": "adjustment",
+          "amount_minor": -500,
+          "idempotency_key": "affiliate-refund-adjustment:37331606DG609644A:34"
+        },
+        {
+          "id": 75,
+          "type": "accrual",
+          "amount_minor": 2000,
+          "idempotency_key": "affiliate-accrual:34"
+        }
+      ],
+      "schema": "20270120",
+      "observed_at": "2026-12-11T04:21:37.874202+00:00",
+      "referral_count": 3,
+      "lifetime_expiry_columns": null
+    }
+  }
+]

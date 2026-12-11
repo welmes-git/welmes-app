@@ -1,0 +1,60 @@
+[
+  {
+    "evidence": {
+      "http": [
+        {
+          "id": 1433,
+          "status": 200,
+          "content": "{\"health\":{\"due_count\":0,\"observed_at\":\"2026-12-11T04:17:00.653787+00:00\",\"oldest_due_at\":null,\"failed_payouts\":0,\"exhausted_count\":0,\"last_success_at\":\"2026-12-11T04:15:02.83353+00:00\",\"stalled_payouts\":0,\"missing_accruals\":0,\"duplicate_accruals\":0,\"batch_mismatch_count\":0,\"consecutive_failures\":0,\"unprocessed_webhooks\":0,\"refund_net_mismatches\":0,\"paid_ledger_mismatches\":0,\"pending_verified_referrals\":0},\"alerts\":{\"configured\":true,\"sent\":0,\"received\":0}}",
+          "timed_out": false
+        },
+        {
+          "id": 1434,
+          "status": 200,
+          "content": "{\"run_id\":\"cb1327b5-9bca-4c50-aeea-2d95839b0308\",\"claimed\":0,\"processed\":0,\"deferred\":0,\"ok\":true,\"health\":{\"due_count\":0,\"observed_at\":\"2026-12-11T04:20:01.539935+00:00\",\"oldest_due_at\":null,\"failed_payouts\":0,\"exhausted_count\":0,\"last_success_at\":\"2026-12-11T04:20:01.428695+00:00\",\"stalled_payouts\":0,\"missing_accruals\":0,\"duplicate_accruals\":0,\"batch_mismatch_count\":0,\"consecutive_failures\":0,\"unprocessed_webhooks\":0,\"refund_net_mismatches\":0,\"paid_ledger_mismatches\":0,\"pending_verified_referrals\":0},\"alerts\":{\"configured\":true,\"sent\":0,\"received\":0}}",
+          "timed_out": false
+        }
+      ],
+      "alerts": [
+        {
+          "id": "2e3c05ca-1524-4f05-9141-b7ef0103030c",
+          "key": "unprocessed_webhooks",
+          "status": "resolved",
+          "opened_at": "2026-12-11T03:44:45.681763+00:00",
+          "deliveries": [
+            {
+              "id": "97021d4f-1b90-4c90-bea0-9135bfbdc8c9",
+              "kind": "opened",
+              "status": "sent",
+              "attempts": 1,
+              "received_at": "2026-12-11T03:46:42.351658+00:00",
+              "provider_reference": "01a26334-145b-75ef-a3ef-fa66ecdaf151"
+            },
+            {
+              "id": "aaab0a32-cdcb-4702-a675-b33d80fa42d6",
+              "kind": "resolved",
+              "status": "sent",
+              "attempts": 1,
+              "received_at": "2026-12-11T03:46:42.521249+00:00",
+              "provider_reference": "01a26335-1dc5-7c46-a643-77aff885a21e"
+            }
+          ],
+          "resolved_at": "2026-12-11T03:45:54.797724+00:00"
+        }
+      ],
+      "health": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "ledger_net": 5780,
+      "ledger_rows": 22,
+      "observed_at": "2026-12-11T04:21:39.718229+00:00"
+    }
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "origin": "https://welmes-6vx5x0ns7-welmes0001-8815s-projects.vercel.app",
+  "path": "/auth/callback",
+  "error": "OAUTH_ATTEMPT_INVALID",
+  "attempt": false,
+  "replay": "initiated",
+  "text": "Signing in with Google\n\nGoogle sign-in could not be completed. Try again or use email sign-in.\n\nTry again\nSign in"
+}

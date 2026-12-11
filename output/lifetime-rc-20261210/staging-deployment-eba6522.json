@@ -1,0 +1,28 @@
+{
+  "observed_at": "2026-12-11T03:26:23.886Z",
+  "code_sha": "eba65223431052aaeb25b1450e733e00ac724bff",
+  "deployment": {
+    "id": "dpl_H5uVkNHCETmwLVamoCLPNFEHnRXL",
+    "url": "https://welmes-6vx5x0ns7-welmes0001-8815s-projects.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/welmes0001-8815s-projects/welmes-app/H5uVkNHCETmwLVamoCLPNFEHnRXL",
+    "readyState": "READY",
+    "target": null,
+    "environment": "staging",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_H5uVkNHCETmwLVamoCLPNFEHnRXL",
+    "buildMachine": {
+      "cores": 4,
+      "memory": 8192,
+      "machine": "standard",
+      "selectionType": "elastic",
+      "selectionSource": "elastic-algorithm"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "source_files_checked": 577,
+  "source_mismatches": [],
+  "untracked_uploaded": [],
+  "scope": "staging custom environment; no Production deployment"
+}

@@ -1,0 +1,199 @@
+
+> my-app@0.0.0 build
+> tsc -b && npm run build:client && npm run build:server && npm run build:catalog && node server/build-seo-assets.mjs
+
+
+> my-app@0.0.0 build:client
+> vite build --outDir dist/client
+
+vite v7.3.7 building client environment for production...
+transforming...
+../../../Users/kimmingyu/Developer/WELMES/app/node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "../../../Users/kimmingyu/Developer/WELMES/app/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../../../Users/kimmingyu/Developer/WELMES/app/node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "../../../Users/kimmingyu/Developer/WELMES/app/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 2901 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/index.html                                       2.95 kB │ gzip:   1.12 kB
+dist/client/assets/AdminPager-BfobSJia.css                   1.11 kB │ gzip:   0.41 kB
+dist/client/assets/index-SmcBfNIH.css                      140.01 kB │ gzip:  24.87 kB
+dist/client/assets/accountOrders-N42Zk1_O.js                 0.16 kB │ gzip:   0.15 kB
+dist/client/assets/CustomerSupport-Bk3RdVRQ.js               0.28 kB │ gzip:   0.20 kB
+dist/client/assets/Login-BOwIPN0l.js                         0.34 kB │ gzip:   0.26 kB
+dist/client/assets/Brands-DIP9n3nQ.js                        0.73 kB │ gzip:   0.42 kB
+dist/client/assets/AdminLanguageProvider-RwKxPFSu.js         0.86 kB │ gzip:   0.50 kB
+dist/client/assets/businessCountryCodes-tF_b5ZjN.js          1.28 kB │ gzip:   0.57 kB
+dist/client/assets/WiseTransferInstructions-_2ANUz1X.js      1.90 kB │ gzip:   1.01 kB
+dist/client/assets/AuthCallback-fbHMq_gw.js                  1.94 kB │ gzip:   1.07 kB
+dist/client/assets/paypal-DtU6_5iu.js                        2.12 kB │ gzip:   1.15 kB
+dist/client/assets/BuyingGuide-CB37nBmr.js                   2.26 kB │ gzip:   0.95 kB
+dist/client/assets/Wishlist-Bsg1iCNC.js                      2.99 kB │ gzip:   1.09 kB
+dist/client/assets/ResetPassword-DO95PYJ8.js                 5.14 kB │ gzip:   1.97 kB
+dist/client/assets/Wholesale-DlgKAxV5.js                     7.13 kB │ gzip:   2.13 kB
+dist/client/assets/BuyerProductDetails-CPhn9fKz.js           7.44 kB │ gzip:   2.24 kB
+dist/client/assets/About-ClI1nfzZ.js                         8.08 kB │ gzip:   2.15 kB
+dist/client/assets/PendingApproval-D-sGQNfe.js               8.33 kB │ gzip:   2.16 kB
+dist/client/assets/AdminPager-BF7PPlLP.js                   10.12 kB │ gzip:   4.07 kB
+dist/client/assets/OperationsHealth-8Bw0380s.js             11.16 kB │ gzip:   4.31 kB
+dist/client/assets/ProductReview-BuYgXTUU.js                11.30 kB │ gzip:   3.75 kB
+dist/client/assets/OrderPrint-D8KetZUs.js                   11.38 kB │ gzip:   3.34 kB
+dist/client/assets/BrandShop-g6yDt2Sy.js                    12.80 kB │ gzip:   4.50 kB
+dist/client/assets/TradeDocuments-BP5MVT9Q.js               14.19 kB │ gzip:   4.74 kB
+dist/client/assets/Register-I-A-Ez5t.js                     14.99 kB │ gzip:   4.55 kB
+dist/client/assets/vendor-icons-C_mFkGgU.js                 17.51 kB │ gzip:   6.36 kB
+dist/client/assets/productReviews-B1RexPvt.js               17.78 kB │ gzip:   7.27 kB
+dist/client/assets/CommerceMetrics-ALxTzmyn.js              18.57 kB │ gzip:   6.10 kB
+dist/client/assets/Quotations-1MkYXJrX.js                   20.10 kB │ gzip:   6.34 kB
+dist/client/assets/Fulfilments-DxN1wHre.js                  25.80 kB │ gzip:   9.04 kB
+dist/client/assets/vendor-ui-DjvygMIG.js                    32.72 kB │ gzip:  10.99 kB
+dist/client/assets/AdminSupply-ZdgS--sn.js                  35.38 kB │ gzip:  11.50 kB
+dist/client/assets/MyAccount-15PX8Z9-.js                    36.00 kB │ gzip:   9.23 kB
+dist/client/assets/locale-id-Bw2FewZ1.js                    44.64 kB │ gzip:  15.79 kB
+dist/client/assets/Legal-Bd6dTUYL.js                        46.08 kB │ gzip:  15.65 kB
+dist/client/assets/locale-es-vvuE2sfP.js                    47.87 kB │ gzip:  16.86 kB
+dist/client/assets/locale-de-DMtfji6U.js                    48.08 kB │ gzip:  17.14 kB
+dist/client/assets/Checkout-qpfZdlsy.js                     48.62 kB │ gzip:  13.60 kB
+dist/client/assets/locale-zh-D5_2N_vI.js                    49.18 kB │ gzip:  19.99 kB
+dist/client/assets/locale-zh-TW-BfC9yc8v.js                 49.28 kB │ gzip:  20.15 kB
+dist/client/assets/locale-fr-CoKfWX3u.js                    49.59 kB │ gzip:  17.21 kB
+dist/client/assets/locale-en-BLyqiCD-.js                    52.68 kB │ gzip:  18.56 kB
+dist/client/assets/locale-vi-DbVrrB7g.js                    53.70 kB │ gzip:  16.66 kB
+dist/client/assets/locale-fil-CuuN2Czo.js                   55.54 kB │ gzip:  17.79 kB
+dist/client/assets/SupplyEvidence-CAuW9z_G.js               55.82 kB │ gzip:  17.18 kB
+dist/client/assets/locale-ko-DeGKTnc_.js                    63.63 kB │ gzip:  21.99 kB
+dist/client/assets/locale-ja-JsS4beDX.js                    66.93 kB │ gzip:  22.48 kB
+dist/client/assets/locale-ru-DsAcoJ0U.js                    69.74 kB │ gzip:  20.11 kB
+dist/client/assets/SmilyProductDrafts-tobxJB4p.js           70.21 kB │ gzip:  10.71 kB
+dist/client/assets/locale-th-CZ-Lf86p.js                    89.33 kB │ gzip:  19.41 kB
+dist/client/assets/admin-locales-CRnjk3-4.js                94.38 kB │ gzip:  31.11 kB
+dist/client/assets/ProductList-BADPeSQA.js                 114.56 kB │ gzip:  32.90 kB
+dist/client/assets/registrationPhone-1v20N_Ov.js           119.61 kB │ gzip:  29.69 kB
+dist/client/assets/ProductDetail-CVAErdvX.js               182.80 kB │ gzip:  58.19 kB
+dist/client/assets/vendor-supabase-CPBQX_2L.js             209.99 kB │ gzip:  54.72 kB
+dist/client/assets/vendor-react-CMX9qEAp.js                232.55 kB │ gzip:  74.48 kB
+dist/client/assets/index-C8hQuLEv.js                       585.30 kB │ gzip: 194.97 kB
+dist/client/assets/AdminDashboard-CyP3z200.js              623.61 kB │ gzip: 177.00 kB
+dist/client/assets/cn2t-DDyjQPTw.js                      1,100.39 kB │ gzip: 451.88 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.67s
+
+> my-app@0.0.0 build:server
+> vite build --ssr src/entry-server.tsx --outDir dist/server
+
+vite v7.3.7 building ssr environment for production...
+transforming...
+✓ 230 modules transformed.
+rendering chunks...
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/locales/ja/translation.json is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/i18n.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/locales/zh/translation.json is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/i18n.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/locales/zh-TW/translation.json is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/i18n.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/locales/ko/translation.json is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/i18n.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/locales/es/translation.json is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/i18n.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/locales/fr/translation.json is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/i18n.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/locales/de/translation.json is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/i18n.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/locales/vi/translation.json is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/i18n.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/locales/th/translation.json is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/i18n.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/locales/id/translation.json is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/i18n.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/locales/fil/translation.json is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/i18n.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/locales/ru/translation.json is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/i18n.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/lib/serverI18n.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/pages/ProductDetail.tsx is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/context/PublicRouteComponents.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/components/SmilyProductDrafts.tsx, /private/tmp/welmes-lifetime-rc-20261210/src/entry-server.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/components/SmilyProductDrafts.tsx is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/context/PublicRouteComponents.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/entry-server.tsx, /private/tmp/welmes-lifetime-rc-20261210/src/pages/BrandShop.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/pages/Brands.tsx is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/context/PublicRouteComponents.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/entry-server.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/pages/BrandShop.tsx is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/context/PublicRouteComponents.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/entry-server.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/pages/BuyingGuide.tsx is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/context/PublicRouteComponents.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/entry-server.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/pages/Wholesale.tsx is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/context/PublicRouteComponents.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/entry-server.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter]
+(!) /private/tmp/welmes-lifetime-rc-20261210/src/pages/About.tsx is dynamically imported by /private/tmp/welmes-lifetime-rc-20261210/src/context/PublicRouteComponents.ts but also statically imported by /private/tmp/welmes-lifetime-rc-20261210/src/entry-server.tsx, dynamic import will not move module into another chunk.
+
+dist/server/assets/accountOrders-CTHEXqbG.js                 0.28 kB
+dist/server/assets/CustomerSupport-BJm-mERZ.js               0.56 kB
+dist/server/assets/Login-C555mX5K.js                         0.61 kB
+dist/server/assets/registrationPhone-BeMITEBR.js             1.20 kB
+dist/server/assets/businessCountryCodes-C4jSqK9m.js          1.57 kB
+dist/server/assets/WiseTransferInstructions-DASPUsgP.js      2.87 kB
+dist/server/assets/paypal-ptNGVH0U.js                        3.36 kB
+dist/server/assets/AuthCallback-CDUfc2-1.js                  3.62 kB
+dist/server/assets/Wishlist-B4kHU55P.js                      4.64 kB
+dist/server/assets/ResetPassword-Q3hIh--Q.js                 8.95 kB
+dist/server/assets/PendingApproval-BzzE8Q4u.js              12.22 kB
+dist/server/assets/OperationsHealth-B0x3-hbO.js             15.10 kB
+dist/server/assets/AdminPager-dqnHbIv-.js                   16.72 kB
+dist/server/assets/ProductReview-Br84PP8t.js                18.48 kB
+dist/server/assets/OrderPrint-B6sll5Ov.js                   19.77 kB
+dist/server/assets/productReviews-CvzBxpIC.js               20.80 kB
+dist/server/assets/TradeDocuments-cp8bBT8q.js               21.82 kB
+dist/server/assets/CommerceMetrics-VRtjBFOa.js              24.94 kB
+dist/server/assets/Register-B-nrCiAT.js                     25.49 kB
+dist/server/assets/Quotations-Cy_AkRv3.js                   31.95 kB
+dist/server/assets/Fulfilments-yqo4rNSy.js                  37.00 kB
+dist/server/assets/ProductList-CixI1Rit.js                  47.19 kB
+dist/server/assets/Legal-Vb8SZAQg.js                        47.65 kB
+dist/server/assets/MyAccount-FiT5BSEK.js                    62.56 kB
+dist/server/assets/AdminSupply-Ds3z5cuE.js                  62.67 kB
+dist/server/assets/Checkout-C6Du8Fxn.js                     65.05 kB
+dist/server/assets/SupplyEvidence-IHoUZq2a.js               81.18 kB
+dist/server/assets/AdminLanguageProvider-DehTTk6M.js       102.38 kB
+dist/server/assets/AdminDashboard-DbiRilPh.js              390.55 kB
+dist/server/entry-server.js                              1,857.49 kB
+✓ built in 546ms
+
+> my-app@0.0.0 build:catalog
+> vite build --ssr src/lib/catalogQuery.ts --outDir dist/catalog
+
+vite v7.3.7 building ssr environment for production...
+transforming...
+✓ 6 modules transformed.
+rendering chunks...
+dist/catalog/entry-server.js  47.43 kB
+✓ built in 81ms
+{"seoManifest":"preserved","reason":"Public catalogue environment unavailable"}
+{"sourceCacheBuckets":60,"compressedBytes":9195632}

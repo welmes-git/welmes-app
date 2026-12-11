@@ -1,0 +1,15 @@
+[
+  {
+    "evidence": {
+      "flags": {
+        "acquisition": false,
+        "invitations": false
+      },
+      "ledger": 22,
+      "referrals": 3,
+      "open_alerts": 0,
+      "partner_a_ready": false,
+      "partner_a_payout_ready": false
+    }
+  }
+]
