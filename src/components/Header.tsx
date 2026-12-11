@@ -407,6 +407,7 @@ export default function Header() {
                         <User size={14} />
                         {t('common.myAccount')}
                       </Link>
+                      {isAdmin && <Link to="/admin?tab=affiliates" className="flex items-center gap-2 px-4 py-2.5 text-[13px] text-ink-700 hover:bg-sunken" onClick={()=>setShowUserDropdown(false)}><LayoutDashboard size={14}/>{i18n.language.startsWith('ko')?'제휴 관리':i18n.language.startsWith('ja')?'パートナー管理':'Affiliate management'}</Link>}
                       {isAdmin && (
                         <Link
                           to="/admin"

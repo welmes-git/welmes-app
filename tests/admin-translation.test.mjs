@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import {
   formatAdminTranslation,
   resolveAdminLanguage,
+  adminLanguageStorageKey,
 } from "../src/lib/adminTranslation.ts";
 const messages = JSON.parse(
   readFileSync(
@@ -41,4 +42,6 @@ test("admin language validates preferences and uses the site language only as an
   assert.equal(resolveAdminLanguage("ko", "ja"), "ko");
   assert.equal(resolveAdminLanguage("ja", "en"), "ja");
   assert.equal(resolveAdminLanguage("invalid", "en"), "ko");
+  assert.equal(resolveAdminLanguage("en", "ja"), "en");
+  assert.notEqual(adminLanguageStorageKey('operator-a'),adminLanguageStorageKey('operator-b'));
 });

@@ -19,7 +19,7 @@ export const ADMIN_SECTIONS = [
   },
   {
     id: "affiliates",
-    label: "제휴 · 정산",
+    label: "제휴 관리",
     group: "운영",
     description: "제휴 파트너, 상품 정책, 금융 검토와 수동 지급을 관리하세요.",
   },

@@ -20,7 +20,7 @@ function errorCode(error) {
   return 'WATCHDOG_REQUEST_FAILED';
 }
 
-export async function checkAffiliateWatchdog({env = process.env, fetchImpl = fetch, timeoutMs = 15_000} = {}) {
+export async function checkAffiliateWatchdog({env = process.env, fetchImpl = fetch, timeoutMs = 15_000, now = Date.now} = {}) {
   const target = env.WELMES_AFFILIATE_WORKER_URL;
   if (target !== expectedTarget) throw new AffiliateWatchdogError('WATCHDOG_TARGET_REJECTED');
   if (!env.WELMES_AFFILIATE_WORKER_SECRET || !env.WELMES_STAGING_ANON_KEY) {
@@ -64,6 +64,74 @@ export async function checkAffiliateWatchdog({env = process.env, fetchImpl = fet
     throw new AffiliateWatchdogError('WATCHDOG_RESPONSE_INVALID');
   }
   if (state.healthy !== true) throw new AffiliateWatchdogError('WATCHDOG_UNHEALTHY');
+  const observed = Date.parse(state.observed_at);
+  const success = Date.parse(state.last_success_at);
+  if (observed > now() + 60_000 || observed < now() - 120_000
+      || success > observed + 60_000 || success < now() - 15 * 60_000) {
+    throw new AffiliateWatchdogError('WATCHDOG_HEARTBEAT_STALE');
+  }
 
   return {healthy: true, observed_at: state.observed_at, last_success_at: state.last_success_at};
+}
+
+// These probes run on GitHub, independently of Vercel and the Supabase worker.
+// They read configuration/health only and never create accounts or orders.
+export async function checkAffiliateSurfaces({env = process.env, fetchImpl = fetch, timeoutMs = 15_000, now = Date.now} = {}) {
+  const site = 'https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app';
+  if (env.WELMES_AFFILIATE_SITE_URL !== site) throw new AffiliateWatchdogError('WATCHDOG_SITE_TARGET_REJECTED');
+  const probe = async (name, work) => {
+    try { await work(); return {name, healthy: true}; }
+    catch (error) { return {name, healthy: false, error_code: error instanceof AffiliateWatchdogError ? error.code : errorCode(error)}; }
+  };
+  return Promise.all([
+    probe('worker_and_financial_integrity', () => checkAffiliateWatchdog({env, fetchImpl, timeoutMs, now})),
+    probe('website', async () => {
+      const response = await fetchImpl(site + '/partners', {redirect: 'error', signal: AbortSignal.timeout(timeoutMs),
+        headers: env.WELMES_STAGING_PROTECTION_BYPASS ? {'x-vercel-protection-bypass': env.WELMES_STAGING_PROTECTION_BYPASS} : {}});
+      if (!response.ok || !(await response.text()).includes('Refer Once. Earn for a Lifetime.')) throw new AffiliateWatchdogError('WATCHDOG_WEBSITE_UNAVAILABLE');
+    }),
+    probe('auth_configuration', async () => {
+      const response = await fetchImpl(`https://${stagingProjectRef}.supabase.co/auth/v1/settings`, {redirect: 'error', signal: AbortSignal.timeout(timeoutMs),
+        headers: {apikey: env.WELMES_STAGING_ANON_KEY || ''}});
+      if (!response.ok || typeof (await response.json())?.disable_signup !== 'boolean') throw new AffiliateWatchdogError('WATCHDOG_AUTH_UNAVAILABLE');
+    }),
+  ]);
+}
+
+export function nextWatchdogState(previous, checks, {now = Date.now, incidentId = () => crypto.randomUUID()} = {}) {
+  const state = structuredClone(previous || {version: 1, failures: 0, successes: 0, incident: null});
+  if (state.version !== 1 || !Number.isSafeInteger(state.failures) || state.failures < 0
+      || !Number.isSafeInteger(state.successes) || state.successes < 0
+      || (state.incident !== null && (typeof state.incident?.id !== 'string' || !validTimestamp(state.incident.opened_at)))) {
+    throw new AffiliateWatchdogError('WATCHDOG_STATE_INVALID');
+  }
+  const expected = ['worker_and_financial_integrity', 'website', 'auth_configuration'];
+  const healthy = checks.length === expected.length && expected.every(name => checks.filter(check => check.name === name && check.healthy === true).length === 1);
+  state.observed_at = new Date(now()).toISOString();
+  state.failures = healthy ? 0 : state.failures + 1;
+  state.successes = healthy ? state.successes + 1 : 0;
+  state.checks = checks;
+  // A new fault after a fully delivered recovery belongs to a new incident.
+  if (!healthy && state.incident?.resolved_sent) state.incident = null;
+  if (!healthy && state.failures >= 2 && !state.incident) state.incident = {id: incidentId(), opened_at: state.observed_at, opened_sent: false, resolved_sent: false};
+  let notification = null;
+  if (state.incident && !state.incident.opened_sent) notification = {kind: 'opened', incident_id: state.incident.id, opened_at: state.incident.opened_at};
+  else if (healthy && state.successes >= 2 && state.incident) {
+    if (!state.incident.resolved_sent) notification = {kind: 'resolved', incident_id: state.incident.id, opened_at: state.incident.opened_at};
+    else state.incident = null;
+  }
+  return {state, healthy, notification};
+}
+
+export async function deliverWatchdogNotification(notification, checks, {env = process.env, fetchImpl = fetch} = {}) {
+  if (!env.WELMES_WATCHDOG_RESEND_API_KEY) throw new AffiliateWatchdogError('WATCHDOG_ALERT_CONFIGURATION_REQUIRED');
+  const response = await fetchImpl('https://api.resend.com/emails', {
+    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(15_000),
+    headers: {authorization: `Bearer ${env.WELMES_WATCHDOG_RESEND_API_KEY}`, 'content-type': 'application/json',
+      'idempotency-key': `welmes-watchdog-${notification.incident_id}-${notification.kind}`},
+    body: JSON.stringify({from: 'WELMES Operations <alerts@welmes.business>', to: ['welmes0001@gmail.com'],
+      subject: `[WELMES staging watchdog] ${notification.kind}`,
+      text: `Independent GitHub watchdog: ${notification.kind}\nIncident: ${notification.incident_id}\nOpened: ${notification.opened_at}\n` + checks.map(check => `${check.name}: ${check.healthy ? 'healthy' : check.error_code}`).join('\n') + '\nSee GitHub Actions → Affiliate staging heartbeat and the Lifetime Affiliate incident runbook. No automatic financial replay or transfer was performed.'}),
+  });
+  if (!response.ok || typeof (await response.json())?.id !== 'string') throw new AffiliateWatchdogError('WATCHDOG_ALERT_DELIVERY_FAILED');
 }

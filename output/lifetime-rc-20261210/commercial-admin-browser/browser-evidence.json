@@ -1,0 +1,17 @@
+{
+  "environment": "local_network_mock",
+  "production_used": false,
+  "staging_used": false,
+  "screenshots": [
+    "output/affiliate-admin-20261210/ko-overview.png",
+    "output/affiliate-admin-20261210/ko-applications.png",
+    "output/affiliate-admin-20261210/ko-settlements.png",
+    "output/affiliate-admin-20261210/ko-settlements-mobile.png",
+    "output/affiliate-admin-20261210/ja-overview.png",
+    "output/affiliate-admin-20261210/ja-applications.png",
+    "output/affiliate-admin-20261210/ja-settlements.png",
+    "output/affiliate-admin-20261210/ja-settlements-mobile.png",
+    "output/affiliate-admin-20261210/ja-policy-hold.png",
+    "output/affiliate-admin-20261210/ja-access-error.png"
+  ]
+}

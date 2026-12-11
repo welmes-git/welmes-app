@@ -2,9 +2,12 @@ name: Affiliate staging heartbeat
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'
 permissions:
   contents: read
+concurrency:
+  group: affiliate-staging-watchdog
+  cancel-in-progress: false
 jobs:
   heartbeat:
     if: ${{ vars.WELMES_AFFILIATE_WATCHDOG_ENABLED == 'true' }}
@@ -15,8 +18,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - uses: actions/cache/restore@v4
+        with:
+          path: .watchdog/state.json
+          key: affiliate-watchdog-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: affiliate-watchdog-${{ github.ref_name }}-
       - run: node scripts/affiliate-watchdog.mjs
         env:
+          WELMES_WATCHDOG_STATE_FILE: .watchdog/state.json
+          WELMES_AFFILIATE_SITE_URL: https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app
           WELMES_AFFILIATE_WORKER_URL: https://zkzxrpfmoskwhitkaudu.supabase.co/functions/v1/affiliate-worker
           WELMES_AFFILIATE_WORKER_SECRET: ${{ secrets.WELMES_AFFILIATE_WORKER_SECRET }}
           WELMES_STAGING_ANON_KEY: ${{ secrets.WELMES_STAGING_ANON_KEY }}
+          WELMES_STAGING_PROTECTION_BYPASS: ${{ secrets.WELMES_STAGING_PROTECTION_BYPASS }}
+          WELMES_WATCHDOG_RESEND_API_KEY: ${{ secrets.WELMES_WATCHDOG_RESEND_API_KEY }}
+      - uses: actions/cache/save@v4
+        if: ${{ always() && hashFiles('.watchdog/state.json') != '' }}
+        with:
+          path: .watchdog/state.json
+          key: affiliate-watchdog-${{ github.ref_name }}-${{ github.run_id }}

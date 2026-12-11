@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {checkAffiliateWatchdog} from '../scripts/lib/affiliate-watchdog.mjs';
+import {checkAffiliateWatchdog, nextWatchdogState, checkAffiliateSurfaces, deliverWatchdogNotification} from '../scripts/lib/affiliate-watchdog.mjs';
 
 const target = 'https://zkzxrpfmoskwhitkaudu.supabase.co/functions/v1/affiliate-worker';
 const env = {
@@ -18,7 +18,7 @@ const healthyBody = {
 const response = (body, status = 200) => ({ok: status >= 200 && status < 300, status, json: async () => body});
 
 test('watchdog accepts the staging health response schema and sends health credentials', async () => {
-  const result = await checkAffiliateWatchdog({env, fetchImpl: async (url, init) => {
+  const result = await checkAffiliateWatchdog({env, now: () => Date.parse('2026-12-09T06:00:00Z'), fetchImpl: async (url, init) => {
     assert.equal(url, target);
     assert.equal(init.method, 'POST');
     assert.equal(init.redirect, 'error');
@@ -32,33 +32,33 @@ test('watchdog accepts the staging health response schema and sends health crede
 
 for (const status of [401, 403]) {
   test(`watchdog reports a redacted HTTP ${status} error`, async () => {
-    await assert.rejects(checkAffiliateWatchdog({env, fetchImpl: async () => response({}, status)}),
+    await assert.rejects(checkAffiliateWatchdog({env, now: () => Date.parse('2026-12-09T06:00:00Z'), fetchImpl: async () => response({}, status)}),
       error => error.code === `WATCHDOG_HTTP_${status}` && error.message === `WATCHDOG_HTTP_${status}`);
   });
 }
 
 test('watchdog maps a timed out request to a redacted timeout code', async () => {
   const timeout = new DOMException('private endpoint details', 'TimeoutError');
-  await assert.rejects(checkAffiliateWatchdog({env, fetchImpl: async () => { throw timeout; }}),
+  await assert.rejects(checkAffiliateWatchdog({env, now: () => Date.parse('2026-12-09T06:00:00Z'), fetchImpl: async () => { throw timeout; }}),
     error => error.code === 'WATCHDOG_TIMEOUT' && error.message === 'WATCHDOG_TIMEOUT');
 });
 
 test('watchdog rejects an unhealthy worker response', async () => {
-  await assert.rejects(checkAffiliateWatchdog({env, fetchImpl: async () => response({...healthyBody, healthy: false})}),
+  await assert.rejects(checkAffiliateWatchdog({env, now: () => Date.parse('2026-12-09T06:00:00Z'), fetchImpl: async () => response({...healthyBody, healthy: false})}),
     error => error.code === 'WATCHDOG_UNHEALTHY');
 });
 
 test('watchdog rejects invalid target URLs before making a request', async () => {
   let requested = false;
   await assert.rejects(checkAffiliateWatchdog({env: {...env, WELMES_AFFILIATE_WORKER_URL: 'https://example.test/worker'},
-    fetchImpl: async () => { requested = true; }}), error => error.code === 'WATCHDOG_TARGET_REJECTED');
+    now: () => Date.parse('2026-12-09T06:00:00Z'), fetchImpl: async () => { requested = true; }}), error => error.code === 'WATCHDOG_TARGET_REJECTED');
   assert.equal(requested, false);
 });
 
 test('watchdog requires both staging credentials before making a request', async () => {
   let requested = false;
   await assert.rejects(checkAffiliateWatchdog({env: {...env, WELMES_STAGING_ANON_KEY: ''},
-    fetchImpl: async () => { requested = true; }}), error => error.code === 'WATCHDOG_CONFIGURATION_REQUIRED');
+    now: () => Date.parse('2026-12-09T06:00:00Z'), fetchImpl: async () => { requested = true; }}), error => error.code === 'WATCHDOG_CONFIGURATION_REQUIRED');
   assert.equal(requested, false);
 });
 
@@ -69,13 +69,13 @@ test('watchdog rejects missing or malformed health timestamps', async () => {
     {...healthyBody, last_success_at: '2026-12-09'},
     {...healthyBody, healthy: 'true'},
   ]) {
-    await assert.rejects(checkAffiliateWatchdog({env, fetchImpl: async () => response(body)}),
+    await assert.rejects(checkAffiliateWatchdog({env, now: () => Date.parse('2026-12-09T06:00:00Z'), fetchImpl: async () => response(body)}),
       error => error.code === 'WATCHDOG_RESPONSE_INVALID');
   }
 });
 
 test('watchdog hides transport error details', async () => {
-  await assert.rejects(checkAffiliateWatchdog({env, fetchImpl: async () => { throw new Error('private token or URL'); }}),
+  await assert.rejects(checkAffiliateWatchdog({env, now: () => Date.parse('2026-12-09T06:00:00Z'), fetchImpl: async () => { throw new Error('private token or URL'); }}),
     error => error.code === 'WATCHDOG_REQUEST_FAILED' && !error.message.includes('private'));
 });
 
@@ -91,4 +91,51 @@ test('watchdog CLI exits non-zero and prints only a redacted error code', () => 
   assert.deepEqual(JSON.parse(result.stderr), {healthy: false, error_code: 'WATCHDOG_CONFIGURATION_REQUIRED'});
   assert.equal(result.stdout.includes('test-worker-secret'), false);
   assert.equal(result.stderr.includes('test-anon-key'), false);
+});
+
+test('watchdog independently rejects stale, replayed and future healthy heartbeats', async () => {
+  const now = () => Date.parse('2026-12-09T06:00:00Z');
+  for (const body of [
+    {...healthyBody, observed_at:'2026-12-09T05:57:00Z'},
+    {...healthyBody, last_success_at:'2026-12-09T05:44:00Z'},
+    {...healthyBody, observed_at:'2026-12-09T06:02:00Z'},
+    {...healthyBody, last_success_at:'2026-12-09T06:02:00Z'},
+  ]) await assert.rejects(checkAffiliateWatchdog({env, now, fetchImpl:async()=>response(body)}), error=>error.code==='WATCHDOG_HEARTBEAT_STALE');
+});
+
+test('independent watchdog opens once, suppresses repeats, retries mail and resolves after two healthy observations', async () => {
+  const good=['worker_and_financial_integrity','website','auth_configuration'].map(name=>({name,healthy:true}));
+  const bad=good.map(c=>c.name==='website'?{name:c.name,healthy:false,error_code:'WATCHDOG_WEBSITE_UNAVAILABLE'}:c);
+  const opts={now:()=>Date.parse('2026-12-09T06:00:00Z'),incidentId:()=> 'synthetic-incident'};
+  let run=nextWatchdogState(null,bad,opts);assert.equal(run.notification,null);
+  run=nextWatchdogState(run.state,bad,opts);assert.equal(run.notification.kind,'opened');
+  const repeated=nextWatchdogState(run.state,bad,opts);assert.equal(repeated.notification.incident_id,run.notification.incident_id);
+  let deliveries=0;
+  await deliverWatchdogNotification(run.notification,bad,{env:{WELMES_WATCHDOG_RESEND_API_KEY:'fixture'},fetchImpl:async(url,init)=>{
+    deliveries++;assert.equal(url,'https://api.resend.com/emails');assert.equal(init.headers['idempotency-key'],'welmes-watchdog-synthetic-incident-opened');
+    const body=JSON.parse(init.body);assert.deepEqual(body.to,['welmes0001@gmail.com']);assert.doesNotMatch(body.text,/fixture|test-worker-secret|test-anon-key/);return response({id:'local-receipt'});
+  }});
+  assert.equal(deliveries,1);run.state.incident.opened_sent=true;
+  run=nextWatchdogState(run.state,bad,opts);assert.equal(run.notification,null);
+  run=nextWatchdogState(run.state,good,opts);assert.equal(run.notification,null);
+  run=nextWatchdogState(run.state,good,opts);assert.equal(run.notification.kind,'resolved');
+  run.state.incident.resolved_sent=true;
+  const relapsed=nextWatchdogState(run.state,bad,{...opts,incidentId:()=> 'synthetic-relapse'});
+  assert.equal(relapsed.state.incident,null);
+  assert.equal(nextWatchdogState(relapsed.state,bad,{...opts,incidentId:()=> 'synthetic-relapse'}).notification.incident_id,'synthetic-relapse');
+  run=nextWatchdogState(run.state,good,opts);assert.equal(run.state.incident,null);
+  assert.throws(()=>nextWatchdogState({version:1,failures:'x',successes:0,incident:null},good,opts),/WATCHDOG_STATE_INVALID/);
+});
+
+test('website or Auth failure is detected even when the worker is healthy, with no account writes', async () => {
+  const options={env:{...env,WELMES_AFFILIATE_SITE_URL:'https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app'},
+    now:()=>Date.parse('2026-12-09T06:00:00Z'), fetchImpl:async(url,init)=>{
+      if(url===target)return response(healthyBody);
+      assert.notEqual(init.method,'POST');
+      if(url.includes('/auth/v1/settings'))return response({},503);
+      return {ok:false,text:async()=>'',status:503};
+    }};
+  const results=await checkAffiliateSurfaces(options);
+  assert.equal(results[0].healthy,true);assert.equal(results[1].healthy,false);assert.equal(results[2].healthy,false);
+  await assert.rejects(checkAffiliateSurfaces({...options,env:{...options.env,WELMES_AFFILIATE_SITE_URL:'https://www.welmes.business'}}),/WATCHDOG_SITE_TARGET_REJECTED/);
 });

@@ -1,4 +1,4 @@
-export type AdminLanguage = "ko" | "ja";
+export type AdminLanguage = "ko" | "ja" | "en";
 export type AdminTranslator = (
   message: string | TemplateStringsArray,
   ...values: unknown[]
@@ -19,7 +19,7 @@ export function formatAdminTranslation(
           )
           .join("");
   const text =
-    language === "ja"
+    language !== "ko"
       ? Object.prototype.hasOwnProperty.call(translations, key)
         ? translations[key]
         : key
@@ -32,9 +32,12 @@ export function resolveAdminLanguage(
   saved: string | null,
   siteLanguage: string,
 ): AdminLanguage {
-  return saved === "ko" || saved === "ja"
+  return saved === "ko" || saved === "ja" || saved === "en"
     ? saved
     : siteLanguage.toLowerCase().startsWith("ja")
       ? "ja"
       : "ko";
 }
+
+export const adminLanguageStorageKey = (operatorId: string | undefined) =>
+  `welmes-admin-language:${operatorId || 'guest'}`;

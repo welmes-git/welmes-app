@@ -2,6 +2,8 @@
 
 Research date: 2026-12-06. Sources are official public guides and help pages. The browser access host was unavailable in this workspace, so this review uses accessible public page text and the publicly indexed Coupang PDF guide. No partner account was signed into and no private platform interface was inspected.
 
+> **Historical rate note:** The WELMES 200bps direct, proposed 100bps indirect and public 3% ceiling below are pre-Lifetime pilot assumptions, not current customer or partner guarantees. The approved Lifetime member-referral policy is 100bps on eligible purchases. Existing financial entries keep their snapshots. Before Lifetime activation, finance must review migration `20270117`, which sets the forward eligible product-rule boundary to 100bps too. No pilot rate or first-payout approval is recorded by this benchmark.
+
 ## Findings
 
 | Service | Publicly verifiable workflow and experience | Attribution, commission and settlement evidence | WELMES decision |
@@ -14,8 +16,8 @@ Research date: 2026-12-06. Sources are official public guides and help pages. Th
 
 ## Product and Policy Decisions
 
-- WELMES pilot defaults are 200 basis points direct commission, 100 basis points proposed indirect commission, 24-hour last eligible click, JPY, and a proposed ¥1,000 minimum payout. These are server-side policy values and remain disabled pending operational approval.
-- The public guide advertises the maximum approved product rate of 3%, not guaranteed earnings. The example calculator uses deterministic arithmetic and is labelled illustrative.
+- Historical pilot defaults were 200 basis points direct commission and 100 basis points proposed indirect commission, with a 24-hour last eligible click, JPY and a proposed ¥1,000 payout minimum. They were not effective approved terms. Production currently has direct/indirect flags off, approved policies 0 and no affiliate ledger rows.
+- Do not present the old public 3% ceiling as current. The current Lifetime share message is 1% on eligible purchases, subject to product-first attribution and program terms; it is not a guaranteed commission on every order.
 - Product eligibility, legal/sales restrictions, campaign terms, product rules, partner terms and program defaults need an explicit precedence rule before any rates can be activated. Exclusion and legal restrictions take precedence. Campaign-specific rules must not override a product exclusion. Effective rate snapshots are required at order creation.
 - The current UI uses the existing WELMES monochrome tokens, header/footer and typography conventions. The portal uses a desktop sidebar and wraps navigation into a compact grid at narrower widths.
 - Affiliate disclosures are draft content and carry an explicit legal-review note. Images and product detail links must come from existing rights-cleared WELMES catalog projections.

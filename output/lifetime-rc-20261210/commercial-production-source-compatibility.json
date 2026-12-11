@@ -1,0 +1,117 @@
+{
+  "observed_at": "2026-12-11T06:50:53.242Z",
+  "production": {
+    "deployment_id": "dpl_HnqViYdcFvyg3mtDVarguWNcxCrZ",
+    "source_sha": "f40ac79627dd9fb268b18b8aedf3093ecedcfb3d",
+    "source_ref": "work/affiliate-admin-staging-20261210",
+    "git_dirty": "1",
+    "release_scope": "affiliate-admin-localized-ui"
+  },
+  "remote_main": "1902ea7bf4a64c048525993066315f8d892a6f8a",
+  "common_ancestor": "1902ea7bf4a64c048525993066315f8d892a6f8a",
+  "protected_original_main_worktree": "/Users/kimmingyu/Developer/WELMES/app",
+  "source_recovery": "Preserved local f40ac79 release repository; GitHub does not advertise the historical production SHA. Source snapshot fetched locally without push or main/index mutation.",
+  "production_admin_source_delta": [
+    {
+      "file": "src/components/Header.tsx",
+      "production_uploaded_sha256": "8f218907006827500811053bd65a72e1a74955e918596dfca853ccede4def847",
+      "candidate_sha256": "8f218907006827500811053bd65a72e1a74955e918596dfca853ccede4def847",
+      "identical": true,
+      "reason": "Production admin UI preserved exactly"
+    },
+    {
+      "file": "src/components/admin/AdminLanguageProvider.tsx",
+      "production_uploaded_sha256": "c984a115dd64e8b5aab6b802acac2053484214f551933a055af6b436b7298e90",
+      "candidate_sha256": "c984a115dd64e8b5aab6b802acac2053484214f551933a055af6b436b7298e90",
+      "identical": true,
+      "reason": "Production admin UI preserved exactly"
+    },
+    {
+      "file": "src/components/admin/AdminLanguageSelect.tsx",
+      "production_uploaded_sha256": "12147edfdc9dce153c57b86a5364bd5b48338bb413f878b45bd81f98e17d5157",
+      "candidate_sha256": "12147edfdc9dce153c57b86a5364bd5b48338bb413f878b45bd81f98e17d5157",
+      "identical": true,
+      "reason": "Production admin UI preserved exactly"
+    },
+    {
+      "file": "src/components/admin/AdminShell.tsx",
+      "production_uploaded_sha256": "0a4c1e14b1af7cdc483359b38d023ff08db8f776a246bb2a6bbc612a5810a5cf",
+      "candidate_sha256": "0a4c1e14b1af7cdc483359b38d023ff08db8f776a246bb2a6bbc612a5810a5cf",
+      "identical": true,
+      "reason": "Production admin UI preserved exactly"
+    },
+    {
+      "file": "src/components/admin/AffiliateCenter.tsx",
+      "production_uploaded_sha256": "6dc03229069633e748b57507797013cfb75563448ac514a25f7dd47b35385d3f",
+      "candidate_sha256": "ea9222cea4808e7d1492c002b89b88d5edb7d6665b22cbcfaaa46f845374a5d3",
+      "identical": false,
+      "reason": "Lifetime-only integration: tab/flags/reporting and approved forward 1% UI boundary; translation keys added"
+    },
+    {
+      "file": "src/lib/adminConsole.ts",
+      "production_uploaded_sha256": "ebe082a29c0b36e349b1dff0285df85eb11ef9cff3299d4245fbd58e50fc08a1",
+      "candidate_sha256": "ebe082a29c0b36e349b1dff0285df85eb11ef9cff3299d4245fbd58e50fc08a1",
+      "identical": true,
+      "reason": "Production admin UI preserved exactly"
+    },
+    {
+      "file": "src/lib/adminTranslation.ts",
+      "production_uploaded_sha256": "2d28030251435dcc63c77a76ba01791c1c61eedb048b1e5d8931a7fabb8d0d2e",
+      "candidate_sha256": "2d28030251435dcc63c77a76ba01791c1c61eedb048b1e5d8931a7fabb8d0d2e",
+      "identical": true,
+      "reason": "Production admin UI preserved exactly"
+    },
+    {
+      "file": "src/locales/admin/ja.json",
+      "production_uploaded_sha256": "b5fe0a05a8134b9223f9194f48fb3f93b8a514cb5d649f902dc2f08da6c58378",
+      "candidate_sha256": "90997f0ac6da90449283073b707d71563e91758dc7422001622460f036d2e5ce",
+      "identical": false,
+      "reason": "Lifetime-only integration: tab/flags/reporting and approved forward 1% UI boundary; translation keys added"
+    },
+    {
+      "file": "src/locales/admin/en.json",
+      "production_uploaded_sha256": "3906311ff1c9cd1bc22a0467b789e103c23aa99c25ba3a9c36a87a3b31065c71",
+      "candidate_sha256": "4c0a0f72d1035a3266bbbd012111e06e4f656fbe7780d66d58c8b185bf1b4a99",
+      "identical": false,
+      "reason": "Lifetime-only integration: tab/flags/reporting and approved forward 1% UI boundary; translation keys added"
+    }
+  ],
+  "new_migrations": [
+    {
+      "file": "20270114_affiliate_lifetime_acquisition.sql",
+      "sha256": "4b6476fcd4333055e2b103902afadc743e2a61f0d9049df0c60d9379168b0171"
+    },
+    {
+      "file": "20270115_affiliate_lifetime_commission.sql",
+      "sha256": "c433d44b6c9c74472eb59a74edce419581fcf49ccaa15ee5feb0f0ca65fdb9cd"
+    },
+    {
+      "file": "20270116_affiliate_lifetime_reporting.sql",
+      "sha256": "8851e1cc7a37769d2038f2a1bb489fb14f9555484d24bd6c0e76cd31cf1a5fa2"
+    },
+    {
+      "file": "20270117_affiliate_lifetime_rate_boundary.sql",
+      "sha256": "7a7ebdbbc87f568d8ec04d9e63123e3e8c0a8b1705e8dbcb5152c91138393c71"
+    },
+    {
+      "file": "20270118_affiliate_admin_report_load.sql",
+      "sha256": "7b95e96bad3b1c26c0669b2b5dc0b06df9671ae58c30a3346d83c839cbdd61b0"
+    },
+    {
+      "file": "20270119_member_review_status_grant.sql",
+      "sha256": "6cead086d70bbbe91217d1af2cff1a63cd56185370d285a6359f0718c2c5802e"
+    },
+    {
+      "file": "20270120_affiliate_release_integrity_monitor.sql",
+      "sha256": "5df5e945937fe5263a4b57080f77932e53b5a8526147ad85aea0312fd34f65b6"
+    }
+  ],
+  "production_migration_ledger_present": false,
+  "production_existing_affiliate_baseline": "20270113; exact 32-file prior bundle already applied",
+  "flags": "Production all off; Staging new acquisition/invitation off",
+  "no_production_write": true,
+  "limitations": [
+    "Current-schema exact restore/migration rehearsal and a fresh encrypted Production backup remain outstanding.",
+    "The installed Production source SHA alone is incomplete: nine deployed Administrator UI files were uncommitted. This manifest preserves their exact source hashes and integration delta."
+  ]
+}

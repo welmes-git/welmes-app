@@ -1,5 +1,55 @@
 # WELMES Lifetime Affiliate — Final Release Candidate Readiness
 
+## 2026-12-11 Production Optimization & Commercial Readiness
+
+최신 구현은 공개 상품 SSR의 bounded per-instance cache와 조회 통합, product load/render Server-Timing, 도쿄 Vercel region, Lifetime dashboard 13개 언어, “Refer Once. Earn for a Lifetime.”, 실제 데이터 금액 예시 제거를 반영한다. 최신 소스는 운영의 f40ac79와 비교 후 운영에 포함된 미커밋 관리자 UI도 통합했다. 원격 Production 변경은 하지 않았다.
+
+### 독립 출시 판정
+
+| Gate | 판정 | 근거 |
+|---|---|---|
+| Deployment Readiness | NO GO | 운영은 dpl_HnqViYdcFvyg3mtDVarguWNcxCrZ / SHA f40ac79627dd9fb268b18b8aedf3093ecedcfb3d. 현재 Lifetime migration과 테이블/function은 운영에 없다. 7개 신규 migration, 현재 백업, 스키마 preflight/복구 rehearsal, source merge와 upload 검증이 남았다. |
+| Commercial Launch Readiness | NO GO | 법률·개인정보·세무·국가·return hold 및 100bps 상품 규칙 경계의 회사 승인, 외부 GitHub Watchdog 예약 실행/메일 수신, 지속 50 사용자/3배 peak, 실제 public 상품·필드 LCP, 운영 Chrome 구매/가입 흐름 수락이 남았다. |
+| First Payout Readiness | NO GO — DEFERRED — FIRST PAYOUT GATE | 동일 Hosted 주문의 정상 월말 정산·가상 지급·지급 후 환불은 사용자 지시로 2027-01-01 이후까지 보류. PASS가 아니며 실제 첫 지급 전에 정상 시간·달력·정책으로 독립 검증한다. 시간/날짜/임계값/정산 규칙을 우회하지 않는다. |
+
+### 상품 SSR Hosted 비교
+
+측정 경로는 동일 Staging noindex/no-store fixture 상품 990992, Vercel 인증 read-only GET, 동시 2이다. Supabase Production과 Staging 모두 Tokyo ap-northeast-1이므로 SSR function을 기존 Vercel hnd1으로 배치했다.
+
+| 후보/region | n | TTFB p50 | p95 | p99 | 응답 오류 |
+|---|---:|---:|---:|---:|---:|
+| dd3c02f, iad1 원래 배치 | 12 | 2,202 ms | 5,077 ms | 5,077 ms | 0 |
+| cache + iad1 | 12 | 244 ms | 3,297 ms | 3,297 ms | 0 |
+| cache + hnd1, final SHA dbdcbd4 | 30 | 83 ms | 1,542 ms | 1,595 ms | 0 |
+
+마지막 30개 요청 중 신규 instance/cache miss는 2개이며 Server-Timing의 product-load가 332 ms와 746 ms, cache hit는 약 0.1 ms였다. 첫 배포 직후 별도 cold miss는 TTFB 2,157 ms / server product-load 659 ms였다. warm SSR render는 약 4–23 ms다. 30개 최종 표본의 p95는 2초 이내지만 Staging에 indexable 실제 상품이 없어 공개 CDN 캐시·실제 SEO 상품·현장 LCP/INP/CLS·모바일 글로벌망을 수락하지 않는다. 소표본 cold miss가 여전히 p95에 영향을 준다. /partners TTFB p50/p95/p99는 final 12회에서 52/66/66 ms, OAuth shell 55/68/68 ms, product consent 110/278/278 ms, invitation consent 80/118/118 ms였다. consent는 no-store였고 초대 링크 정상 302다.
+
+Cache는 anonymous products_public projection만 보유하고 512 entry, 15초 fresh, 최대 45초 total age의 outage stale limit를 사용한다. DB client/env 단위로 분리하며 pending 조회를 합친다. wholesale/member price, 고객 PII, 쿠키, referral attribution이 들어오지 않고 인증 가격 조회는 cache 경로를 지나지 않는다. indexable product는 기존 SSR public cache headers, 비-indexable과 /r/:code는 no-store다. 상품 상태·supply/content 변경 반영은 최대 정상 15초, transient outage에서 최대45초 stale일 수 있다. 해당 SLA는 실제 public 구매자 경로에서 추가 확인이 필요하다.
+
+측정: [최초 Hosted baseline](../output/lifetime-rc-20261210/hosted-route-performance-final.json), [iad1 cache](../output/lifetime-rc-20261210/hosted-route-performance-commercial-after.json), [hnd1 12회 비교](../output/lifetime-rc-20261210/hosted-route-performance-commercial-hnd1.json), [최종 소스 30회 상품 SSR](../output/lifetime-rc-20261210/hosted-product-ssr-final-30.json), [최종 route sample](../output/lifetime-rc-20261210/hosted-route-performance-commercial-final.json).
+
+### 운영/정책/소스 비교
+
+운영 Vercel API metadata에서 active production SHA f40ac79627dd9fb268b18b8aedf3093ecedcfb3d를 확인했고 보존된 이전 release checkout에서 해당 object를 복구했다. Production upload에 SHA에는 없던 관리자 UI 변경도 포함돼 있었다. 이 UI의 ko/ja/en 운영 개선을 Lifetime 탭·bounded lazy detail과 합쳤으며, 기존 상품 rule UI에서 생성되는 새 규칙은 현재 1%만 허용한다. 이것은 Historical rules/orders를 바꾸지 않는다. 기존 Product Affiliate 기본 제안 2%, 1–3%는 [구설계](affiliate-program-design.md) 및 [benchmark](AFFILIATE_BENCHMARK.md)에서 과거 제안으로 명확히 표시했다.
+
+Production read-only snapshot: 123 public tables, Lifetime schema/function 없음, migration ledger 없음, approved policies 0, 모든 기존 affiliate flags off, hold NULL, ledger 0건/¥0. Staging snapshot: 127 tables, acquisition/invitation flags off, 3 referral relations 및 22 ledger rows/net ¥5,780 보존. 값/고객 식별자를 보존 보고에 쓰지 않는다. [DB read-only evidence](../output/lifetime-rc-20261210/commercial-current-schema-readonly.json).
+
+운영에 필요한 정확한 신규 migration은 20270114–20270120, 7개다. SHA-256 목록은 [단일 운영 Runbook](LIFETIME_AFFILIATE_RUNBOOK.md)과 release manifest를 참조한다. 기존 32개 migration을 재실행하거나 migration ledger를 만들어 추측 적용하지 않는다. 20270117은 Lifetime activation 시 이미 유효한 이후 상품 규칙도 100bps로 전환하는 forward boundary다. 이 상품 제휴 수수료 영향은 별도 finance/business 승인 없이 활성화하지 않는다.
+
+내부 Staging financial monitor에서 fault 503 → 실제 메일 → 정상 재처리 → health 200 → resolved 메일/관리자 수신은 이전 Hosted 증거로 보존됐다. 독립 GitHub Watchdog는 website/auth/worker integrity health, 오래된 heartbeat 거부, 연속 실패 2회 incident, idempotent mail, 복구 2회 후 close를 구현하고 13 unit checks를 통과했다. Workflow는 Staging 전용이며 remote branch에 없고 disabled다. Schedule, secrets, bypass credential, 실제 opened/recovered delivery receipt와 운영자 on-call은 미수락이다. Auth 점검은 Auth settings endpoint를 읽으며 주기적 실제 가입은 하지 않는다. Auth insert가 성공하기 전의 가입 유실·이메일/Google 제공자 전달 실패는 공급자/콜백 로그로 별도 대사해야 한다. Supabase monitor는 provider가 발송했으나 전혀 저장되지 않은 webhook을 직접 식별할 수 없다.
+
+정책 초안은 1% lifetime, 최초 유효 touch, product-line 우선, 중복 방지, 배송/세금/관세 제외, 환불·chargeback 조정, 기존 관계 권리 보호를 설명한다. 법률/개인정보/세무 승인은 pending이고 시행본이 아니다. 동일 사업자 중복 계정, 탈퇴·재가입, 기존 권리와 프로그램 종료, 보관·삭제·국외 처리를 관련 전문가와 회사가 승인해야 한다. Organization/member consolidation은 미지원이며 구현된 것으로 안내하지 않는다.
+
+### 검증 상태 및 다음 조치
+
+709 PASS / 0 FAIL / 0 SKIP full regression은 최적화 전용 후보에서 격리 PostgreSQL로 통과했다. 관리자/Watchdog 통합 후 전체 suite를 final SHA로 다시 실행하고 release manifest의 수치를 갱신한다. 후속 단위 결과: admin browser 13/13, Watchdog 13/13, policy/operations 16/16, SSR snapshot/cache 23/23, mobile Partner browser1/1, build/lint/API types/migration check 통과. 기존 707 및 SSR14 Hosted auth/Sandbox 증거는 영향 범위에 따라 보존하고 새 full test 결과로 덮어쓰지 않는다.
+
+정확한 최종 SHA와 READY Staging deployment, final regression count, 모든 운영자 action 및 재해복구 순서는 [단일 Production Runbook](LIFETIME_AFFILIATE_RUNBOOK.md#operator-approval-checklist)에 적는다. Existing Production/main/index와 미커밋 작업은 별도 보존한다. Production migration/app 배포, feature activation, customer notice, terms publication, actual payment는 하지 않는다.
+
+---
+
+이 아래 2026-12-11 이전 관문 결과는 역사적 checkpoint다. 최신 결과/게이트는 위 최신 기록이 우선한다.
+
 최종 판정: **NO GO** · 2026-12-11 후속 기록. 실제 증거의 UTC/JST 시각은 각 JSON/로그를 따른다.
 
 운영 배포·운영 DB 변경·원격 Push·실제 결제/환불/송금은 수행하지 않았다. 로컬·실제 PostgreSQL·Hosted Staging·PayPal Sandbox를 구분해 검증했다. 기존 `main` 작업 트리와 staged 변경은 보존했고 검토 작업은 `/private/tmp/welmes-lifetime-rc-20261210`의 `codex/lifetime-affiliate-20261210`에서 진행했다.

@@ -22,6 +22,9 @@ test('SSR deployment explicitly includes every runtime package used by the built
     for (const match of code.matchAll(/(?:from\s*|import\s*\(\s*)["']([^"']+)["']/g)) {
       const spec = match[1];
       if (spec.startsWith('.') || spec.startsWith('node:')) continue;
+      // Built SSR chunks can contain escaped source examples inside ordinary
+      // strings. Only treat syntactically plausible bare specifiers as imports.
+      if (!/^(?:@[A-Za-z0-9._-]+\/)?[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*$/.test(spec)) continue;
       const name = spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0];
       assert.ok(minimatch(`node_modules/${name}/package.json`, includes), `Missing runtime package: ${name}`);
     }

@@ -1,0 +1,111 @@
+{
+  "observed_at": "2026-12-11T06:16:00.233Z",
+  "mode": "Management API SELECT inside READ ONLY transaction; counts/function and ledger hashes only",
+  "projects": {
+    "production": {
+      "project_ref": "thookpcnwjbtjoiyzesh",
+      "result": [
+        {
+          "evidence": {
+            "ledger": {
+              "count": 0,
+              "digest": "d41d8cd98f00b204e9800998ecf8427e",
+              "net_minor": 0
+            },
+            "tables": 123,
+            "settings": {
+              "id": true,
+              "updated_at": "2026-12-09T16:16:55.928786+00:00",
+              "policy_version": "pilot-1",
+              "program_public": false,
+              "applications_open": false,
+              "campaigns_enabled": false,
+              "attribution_enabled": false,
+              "settlement_currency": "JPY",
+              "settlement_timezone": "Asia/Tokyo",
+              "cross_device_enabled": false,
+              "minimum_payout_minor": 1000,
+              "link_creation_enabled": false,
+              "default_direct_rate_bps": 200,
+              "payout_requests_enabled": false,
+              "attribution_window_hours": 24,
+              "default_indirect_rate_bps": 100,
+              "direct_commission_enabled": false,
+              "commission_return_hold_days": null,
+              "indirect_commission_enabled": false,
+              "b2b_quote_attribution_enabled": false,
+              "international_payouts_enabled": false
+            },
+            "functions": {
+              "affiliate_worker_health": "7c1c3179b28a0374576793a2b42c2345",
+              "admin_set_affiliate_flags": "d6b8afd26090df256f21b78c036cd869",
+              "complete_affiliate_signup": "MISSING",
+              "evaluate_affiliate_alerts": "6ccbf83e93c5e78965ed052f929d60aa",
+              "affiliate_lifetime_metrics": "MISSING",
+              "place_order_with_affiliate": "6c4240a593f0f5a5f90eb87e0851b83e",
+              "affiliate_lifetime_admin_report": "MISSING"
+            },
+            "observed_at": "2026-12-11T06:16:01.129328+00:00",
+            "approved_policies": 0,
+            "migration_ledger_present": false,
+            "lifetime_relation_present": false
+          }
+        }
+      ]
+    },
+    "staging": {
+      "project_ref": "zkzxrpfmoskwhitkaudu",
+      "result": [
+        {
+          "evidence": {
+            "ledger": {
+              "count": 22,
+              "digest": "aa00ca7c5b4963374687668bc8b2dff9",
+              "net_minor": 5780
+            },
+            "tables": 127,
+            "settings": {
+              "id": true,
+              "updated_at": "2026-12-11T03:13:33.294115+00:00",
+              "policy_version": "pilot-1",
+              "program_public": true,
+              "applications_open": true,
+              "campaigns_enabled": false,
+              "attribution_enabled": true,
+              "settlement_currency": "JPY",
+              "settlement_timezone": "Asia/Tokyo",
+              "cross_device_enabled": false,
+              "minimum_payout_minor": 1000,
+              "link_creation_enabled": true,
+              "default_direct_rate_bps": 100,
+              "payout_requests_enabled": true,
+              "attribution_window_hours": 24,
+              "invitation_links_enabled": false,
+              "default_indirect_rate_bps": 100,
+              "direct_commission_enabled": true,
+              "lifetime_policy_started_at": "2026-12-10T15:49:13.443705+00:00",
+              "commission_return_hold_days": null,
+              "indirect_commission_enabled": false,
+              "lifetime_acquisition_enabled": false,
+              "b2b_quote_attribution_enabled": false,
+              "international_payouts_enabled": false
+            },
+            "functions": {
+              "affiliate_worker_health": "7c1c3179b28a0374576793a2b42c2345",
+              "admin_set_affiliate_flags": "94e15f03022a5e16e947c02d38d17a01",
+              "complete_affiliate_signup": "8b4ac677bab0996a5c9fa0c6adf6908d",
+              "evaluate_affiliate_alerts": "e77215e51cd451303e8c5b4b75ac36c5",
+              "affiliate_lifetime_metrics": "11a8483ff8c8fbbb6e110990d8ce98d1",
+              "place_order_with_affiliate": "6687280c94d9712c9b97f37e3e5489c8",
+              "affiliate_lifetime_admin_report": "7e24be731edd89ebbd50aac538bb0567"
+            },
+            "observed_at": "2026-12-11T06:16:02.00434+00:00",
+            "approved_policies": 0,
+            "migration_ledger_present": true,
+            "lifetime_relation_present": true
+          }
+        }
+      ]
+    }
+  }
+}

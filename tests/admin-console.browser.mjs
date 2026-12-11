@@ -350,7 +350,7 @@ test("shipping failures keep input and retry uses the guarded server operation",
 });
 
 test('Japanese staff can use every admin area, preserve drafts while switching and keep their preference',async()=>{
- const page=await browser.newPage({viewport:{width:1440,height:1050}});await setup(page);await page.addInitScript(()=>localStorage.setItem('welmes-admin-language','ja'));
+ const page=await browser.newPage({viewport:{width:1440,height:1050}});await setup(page);await page.addInitScript(()=>localStorage.setItem('welmes-admin-language:00000000-0000-0000-0000-000000000001','ja'));
  try{
  await page.goto(base+'/admin');await page.getByRole('heading',{name:'売上と運営状況を、ひと目で。'}).waitFor();
  assert.equal(await page.locator('.admin-console').getAttribute('lang'),'ja');

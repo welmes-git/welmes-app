@@ -22,6 +22,7 @@ import Logo from "../Logo";
 import { ADMIN_SECTIONS } from "../../lib/adminConsole";
 import type { AdminSection } from "../../lib/adminConsole";
 import { useStore } from "../../store/useStore";
+import { supabase } from "../../lib/supabase";
 import "./adminConsole.css";
 const icons = {
   dashboard: LayoutDashboard,
@@ -61,6 +62,16 @@ export default function AdminShell({
   const navigate = useNavigate();
   const currentUser = useStore((s) => s.currentUser);
   const logout = useStore((s) => s.logout);
+ const [partnerAccount,setPartnerAccount]=useState<{authId:string;active:boolean}|null>(null);
+ const partnerRole=partnerAccount?.authId===currentUser?.authId&&partnerAccount?.active;
+ useEffect(()=>{
+   const authId=currentUser?.authId;
+   if(!authId)return;
+   let active=true;
+   void supabase.from('affiliate_accounts').select('id').eq('auth_user_id',authId).eq('status','active').maybeSingle()
+     .then(({data})=>{if(active)setPartnerAccount({authId,active:!!data});});
+   return()=>{active=false;};
+ },[currentUser?.authId]);
   const item = ADMIN_SECTIONS.find((item) => item.id === active);
   const navigateTo = (tab: AdminSection) => {
     setMobile(false);
@@ -97,6 +108,7 @@ export default function AdminShell({
           <p className="text-xs mt-2 text-ink-500">{a("사업 운영을 위한 작업 공간")}</p>
         </div>
         <nav ref={navRef} className="flex-1 min-h-0 overflow-y-auto px-3 pb-6">
+          <Link to="/admin?tab=affiliates" onClick={()=>setMobile(false)} aria-current={active==="affiliates"?"page":undefined} className={`mb-2 flex items-center gap-3 p-3 text-[13px] rounded-sm ${active==="affiliates"?"bg-ink-900 text-white":"text-ink-700 hover:bg-sunken"}`}><WalletCards size={17}/><span>{a("제휴 관리")}</span></Link>
           <Link to="/admin/operations" onClick={()=>setMobile(false)} className="flex p-3 text-[13px] text-ink-700 hover:bg-sunken">{a('운영 확인')}</Link>
           <Link to="/admin/product-reviews" onClick={()=>setMobile(false)} className="flex p-3 text-[13px] text-ink-700 hover:bg-sunken">{a('상품 · 목적국 검토')}</Link>
           <Link to="/admin/fulfilments" onClick={()=>setMobile(false)} className="flex p-3 text-[13px] text-ink-700 hover:bg-sunken">{a('부분출하 · 배송 · 반품')}</Link>
@@ -107,7 +119,7 @@ export default function AdminShell({
           {["경영", "운영", "성장"].map((group) => (
             <div key={a(group)} className="mt-4">
               <p className="px-3 pb-2 text-[11px] text-ink-500">{a(group)}</p>
-              {ADMIN_SECTIONS.filter((item) => item.group === group).map(
+              {ADMIN_SECTIONS.filter((item) => item.group === group && item.id !== "affiliates").map(
                 (item) => {
                   const Icon = icons[item.id];
                   const count = item.id === "members" ? notice : item.id === "support" ? supportNotice : 0;
@@ -145,6 +157,7 @@ export default function AdminShell({
           ))}
         </nav>
         <div className="p-4 border-t border-line">
+          <Link to="/partners/dashboard" onClick={()=>setMobile(false)} className="flex items-center gap-2 p-2 text-xs text-ink-700"><WalletCards size={14}/>{a("파트너 포털")}{partnerRole&&<span className="ml-auto text-[10px] text-ink-500">{a("승인 파트너")}</span>}</Link>
           <Link
             to="/"
             className="text-xs text-ink-500 flex items-center gap-2 p-2"
@@ -199,7 +212,7 @@ export default function AdminShell({
                   currentUser?.companyName ||
                   a("관리자")}
               </p>
-              <p className="text-[10px] text-ink-500 mt-1">{a("관리자 권한")}</p>
+              <p className="text-[10px] text-ink-500 mt-1">{a("관리자 권한")}{partnerRole?` · ${a("승인 파트너")}`:""}</p>
             </div>
           </div>
         </header>
