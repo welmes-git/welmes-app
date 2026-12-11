@@ -1,0 +1,44 @@
+{
+  "observed_at": "2026-12-11T08:50:46.815240+00:00",
+  "destination": "iCloud Drive/Welmes/Backups/2026-12-11/lifetime-predeployment",
+  "files": [
+    {
+      "archive": "production-db-current.tar.aes256gcm",
+      "bytes": 25989161,
+      "sha256": "3e5147dca3ccf288afc0990eb074dd3ac41e1fabcd32c46c5453d3e1668238b7",
+      "icloud_copy_hash_matches": true
+    },
+    {
+      "archive": "storage-current-delta.tar.aes256gcm",
+      "bytes": 7905321,
+      "sha256": "e6de4d19f5a1e00a28132e7b77a0e989b4fa474b406cbe1775ba415a00d27351",
+      "icloud_copy_hash_matches": true
+    }
+  ],
+  "prior_storage_base_archive_hash_verified": true,
+  "copied_to_icloud_directory": true,
+  "cloud_provider_upload_confirmed": true,
+  "limitations": [
+    "Recovery requires authenticated Dec9 base Storage archive plus both Dec11 archives and the existing Keychain recovery key.",
+    "Existing8979 object bytes are reused on identical current version/metadata; only the new93063-byte object was downloaded again."
+  ],
+  "provider_observed_at": "2026-12-11T08:53:24.413069+00:00",
+  "provider_resource_values": [
+    {
+      "archive": "production-db-current.tar.aes256gcm",
+      "downloadingStatus": "NSURLUbiquitousItemDownloadingStatusCurrent",
+      "isDownloading": false,
+      "isUbiquitous": true,
+      "isUploaded": true,
+      "isUploading": false
+    },
+    {
+      "archive": "storage-current-delta.tar.aes256gcm",
+      "downloadingStatus": "NSURLUbiquitousItemDownloadingStatusCurrent",
+      "isDownloading": false,
+      "isUbiquitous": true,
+      "isUploaded": true,
+      "isUploading": false
+    }
+  ]
+}

@@ -10,14 +10,18 @@
   "all160_original_tables_preserved": true,
   "original_rows": 71864,
   "plaintext_cleanup_complete": true,
-  "off_device_copy": false,
+  "off_device_copy": true,
   "scope": "Current public/auth/storage database metadata/data only; fresh Storage object bytes not captured",
   "storage_objects_in_database": 8980,
   "previous_storage_object_byte_backup_count": 8979,
   "production_writes": false,
   "limitations": [
-    "Off-device upload not performed in this pass.",
-    "Fresh Storage object byte verification is incomplete; current database contains8980 object metadata rows vs8979 in prior object byte archive.",
-    "Role/grant ownership not restored by no-owner/no-acl pg_dump; compare current Production grants/RLS separately."
-  ]
+    "Recovery requires Dec9 base Storage archive and Dec11 current DB plus Storage delta archives. Existing8979 object bytes are reused based on identical current version/metadata.",
+    "Role/grant ownership is not restored by no-owner/no-acl pg_dump; current Production security metadata is captured separately."
+  ],
+  "off_device_hash_verified": true,
+  "cloud_provider_upload_confirmed": true,
+  "current_storage_delta_verified": true,
+  "storage_delta_evidence": "commercial-current-storage-delta-backup.json",
+  "off_device_evidence": "commercial-offdevice-backup-copy.json"
 }

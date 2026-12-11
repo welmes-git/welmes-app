@@ -3480,5 +3480,8 @@
       "mode": 33188,
       "sha1": "f0448c83bc6e6e573a47628dfab13e3e50595528"
     }
-  ]
+  ],
+  "merged_rc_sha": "c5c6ec354689867726f7b0e85151581e30af031d",
+  "merged_rc_regular_files_verified_identical": 578,
+  "merged_rc_regular_file_differences": []
 }

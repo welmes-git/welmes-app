@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-12-11T08:47:18.115Z",
+  "scope": "Metadata/version comparison of current Production Storage against authenticated prior archive; only new object bytes read; no Production mutation",
+  "prior_objects": 8979,
+  "current_objects": 8980,
+  "unchanged_version_and_metadata": 8979,
+  "new_or_changed_objects": 1,
+  "removed_objects": 0,
+  "new_object_bytes": 93063,
+  "new_object_hash_verified": true,
+  "prior_archive_authenticated": true,
+  "prior_archive_sha256": "a519416f0a1b30abbce17aa7192a8434d460234f53a7b6902f884424c9172628",
+  "encrypted_delta_archive": "/Users/kimmingyu/.codex/backups/welmes-lifetime-predeploy-20261211/storage-current-delta.tar.aes256gcm",
+  "delta_archive_bytes": 7905321,
+  "delta_archive_sha256": "e6de4d19f5a1e00a28132e7b77a0e989b4fa474b406cbe1775ba415a00d27351",
+  "authenticated_decryption_verified": true,
+  "plaintext_removed": true,
+  "off_device_copy": true,
+  "limitations": [
+    "Existing8979 object bytes were not redownloaded. Recovery reuses authenticated prior byte archive based on identical current version/metadata."
+  ],
+  "off_device_hash_verified": true,
+  "cloud_provider_upload_confirmed": true
+}

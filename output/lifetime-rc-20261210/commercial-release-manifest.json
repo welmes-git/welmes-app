@@ -90,7 +90,8 @@
       "new_acquisition_and_invitation_flags_closed": true,
       "evidence": "commercial-migration-upgrade-rehearsal.json",
       "does_not_replace_current_production_restore": true
-    }
+    },
+    "regression_reused_for_merged_rc": "Application-source09a0441 through merged RCc5c6ec3 has no changes under api/server/src/public/package/config; merge first-parent tree identical. Final713/14 results preserved; no redundant repeat."
   },
   "performance": {
     "route": "/products/990992/synthetic-product-b-990992",
@@ -121,14 +122,14 @@
     "first_payout": "NO GO",
     "first_payout_gate": "DEFERRED — FIRST PAYOUT GATE",
     "deployment_conditions": [
-      "Verify new encrypted archive off-device copy and hash",
-      "Reconcile Storage metadata8980 with previous byte backup8979; back up/verify any missing current objects",
-      "Operator explicitly approves Production schema/code deployment with new acquisition/invitation flags false",
-      "Repeat timestamped current schema/grant/RLS and commerce smoke at actual rollout"
+      "Operator explicitly approves Production schema/code deployment of the final merged RC with acquisition/invitation flags OFF",
+      "Review Production runtime credential/project ownership and environment configuration without copying Staging credentials",
+      "Repeat timestamped schema/RLS/grant and commerce baseline immediately before rollout; refresh backup only if state changes",
+      "Run pre/post Production smoke, role-denial, worker/schedule and finance-preservation checks before declaring deployment complete"
     ]
   },
   "blocked_or_unverified": [
-    "Fresh database backup/native restore+seven-file delta rehearsal passed; complete off-device copy, fresh Storage byte delta and grant/RLS metadata preflight before Production action",
+    "Disabled Production deployment: final operator approval, runtime credential/environment ownership review and time-sensitive pre/post rollout smoke remain; current native backup/restore+7-file delta, Storage delta and off-device provider upload verification are complete",
     "GitHub external watchdog publish/enable/scheduled failure and mail-receipt acceptance",
     "Public indexable product SSR/CDN, public browser/CWV and actual Hosted mobile customer/admin acceptance",
     "Sustained 50-user/3x peak capacity",
@@ -151,7 +152,11 @@
     "production_db_write": false,
     "real_funds": false,
     "customer_notifications": false,
-    "terms_published": false
+    "terms_published": false,
+    "new_backup_encrypted_and_plaintext_removed": true,
+    "off_device_new_archives_hash_and_provider_upload_verified": true,
+    "original_main_staged_migration_renames_preserved": 4,
+    "production_source_merged_only_into_isolated_review_branch": true
   },
   "source_compatibility": {
     "evidence": "commercial-production-source-compatibility.json",
@@ -160,7 +165,7 @@
     "dry_merge_conflicts": 13,
     "main_or_original_worktree_changed": false,
     "dry_merge_expected_conflicts": 13,
-    "exact_final_production_upload_manifest_reviewed": false,
+    "exact_final_production_upload_manifest_reviewed": "578 candidate upload files verified against merged RC; actual future Production environment deploy input still requires separate review",
     "final_staging_upload_manifest_evidence": "commercial-vercel-upload-manifest.json",
     "final_staging_upload_regular_files": 578,
     "final_staging_upload_regular_file_differences": 0,
@@ -175,7 +180,9 @@
       "second_parent": "f40ac79627dd9fb268b18b8aedf3093ecedcfb3d",
       "tree_before_and_after": "99b726fc070d2224e377c5b52aec7993098f68f0",
       "resolved_paths": 13
-    }
+    },
+    "final_staging_upload_verified_against_merged_rc_sha": "c5c6ec354689867726f7b0e85151581e30af031d",
+    "final_staging_upload_verified_identical_files": 578
   },
   "migration_delta_rehearsal": {
     "environment": "isolated PGlite, exact local baseline through 20270113; synthetic historical affiliate account, 200bps product rule, and +¥100 append-only ledger",
@@ -207,7 +214,7 @@
     "baseline_latest": "20270113_server_read_grants.sql"
   },
   "source_commit": "09a0441a496f8c096935e2fdb6d480bef1f157a1",
-  "evidence_commit": "5fe36dda089ff16b275beb835267bee4eafa8669",
+  "evidence_commit": "e3f29d9",
   "current_production_native_rehearsal": {
     "evidence": "commercial-current-production-native-rehearsal.json",
     "backup_evidence": "commercial-current-production-backup.json",
@@ -221,8 +228,9 @@
     "source_after_matches_staging": true,
     "no_network_services_started": true,
     "production_writes": false,
-    "off_device_new_backup": false,
-    "fresh_storage_bytes_verified": false
+    "off_device_new_backup": true,
+    "fresh_storage_bytes_verified": "8979 identical version/metadata reuse plus1 new93063-byte object SHA256 verified",
+    "off_device_evidence": "commercial-offdevice-backup-copy.json"
   },
   "release_candidate_sha": "c5c6ec354689867726f7b0e85151581e30af031d",
   "deployed_application_source_sha": "09a0441a496f8c096935e2fdb6d480bef1f157a1",
@@ -236,5 +244,16 @@
     "indexes": 97,
     "constraints": 190,
     "worker_claim_finish_monitor_denied_to_anon_and_authenticated": true
+  },
+  "storage_backup": {
+    "current_metadata_objects": 8980,
+    "prior_objects_reused_with_identical_version_and_metadata": 8979,
+    "new_or_changed_objects_downloaded": 1,
+    "bytes": 93063,
+    "sha256_verified": true,
+    "removed": 0,
+    "plaintext_removed": true,
+    "off_device_upload_confirmed": true,
+    "evidence": "commercial-current-storage-delta-backup.json"
   }
 }
