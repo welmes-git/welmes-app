@@ -1,6 +1,6 @@
 {
   "observed_at": "2026-12-11T06:55:57.682Z",
-  "code_sha": "09a0441a496f8c096935e2fdb6d480bef1f157a1",
+  "code_sha": "c5c6ec354689867726f7b0e85151581e30af031d",
   "branch": "codex/lifetime-commercial-readiness-20261211",
   "feature_freeze": true,
   "staging": {
@@ -108,22 +108,33 @@
       "Synthetic nonindexable product fixture; no public-product CDN/cache hit or field CWV coverage.",
       "Small low-concurrency sample; no sustained capacity certification.",
       "Vercel deployment protection was bypassed using authenticated CLI; anonymous accessibility not verified."
-    ]
+    ],
+    "freshness_note": "15s fresh/45s max-age is L1 only; public CDN remains300s+3600s stale-while-revalidate, and public-content/supply freshness and purge require launch acceptance",
+    "cold_start_limit": "Product-load/render Server-Timing excludes module init/platform scheduling; observed single cold TTFB may exceed2s",
+    "baseline_measurement_note": "Historical12-request original result measured whole response; TTFB was not recorded separately. Final30-request same synthetic path/concurrency2 records TTFB and total; not a simultaneous same-sample A/B.",
+    "total_p50_ms": 92.8,
+    "total_p99_ms": 2191
   },
   "readiness": {
-    "deployment": "NO GO",
+    "deployment": "CONDITIONAL GO",
     "commercial_launch": "NO GO",
     "first_payout": "NO GO",
-    "first_payout_gate": "DEFERRED — FIRST PAYOUT GATE"
+    "first_payout_gate": "DEFERRED — FIRST PAYOUT GATE",
+    "deployment_conditions": [
+      "Verify new encrypted archive off-device copy and hash",
+      "Reconcile Storage metadata8980 with previous byte backup8979; back up/verify any missing current objects",
+      "Operator explicitly approves Production schema/code deployment with new acquisition/invitation flags false",
+      "Repeat timestamped current schema/grant/RLS and commerce smoke at actual rollout"
+    ]
   },
   "blocked_or_unverified": [
     "Fresh database backup/native restore+seven-file delta rehearsal passed; complete off-device copy, fresh Storage byte delta and grant/RLS metadata preflight before Production action",
-    "Exact Production source upload manifest and approved integration/release action",
     "GitHub external watchdog publish/enable/scheduled failure and mail-receipt acceptance",
     "Public indexable product SSR/CDN, public browser/CWV and actual Hosted mobile customer/admin acceptance",
     "Sustained 50-user/3x peak capacity",
     "Legal/privacy/tax/country/return hold and forward product-affiliate 100bps boundary approvals",
-    "Normal-calendar same Hosted order settlement/virtual payout/post-payout refund before first actual payout"
+    "Normal-calendar same Hosted order settlement/virtual payout/post-payout refund before first actual payout",
+    "Final Production action must use approved exact RC, current environment/secret ownership and rollout smoke; no authorization to deploy is implied"
   ],
   "preservation": {
     "new_referral_acquisition": "off",
@@ -153,7 +164,18 @@
     "final_staging_upload_manifest_evidence": "commercial-vercel-upload-manifest.json",
     "final_staging_upload_regular_files": 578,
     "final_staging_upload_regular_file_differences": 0,
-    "production_merge_conflicts_resolved": false
+    "production_merge_conflicts_resolved": true,
+    "merge_commit": "c5c6ec354689867726f7b0e85151581e30af031d",
+    "preserved_production_commit_is_ancestor": true,
+    "merge_has_identical_file_tree_to_first_parent": true,
+    "resolved_conflict_files": 13,
+    "production_merge_resolution_evidence": {
+      "merge_sha": "c5c6ec354689867726f7b0e85151581e30af031d",
+      "first_parent": "62c3a349d371d42856ada390c21c496d69c24148",
+      "second_parent": "f40ac79627dd9fb268b18b8aedf3093ecedcfb3d",
+      "tree_before_and_after": "99b726fc070d2224e377c5b52aec7993098f68f0",
+      "resolved_paths": 13
+    }
   },
   "migration_delta_rehearsal": {
     "environment": "isolated PGlite, exact local baseline through 20270113; synthetic historical affiliate account, 200bps product rule, and +¥100 append-only ledger",
@@ -201,5 +223,18 @@
     "production_writes": false,
     "off_device_new_backup": false,
     "fresh_storage_bytes_verified": false
+  },
+  "release_candidate_sha": "c5c6ec354689867726f7b0e85151581e30af031d",
+  "deployed_application_source_sha": "09a0441a496f8c096935e2fdb6d480bef1f157a1",
+  "production_source_merged": true,
+  "production_security_metadata": {
+    "evidence": "commercial-production-security-metadata.json",
+    "affiliate_tables": 27,
+    "all_rls_enabled": true,
+    "policies": 24,
+    "related_functions": 58,
+    "indexes": 97,
+    "constraints": 190,
+    "worker_claim_finish_monitor_denied_to_anon_and_authenticated": true
   }
 }

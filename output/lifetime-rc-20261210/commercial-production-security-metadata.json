@@ -1,0 +1,4086 @@
+{
+  "observed_at": "2026-12-11T08:38:50.715Z",
+  "mode": "Read-only Production metadata only; no customer rows or secret values",
+  "project_ref": "thookpcnwjbtjoiyzesh",
+  "result": [
+    {
+      "evidence": {
+        "tables": [
+          {
+            "rls": true,
+            "table": "affiliate_accounts",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_alert_deliveries",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_applications",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_audit_log",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_campaign_products",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_campaigns",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_click_events",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_commission_ledger",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_daily_stats",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_links",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_operational_alerts",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_order_attributions",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_order_lines",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_outbox",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_partner_clearances",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_payout_allocations",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_payout_batch_items",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_payout_batches",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_payout_requests",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_product_rules",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_program_settings",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_refund_reviews",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_release_policies",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_risk_flags",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_session_revocations",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_terms_acceptances",
+            "force_rls": false
+          },
+          {
+            "rls": true,
+            "table": "affiliate_worker_runs",
+            "force_rls": false
+          }
+        ],
+        "indexes": [
+          {
+            "name": "affiliate_accounts_application_id_key",
+            "table": "affiliate_accounts",
+            "definition_hash": "1ef51af464f0ae82d712ddae6974bab5"
+          },
+          {
+            "name": "affiliate_accounts_auth_user_id_key",
+            "table": "affiliate_accounts",
+            "definition_hash": "2c41e08e09704cb3d8636d1d4fe86f7d"
+          },
+          {
+            "name": "affiliate_accounts_pkey",
+            "table": "affiliate_accounts",
+            "definition_hash": "1056d8a6634120480dd530168c87e7de"
+          },
+          {
+            "name": "affiliate_alert_deliveries_alert_id_kind_key",
+            "table": "affiliate_alert_deliveries",
+            "definition_hash": "79303b2858cdf9de78dbacbb6c4c9b77"
+          },
+          {
+            "name": "affiliate_alert_deliveries_pkey",
+            "table": "affiliate_alert_deliveries",
+            "definition_hash": "64e4ab6c5a10362509f14628ec48d27d"
+          },
+          {
+            "name": "affiliate_alert_open",
+            "table": "affiliate_operational_alerts",
+            "definition_hash": "c9c739c61d70f442d68353e6d5f38986"
+          },
+          {
+            "name": "affiliate_allocations_line",
+            "table": "affiliate_payout_allocations",
+            "definition_hash": "fe0cc1f0c81f5b0bfb1baf58d52403b2"
+          },
+          {
+            "name": "affiliate_applications_pkey",
+            "table": "affiliate_applications",
+            "definition_hash": "37c02c30bd54425eca6111a4bc0d7dda"
+          },
+          {
+            "name": "affiliate_applications_review_idx",
+            "table": "affiliate_applications",
+            "definition_hash": "eebbdca708c10837a15c6810999a492f"
+          },
+          {
+            "name": "affiliate_applications_user_created_idx",
+            "table": "affiliate_applications",
+            "definition_hash": "068e016854647f6f5c20c9c2555a639c"
+          },
+          {
+            "name": "affiliate_attributions_partner_date_idx",
+            "table": "affiliate_order_attributions",
+            "definition_hash": "b152e704328ea5d41dee375822da208b"
+          },
+          {
+            "name": "affiliate_audit_entity_idx",
+            "table": "affiliate_audit_log",
+            "definition_hash": "53285f411b0bb693ddf9227dba2de9fa"
+          },
+          {
+            "name": "affiliate_audit_log_pkey",
+            "table": "affiliate_audit_log",
+            "definition_hash": "302232551f63d6886402b277b1990f1b"
+          },
+          {
+            "name": "affiliate_campaign_products_pkey",
+            "table": "affiliate_campaign_products",
+            "definition_hash": "8896d877406c9e25eb173a0c74b3a18a"
+          },
+          {
+            "name": "affiliate_campaign_products_product_idx",
+            "table": "affiliate_campaign_products",
+            "definition_hash": "2f774263d7e8df20e3c969a936a66231"
+          },
+          {
+            "name": "affiliate_campaigns_pkey",
+            "table": "affiliate_campaigns",
+            "definition_hash": "60fdbccb9d1be7049403f81b195d0827"
+          },
+          {
+            "name": "affiliate_campaigns_status_period_idx",
+            "table": "affiliate_campaigns",
+            "definition_hash": "d0e3d322fb88e9f3d175a97b85e6cd47"
+          },
+          {
+            "name": "affiliate_click_events_link_time_idx",
+            "table": "affiliate_click_events",
+            "definition_hash": "6246332cda103bc4b0b59716da7e1fad"
+          },
+          {
+            "name": "affiliate_click_events_pkey",
+            "table": "affiliate_click_events",
+            "definition_hash": "e78bf056b683f238ccee258039ae658e"
+          },
+          {
+            "name": "affiliate_click_events_session_idx",
+            "table": "affiliate_click_events",
+            "definition_hash": "588dea09a97ac9bb6cb4ae84a1b62ab4"
+          },
+          {
+            "name": "affiliate_click_session_link_unique",
+            "table": "affiliate_click_events",
+            "definition_hash": "4b83a9aca1412891476d0fffc7b71f6b"
+          },
+          {
+            "name": "affiliate_commission_ledger_idempotency_key_key",
+            "table": "affiliate_commission_ledger",
+            "definition_hash": "e985700f568d375091239de3e4990557"
+          },
+          {
+            "name": "affiliate_commission_ledger_pkey",
+            "table": "affiliate_commission_ledger",
+            "definition_hash": "6135acf1e89667d39df9fa9615a487c6"
+          },
+          {
+            "name": "affiliate_confirmation_cutoff",
+            "table": "affiliate_commission_ledger",
+            "definition_hash": "e8fa9368fdf75a2498d79e448040e708"
+          },
+          {
+            "name": "affiliate_confirmed_ledger_line_idx",
+            "table": "affiliate_commission_ledger",
+            "definition_hash": "666daeb19c84bda28488b261376be63b"
+          },
+          {
+            "name": "affiliate_daily_stats_date_idx",
+            "table": "affiliate_daily_stats",
+            "definition_hash": "e7cb574329da3d87c1c0fca8fa4eddb6"
+          },
+          {
+            "name": "affiliate_daily_stats_pkey",
+            "table": "affiliate_daily_stats",
+            "definition_hash": "0c20932b63e6bebe922be5c4176e7126"
+          },
+          {
+            "name": "affiliate_daily_stats_product_popularity_idx",
+            "table": "affiliate_daily_stats",
+            "definition_hash": "aefd92c204e741e7b98666b93a326dbd"
+          },
+          {
+            "name": "affiliate_ledger_line_idx",
+            "table": "affiliate_commission_ledger",
+            "definition_hash": "bdb7932b2db63c59398ec9d8d181395d"
+          },
+          {
+            "name": "affiliate_ledger_partner_date_idx",
+            "table": "affiliate_commission_ledger",
+            "definition_hash": "6646c36d05bcb598ce75c47e76d67fee"
+          },
+          {
+            "name": "affiliate_links_code_key",
+            "table": "affiliate_links",
+            "definition_hash": "616f88637234b3a83a2c27f2d1d3b75c"
+          },
+          {
+            "name": "affiliate_links_partner_created_idx",
+            "table": "affiliate_links",
+            "definition_hash": "f0a91a50dfa4f62a271c36e3b6a55ffd"
+          },
+          {
+            "name": "affiliate_links_partner_idempotency_unique",
+            "table": "affiliate_links",
+            "definition_hash": "921d3189b76a1e29e51763ffc2213989"
+          },
+          {
+            "name": "affiliate_links_pkey",
+            "table": "affiliate_links",
+            "definition_hash": "680f9aa77a10945cf15271264c82f352"
+          },
+          {
+            "name": "affiliate_links_product_idx",
+            "table": "affiliate_links",
+            "definition_hash": "e77497e0b6216153a1c66b0f111fab9f"
+          },
+          {
+            "name": "affiliate_operational_alerts_pkey",
+            "table": "affiliate_operational_alerts",
+            "definition_hash": "a4d6a6ac5e96165fd68d8a58e77b986a"
+          },
+          {
+            "name": "affiliate_order_attributions_order_id_key",
+            "table": "affiliate_order_attributions",
+            "definition_hash": "15de775bea71a6ad1342dc49ae9d5d39"
+          },
+          {
+            "name": "affiliate_order_attributions_pkey",
+            "table": "affiliate_order_attributions",
+            "definition_hash": "58e2ab74c9ee96ce0778f2711dcd653f"
+          },
+          {
+            "name": "affiliate_order_lines_attribution_id_order_item_id_key",
+            "table": "affiliate_order_lines",
+            "definition_hash": "0d5a0b3412a8f585f9ca9c8a14650a52"
+          },
+          {
+            "name": "affiliate_order_lines_pkey",
+            "table": "affiliate_order_lines",
+            "definition_hash": "c73b0352c138cc1747857b0fe5671d49"
+          },
+          {
+            "name": "affiliate_order_lines_product_idx",
+            "table": "affiliate_order_lines",
+            "definition_hash": "238bcc49e05d7a1768f27f8a2a03c879"
+          },
+          {
+            "name": "affiliate_outbox_due_idx",
+            "table": "affiliate_outbox",
+            "definition_hash": "c2c03ca8448b938b06f5a73128bf0325"
+          },
+          {
+            "name": "affiliate_outbox_event_key_key",
+            "table": "affiliate_outbox",
+            "definition_hash": "5378e5d5ddf286d4f137d2f0ff5c187d"
+          },
+          {
+            "name": "affiliate_outbox_pkey",
+            "table": "affiliate_outbox",
+            "definition_hash": "e0e63efda68419db1af5351ced3265ab"
+          },
+          {
+            "name": "affiliate_partner_clearances_pkey",
+            "table": "affiliate_partner_clearances",
+            "definition_hash": "fa92a759a8c7a1d90d171b6bc5fe78b1"
+          },
+          {
+            "name": "affiliate_payout_allocations_pkey",
+            "table": "affiliate_payout_allocations",
+            "definition_hash": "f6b5e37876abee08c37dc6c058fb1dba"
+          },
+          {
+            "name": "affiliate_payout_batch_items_batch_id_partner_id_key",
+            "table": "affiliate_payout_batch_items",
+            "definition_hash": "afb9ca7ea4ac69142ddfbded471d8aa7"
+          },
+          {
+            "name": "affiliate_payout_batch_items_partner_idx",
+            "table": "affiliate_payout_batch_items",
+            "definition_hash": "d1571c29c138492be4c6e35c561230e8"
+          },
+          {
+            "name": "affiliate_payout_batch_items_payout_request_id_key",
+            "table": "affiliate_payout_batch_items",
+            "definition_hash": "58eafd255c464d34cc72d7d863066210"
+          },
+          {
+            "name": "affiliate_payout_batch_items_pkey",
+            "table": "affiliate_payout_batch_items",
+            "definition_hash": "5b3dbf560370fd7e1f14ea11546def41"
+          },
+          {
+            "name": "affiliate_payout_batches_idempotency_key_key",
+            "table": "affiliate_payout_batches",
+            "definition_hash": "0173a1c85f52f300e487951019fb0778"
+          },
+          {
+            "name": "affiliate_payout_batches_period_idx",
+            "table": "affiliate_payout_batches",
+            "definition_hash": "3bc8b0d1e44e5199736b3ee33f1b0f58"
+          },
+          {
+            "name": "affiliate_payout_batches_pkey",
+            "table": "affiliate_payout_batches",
+            "definition_hash": "21aabe4a5d4c4a7e38e7a8b81a6a31f8"
+          },
+          {
+            "name": "affiliate_payout_batches_transfer_reference_key",
+            "table": "affiliate_payout_batches",
+            "definition_hash": "b13d5196585da0c143785c973740675f"
+          },
+          {
+            "name": "affiliate_payout_items_batch_idx",
+            "table": "affiliate_payout_batch_items",
+            "definition_hash": "3eeaa7664e95f9802c156f193d4b6004"
+          },
+          {
+            "name": "affiliate_payout_one_batch_per_month",
+            "table": "affiliate_payout_batches",
+            "definition_hash": "21bb9ff738174e63cde5696b578363ea"
+          },
+          {
+            "name": "affiliate_payout_one_request_per_partner_month",
+            "table": "affiliate_payout_requests",
+            "definition_hash": "85b8d90543b040bc9b4ff0dbbcb6c28d"
+          },
+          {
+            "name": "affiliate_payout_partner_request_key_unique",
+            "table": "affiliate_payout_requests",
+            "definition_hash": "087afea88a4ee75a5bd1666948b8fa4b"
+          },
+          {
+            "name": "affiliate_payout_period_partner_unique",
+            "table": "affiliate_payout_batch_items",
+            "definition_hash": "a9f1471fdf90789de649463f867a465b"
+          },
+          {
+            "name": "affiliate_payout_requests_pkey",
+            "table": "affiliate_payout_requests",
+            "definition_hash": "945fe70163320f47d323a29be702f996"
+          },
+          {
+            "name": "affiliate_payouts_partner_date_idx",
+            "table": "affiliate_payout_requests",
+            "definition_hash": "1bb644efdd92482ddada83dac5946273"
+          },
+          {
+            "name": "affiliate_product_rules_lookup_idx",
+            "table": "affiliate_product_rules",
+            "definition_hash": "9a9e8ed21684b6f001e601a21083d060"
+          },
+          {
+            "name": "affiliate_product_rules_pkey",
+            "table": "affiliate_product_rules",
+            "definition_hash": "086091e239cfd6a05bc0fb4b6177aeaf"
+          },
+          {
+            "name": "affiliate_program_settings_pkey",
+            "table": "affiliate_program_settings",
+            "definition_hash": "ec1c2d318256d4ea70351184104fec3e"
+          },
+          {
+            "name": "affiliate_qualified_click_time_idx",
+            "table": "affiliate_click_events",
+            "definition_hash": "6ee25f80ada2e1396e322ebf7ffe95b9"
+          },
+          {
+            "name": "affiliate_refund_review_queue_idx",
+            "table": "affiliate_refund_reviews",
+            "definition_hash": "d42797791cb1a644d1031dc3c21fd728"
+          },
+          {
+            "name": "affiliate_refund_reviews_pkey",
+            "table": "affiliate_refund_reviews",
+            "definition_hash": "1425919456102aad344e7e325d8876ea"
+          },
+          {
+            "name": "affiliate_refund_reviews_refund_id_order_line_id_key",
+            "table": "affiliate_refund_reviews",
+            "definition_hash": "e9f6a100a28980dbc2459eb188b1fba1"
+          },
+          {
+            "name": "affiliate_release_policies_kind_country_code_version_key",
+            "table": "affiliate_release_policies",
+            "definition_hash": "279589507aea5092ac6b37b3ba0afd99"
+          },
+          {
+            "name": "affiliate_release_policies_pkey",
+            "table": "affiliate_release_policies",
+            "definition_hash": "d39a550a921fa4fb1171eee592fb3479"
+          },
+          {
+            "name": "affiliate_risk_flags_pkey",
+            "table": "affiliate_risk_flags",
+            "definition_hash": "bead1872e4cd9c4ca94c858459552f9b"
+          },
+          {
+            "name": "affiliate_risk_review_idx",
+            "table": "affiliate_risk_flags",
+            "definition_hash": "33f1b8515b7b3a53525d2b25a245b5ef"
+          },
+          {
+            "name": "affiliate_risk_source_event_unique",
+            "table": "affiliate_risk_flags",
+            "definition_hash": "4611c34a9255fbaf562d13454e85574d"
+          },
+          {
+            "name": "affiliate_session_revocations_pkey",
+            "table": "affiliate_session_revocations",
+            "definition_hash": "33290cd640905bfddc110b47cbbcf3fe"
+          },
+          {
+            "name": "affiliate_terms_acceptances_auth_user_id_terms_version_sour_key",
+            "table": "affiliate_terms_acceptances",
+            "definition_hash": "04ad1c93c1da172320cda5f81c4f6ebb"
+          },
+          {
+            "name": "affiliate_terms_acceptances_pkey",
+            "table": "affiliate_terms_acceptances",
+            "definition_hash": "90d4c40b7586a54c86e2618ec70c1a17"
+          },
+          {
+            "name": "affiliate_worker_latest",
+            "table": "affiliate_worker_runs",
+            "definition_hash": "49cf8e0836a7eb81022bcb2b77bae036"
+          },
+          {
+            "name": "affiliate_worker_runs_pkey",
+            "table": "affiliate_worker_runs",
+            "definition_hash": "562a484c5b5b3d4094def28d6be64357"
+          },
+          {
+            "name": "members_auth_id_key",
+            "table": "members",
+            "definition_hash": "4f4dbf79be82bb93381b0159be83cb95"
+          },
+          {
+            "name": "members_email_key",
+            "table": "members",
+            "definition_hash": "f7570b55970222176c966bf6f0c9c2bf"
+          },
+          {
+            "name": "members_pkey",
+            "table": "members",
+            "definition_hash": "b4ffb082ee4cd5a57c9dc72abc3b7194"
+          },
+          {
+            "name": "order_items_pkey",
+            "table": "order_items",
+            "definition_hash": "51a09886298025fcd36679c401c34777"
+          },
+          {
+            "name": "order_items_ranking_order_idx",
+            "table": "order_items",
+            "definition_hash": "84bd453ff7fcd2cbf2af9e0e79acfae2"
+          },
+          {
+            "name": "orders_console_paid_day_idx",
+            "table": "orders",
+            "definition_hash": "6092c63dc309aa90f52d6b19d478bae2"
+          },
+          {
+            "name": "orders_dispute_open_idx",
+            "table": "orders",
+            "definition_hash": "8fc927384840388f04ca7f9fd3f1a724"
+          },
+          {
+            "name": "orders_idempotency_key_uniq",
+            "table": "orders",
+            "definition_hash": "d374268926f49432b2ee38a072723ba0"
+          },
+          {
+            "name": "orders_measurement_capture_idx",
+            "table": "orders",
+            "definition_hash": "6ab1a6d1b65eea2bf0f7bfd5f5585aee"
+          },
+          {
+            "name": "orders_member_cursor",
+            "table": "orders",
+            "definition_hash": "18b093ff5e28d963a776a65f0b436da2"
+          },
+          {
+            "name": "orders_payment_reference_key",
+            "table": "orders",
+            "definition_hash": "182f45bce0468010631970923d0c2cdd"
+          },
+          {
+            "name": "orders_paypal_capture_unique",
+            "table": "orders",
+            "definition_hash": "4b180bc86bc2e20bc820b7b0baf32ee0"
+          },
+          {
+            "name": "orders_paypal_order_id_unique",
+            "table": "orders",
+            "definition_hash": "04abee6872482b12a7521cf6892e4759"
+          },
+          {
+            "name": "orders_pkey",
+            "table": "orders",
+            "definition_hash": "1e861b2316e46c7c69d0d3b4f87ca0f0"
+          },
+          {
+            "name": "orders_ranking_paid_idx",
+            "table": "orders",
+            "definition_hash": "585752ba5864641a36668af61b30a21c"
+          },
+          {
+            "name": "orders_rfq_quotation_id_key",
+            "table": "orders",
+            "definition_hash": "4759288d9655726cf489cd649ff4376e"
+          },
+          {
+            "name": "orders_ship_to_country_idx",
+            "table": "orders",
+            "definition_hash": "68e0d7fa7cc7672c6336e0064720d499"
+          },
+          {
+            "name": "orders_tax_mode_idx",
+            "table": "orders",
+            "definition_hash": "5b348b66738c08fafe7bf43cc14fb274"
+          },
+          {
+            "name": "orders_unpaid_due_idx",
+            "table": "orders",
+            "definition_hash": "be7f17cf26f486d1da2e74bc52702dad"
+          }
+        ],
+        "policies": [
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_accounts",
+            "policy": "affiliate_accounts_owner_read",
+            "command": "SELECT",
+            "qual_hash": "28fe7907ada39e5016e17be3740abc52",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_alert_deliveries",
+            "policy": "affiliate_alert_deliveries_staff",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_applications",
+            "policy": "affiliate_applications_owner_read",
+            "command": "SELECT",
+            "qual_hash": "28fe7907ada39e5016e17be3740abc52",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_audit_log",
+            "policy": "affiliate_audit_staff_read",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_campaign_products",
+            "policy": "affiliate_campaign_products_staff_read",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_campaigns",
+            "policy": "affiliate_campaigns_staff_read",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_commission_ledger",
+            "policy": "affiliate_ledger_owner_read",
+            "command": "SELECT",
+            "qual_hash": "dd72208cee1d72e4ef034d4d7a6bb227",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_daily_stats",
+            "policy": "affiliate_daily_stats_owner_read",
+            "command": "SELECT",
+            "qual_hash": "577026f45618e06204cf163366395706",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_links",
+            "policy": "affiliate_links_owner_read",
+            "command": "SELECT",
+            "qual_hash": "6c55e17a2263a687148e71671b91939b",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_operational_alerts",
+            "policy": "affiliate_operational_alerts_staff",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_order_attributions",
+            "policy": "affiliate_attributions_admin_read",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_outbox",
+            "policy": "affiliate_outbox_admin_read",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_partner_clearances",
+            "policy": "affiliate_clearance_staff",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_payout_allocations",
+            "policy": "affiliate_allocations_staff",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_payout_batch_items",
+            "policy": "affiliate_payout_batch_items_admin_read",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_payout_batches",
+            "policy": "affiliate_payout_batches_admin_read",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_payout_requests",
+            "policy": "affiliate_payouts_owner_read",
+            "command": "SELECT",
+            "qual_hash": "3734c53d3ee28ab08f72906102ab7501",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_product_rules",
+            "policy": "affiliate_rules_staff_read",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_program_settings",
+            "policy": "affiliate_settings_staff_read",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_refund_reviews",
+            "policy": "affiliate_refund_reviews_admin_read",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_release_policies",
+            "policy": "affiliate_release_staff",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_risk_flags",
+            "policy": "affiliate_risk_flags_admin_read",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_terms_acceptances",
+            "policy": "affiliate_terms_owner_read",
+            "command": "SELECT",
+            "qual_hash": "28fe7907ada39e5016e17be3740abc52",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          },
+          {
+            "roles": [
+              "authenticated"
+            ],
+            "table": "affiliate_worker_runs",
+            "policy": "affiliate_worker_runs_staff",
+            "command": "SELECT",
+            "qual_hash": "f5a6f165dae5375977a3ceadb54f3eb6",
+            "check_hash": "d41d8cd98f00b204e9800998ecf8427e"
+          }
+        ],
+        "constraints": [
+          {
+            "name": "affiliate_accounts_application_id_fkey",
+            "table": "affiliate_accounts",
+            "definition_hash": "2e9ee00d4c4ad37f630aeb11114a57fe"
+          },
+          {
+            "name": "affiliate_accounts_application_id_key",
+            "table": "affiliate_accounts",
+            "definition_hash": "6c40e346a08054b2169b999c38e1a03c"
+          },
+          {
+            "name": "affiliate_accounts_auth_user_id_fkey",
+            "table": "affiliate_accounts",
+            "definition_hash": "0fa54ca34f44454e7cf4e40b9a39e5e5"
+          },
+          {
+            "name": "affiliate_accounts_auth_user_id_key",
+            "table": "affiliate_accounts",
+            "definition_hash": "3939596b6b0eb0c3a60cbfda6e98ad0c"
+          },
+          {
+            "name": "affiliate_accounts_partner_type_check",
+            "table": "affiliate_accounts",
+            "definition_hash": "ee858fa8498dea964f3c8f37268c2bc5"
+          },
+          {
+            "name": "affiliate_accounts_pkey",
+            "table": "affiliate_accounts",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_accounts_status_check",
+            "table": "affiliate_accounts",
+            "definition_hash": "d53c6edba810c6c800cc774a607d6732"
+          },
+          {
+            "name": "affiliate_alert_deliveries_alert_id_fkey",
+            "table": "affiliate_alert_deliveries",
+            "definition_hash": "28bfb766bce91f1325992b192131a53c"
+          },
+          {
+            "name": "affiliate_alert_deliveries_alert_id_kind_key",
+            "table": "affiliate_alert_deliveries",
+            "definition_hash": "924cebfb7cde0e289dc6eaf31de7091b"
+          },
+          {
+            "name": "affiliate_alert_deliveries_kind_check",
+            "table": "affiliate_alert_deliveries",
+            "definition_hash": "d1846bb33f75f51d8cc0c8055edbde2a"
+          },
+          {
+            "name": "affiliate_alert_deliveries_pkey",
+            "table": "affiliate_alert_deliveries",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_alert_deliveries_status_check",
+            "table": "affiliate_alert_deliveries",
+            "definition_hash": "d730b7528e62eccf8c082c8ceeb5c9e0"
+          },
+          {
+            "name": "affiliate_applications_auth_user_id_fkey",
+            "table": "affiliate_applications",
+            "definition_hash": "0fa54ca34f44454e7cf4e40b9a39e5e5"
+          },
+          {
+            "name": "affiliate_applications_channels_check",
+            "table": "affiliate_applications",
+            "definition_hash": "52ecb94eddead11ac402323dc101b856"
+          },
+          {
+            "name": "affiliate_applications_contact_email_check",
+            "table": "affiliate_applications",
+            "definition_hash": "bfc6e502b6b121f1e2c83d24e26529fe"
+          },
+          {
+            "name": "affiliate_applications_contact_name_check",
+            "table": "affiliate_applications",
+            "definition_hash": "5d4c86115111c2894af288a99151859f"
+          },
+          {
+            "name": "affiliate_applications_country_code_check",
+            "table": "affiliate_applications",
+            "definition_hash": "80aae35b994ab0ae779e0588c9ee1b04"
+          },
+          {
+            "name": "affiliate_applications_partner_type_check",
+            "table": "affiliate_applications",
+            "definition_hash": "ee858fa8498dea964f3c8f37268c2bc5"
+          },
+          {
+            "name": "affiliate_applications_pkey",
+            "table": "affiliate_applications",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_applications_preferred_language_check",
+            "table": "affiliate_applications",
+            "definition_hash": "15579d76f505f5623106ba213660a502"
+          },
+          {
+            "name": "affiliate_applications_status_check",
+            "table": "affiliate_applications",
+            "definition_hash": "8b1652a54bf7f31005b32520374acaf9"
+          },
+          {
+            "name": "affiliate_audit_log_pkey",
+            "table": "affiliate_audit_log",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_campaign_products_campaign_id_fkey",
+            "table": "affiliate_campaign_products",
+            "definition_hash": "e4b1b9dd76652913c3e998ea99d504e4"
+          },
+          {
+            "name": "affiliate_campaign_products_pkey",
+            "table": "affiliate_campaign_products",
+            "definition_hash": "56c4a7110bdfc375a7fcd45b3d94c9c0"
+          },
+          {
+            "name": "affiliate_campaign_products_product_id_fkey",
+            "table": "affiliate_campaign_products",
+            "definition_hash": "d2aeb635b2992b1b30f91dbde2b80598"
+          },
+          {
+            "name": "affiliate_campaigns_check",
+            "table": "affiliate_campaigns",
+            "definition_hash": "4d8d1a08270c10ebbbb06e86d3b76d5e"
+          },
+          {
+            "name": "affiliate_campaigns_direct_rate_bps_check",
+            "table": "affiliate_campaigns",
+            "definition_hash": "0b50f12be061a71d4ebf6e82d4719e02"
+          },
+          {
+            "name": "affiliate_campaigns_name_check",
+            "table": "affiliate_campaigns",
+            "definition_hash": "4b278059b36b64b7bbf565153c942bbb"
+          },
+          {
+            "name": "affiliate_campaigns_pkey",
+            "table": "affiliate_campaigns",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_campaigns_status_check",
+            "table": "affiliate_campaigns",
+            "definition_hash": "be14b5399d4d35e87181ec242cb669ed"
+          },
+          {
+            "name": "affiliate_click_events_consent_state_check",
+            "table": "affiliate_click_events",
+            "definition_hash": "589c4d60d9bd0fd4e95145b65ed74e50"
+          },
+          {
+            "name": "affiliate_click_events_event_kind_check",
+            "table": "affiliate_click_events",
+            "definition_hash": "5c7d89844dcf226d41221a3d582637f7"
+          },
+          {
+            "name": "affiliate_click_events_link_id_fkey",
+            "table": "affiliate_click_events",
+            "definition_hash": "9d2830704878c92e51c4ea28391bc793"
+          },
+          {
+            "name": "affiliate_click_events_pkey",
+            "table": "affiliate_click_events",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_commission_ledger_amount_minor_check",
+            "table": "affiliate_commission_ledger",
+            "definition_hash": "c7ec89b4b208be88e9fbbdb5e6b9c309"
+          },
+          {
+            "name": "affiliate_commission_ledger_commission_status_check",
+            "table": "affiliate_commission_ledger",
+            "definition_hash": "81be1d85cae17a31d820d9aa37d8c37c"
+          },
+          {
+            "name": "affiliate_commission_ledger_currency_check",
+            "table": "affiliate_commission_ledger",
+            "definition_hash": "4d2a4ad579f76d723b22a3bf459a868a"
+          },
+          {
+            "name": "affiliate_commission_ledger_idempotency_key_key",
+            "table": "affiliate_commission_ledger",
+            "definition_hash": "1edb563e32a4bf1046f01b8e99e8e3bd"
+          },
+          {
+            "name": "affiliate_commission_ledger_order_line_id_fkey",
+            "table": "affiliate_commission_ledger",
+            "definition_hash": "ebc8844223274d8f6f25c917022fadae"
+          },
+          {
+            "name": "affiliate_commission_ledger_partner_id_fkey",
+            "table": "affiliate_commission_ledger",
+            "definition_hash": "dcff0df768244ee6f026ba3b6c23fb78"
+          },
+          {
+            "name": "affiliate_commission_ledger_pkey",
+            "table": "affiliate_commission_ledger",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_commission_ledger_transaction_type_check",
+            "table": "affiliate_commission_ledger",
+            "definition_hash": "60c25afdfae1562b88fef1780105096b"
+          },
+          {
+            "name": "affiliate_daily_stats_attributed_orders_check",
+            "table": "affiliate_daily_stats",
+            "definition_hash": "119174e10f6eadf4ea9d5afed563bc3e"
+          },
+          {
+            "name": "affiliate_daily_stats_commission_minor_check",
+            "table": "affiliate_daily_stats",
+            "definition_hash": "acaa4c127576c441544f6a874c5d41c4"
+          },
+          {
+            "name": "affiliate_daily_stats_currency_check",
+            "table": "affiliate_daily_stats",
+            "definition_hash": "4d2a4ad579f76d723b22a3bf459a868a"
+          },
+          {
+            "name": "affiliate_daily_stats_link_id_fkey",
+            "table": "affiliate_daily_stats",
+            "definition_hash": "9d2830704878c92e51c4ea28391bc793"
+          },
+          {
+            "name": "affiliate_daily_stats_net_sales_minor_check",
+            "table": "affiliate_daily_stats",
+            "definition_hash": "9f50b24b578cc6c0e85e9072ba35f964"
+          },
+          {
+            "name": "affiliate_daily_stats_paid_orders_check",
+            "table": "affiliate_daily_stats",
+            "definition_hash": "c6eadfa6a60bfdac26b399f7305db122"
+          },
+          {
+            "name": "affiliate_daily_stats_partner_id_fkey",
+            "table": "affiliate_daily_stats",
+            "definition_hash": "dcff0df768244ee6f026ba3b6c23fb78"
+          },
+          {
+            "name": "affiliate_daily_stats_pkey",
+            "table": "affiliate_daily_stats",
+            "definition_hash": "32c37d54b0f2586642591ca1bc8ad81a"
+          },
+          {
+            "name": "affiliate_daily_stats_qualified_clicks_check",
+            "table": "affiliate_daily_stats",
+            "definition_hash": "fc53ab2d40eb5aad312b1a1de7876db7"
+          },
+          {
+            "name": "affiliate_daily_stats_requests_check",
+            "table": "affiliate_daily_stats",
+            "definition_hash": "e9b1440c9c62cc537ffb5db8e1d48af5"
+          },
+          {
+            "name": "affiliate_links_campaign_label_check",
+            "table": "affiliate_links",
+            "definition_hash": "db8edbe1932bb5d8f2524e934ed216b5"
+          },
+          {
+            "name": "affiliate_links_channel_label_check",
+            "table": "affiliate_links",
+            "definition_hash": "d375e66ad58d7d7a39dab98a9c1e1417"
+          },
+          {
+            "name": "affiliate_links_check",
+            "table": "affiliate_links",
+            "definition_hash": "004654bd356059ad0ce9d909e9d80bce"
+          },
+          {
+            "name": "affiliate_links_code_check",
+            "table": "affiliate_links",
+            "definition_hash": "b9c3cf8e0d300b56f433408362941d7d"
+          },
+          {
+            "name": "affiliate_links_code_key",
+            "table": "affiliate_links",
+            "definition_hash": "62cc54e4d671b4dc6829956b3bc420bd"
+          },
+          {
+            "name": "affiliate_links_link_type_check",
+            "table": "affiliate_links",
+            "definition_hash": "e1fe419a0ae274ff3ef34ddb10b861c4"
+          },
+          {
+            "name": "affiliate_links_partner_id_fkey",
+            "table": "affiliate_links",
+            "definition_hash": "dcff0df768244ee6f026ba3b6c23fb78"
+          },
+          {
+            "name": "affiliate_links_partner_idempotency_unique",
+            "table": "affiliate_links",
+            "definition_hash": "e37636141c17f7063c004d824cef1750"
+          },
+          {
+            "name": "affiliate_links_pkey",
+            "table": "affiliate_links",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_links_product_id_fkey",
+            "table": "affiliate_links",
+            "definition_hash": "d2aeb635b2992b1b30f91dbde2b80598"
+          },
+          {
+            "name": "affiliate_links_status_check",
+            "table": "affiliate_links",
+            "definition_hash": "30698599ba94ecb59d592f0173cfd361"
+          },
+          {
+            "name": "affiliate_operational_alerts_pkey",
+            "table": "affiliate_operational_alerts",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_operational_alerts_status_check",
+            "table": "affiliate_operational_alerts",
+            "definition_hash": "e51900f2be85067d5b9c34d9048fd68a"
+          },
+          {
+            "name": "affiliate_order_attributions_attribution_model_check",
+            "table": "affiliate_order_attributions",
+            "definition_hash": "aa377af183902c6e2fbd1dd1a9c2bda9"
+          },
+          {
+            "name": "affiliate_order_attributions_attribution_window_hours_check",
+            "table": "affiliate_order_attributions",
+            "definition_hash": "da24e7f7185cad9024cf43e0f4ac4cc9"
+          },
+          {
+            "name": "affiliate_order_attributions_click_event_id_fkey",
+            "table": "affiliate_order_attributions",
+            "definition_hash": "bbd42ec799e9eba760fd2c8901df7846"
+          },
+          {
+            "name": "affiliate_order_attributions_currency_check",
+            "table": "affiliate_order_attributions",
+            "definition_hash": "4d2a4ad579f76d723b22a3bf459a868a"
+          },
+          {
+            "name": "affiliate_order_attributions_link_id_fkey",
+            "table": "affiliate_order_attributions",
+            "definition_hash": "9d2830704878c92e51c4ea28391bc793"
+          },
+          {
+            "name": "affiliate_order_attributions_order_id_fkey",
+            "table": "affiliate_order_attributions",
+            "definition_hash": "b4935826460068aeb13a4495db51191d"
+          },
+          {
+            "name": "affiliate_order_attributions_order_id_key",
+            "table": "affiliate_order_attributions",
+            "definition_hash": "206eaf49fba57fc41d1d3172197e718e"
+          },
+          {
+            "name": "affiliate_order_attributions_partner_id_fkey",
+            "table": "affiliate_order_attributions",
+            "definition_hash": "dcff0df768244ee6f026ba3b6c23fb78"
+          },
+          {
+            "name": "affiliate_order_attributions_pkey",
+            "table": "affiliate_order_attributions",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_order_lines_attribution_id_fkey",
+            "table": "affiliate_order_lines",
+            "definition_hash": "82cd2a0ab0504e63b4c095afd6134d07"
+          },
+          {
+            "name": "affiliate_order_lines_attribution_id_order_item_id_key",
+            "table": "affiliate_order_lines",
+            "definition_hash": "d6c9a011878e96a8b14c7b50e1d42af5"
+          },
+          {
+            "name": "affiliate_order_lines_currency_check",
+            "table": "affiliate_order_lines",
+            "definition_hash": "4d2a4ad579f76d723b22a3bf459a868a"
+          },
+          {
+            "name": "affiliate_order_lines_direct_rate_bps_check",
+            "table": "affiliate_order_lines",
+            "definition_hash": "0b50f12be061a71d4ebf6e82d4719e02"
+          },
+          {
+            "name": "affiliate_order_lines_eligible_net_minor_check",
+            "table": "affiliate_order_lines",
+            "definition_hash": "727ea1b482c09d93a274a956f2e0b116"
+          },
+          {
+            "name": "affiliate_order_lines_indirect_rate_bps_check",
+            "table": "affiliate_order_lines",
+            "definition_hash": "386885c65ac188608114558298e51329"
+          },
+          {
+            "name": "affiliate_order_lines_order_item_id_fkey",
+            "table": "affiliate_order_lines",
+            "definition_hash": "ee6b0607ad009212826a80ddd6aecb87"
+          },
+          {
+            "name": "affiliate_order_lines_pkey",
+            "table": "affiliate_order_lines",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_order_lines_product_id_fkey",
+            "table": "affiliate_order_lines",
+            "definition_hash": "d2aeb635b2992b1b30f91dbde2b80598"
+          },
+          {
+            "name": "affiliate_outbox_attempts_check",
+            "table": "affiliate_outbox",
+            "definition_hash": "57637e3c603a1daa1df1cf72d8847a65"
+          },
+          {
+            "name": "affiliate_outbox_event_key_key",
+            "table": "affiliate_outbox",
+            "definition_hash": "204e10b3276f275638b8ca52ea47e511"
+          },
+          {
+            "name": "affiliate_outbox_pkey",
+            "table": "affiliate_outbox",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_outbox_status_check",
+            "table": "affiliate_outbox",
+            "definition_hash": "c8d12fb462a523f9a2130a2b66e69186"
+          },
+          {
+            "name": "affiliate_partner_clearances_check",
+            "table": "affiliate_partner_clearances",
+            "definition_hash": "11dccdff0c6ac5fde8df16a3ca6f60c5"
+          },
+          {
+            "name": "affiliate_partner_clearances_country_policy_id_fkey",
+            "table": "affiliate_partner_clearances",
+            "definition_hash": "93b880cb9b69908cdc624897409881f2"
+          },
+          {
+            "name": "affiliate_partner_clearances_partner_id_fkey",
+            "table": "affiliate_partner_clearances",
+            "definition_hash": "61edecf84568ee34bc53020a52ca7757"
+          },
+          {
+            "name": "affiliate_partner_clearances_payout_profile_reference_check",
+            "table": "affiliate_partner_clearances",
+            "definition_hash": "e50f51c5e96c95b81d75028f872ec821"
+          },
+          {
+            "name": "affiliate_partner_clearances_pkey",
+            "table": "affiliate_partner_clearances",
+            "definition_hash": "0a1b6ad286f68437f7502754ab28759f"
+          },
+          {
+            "name": "affiliate_partner_clearances_status_check",
+            "table": "affiliate_partner_clearances",
+            "definition_hash": "0e8109c90d08702213bcb991649335cf"
+          },
+          {
+            "name": "affiliate_partner_clearances_tax_reference_check",
+            "table": "affiliate_partner_clearances",
+            "definition_hash": "62ea76523cc79c640c90b4d3a52d69b0"
+          },
+          {
+            "name": "affiliate_payout_allocations_amount_minor_check",
+            "table": "affiliate_payout_allocations",
+            "definition_hash": "6d5ad2e20e6ea6a63dfc39f8b38b454c"
+          },
+          {
+            "name": "affiliate_payout_allocations_batch_item_id_fkey",
+            "table": "affiliate_payout_allocations",
+            "definition_hash": "87a26d347e6018165a6037d6ee0b0c7e"
+          },
+          {
+            "name": "affiliate_payout_allocations_confirmation_id_fkey",
+            "table": "affiliate_payout_allocations",
+            "definition_hash": "6de5d8e80d6192c15c72f3e770dc8f8e"
+          },
+          {
+            "name": "affiliate_payout_allocations_order_line_id_fkey",
+            "table": "affiliate_payout_allocations",
+            "definition_hash": "4858f53fe61edc8cf9e066a7ac79fd4f"
+          },
+          {
+            "name": "affiliate_payout_allocations_pkey",
+            "table": "affiliate_payout_allocations",
+            "definition_hash": "6011108da3d2b0fa3eafd20585be042e"
+          },
+          {
+            "name": "affiliate_payout_batch_items_amount_minor_check",
+            "table": "affiliate_payout_batch_items",
+            "definition_hash": "caab3dc4bf49ecb919d20abac312eaef"
+          },
+          {
+            "name": "affiliate_payout_batch_items_batch_id_fkey",
+            "table": "affiliate_payout_batch_items",
+            "definition_hash": "03b10a9c744829cf7368ad6fab0c04a1"
+          },
+          {
+            "name": "affiliate_payout_batch_items_batch_id_partner_id_key",
+            "table": "affiliate_payout_batch_items",
+            "definition_hash": "720095200dfeb53ea6cd33b9870b6b31"
+          },
+          {
+            "name": "affiliate_payout_batch_items_currency_check",
+            "table": "affiliate_payout_batch_items",
+            "definition_hash": "4d2a4ad579f76d723b22a3bf459a868a"
+          },
+          {
+            "name": "affiliate_payout_batch_items_partner_id_fkey",
+            "table": "affiliate_payout_batch_items",
+            "definition_hash": "dcff0df768244ee6f026ba3b6c23fb78"
+          },
+          {
+            "name": "affiliate_payout_batch_items_payout_request_id_fkey",
+            "table": "affiliate_payout_batch_items",
+            "definition_hash": "7ddadd3edc3a5987857c7792da77cae3"
+          },
+          {
+            "name": "affiliate_payout_batch_items_payout_request_id_key",
+            "table": "affiliate_payout_batch_items",
+            "definition_hash": "bd16194f989fd624ff7680ab566e2992"
+          },
+          {
+            "name": "affiliate_payout_batch_items_pkey",
+            "table": "affiliate_payout_batch_items",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_payout_batches_check",
+            "table": "affiliate_payout_batches",
+            "definition_hash": "3f224d6f6271aabd4cc007161eab529d"
+          },
+          {
+            "name": "affiliate_payout_batches_check1",
+            "table": "affiliate_payout_batches",
+            "definition_hash": "f26ddb1974f65b01e8871d4724db346f"
+          },
+          {
+            "name": "affiliate_payout_batches_currency_check",
+            "table": "affiliate_payout_batches",
+            "definition_hash": "4d2a4ad579f76d723b22a3bf459a868a"
+          },
+          {
+            "name": "affiliate_payout_batches_idempotency_key_key",
+            "table": "affiliate_payout_batches",
+            "definition_hash": "1edb563e32a4bf1046f01b8e99e8e3bd"
+          },
+          {
+            "name": "affiliate_payout_batches_pkey",
+            "table": "affiliate_payout_batches",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_payout_batches_status_check",
+            "table": "affiliate_payout_batches",
+            "definition_hash": "af1e7daab14ec4b4dd52655b5eb771a1"
+          },
+          {
+            "name": "affiliate_payout_batches_total_minor_check",
+            "table": "affiliate_payout_batches",
+            "definition_hash": "44dc70bfb7efe48313c3df51447f13ce"
+          },
+          {
+            "name": "affiliate_payout_batches_transfer_reference_key",
+            "table": "affiliate_payout_batches",
+            "definition_hash": "80edbf7654d4bcf4c99481b91571368f"
+          },
+          {
+            "name": "affiliate_payout_requests_amount_minor_check",
+            "table": "affiliate_payout_requests",
+            "definition_hash": "caab3dc4bf49ecb919d20abac312eaef"
+          },
+          {
+            "name": "affiliate_payout_requests_check",
+            "table": "affiliate_payout_requests",
+            "definition_hash": "3f224d6f6271aabd4cc007161eab529d"
+          },
+          {
+            "name": "affiliate_payout_requests_check1",
+            "table": "affiliate_payout_requests",
+            "definition_hash": "f26ddb1974f65b01e8871d4724db346f"
+          },
+          {
+            "name": "affiliate_payout_requests_currency_check",
+            "table": "affiliate_payout_requests",
+            "definition_hash": "4d2a4ad579f76d723b22a3bf459a868a"
+          },
+          {
+            "name": "affiliate_payout_requests_partner_id_fkey",
+            "table": "affiliate_payout_requests",
+            "definition_hash": "dcff0df768244ee6f026ba3b6c23fb78"
+          },
+          {
+            "name": "affiliate_payout_requests_pkey",
+            "table": "affiliate_payout_requests",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_payout_requests_status_check",
+            "table": "affiliate_payout_requests",
+            "definition_hash": "2c88927022429be9babe099de04e4840"
+          },
+          {
+            "name": "affiliate_product_rules_check",
+            "table": "affiliate_product_rules",
+            "definition_hash": "859563e9106ab46efc2eb093cdd71d08"
+          },
+          {
+            "name": "affiliate_product_rules_direct_rate_bps_check",
+            "table": "affiliate_product_rules",
+            "definition_hash": "0b50f12be061a71d4ebf6e82d4719e02"
+          },
+          {
+            "name": "affiliate_product_rules_pkey",
+            "table": "affiliate_product_rules",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_product_rules_product_id_fkey",
+            "table": "affiliate_product_rules",
+            "definition_hash": "d2aeb635b2992b1b30f91dbde2b80598"
+          },
+          {
+            "name": "affiliate_program_settings_attribution_window_hours_check",
+            "table": "affiliate_program_settings",
+            "definition_hash": "da24e7f7185cad9024cf43e0f4ac4cc9"
+          },
+          {
+            "name": "affiliate_program_settings_commission_return_hold_days_check",
+            "table": "affiliate_program_settings",
+            "definition_hash": "8137fa3834699597b9fd516d30eb26ba"
+          },
+          {
+            "name": "affiliate_program_settings_default_direct_rate_bps_check",
+            "table": "affiliate_program_settings",
+            "definition_hash": "13be9fc9cdb581ddd1a17af211f58b35"
+          },
+          {
+            "name": "affiliate_program_settings_default_indirect_rate_bps_check",
+            "table": "affiliate_program_settings",
+            "definition_hash": "02e7e80b5bfca0602f5ec3fe3a1886b7"
+          },
+          {
+            "name": "affiliate_program_settings_id_check",
+            "table": "affiliate_program_settings",
+            "definition_hash": "cddd5f1abfdea207f35d375bbadc5064"
+          },
+          {
+            "name": "affiliate_program_settings_minimum_payout_minor_check",
+            "table": "affiliate_program_settings",
+            "definition_hash": "1a309ced043be6699a420d4e04ed989b"
+          },
+          {
+            "name": "affiliate_program_settings_pkey",
+            "table": "affiliate_program_settings",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_program_settings_settlement_currency_check",
+            "table": "affiliate_program_settings",
+            "definition_hash": "bcd458eafd07058cb5c4e4cc845e6add"
+          },
+          {
+            "name": "affiliate_program_settings_settlement_timezone_check",
+            "table": "affiliate_program_settings",
+            "definition_hash": "44ccceb9218ef9d34d402e14cb0e3653"
+          },
+          {
+            "name": "affiliate_refund_reviews_allocation_basis_check",
+            "table": "affiliate_refund_reviews",
+            "definition_hash": "b91df21989540111714c562e1f042f6c"
+          },
+          {
+            "name": "affiliate_refund_reviews_check",
+            "table": "affiliate_refund_reviews",
+            "definition_hash": "0ef8e3c53cfa8e23976386ca86189e08"
+          },
+          {
+            "name": "affiliate_refund_reviews_evidence_reference_check",
+            "table": "affiliate_refund_reviews",
+            "definition_hash": "259aae7f37c4e6e8be7076e602d7a64e"
+          },
+          {
+            "name": "affiliate_refund_reviews_order_id_fkey",
+            "table": "affiliate_refund_reviews",
+            "definition_hash": "b4935826460068aeb13a4495db51191d"
+          },
+          {
+            "name": "affiliate_refund_reviews_order_line_id_fkey",
+            "table": "affiliate_refund_reviews",
+            "definition_hash": "ebc8844223274d8f6f25c917022fadae"
+          },
+          {
+            "name": "affiliate_refund_reviews_pkey",
+            "table": "affiliate_refund_reviews",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_refund_reviews_refund_id_fkey",
+            "table": "affiliate_refund_reviews",
+            "definition_hash": "4afeee1ab8f17ae6453442bee3d76925"
+          },
+          {
+            "name": "affiliate_refund_reviews_refund_id_order_line_id_key",
+            "table": "affiliate_refund_reviews",
+            "definition_hash": "7da129c9309576d565f4b2ec8cb76b12"
+          },
+          {
+            "name": "affiliate_refund_reviews_refunded_product_minor_check",
+            "table": "affiliate_refund_reviews",
+            "definition_hash": "5fc69d8a4d27f70c631c5a2812bd03af"
+          },
+          {
+            "name": "affiliate_refund_reviews_status_check",
+            "table": "affiliate_refund_reviews",
+            "definition_hash": "0e518e888c23a16581d29417a9271db9"
+          },
+          {
+            "name": "affiliate_release_policies_check",
+            "table": "affiliate_release_policies",
+            "definition_hash": "9081d5f1322edab27611d54db13bab70"
+          },
+          {
+            "name": "affiliate_release_policies_check1",
+            "table": "affiliate_release_policies",
+            "definition_hash": "11dccdff0c6ac5fde8df16a3ca6f60c5"
+          },
+          {
+            "name": "affiliate_release_policies_country_code_check",
+            "table": "affiliate_release_policies",
+            "definition_hash": "dcba1e72a22f22e1150e44f8e59ffe18"
+          },
+          {
+            "name": "affiliate_release_policies_evidence_reference_check",
+            "table": "affiliate_release_policies",
+            "definition_hash": "259aae7f37c4e6e8be7076e602d7a64e"
+          },
+          {
+            "name": "affiliate_release_policies_kind_check",
+            "table": "affiliate_release_policies",
+            "definition_hash": "74e09609416a56b3d3cebf9dcab38602"
+          },
+          {
+            "name": "affiliate_release_policies_kind_country_code_version_key",
+            "table": "affiliate_release_policies",
+            "definition_hash": "2aeec332521173997e8397fbbefc1e78"
+          },
+          {
+            "name": "affiliate_release_policies_pkey",
+            "table": "affiliate_release_policies",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_release_policies_status_check",
+            "table": "affiliate_release_policies",
+            "definition_hash": "0e8109c90d08702213bcb991649335cf"
+          },
+          {
+            "name": "affiliate_release_policies_version_check",
+            "table": "affiliate_release_policies",
+            "definition_hash": "613ac0f712516df82b373a541758cf71"
+          },
+          {
+            "name": "affiliate_risk_flags_order_id_fkey",
+            "table": "affiliate_risk_flags",
+            "definition_hash": "b4935826460068aeb13a4495db51191d"
+          },
+          {
+            "name": "affiliate_risk_flags_partner_id_fkey",
+            "table": "affiliate_risk_flags",
+            "definition_hash": "dcff0df768244ee6f026ba3b6c23fb78"
+          },
+          {
+            "name": "affiliate_risk_flags_pkey",
+            "table": "affiliate_risk_flags",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_risk_flags_review_status_check",
+            "table": "affiliate_risk_flags",
+            "definition_hash": "bc1489d4a78e9518de10a749d2b41f85"
+          },
+          {
+            "name": "affiliate_risk_flags_severity_check",
+            "table": "affiliate_risk_flags",
+            "definition_hash": "943bea691e7fce7451992d49e99721fe"
+          },
+          {
+            "name": "affiliate_session_revocations_pkey",
+            "table": "affiliate_session_revocations",
+            "definition_hash": "0b98bad1f78872a6af6f40e7261ea80e"
+          },
+          {
+            "name": "affiliate_session_revocations_session_token_hash_check",
+            "table": "affiliate_session_revocations",
+            "definition_hash": "8fdb8ad33d2cd6c1610b32f692c4fb6b"
+          },
+          {
+            "name": "affiliate_terms_acceptances_auth_user_id_fkey",
+            "table": "affiliate_terms_acceptances",
+            "definition_hash": "0fa54ca34f44454e7cf4e40b9a39e5e5"
+          },
+          {
+            "name": "affiliate_terms_acceptances_auth_user_id_terms_version_sour_key",
+            "table": "affiliate_terms_acceptances",
+            "definition_hash": "d85d2a39a7d4147125f437ed1ea00d55"
+          },
+          {
+            "name": "affiliate_terms_acceptances_pkey",
+            "table": "affiliate_terms_acceptances",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_terms_acceptances_source_check",
+            "table": "affiliate_terms_acceptances",
+            "definition_hash": "44c35d4abbc063834433de9ea83a471e"
+          },
+          {
+            "name": "affiliate_worker_runs_pkey",
+            "table": "affiliate_worker_runs",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "affiliate_worker_runs_source_check",
+            "table": "affiliate_worker_runs",
+            "definition_hash": "321ac29d4fcd36b750197eb7deb0ccdc"
+          },
+          {
+            "name": "affiliate_worker_runs_status_check",
+            "table": "affiliate_worker_runs",
+            "definition_hash": "8f6537e48fc88b34b1dc9cba064622be"
+          },
+          {
+            "name": "members_access_revision_check",
+            "table": "members",
+            "definition_hash": "af797a95d6298ed637dc69dcfd7df33a"
+          },
+          {
+            "name": "members_application_state_check",
+            "table": "members",
+            "definition_hash": "3236ffe76019a8d651b98834b38da20a"
+          },
+          {
+            "name": "members_auth_id_fkey",
+            "table": "members",
+            "definition_hash": "aa2123bd59afcd726948ef600be668da"
+          },
+          {
+            "name": "members_auth_id_key",
+            "table": "members",
+            "definition_hash": "098e7e2400acc84664f2c01983c963fe"
+          },
+          {
+            "name": "members_email_key",
+            "table": "members",
+            "definition_hash": "cb128631a72269d9e93b234b2814eb06"
+          },
+          {
+            "name": "members_pkey",
+            "table": "members",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "members_status_check",
+            "table": "members",
+            "definition_hash": "6533e4d91d6ccdac989eb30264e5308d"
+          },
+          {
+            "name": "members_suspension_state_check",
+            "table": "members",
+            "definition_hash": "ac7761699dc5988df0f53395265a02ac"
+          },
+          {
+            "name": "order_items_order_id_fkey",
+            "table": "order_items",
+            "definition_hash": "25aa7307969164af40ae7aa4a4b0d54e"
+          },
+          {
+            "name": "order_items_pkey",
+            "table": "order_items",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "orders_dispute_status_check",
+            "table": "orders",
+            "definition_hash": "7c5296e9ee6159df15547f3895e06772"
+          },
+          {
+            "name": "orders_fulfilment_revision_check",
+            "table": "orders",
+            "definition_hash": "25ed4d05ce0470893ed12814d8bbcaa3"
+          },
+          {
+            "name": "orders_incoterms_check",
+            "table": "orders",
+            "definition_hash": "b140a0392d992b2d6bc8552b8124818d"
+          },
+          {
+            "name": "orders_member_id_fkey",
+            "table": "orders",
+            "definition_hash": "964bb2865a2e9dfd0ba8900e9f247bdd"
+          },
+          {
+            "name": "orders_payment_method_check",
+            "table": "orders",
+            "definition_hash": "87402c72db51a9a6192e948c8641a0e8"
+          },
+          {
+            "name": "orders_payment_status_check",
+            "table": "orders",
+            "definition_hash": "d86f927e879a229f826d6aa6dd726035"
+          },
+          {
+            "name": "orders_pkey",
+            "table": "orders",
+            "definition_hash": "4c6419b3704337bbfe50f018842a9ad3"
+          },
+          {
+            "name": "orders_rfq_quotation_id_fkey",
+            "table": "orders",
+            "definition_hash": "bbfbaba4d116963f1b6dc711935d24d8"
+          },
+          {
+            "name": "orders_rfq_quotation_id_key",
+            "table": "orders",
+            "definition_hash": "501791f336609f551e1b12cbcd22faae"
+          },
+          {
+            "name": "orders_sourcing_payment_state_check",
+            "table": "orders",
+            "definition_hash": "183fdcb0fc3c16692d71ab6f06e7240e"
+          },
+          {
+            "name": "orders_status_check",
+            "table": "orders",
+            "definition_hash": "93e4d2aab4b22706dd0b4e69ca0ca403"
+          },
+          {
+            "name": "orders_tax_mode_check",
+            "table": "orders",
+            "definition_hash": "8b93bcd52c75f96cb1a05cabadfac4fc"
+          }
+        ],
+        "observed_at": "2026-12-11T08:38:51.458085+00:00",
+        "table_grants": [
+          {
+            "role": "authenticated",
+            "table": "affiliate_accounts",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_accounts",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_accounts",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_accounts",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_accounts",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_accounts",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_accounts",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_accounts",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_accounts",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_accounts",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_accounts",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_accounts",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_accounts",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_accounts",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_accounts",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_alert_deliveries",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_applications",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_applications",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_applications",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_applications",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_applications",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_applications",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_applications",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_applications",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_applications",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_applications",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_applications",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_applications",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_applications",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_applications",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_applications",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_audit_log",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_audit_log",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_audit_log",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_audit_log",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_audit_log",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_audit_log",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_audit_log",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_audit_log",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_audit_log",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_audit_log",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_audit_log",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_audit_log",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_audit_log",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_audit_log",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_audit_log",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_campaign_products",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_campaign_products",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_campaign_products",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_campaign_products",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_campaign_products",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_campaign_products",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_campaign_products",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_campaign_products",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_campaign_products",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_campaign_products",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_campaign_products",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_campaign_products",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_campaign_products",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_campaign_products",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_campaign_products",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_campaigns",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_campaigns",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_campaigns",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_campaigns",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_campaigns",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_campaigns",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_campaigns",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_campaigns",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_campaigns",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_campaigns",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_campaigns",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_campaigns",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_campaigns",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_campaigns",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_campaigns",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_click_events",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_click_events",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_click_events",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_click_events",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_click_events",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_click_events",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_click_events",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_click_events",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_click_events",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_click_events",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_click_events",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_click_events",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_click_events",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_click_events",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_commission_ledger",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_commission_ledger",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_commission_ledger",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_commission_ledger",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_commission_ledger",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_commission_ledger",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_commission_ledger",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_commission_ledger",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_commission_ledger",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_commission_ledger",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_commission_ledger",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_commission_ledger",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_commission_ledger",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_commission_ledger",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_commission_ledger",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_daily_stats",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_daily_stats",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_daily_stats",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_daily_stats",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_daily_stats",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_daily_stats",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_daily_stats",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_daily_stats",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_daily_stats",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_daily_stats",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_daily_stats",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_daily_stats",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_daily_stats",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_daily_stats",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_daily_stats",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "anon",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "anon",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "anon",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "anon",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "anon",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "anon",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "anon",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_fulfilment_reviews",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_links",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_links",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_links",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_links",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_links",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_links",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_links",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_links",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_links",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_links",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_links",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_links",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_links",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_links",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_links",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_operational_alerts",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_operational_alerts",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_operational_alerts",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_operational_alerts",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_operational_alerts",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_operational_alerts",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_operational_alerts",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_operational_alerts",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_operational_alerts",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_operational_alerts",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_operational_alerts",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_operational_alerts",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_operational_alerts",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_operational_alerts",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_operational_alerts",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_order_attributions",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_order_attributions",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_order_attributions",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_order_attributions",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_order_attributions",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_order_attributions",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_order_attributions",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_order_attributions",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_order_attributions",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_order_attributions",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_order_attributions",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_order_attributions",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_order_attributions",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_order_attributions",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_order_attributions",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_order_lines",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_order_lines",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_order_lines",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_order_lines",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_order_lines",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_order_lines",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_order_lines",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_order_lines",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_order_lines",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_order_lines",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_order_lines",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_order_lines",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_order_lines",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_order_lines",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_outbox",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_outbox",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_outbox",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_outbox",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_outbox",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_outbox",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_outbox",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_outbox",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_outbox",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_outbox",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_outbox",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_outbox",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_outbox",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_outbox",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_outbox",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_partner_clearances",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_partner_clearances",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_partner_clearances",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_partner_clearances",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_partner_clearances",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_partner_clearances",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_partner_clearances",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_partner_clearances",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_partner_clearances",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_partner_clearances",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_partner_clearances",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_partner_clearances",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_partner_clearances",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_partner_clearances",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_partner_clearances",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_payout_allocations",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_allocations",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_allocations",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_allocations",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_allocations",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_allocations",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_allocations",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_allocations",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_allocations",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_allocations",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_allocations",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_allocations",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_allocations",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_allocations",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_allocations",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_batch_items",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_payout_batches",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_batches",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_batches",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_batches",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_batches",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_batches",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_batches",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_batches",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_batches",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_batches",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_batches",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_batches",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_batches",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_batches",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_batches",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_payout_requests",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_requests",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_requests",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_requests",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_requests",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_requests",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_requests",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_payout_requests",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_requests",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_requests",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_requests",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_requests",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_requests",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_requests",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_payout_requests",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_product_rules",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_product_rules",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_product_rules",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_product_rules",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_product_rules",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_product_rules",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_product_rules",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_product_rules",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_product_rules",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_product_rules",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_product_rules",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_product_rules",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_product_rules",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_product_rules",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_product_rules",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_program_settings",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_program_settings",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_program_settings",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_program_settings",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_program_settings",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_program_settings",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_program_settings",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_program_settings",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_program_settings",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_program_settings",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_program_settings",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_program_settings",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_program_settings",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_program_settings",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_program_settings",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_refund_reviews",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_refund_reviews",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_refund_reviews",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_refund_reviews",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_refund_reviews",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_refund_reviews",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_refund_reviews",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_refund_reviews",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_refund_reviews",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_refund_reviews",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_refund_reviews",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_refund_reviews",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_refund_reviews",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_refund_reviews",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_refund_reviews",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_release_policies",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_release_policies",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_release_policies",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_release_policies",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_release_policies",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_release_policies",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_release_policies",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_release_policies",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_release_policies",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_release_policies",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_release_policies",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_release_policies",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_release_policies",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_release_policies",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_release_policies",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_risk_flags",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_risk_flags",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_risk_flags",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_risk_flags",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_risk_flags",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_risk_flags",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_risk_flags",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_risk_flags",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_risk_flags",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_risk_flags",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_risk_flags",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_risk_flags",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_risk_flags",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_risk_flags",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_risk_flags",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_session_revocations",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_session_revocations",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_session_revocations",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_session_revocations",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_session_revocations",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_session_revocations",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_session_revocations",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_session_revocations",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_session_revocations",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_session_revocations",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_session_revocations",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_session_revocations",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_session_revocations",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_session_revocations",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_terms_acceptances",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "authenticated",
+            "table": "affiliate_worker_runs",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_worker_runs",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_worker_runs",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_worker_runs",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_worker_runs",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_worker_runs",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_worker_runs",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "postgres",
+            "table": "affiliate_worker_runs",
+            "privilege": "UPDATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_worker_runs",
+            "privilege": "DELETE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_worker_runs",
+            "privilege": "INSERT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_worker_runs",
+            "privilege": "REFERENCES"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_worker_runs",
+            "privilege": "SELECT"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_worker_runs",
+            "privilege": "TRIGGER"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_worker_runs",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "role": "service_role",
+            "table": "affiliate_worker_runs",
+            "privilege": "UPDATE"
+          }
+        ],
+        "function_hashes": {
+          "affiliate_public_status()": "68430a2d5036c4a711ae6ab6d0cbc192",
+          "affiliate_worker_health()": "7c1c3179b28a0374576793a2b42c2345",
+          "evaluate_affiliate_alerts()": "6ccbf83e93c5e78965ed052f929d60aa",
+          "_affiliate_approved_hold_days()": "93e756651e290b5ae1bc00e640f3d9da",
+          "_affiliate_effective_hold_days()": "be45f4035d41ce088d9d232e2fc7509c",
+          "record_affiliate_refund_review()": "2031b4f560ad1e47599dc16a06f61dda",
+          "guard_affiliate_policy_boundary()": "a0fbd17405134b40ac59754179d8b423",
+          "record_affiliate_dispute_review()": "1aac4349c40f12ac66a7c5b6d93f4730",
+          "claim_affiliate_alert_deliveries()": "cd13d5e41bf3a10c1adcbf781f67dd5b",
+          "reject_affiliate_record_mutation()": "8552b0534eb6849d632da638dbd8396c",
+          "guard_affiliate_settlement_cutoff()": "1de6dd7ca359ce707634a7fd30c04456",
+          "record_affiliate_verified_payment()": "b23df0e43b328aa7fa511743fb7acbf6",
+          "finish_affiliate_outbox(p_id bigint)": "ca48755bd5bfdec83534d60cf8eb7bcc",
+          "affiliate_enqueue_due_confirmations()": "ccd73cc77ff0f06bf8b20f3a4fa1c54d",
+          "affiliate_lock_order_review_partner()": "4778a0720c3f2b53658a6315ea0ed385",
+          "begin_affiliate_worker(p_source text)": "1fdb8f38611f91a28de465d38dcbecb6",
+          "affiliate_lock_partner_for_risk_flag()": "622b7b12f3cee0a8f5cb9f33e869ec85",
+          "claim_affiliate_outbox(p_limit integer)": "9428d2f1d2e4bcb9bfb655030c195418",
+          "affiliate_partner_report(p_days integer)": "eb16ecc17d4e6571189ed232ad705da9",
+          "affiliate_redirect_destination(p_code text)": "c2b7c77f8771bdb2c6ee365c504e9fcb",
+          "affiliate_partner_balance(p_partner_id uuid)": "5bfc0ff889e7479b46960e24ccae2d23",
+          "affiliate_revoke_session(p_session_token_hash text)": "437dbf42304da157bc1e427666970996",
+          "admin_set_affiliate_flags(p_flags jsonb, p_reason text)": "d6b8afd26090df256f21b78c036cd869",
+          "affiliate_session_is_revoked(p_session_token_hash text)": "85e90d05f08fa539149560e02b1752cf",
+          "_affiliate_effective_policy(p_kind text, p_country text)": "1870b4a7e5628fc7225f0d3e27225df6",
+          "affiliate_refund_allocation_reconciled(p_refund_id text)": "f1862f3a89f5a269b9fe93397fb40996",
+          "review_affiliate_attribution_recovery(p_event_id bigint)": "1f92eadc4a0710348e3f95a056a16197",
+          "set_affiliate_link_status(p_link_id uuid, p_status text)": "a009b1cb813fd6fbd9b9faaa2d5cf202",
+          "affiliate_set_return_hold_days(p_days integer, p_reason text)": "27e79425bf8fc0fb29ac8c08b012415c",
+          "acknowledge_affiliate_alert(p_delivery_id uuid, p_reason text)": "95b8964ec9e74975ba18daeb672fe651",
+          "admin_start_affiliate_payout_batch(p_batch_id uuid, p_reason text)": "51d6264ae53286e53284641316634114",
+          "affiliate_partner_policy_ready(p_partner_id uuid, p_payout boolean)": "73cb2ba71a0ded6e1071063669a8cac9",
+          "admin_approve_affiliate_payout_batch(p_batch_id uuid, p_reason text)": "ba5294807b06cd95144c8f5193a5f043",
+          "affiliate_settlement_balance(p_partner_id uuid, p_period_start date)": "b57f2034e331e3da2b27fdebcd96f064",
+          "approve_affiliate_refund_allocation(p_review_id uuid, p_reason text)": "6557638de621063e5bc02d339dcc65ba",
+          "affiliate_request_payout(p_period_start date, p_idempotency_key text)": "9f40d1ca018cc92790cae897a489f57b",
+          "affiliate_record_qualified_click(p_code text, p_session_token_hash bytea)": "ec144c32217aa870d32539fc57a741c3",
+          "admin_review_affiliate_risk_flag(p_flag_id bigint, p_decision text, p_reason text)": "5560991a5e473caafae0f10d5a1098e1",
+          "admin_set_affiliate_partner_status(p_partner_id uuid, p_status text, p_reason text)": "c4b0906916ae958352b49bd03acb3b6e",
+          "review_affiliate_application(p_application_id uuid, p_decision text, p_reason text)": "90c37206003d5c41ce3dae1659e3f176",
+          "admin_review_affiliate_release_policy(p_policy_id uuid, p_decision text, p_reason text)": "4a4f525826a2113a980630f654d2753a",
+          "admin_review_affiliate_partner_clearance(p_partner_id uuid, p_decision text, p_reason text)": "0d3796d479e24efdeab490117f20f588",
+          "finish_affiliate_alert_delivery(p_id uuid, p_attempt integer, p_reference text, p_error text)": "0271c459be085e19d2c416b1a06aa40d",
+          "admin_create_affiliate_payout_batch(p_period_start date, p_idempotency_key text, p_reason text)": "4cee2d976ad59688bbb0111700fb728e",
+          "_affiliate_cutoff_lines(p_partner uuid, p_cutoff timestamp with time zone, p_exclude_batch uuid)": "ec0f5743b12bf2cce4cbfe184fe6a95f",
+          "admin_set_affiliate_product_rule(p_product_id bigint, p_eligible boolean, p_rate_bps integer, p_reason text)": "ee62e305d562f44517d4411cf5609f57",
+          "admin_set_affiliate_product_rules(p_product_ids bigint[], p_eligible boolean, p_rate_bps integer, p_reason text)": "00efa11bc6bd7688365b8b2f82fa6912",
+          "finish_affiliate_worker(p_run_id uuid, p_claimed integer, p_processed integer, p_deferred integer, p_error_code text)": "d1cf5fadb3b6abeb3a55530a860d5e22",
+          "create_affiliate_product_link(p_product_id bigint, p_channel_label text, p_campaign_label text, p_idempotency_key text)": "8426ea017e2fa0ad0098499b0ef533b9",
+          "admin_submit_affiliate_partner_clearance(p_partner_id uuid, p_country_policy_id uuid, p_tax_reference text, p_payout_reference text)": "3c3d8900bdad9ec78dfd5403779e5d7e",
+          "admin_record_affiliate_payout_result(p_batch_id uuid, p_result text, p_transfer_reference text, p_evidence_reference text, p_reason text)": "ab2814307490bdfc76d59e9058ce3cee",
+          "admin_reconcile_affiliate_payout_batch(p_batch_id uuid, p_resolution text, p_transfer_reference text, p_evidence_reference text, p_reason text)": "599058e63f74110300886e6601fff0d8",
+          "affiliate_search_products(p_search text, p_category text, p_min_rate_bps integer, p_max_rate_bps integer, p_sort text, p_limit integer, p_offset integer)": "3f57a5a207b40421eeb0a871127a22f7",
+          "submit_affiliate_refund_allocation(p_refund_id text, p_order_line_id bigint, p_refunded_product_minor bigint, p_evidence_reference text, p_allocation_basis text)": "c41a2451ea6c68a13f857c8c069f03e5",
+          "place_order(p_items jsonb, p_shipping jsonb, p_payment_method text, p_po_number text, p_notes text, p_charge_currency text, p_fx_rate numeric, p_idempotency_key text)": "ccab4f48423d501197d8ea7fbcfc060d",
+          "submit_affiliate_application(p_partner_type text, p_country_code text, p_language text, p_contact_name text, p_contact_email text, p_business_name text, p_channels jsonb, p_terms_version text)": "47586e0cc5f477cc096b40e5601783df",
+          "admin_submit_affiliate_release_policy(p_kind text, p_country text, p_version text, p_effective_at timestamp with time zone, p_expires_at timestamp with time zone, p_evidence text, p_decision jsonb)": "9f48d67a5f902d81a5169fc3bb88b38c",
+          "place_order_with_affiliate(p_items jsonb, p_shipping jsonb, p_payment_method text, p_po_number text, p_notes text, p_charge_currency text, p_fx_rate numeric, p_idempotency_key text, p_session_token_hash text)": "6c4240a593f0f5a5f90eb87e0851b83e"
+        },
+        "protected_api_grants": [
+          {
+            "anon": false,
+            "args": "p_flags jsonb, p_reason text",
+            "name": "admin_set_affiliate_flags",
+            "service_role": true,
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "args": "p_limit integer",
+            "name": "claim_affiliate_outbox",
+            "service_role": true,
+            "authenticated": false
+          },
+          {
+            "anon": false,
+            "args": "",
+            "name": "evaluate_affiliate_alerts",
+            "service_role": true,
+            "authenticated": false
+          },
+          {
+            "anon": false,
+            "args": "p_id bigint",
+            "name": "finish_affiliate_outbox",
+            "service_role": true,
+            "authenticated": false
+          },
+          {
+            "anon": false,
+            "args": "p_items jsonb, p_shipping jsonb, p_payment_method text, p_po_number text, p_notes text, p_charge_currency text, p_fx_rate numeric, p_idempotency_key text",
+            "name": "place_order",
+            "service_role": true,
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "args": "p_items jsonb, p_shipping jsonb, p_payment_method text, p_po_number text, p_notes text, p_charge_currency text, p_fx_rate numeric, p_idempotency_key text, p_session_token_hash text",
+            "name": "place_order_with_affiliate",
+            "service_role": true,
+            "authenticated": true
+          }
+        ]
+      }
+    }
+  ]
+}

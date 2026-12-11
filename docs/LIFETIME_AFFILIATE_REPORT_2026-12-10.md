@@ -2,14 +2,14 @@
 
 ## 2026-12-11 Production Optimization & Commercial Readiness
 
-최종 코드 RC: **09a0441a496f8c096935e2fdb6d480bef1f157a1**. 최종 READY Staging: **dpl_9VvDXV5oEDYbvcvxW3hjLhwiDFLq**, custom environment staging, SSR hnd1, exact source SHA matching this RC. [최종 release manifest](../output/lifetime-rc-20261210/commercial-release-manifest.json).
+최종 통합 RC: **c5c6ec354689867726f7b0e85151581e30af031d**. 앱 코드·Staging source SHA:09a0441a496f8c096935e2fdb6d480bef1f157a1; 앱 파일이 동일한 source-preserving merge다. 최종 READY Staging: **dpl_9VvDXV5oEDYbvcvxW3hjLhwiDFLq**, custom environment staging, SSR hnd1, application-source SHA verified; Production source preserved in merged RC. [최종 release manifest](../output/lifetime-rc-20261210/commercial-release-manifest.json).
 최신 구현은 공개 상품 SSR의 bounded per-instance cache와 조회 통합, product load/render Server-Timing, 도쿄 Vercel region, Lifetime dashboard 13개 언어, “Refer Once. Earn for a Lifetime.”, 실제 데이터 금액 예시 제거를 반영한다. 최신 소스는 운영의 f40ac79와 비교 후 운영에 포함된 미커밋 관리자 UI도 통합했다. 원격 Production 변경은 하지 않았다.
 
 ### 독립 출시 판정
 
 | Gate | 판정 | 근거 |
 |---|---|---|
-| Deployment Readiness | NO GO | 운영은 dpl_HnqViYdcFvyg3mtDVarguWNcxCrZ / SHA f40ac79627dd9fb268b18b8aedf3093ecedcfb3d. 현재 Lifetime migration과 테이블/function은 운영에 없다. 7개 신규 migration, 현재 백업, 스키마 preflight/복구 rehearsal, source merge와 upload 검증이 남았다. |
+| Deployment Readiness | CONDITIONAL GO | 운영 source f40ac79를 격리 RC c5c6ec3에 병합했고 파일 tree 변화 없이13충돌 해결.713/14 회귀, current DB native restore +7-file delta 및160테이블/71,864행 해시 보존 통과. 조건: 새 encrypted backup off-device copy, Storage metadata8,980 vs prior byte backup8,979 차이 확인, 배포 시점 보안/서비스 smoke 및 별도 운영 배포 승인. 획득·초대 flags OFF 유지. |
 | Commercial Launch Readiness | NO GO | 법률·개인정보·세무·국가·return hold 및 100bps 상품 규칙 경계의 회사 승인, 외부 GitHub Watchdog 예약 실행/메일 수신, 지속 50 사용자/3배 peak, 실제 public 상품·필드 LCP, 운영 Chrome 구매/가입 흐름 수락이 남았다. |
 | First Payout Readiness | NO GO — DEFERRED — FIRST PAYOUT GATE | 동일 Hosted 주문의 정상 월말 정산·가상 지급·지급 후 환불은 사용자 지시로 2027-01-01 이후까지 보류. PASS가 아니며 실제 첫 지급 전에 정상 시간·달력·정책으로 독립 검증한다. 시간/날짜/임계값/정산 규칙을 우회하지 않는다. |
 
@@ -17,15 +17,17 @@
 
 측정 경로는 동일 Staging noindex/no-store fixture 상품 990992, Vercel 인증 read-only GET, 동시 2이다. Supabase Production과 Staging 모두 Tokyo ap-northeast-1이므로 SSR function을 기존 Vercel hnd1으로 배치했다.
 
-| 후보/region | n | TTFB p50 | p95 | p99 | 응답 오류 |
+| 후보/region | n | 전체 응답 p50 | p95 | p99 | 오류 |
 |---|---:|---:|---:|---:|---:|
 | dd3c02f, iad1 원래 배치 | 12 | 2,202 ms | 5,077 ms | 5,077 ms | 0 |
-| cache + iad1 | 12 | 244 ms | 3,297 ms | 3,297 ms | 0 |
-| cache + hnd1, final integrated SHA 09a0441 | 30 | 88 ms | 1,945 ms | 2,187 ms | 0 |
+| cache + iad1 | 12 | 248 ms | 3,302 ms | 3,302 ms | 0 |
+| cache + hnd1, app SHA09a0441 / merged RCc5c6ec3 | 30 | 93 ms | 1,968 ms | 2,191 ms | 0 |
 
-마지막 30개 요청 중 신규 instance/cache miss는 2개이며 Server-Timing의 product-load가 332 ms와 746 ms, cache hit는 약 0.1 ms였다. 첫 배포 직후 별도 cold miss는 TTFB 2,157 ms / server product-load 659 ms였다. warm SSR render는 약 4–23 ms다. 30개 최종 표본의 p95는 2초 이내지만 Staging에 indexable 실제 상품이 없어 공개 CDN 캐시·실제 SEO 상품·현장 LCP/INP/CLS·모바일 글로벌망을 수락하지 않는다. 소표본 cold miss가 여전히 p95에 영향을 준다. /partners TTFB p50/p95/p99는 final 12회에서 52/66/66 ms, OAuth shell 55/68/68 ms, product consent 110/278/278 ms, invitation consent 80/118/118 ms였다. consent는 no-store였고 초대 링크 정상 302다.
+위 baseline은 기존 기록의 전체응답 timing이며 TTFB 분리가 없었다. 동일 Staging 경로/동시2를 유지했지만12→30회로 표본수가 다르므로 엄밀한 같은시점 A/B나 public SLO 검증은 아니다. 최종 TTFB p50/p95/p99는88/1,945/2,187ms다. 최종30회 중 cache miss2개의 product-load는481ms와559ms, render94ms와68ms였다. 나머지 warm cache load는 약0.1ms다. 별도 최종배포 첫 probe는 product TTFB952ms/load668ms이며 /partners 첫 probe1.70초였다. 초기 도쿄 비교 배포에서 단일 cold product TTFB2.157초도 관측했다. Cold instance/module startup과 스케줄링은 product-load/render timing 밖이어서 end-to-end TTFB와 차이가 난다. 최종 p95=1.945초는2초 목표를 작은 여유로 통과했고 p99=2.187초다. 두 배포의30회 p95는1.419–1.945초로 변동해1초 목표나 광범위 SLO를 수락하지 않는다.
 
-Cache는 anonymous products_public projection만 보유하고 512 entry, 15초 fresh, 최대 45초 total age의 outage stale limit를 사용한다. DB client/env 단위로 분리하며 pending 조회를 합친다. wholesale/member price, 고객 PII, 쿠키, referral attribution이 들어오지 않고 인증 가격 조회는 cache 경로를 지나지 않는다. indexable product는 기존 SSR public cache headers, 비-indexable과 /r/:code는 no-store다. 상품 상태·supply/content 변경 반영은 최대 정상 15초, transient outage에서 최대45초 stale일 수 있다. 해당 SLA는 실제 public 구매자 경로에서 추가 확인이 필요하다.
+캐시는 anonymous products_public projection만 보유하고512 entries,15초 fresh, 실패 시 원본 조회 시점 기준 최대45초까지 stale을 허용한다. 갱신은 응답 전에 await하여 serverless background work에 의존하지 않는다. DB client/env별로 분리하며 pending 조회를 합친다. 회원 가격·고객 PII·쿠키·attribution은 없고 authenticated 가격 API는 이 cache를 지나지 않는다. **45초는 L1 cache 범위**이며 기존 공개 CDN의 s-maxage300초/stale-while-revalidate3600초까지 포함한 신선도 보장이 아니다. 실제 가격·재고는 서버 checkout/authenticated query가 검증하지만 public content/supply 표시의 CDN 갱신 SLA와 cache purge는 별도 출시 수락이 남았다. /r/:code와 비-indexable 상품은 계속 no-store다.
+
+Staging에는 indexable 실제 상품이 없어 공개 CDN hit·대표 SEO 상품·현장 LCP/INP/CLS·모바일 글로벌망을 측정하지 못했다. 기존 Chrome discovery는 실제로 Browsers: Error: The browser access host is unavailable를 반환했다. Chrome 확장 host 연결을 복구한 뒤 Hosted 고객/파트너/관리자 흐름을 최종 확인해야 한다. 로컬 responsive fixture와 HTTP 성공을 Hosted 브라우저 인증으로 표시하지 않는다. 기타12회 hnd1 비교에서 /partners TTFB52/66/66ms, OAuth shell55/68/68ms, 상품링크 GET110/278/278ms, 초대링크 GET80/118/118ms(정상302), HTTP 오류0이었다. 최종 acquisition flags OFF이므로 현재 링크는 inactive notice/redirect이며 실제 동의·인증·추천 획득의 latency를 측정한 것으로 해석하지 않는다.
 
 측정: [최초 Hosted baseline](../output/lifetime-rc-20261210/hosted-route-performance-final.json), [iad1 cache](../output/lifetime-rc-20261210/hosted-route-performance-commercial-after.json), [hnd1 12회 비교](../output/lifetime-rc-20261210/hosted-route-performance-commercial-hnd1.json), [초기 최적화 소스 30회](../output/lifetime-rc-20261210/hosted-product-ssr-final-30.json), [최종 통합 소스 30회 상품 SSR](../output/lifetime-rc-20261210/commercial-final-integrated-hosted-ssr.json), [최종 route sample](../output/lifetime-rc-20261210/hosted-route-performance-commercial-final.json).
 
@@ -35,9 +37,11 @@ Cache는 anonymous products_public projection만 보유하고 512 entry, 15초 f
 
 Production read-only snapshot: 123 public tables, Lifetime schema/function 없음, migration ledger 없음, approved policies 0, 모든 기존 affiliate flags off, hold NULL, ledger 0건/¥0. Staging snapshot: 127 tables, acquisition/invitation flags off, 3 referral relations 및 22 ledger rows/net ¥5,780 보존. 값/고객 식별자를 보존 보고에 쓰지 않는다. [DB read-only evidence](../output/lifetime-rc-20261210/commercial-current-schema-readonly.json).
 
+현재 격리 RC의13개 conflict를 모두 해결해 f40ac79를 실제 merge했고 parent와 tree hash는 동일하다. 운영 source f40ac79는 이제 후보의 조상이다. main/원본 index는 바꾸지 않았다.
+
 운영에 필요한 정확한 신규 migration은 20270114–20270120, 7개다. SHA-256 목록은 [단일 운영 Runbook](LIFETIME_AFFILIATE_RUNBOOK.md)과 release manifest를 참조한다. 기존 32개 migration을 재실행하거나 migration ledger를 만들어 추측 적용하지 않는다. 20270117은 Lifetime activation 시 이미 유효한 이후 상품 규칙도 100bps로 전환하는 forward boundary다. 이 상품 제휴 수수료 영향은 별도 finance/business 승인 없이 활성화하지 않는다.
 
-격리 upgrade rehearsal은 현재 트리의 모든 migration을 `20270113`까지 fresh install한 뒤 활성화 OFF인 synthetic pre-Lifetime 승인 계정, 상품별 과거 200bps 규칙과 append-only +¥100 ledger를 만든다. 정확히 7개 delta만 적용 후 Applications/Accounts/product-rule/Ledger row counts 및 hashes가 같고, ledger ¥100과 과거 200bps 규칙이 그대로이며, 신규 Lifetime relation/policy가 0이고 획득/초대 flags OFF인 것을 확인했다. [재현 스크립트](../scripts/rehearse-lifetime-migration-upgrade.mjs), [증거와 7개 SHA](../output/lifetime-rc-20261210/commercial-migration-upgrade-rehearsal.json). **이는 독립 PGlite exercise**이고 현재 Production native snapshot restore나 실제 Production function/grant/RLS hash rehearsal은 아니다. Fresh current Production backup/restore 및 정확한 migration transaction은 여전히 RC-REL-02/03에서 차단되어 있다.
+격리 upgrade rehearsal은 현재 트리의 모든 migration을 `20270113`까지 fresh install한 뒤 활성화 OFF인 synthetic pre-Lifetime 승인 계정, 상품별 과거 200bps 규칙과 append-only +¥100 ledger를 만든다. 정확히 7개 delta만 적용 후 Applications/Accounts/product-rule/Ledger row counts 및 hashes가 같고, ledger ¥100과 과거 200bps 규칙이 그대로이며, 신규 Lifetime relation/policy가 0이고 획득/초대 flags OFF인 것을 확인했다. [재현 스크립트](../scripts/rehearse-lifetime-migration-upgrade.mjs), [증거와 7개 SHA](../output/lifetime-rc-20261210/commercial-migration-upgrade-rehearsal.json). **이는 독립 PGlite exercise**이고 현재 Production native snapshot restore나 실제 Production function/grant/RLS hash rehearsal은 아니다. 이 PGlite 결과와 별개로 후속 fresh current Production native backup/restore+7-file transaction도 통과했으며 바로 아래 Current Production snapshot restore 절에 기록했다.
 
 내부 Staging financial monitor에서 fault 503 → 실제 메일 → 정상 재처리 → health 200 → resolved 메일/관리자 수신은 이전 Hosted 증거로 보존됐다. 독립 GitHub Watchdog는 website/auth/worker integrity health, 오래된 heartbeat 거부, 연속 실패 2회 incident, idempotent mail, 복구 2회 후 close를 구현하고 13 unit checks를 통과했다. Workflow는 Staging 전용이며 remote branch에 없고 disabled다. Schedule, secrets, bypass credential, 실제 opened/recovered delivery receipt와 운영자 on-call은 미수락이다. Auth 점검은 Auth settings endpoint를 읽으며 주기적 실제 가입은 하지 않는다. Auth insert가 성공하기 전의 가입 유실·이메일/Google 제공자 전달 실패는 공급자/콜백 로그로 별도 대사해야 한다. Supabase monitor는 provider가 발송했으나 전혀 저장되지 않은 webhook을 직접 식별할 수 없다.
 
@@ -52,6 +56,8 @@ The dump was sealed with the existing Keychain recovery key using AES-256-GCM; a
 ### 검증 상태 및 다음 조치
 
 최종 후보 **09a0441a496f8c096935e2fdb6d480bef1f157a1**의 전체 회귀는 **713 PASS / 0 FAIL / 0 SKIP**이다. SSR14/14, admin browser13, Watchdog13, policy/operations16, SSR/cache25, mobile Partner browser1, build/lint/API types, 125 migration preflight와 정확한 7-file delta upgrade rehearsal이 통과했다. 기존 707 PASS 및 SSR14 증거도 그대로 보존했다.
+
+운영 보안 메타데이터 read-only preflight에서27Affiliate 테이블 모두 RLS enabled,24policies,58관련 함수,97indexes,190constraints를 기록했고 Worker claim/finish/monitor RPC의 anon/authenticated execute는 false였다. [Security snapshot](../output/lifetime-rc-20261210/commercial-production-security-metadata.json).
 
 정확한 최종 SHA와 READY Staging deployment, final regression count, 모든 운영자 action 및 재해복구 순서는 [단일 Production Runbook](LIFETIME_AFFILIATE_RUNBOOK.md#operator-approval-checklist)에 적는다. Existing Production/main/index와 미커밋 작업은 별도 보존한다. Production migration/app 배포, feature activation, customer notice, terms publication, actual payment는 하지 않는다.
 
