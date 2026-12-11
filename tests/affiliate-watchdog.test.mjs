@@ -6,6 +6,7 @@ import {checkAffiliateWatchdog, nextWatchdogState, checkAffiliateSurfaces, deliv
 
 const target = 'https://zkzxrpfmoskwhitkaudu.supabase.co/functions/v1/affiliate-worker';
 const env = {
+  WELMES_AFFILIATE_WATCHDOG_ENVIRONMENT: 'staging',
   WELMES_AFFILIATE_WORKER_URL: target,
   WELMES_AFFILIATE_WORKER_SECRET: 'test-worker-secret',
   WELMES_STAGING_ANON_KEY: 'test-anon-key',
@@ -83,7 +84,8 @@ test('watchdog CLI exits non-zero and prints only a redacted error code', () => 
   const script = fileURLToPath(new URL('../scripts/affiliate-watchdog.mjs', import.meta.url));
   const result = spawnSync(process.execPath, [script], {encoding: 'utf8', env: {
     ...process.env,
-    WELMES_AFFILIATE_WORKER_URL: target,
+    WELMES_AFFILIATE_WATCHDOG_ENVIRONMENT: 'staging',
+  WELMES_AFFILIATE_WORKER_URL: target,
     WELMES_AFFILIATE_WORKER_SECRET: '',
     WELMES_STAGING_ANON_KEY: '',
   }});
@@ -138,4 +140,15 @@ test('website or Auth failure is detected even when the worker is healthy, with 
   const results=await checkAffiliateSurfaces(options);
   assert.equal(results[0].healthy,true);assert.equal(results[1].healthy,false);assert.equal(results[2].healthy,false);
   await assert.rejects(checkAffiliateSurfaces({...options,env:{...options.env,WELMES_AFFILIATE_SITE_URL:'https://www.welmes.business'}}),/WATCHDOG_SITE_TARGET_REJECTED/);
+});
+
+
+test('watchdog production configuration is explicitly target-bound to Production APIs', async () => {
+  const prodWorker='https://thookpcnwjbtjoiyzesh.supabase.co/functions/v1/affiliate-worker';let calls=[];
+  const prodEnv={WELMES_AFFILIATE_WATCHDOG_ENVIRONMENT:'production',WELMES_AFFILIATE_WORKER_URL:prodWorker,WELMES_AFFILIATE_WORKER_SECRET:'prod-worker-secret',WELMES_PRODUCTION_ANON_KEY:'prod-anon-key',WELMES_AFFILIATE_SITE_URL:'https://www.welmes.business'};
+  const body={healthy:true,observed_at:'2026-12-09T06:00:00.000Z',last_success_at:'2026-12-09T05:59:00.000Z'};
+  const result=await checkAffiliateSurfaces({env:prodEnv,now:()=>Date.parse('2026-12-09T06:00:00Z'),fetchImpl:async(url,init)=>{calls.push({url,init});if(url===prodWorker)return response(body);if(url.endsWith('/auth/v1/settings'))return response({disable_signup:false});return {ok:true,status:200,text:async()=>'<h1>Refer Once. Earn for a Lifetime.</h1>'}}});
+  assert.equal(result.every(x=>x.healthy),true);assert.ok(calls.some(x=>x.url==='https://thookpcnwjbtjoiyzesh.supabase.co/auth/v1/settings'&&x.init.headers.apikey==='prod-anon-key'));assert.ok(calls.some(x=>x.url==='https://www.welmes.business/partners'));
+  await assert.rejects(checkAffiliateWatchdog({env:{...prodEnv,WELMES_AFFILIATE_WORKER_URL:target},fetchImpl:async()=>{throw Error('must not request')}}),e=>e.code==='WATCHDOG_TARGET_REJECTED');
+  await assert.rejects(checkAffiliateSurfaces({env:{...prodEnv,WELMES_AFFILIATE_WATCHDOG_ENVIRONMENT:'staging'},fetchImpl:async()=>{throw Error('must not request')}}),e=>e.code==='WATCHDOG_SITE_TARGET_REJECTED');
 });

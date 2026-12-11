@@ -13,6 +13,13 @@ async function main() {
       try { previous = JSON.parse(await fs.readFile(file, 'utf8')); }
       catch (error) { if (error.code !== 'ENOENT') throw new AffiliateWatchdogError('WATCHDOG_STATE_INVALID'); }
       const checks = await checkAffiliateSurfaces();
+      // Safe acceptance drill: change only the external Staging probe verdict.
+      // Never interrupt a website, worker, authentication flow or financial event.
+      if (process.env.WELMES_WATCHDOG_STAGING_DRILL === 'true') {
+        if (process.env.WELMES_AFFILIATE_WATCHDOG_ENVIRONMENT !== 'staging') throw new AffiliateWatchdogError('WATCHDOG_DRILL_PRODUCTION_REJECTED');
+        const website = checks.find(check => check.name === 'website');
+        if (website) Object.assign(website, {healthy: false, error_code: 'WATCHDOG_SYNTHETIC_STAGING_DRILL'});
+      }
       const {state, healthy, notification} = nextWatchdogState(previous, checks);
       await fs.mkdir(path.dirname(file), {recursive: true});
       const save = async () => {
