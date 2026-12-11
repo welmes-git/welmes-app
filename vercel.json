@@ -3,6 +3,7 @@
   "outputDirectory": "dist/client",
   "functions": {
     "api/ssr.ts": {
+      "regions": ["hnd1"],
       "includeFiles": "{dist/{server,catalog}/**,server/data/**,node_modules/{@paypal/react-paypal-js,@radix-ui/react-dialog,@supabase/supabase-js,clsx,i18next,libphonenumber-js,lucide-react,opencc-js,react*,recharts,tailwind-merge,zod,zustand}/**}",
       "excludeFiles": "{dist/client/**,public/**,src/**,output/**,docs/**,scripts/**,tests/**,supabase/**,node_modules/@electric-sql/**,node_modules/playwright*/**,node_modules/typescript/**}"
     },

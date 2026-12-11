@@ -356,14 +356,21 @@ export function createSsrHandler({
       return notFound(locale, rendererModule);
     }
 
+    const productStarted = performance.now();
     let product;
+    let productLoadedAt;
     try {
       product = await loadProduct(Number(match[1]), { env });
+      productLoadedAt = performance.now();
     } catch (error) {
       return response(
         '<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><title>Service unavailable | WELMES</title></head><body><h1>Service unavailable</h1></body></html>',
         503,
-        { 'cache-control': 'no-store', 'retry-after': '60' },
+        {
+          'cache-control': 'no-store',
+          'retry-after': '60',
+          'server-timing': `product-load;dur=${(performance.now() - productStarted).toFixed(1)}`,
+        },
       );
     }
     if (!product) return notFound(locale, rendererModule);
@@ -401,10 +408,12 @@ export function createSsrHandler({
       '</head>',
       `<script>window.__WELMES_SSR_PRODUCT__=${safeJson(bootstrapProduct)}</script></head>`,
     );
+    const renderedAt = performance.now();
     return response(localizedHtml(html), 200, {
       'cache-control': seo.indexable
         ? 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600'
         : 'private, no-store',
+      'server-timing': `product-load;dur=${(productLoadedAt - productStarted).toFixed(1)}, product-render;dur=${(renderedAt - productLoadedAt).toFixed(1)}, product;dur=${(renderedAt - productStarted).toFixed(1)}`,
       ...(product.snapshotGeneratedAt ? {'x-welmes-catalog-source':'public-snapshot'} : {}),
     });
   };

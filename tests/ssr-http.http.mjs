@@ -92,7 +92,7 @@ test('home, brand directory, brand shop and buying guide expose useful content w
     assert.doesNotMatch(html, /1544-1234|Teheran-ro|WELMES Tower/);
     if (path === '/') assert.match(html, /Biore UV Aqua Rich Watery Essence/);
     if (path === '/partners') {
-      assert.match(html, /<h1[^>]*>WELMES Partners<\/h1>/);
+      assert.match(html, /<h1[^>]*>Refer Once\. Earn for a Lifetime\.<\/h1>/);
       assert.match(html, /Earn 1% lifetime commission on eligible repeat purchases/);
     }
     if (path === '/brands') assert.ok(html.includes(`href="${bioreBrandPath}"`));

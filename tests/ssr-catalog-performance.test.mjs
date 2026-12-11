@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createPublicPageLoader} from '../server/catalog.mjs';
+import {createPublicPageLoader, createPublicProductLoader} from '../server/catalog.mjs';
 import {createSsrHandler} from '../server/runtime.mjs';
 
 const env = {SUPABASE_URL:'https://example.invalid', SUPABASE_ANON_KEY:'test-public-key'};
@@ -14,6 +14,35 @@ test('public page cache deduplicates requests, strips prices, preserves createdA
  assert.equal(calls,1);assert.deepEqual(a,b);assert.equal(a.items[0].createdAt,'2026-10-01');assert.equal(a.items[0].wholesalePrice,0);assert.deepEqual(a.items[0].setOptions,[]);
  time=61000;fail=true;assert.deepEqual(await load('catalog_list',{p_limit:12},options),a);
  time=3600001;await assert.rejects(load('catalog_list',{p_limit:12},options),/timeout/);
+});
+
+test('public product cache coalesces reads, refreshes briefly stale data and never caches private projections', async () => {
+ let time=0,calls=0,fail=false;
+ const load=createPublicProductLoader({now:()=>time,load:async(id)=>{
+  calls++;
+  if(fail)throw new Error('database unavailable');
+  return {publicOnly:true,id,name:`Public item ${calls}`};
+ }});
+ const [a,b]=await Promise.all([load(7,{env}),load(7,{env})]);
+ assert.equal(calls,1);assert.deepEqual(a,b);
+ assert.equal(a.name,'Public item 1');assert.equal(Object.hasOwn(a,'wholesalePrice'),false);
+ time=16_000;
+ fail=true;
+ assert.deepEqual(await load(7,{env}),a); // stale public data is a bounded outage fallback
+ await Promise.resolve();
+ await Promise.resolve();
+ assert.equal(calls,2);
+ time=46_000;
+ await assert.rejects(load(7,{env}),/database unavailable/);
+ fail=false;
+ const refreshed=await load(7,{env});
+ assert.equal(refreshed.name,'Public item 3');
+
+ let privateCalls=0;
+ const unsafe=createPublicProductLoader({load:async()=>{privateCalls++;return {id:8,wholesalePrice:123};}});
+ await assert.rejects(unsafe(8,{env}),/PUBLIC_PRODUCT_CACHE_REQUIRES_PUBLIC_PROJECTION/);
+ await assert.rejects(unsafe(8,{env}),/PUBLIC_PRODUCT_CACHE_REQUIRES_PUBLIC_PROJECTION/);
+ assert.equal(privateCalls,2);
 });
 
 test('public SSR loads only the two 12-card queries and aggregated facets', async () => {
@@ -42,6 +71,18 @@ test('directory SSR does not request card pages',async()=>{
  const handler=createSsrHandler({env,loadFacets:async()=>facets,loadPage:async()=>{calls++;throw new Error('unexpected card query');}});
  for(const path of ['/buying-guide','/brands'])assert.equal((await handler(new Request('https://www.welmes.business'+path))).status,200);
  assert.equal(calls,0);
+});
+
+test('product SSR reports separate database load and render timings without public private data',async()=>{
+ const product={publicOnly:true,id:7,name:'Public item',nameEn:'Public item',brand:'Acme',category:'Care',
+  status:'active',seoReadinessVersion:2,seoLanguages:['en'],seoSlug:'public-item-7',
+  description:'Public product description',image:'',images:[],tags:[],rating:0,reviews:0};
+ const handler=createSsrHandler({env,loadProduct:async()=>product});
+ const response=await handler(new Request('https://www.welmes.business/products/7/public-item-7'));
+ assert.equal(response.status,200);
+ assert.match(response.headers.get('server-timing'),/product-load;dur=/);
+ assert.match(response.headers.get('server-timing'),/product-render;dur=/);
+ assert.doesNotMatch(await response.text(),/wholesalePrice|originalPrice|setOptions/);
 });
 
 test('partial home failures retain successful cards and leave missing facets loading', async()=>{

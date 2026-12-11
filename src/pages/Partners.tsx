@@ -321,7 +321,7 @@ export default function Partners() {
       <section className="grid gap-10 border-b border-line pb-12 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[.12em] text-ink-500">WELMES BUSINESS</p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight text-ink-900 sm:text-5xl">WELMES Partners</h1>
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight text-ink-900 sm:text-5xl">Refer Once. Earn for a Lifetime.</h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-ink-700">Share Japanese beauty and wellness products with your audience. Share products or invite new members. Earn 1% lifetime commission on eligible repeat purchases by customers you refer, subject to attribution rules and program terms.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link to={enabled ? '/partners/apply' : '/partners/apply'} className="inline-flex min-h-11 items-center gap-2 bg-ink-900 px-5 text-sm font-medium text-white hover:bg-ink-700">Join WELMES Partners <ArrowRight size={16} aria-hidden="true" /></Link>
@@ -342,12 +342,11 @@ export default function Partners() {
           ['03', 'Earn', 'Eligible JPY orders are reviewed for payment, delivery and returns before monthly settlement.'],
         ].map(([n, heading, body]) => <article key={n}><p className="text-xs font-medium text-ink-500">{n}</p><h2 className="mt-3 text-lg font-semibold text-ink-900">{heading}</h2><p className="mt-2 max-w-sm text-sm leading-6 text-ink-700">{body}</p></article>)}
       </section>
-      <section className="grid gap-10 py-10 md:grid-cols-[.8fr_1.2fr]">
-        <div><h2 className="text-2xl font-semibold text-ink-900">Example earnings</h2><p className="mt-3 text-sm leading-6 text-ink-700">Illustration only. Actual commission depends on approved products, order eligibility, returns and the rate fixed when the order is created.</p></div>
+      <section className="grid gap-10 border-b border-line py-10 md:grid-cols-[.8fr_1.2fr]">
+        <div><h2 className="text-2xl font-semibold text-ink-900">How commission is calculated</h2><p className="mt-3 text-sm leading-6 text-ink-700">Lifetime referral commission is calculated from eligible net product amounts at the rate fixed for the order.</p></div>
         <div className="max-w-xl border border-line p-5">
-          <div className="flex items-baseline justify-between gap-4"><span className="text-sm text-ink-700">Eligible net product sales</span><span className="font-medium tabular-nums text-ink-900">¥100,000</span></div>
-          <div className="mt-3 flex items-baseline justify-between gap-4"><span className="text-sm text-ink-700">Illustrative rate</span><span className="font-medium tabular-nums text-ink-900">1%</span></div>
-          <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-line pt-4"><span className="text-sm font-semibold text-ink-900">Illustrative commission</span><span className="text-xl font-semibold tabular-nums text-ink-900">¥1,000</span></div>
+          <p className="text-sm font-semibold text-ink-900">Eligible net product amount × 1%</p>
+          <p className="mt-3 text-sm leading-6 text-ink-700">Shipping, taxes and duties are excluded. Product attribution takes priority for the matching item, and cancellations, refunds, chargebacks and other program eligibility rules can reduce or remove commission.</p>
         </div>
       </section>
       <section className="border-t border-line py-8">

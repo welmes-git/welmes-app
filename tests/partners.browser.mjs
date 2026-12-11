@@ -16,7 +16,7 @@ test('WELMES Partners public pages render at supported viewport widths', async (
     for (const width of widths) {
       await page.setViewportSize({ width, height: 1000 });
       for (const [path, heading, name] of [
-        ['/partners', 'WELMES Partners', 'overview'],
+        ['/partners', 'Refer Once. Earn for a Lifetime.', 'overview'],
         ['/partners/apply', 'Apply to WELMES Partners', 'apply'],
         ['/partners/products', 'Products', 'products'],
         ['/partners/links', 'Links', 'links'],

@@ -7,6 +7,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
 import {loadSeoManifest,mergeSeoManifest,seoManifestRow} from './seo-manifest.mjs';
 import {cachedPublicContent} from './product-source-cache.mjs';
 
@@ -243,7 +244,7 @@ export function loadPublicCatalogPage(query, options = {}) {
   }, options);
 }
 
-export async function loadPublicProduct(id, options = {}) {
+async function loadPublicProductFromSource(id, options = {}) {
   if (!Number.isSafeInteger(Number(id)) || Number(id) <= 0) return null;
   const light=PUBLIC_CATALOG_FIELDS.filter(key=>!['name_i18n','description','description_i18n'].includes(key)).join(',')+',seo_content_hash';
   const params = new URLSearchParams({ select: light, id: `eq.${Number(id)}`, limit: '1' });
@@ -259,6 +260,73 @@ export async function loadPublicProduct(id, options = {}) {
   try{rows=await queryPublic(full.toString(),options);}catch(error){if(canUsePublicSnapshot(error))return loadCachedPublicProduct(id);throw error;}
   return rows[0] ? publicRowToProduct(rows[0]) : null;
 }
+
+// A Vercel function instance can serve several requests before it is retired.
+// Keep only the anonymous products_public projection here: prices, member data,
+// referral cookies and attribution never enter this cache. Short freshness
+// limits catalogue staleness; stale data is served only while a refresh is in
+// flight or after a transient database failure.
+export function createPublicProductLoader({
+  now = Date.now,
+  maxEntries = 512,
+  freshMs = 15_000,
+  staleMs = 30_000,
+  load = loadPublicProductFromSource,
+} = {}) {
+  const caches = new WeakMap();
+
+  function refresh(cache, key, id, options, entry) {
+    const pending = Promise.resolve().then(() => load(id, options)).then(product => {
+      if (!product) {
+        cache.delete(key);
+        return null;
+      }
+      if (product.publicOnly !== true) throw new Error('PUBLIC_PRODUCT_CACHE_REQUIRES_PUBLIC_PROJECTION');
+      Object.assign(entry, { value: product, freshUntil: now() + freshMs, staleUntil: now() + freshMs + staleMs });
+      return product;
+    }).catch(error => {
+      if (entry.value && entry.staleUntil > now()) return entry.value;
+      cache.delete(key);
+      throw error;
+    }).finally(() => {
+      delete entry.pending;
+      if (!entry.value) cache.delete(key);
+    });
+
+    entry.pending = pending;
+    cache.delete(key);
+    cache.set(key, entry);
+    if (cache.size > maxEntries) cache.delete(cache.keys().next().value);
+    return pending;
+  }
+
+  return async function loadPublicProduct(id, options = {}) {
+    const productId = Number(id);
+    if (!Number.isSafeInteger(productId) || productId <= 0) return null;
+    const { url, key: publicKey } = serverConfig(options.env);
+    const fetchImpl = options.fetchImpl || fetch;
+    let cache = caches.get(fetchImpl);
+    if (!cache) {
+      cache = new Map();
+      caches.set(fetchImpl, cache);
+    }
+    const keyDigest = createHash('sha256').update(publicKey).digest('hex');
+    const key = `${url}:${keyDigest}:${productId}`;
+    let entry = cache.get(key);
+    if (entry?.value && entry.freshUntil > now()) {
+      cache.delete(key);
+      cache.set(key, entry);
+      return entry.value;
+    }
+    if (entry?.pending) return entry.value && entry.staleUntil > now() ? entry.value : entry.pending;
+    entry ||= {};
+    const pending = refresh(cache, key, productId, options, entry);
+    if (entry.value && entry.staleUntil > now()) return entry.value;
+    return pending;
+  };
+}
+
+export const loadPublicProduct = createPublicProductLoader();
 
 export async function loadPublicProductsByIds(ids, options = {}) {
   const valid=[...new Set(ids.map(Number).filter(id=>Number.isSafeInteger(id)&&id>0))].slice(0,100);

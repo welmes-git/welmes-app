@@ -1,0 +1,892 @@
+{
+  "observed_at_start": "2026-12-11T05:35:39.217Z",
+  "observed_at_end": "2026-12-11T05:36:21.243Z",
+  "environment": "Dedicated Vercel Staging deployment; read-only GET; concurrency 2; no production requests",
+  "deployment": "https://welmes-ns9wpssma-welmes0001-8815s-projects.vercel.app",
+  "code_sha": "uncommitted local candidate; exact source SHA recorded after commit",
+  "count_per_route": 12,
+  "results": [
+    {
+      "name": "product_ssr",
+      "path": "/products/990992/synthetic-product-b-990992",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 0,
+      "statuses": {
+        "200": 12
+      },
+      "p50_ms": 244.3,
+      "p95_ms": 3296.8,
+      "p99_ms": 3296.8,
+      "total_p50_ms": 247.6,
+      "total_p95_ms": 3301.5,
+      "total_p99_ms": 3301.5,
+      "bytes_p50": 28494,
+      "server_timing": "server-timing: product-load;dur=2023.1, product-render;dur=58.3, product;dur=2081.5",
+      "cache_control": [
+        "cache-control: private, no-store"
+      ],
+      "vercel_ids": [
+        "x-vercel-id: hnd1::iad1::vgkr5-1796967340101-8c51f9e79b10",
+        "x-vercel-id: hnd1::iad1::w2gf6-1796967340029-e478b632bcc2",
+        "x-vercel-id: hnd1::iad1::jqpwx-1796967344051-82aaef7a4bcc",
+        "x-vercel-id: hnd1::iad1::b4plc-1796967344051-1ca08f5e2f1e",
+        "x-vercel-id: hnd1::iad1::xdgf2-1796967345168-a91b573a6e24",
+        "x-vercel-id: hnd1::iad1::df4r7-1796967345228-8da44ed35e94",
+        "x-vercel-id: hnd1::iad1::r74qf-1796967346312-cbd0e47349a0",
+        "x-vercel-id: hnd1::iad1::m5nkc-1796967346342-a64e078110e6",
+        "x-vercel-id: hnd1::iad1::rdrrh-1796967347333-3bcb8020c8b5",
+        "x-vercel-id: hnd1::iad1::qqt48-1796967347306-cc481e2d472f",
+        "x-vercel-id: hnd1::iad1::9crzx-1796967348292-fd83c484511b",
+        "x-vercel-id: hnd1::iad1::smxck-1796967348308-1dfbd6fbf333"
+      ],
+      "samples": [
+        {
+          "status": 200,
+          "ttfb_ms": 3101.1,
+          "total_ms": 3106.8,
+          "bytes": 28494,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: product-load;dur=2023.1, product-render;dur=58.3, product;dur=2081.5",
+            "x-vercel-id: hnd1::iad1::vgkr5-1796967340101-8c51f9e79b10"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 3296.8,
+          "total_ms": 3301.5,
+          "bytes": 28494,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: product-load;dur=1820.1, product-render;dur=68.2, product;dur=1888.3",
+            "x-vercel-id: hnd1::iad1::w2gf6-1796967340029-e478b632bcc2"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 421.4,
+          "total_ms": 426.7,
+          "bytes": 28494,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: product-load;dur=0.1, product-render;dur=14.8, product;dur=14.9",
+            "x-vercel-id: hnd1::iad1::jqpwx-1796967344051-82aaef7a4bcc"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 244.3,
+          "total_ms": 247.6,
+          "bytes": 28494,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: product-load;dur=0.1, product-render;dur=14.5, product;dur=14.6",
+            "x-vercel-id: hnd1::iad1::b4plc-1796967344051-1ca08f5e2f1e"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 234.8,
+          "total_ms": 239.1,
+          "bytes": 28494,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: product-load;dur=0.1, product-render;dur=16.6, product;dur=16.7",
+            "x-vercel-id: hnd1::iad1::xdgf2-1796967345168-a91b573a6e24"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 391.6,
+          "total_ms": 395.8,
+          "bytes": 28494,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: product-load;dur=0.1, product-render;dur=10.7, product;dur=10.8",
+            "x-vercel-id: hnd1::iad1::df4r7-1796967345228-8da44ed35e94"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 240.2,
+          "total_ms": 245.1,
+          "bytes": 28494,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: product-load;dur=0.1, product-render;dur=11.3, product;dur=11.4",
+            "x-vercel-id: hnd1::iad1::r74qf-1796967346312-cbd0e47349a0"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 242,
+          "total_ms": 246.6,
+          "bytes": 28494,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: product-load;dur=0.1, product-render;dur=9.3, product;dur=9.4",
+            "x-vercel-id: hnd1::iad1::m5nkc-1796967346342-a64e078110e6"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 248.3,
+          "total_ms": 251.6,
+          "bytes": 28494,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: product-load;dur=0.2, product-render;dur=11.6, product;dur=11.8",
+            "x-vercel-id: hnd1::iad1::rdrrh-1796967347333-3bcb8020c8b5"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 234.5,
+          "total_ms": 238.6,
+          "bytes": 28494,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: product-load;dur=0.1, product-render;dur=10.4, product;dur=10.5",
+            "x-vercel-id: hnd1::iad1::qqt48-1796967347306-cc481e2d472f"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 232.3,
+          "total_ms": 235.7,
+          "bytes": 28494,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: product-load;dur=0.1, product-render;dur=8.1, product;dur=8.2",
+            "x-vercel-id: hnd1::iad1::9crzx-1796967348292-fd83c484511b"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 249.4,
+          "total_ms": 255.1,
+          "bytes": 28494,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: product-load;dur=0.1, product-render;dur=13.2, product;dur=13.3",
+            "x-vercel-id: hnd1::iad1::smxck-1796967348308-1dfbd6fbf333"
+          ]
+        }
+      ],
+      "expected_statuses": [
+        200
+      ]
+    },
+    {
+      "name": "product_link_consent",
+      "path": "/r/xWKq4izKaW4Amb-8",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 0,
+      "statuses": {
+        "200": 12
+      },
+      "p50_ms": 895.5,
+      "p95_ms": 1089.4,
+      "p99_ms": 1089.4,
+      "total_p50_ms": 895.8,
+      "total_p95_ms": 1089.7,
+      "total_p99_ms": 1089.7,
+      "bytes_p50": 396,
+      "server_timing": null,
+      "cache_control": [
+        "cache-control: no-store"
+      ],
+      "vercel_ids": [
+        "x-vercel-id: hnd1::iad1::5sw76-1796967349271-9ca7deac9a1c",
+        "x-vercel-id: hnd1::iad1::q566v-1796967349352-d1ade6d8c66d",
+        "x-vercel-id: hnd1::iad1::r74qf-1796967351197-3bddad0c9e78",
+        "x-vercel-id: hnd1::iad1::6rsk7-1796967350993-c081a26bec62",
+        "x-vercel-id: hnd1::iad1::vjxhg-1796967352923-e75eda7820a8",
+        "x-vercel-id: hnd1::iad1::q69kb-1796967352927-73f49d27cb37",
+        "x-vercel-id: hnd1::iad1::cndpg-1796967354537-c9946a205ec1",
+        "x-vercel-id: hnd1::iad1::q69kb-1796967354567-31722db1b837",
+        "x-vercel-id: hnd1::iad1::hwwx4-1796967356139-2979cc2de7c4",
+        "x-vercel-id: hnd1::iad1::22ls2-1796967356464-9029ddafa8f7",
+        "x-vercel-id: hnd1::iad1::66j6n-1796967358027-fd4bc7a7392f",
+        "x-vercel-id: hnd1::iad1::5sw76-1796967358023-41d8523e4908"
+      ],
+      "samples": [
+        {
+          "status": 200,
+          "ttfb_ms": 895.5,
+          "total_ms": 895.8,
+          "bytes": 396,
+          "headers": [
+            "cache-control: no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::5sw76-1796967349271-9ca7deac9a1c"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 916.7,
+          "total_ms": 916.8,
+          "bytes": 396,
+          "headers": [
+            "cache-control: no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::q566v-1796967349352-d1ade6d8c66d"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 917,
+          "total_ms": 917.1,
+          "bytes": 396,
+          "headers": [
+            "cache-control: no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::r74qf-1796967351197-3bddad0c9e78"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 922.4,
+          "total_ms": 922.7,
+          "bytes": 396,
+          "headers": [
+            "cache-control: no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::6rsk7-1796967350993-c081a26bec62"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 904,
+          "total_ms": 904.1,
+          "bytes": 396,
+          "headers": [
+            "cache-control: no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::vjxhg-1796967352923-e75eda7820a8"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 886.4,
+          "total_ms": 886.7,
+          "bytes": 396,
+          "headers": [
+            "cache-control: no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::q69kb-1796967352927-73f49d27cb37"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 846.5,
+          "total_ms": 846.8,
+          "bytes": 396,
+          "headers": [
+            "cache-control: no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::cndpg-1796967354537-c9946a205ec1"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 868.5,
+          "total_ms": 868.6,
+          "bytes": 396,
+          "headers": [
+            "cache-control: no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::q69kb-1796967354567-31722db1b837"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 1089.4,
+          "total_ms": 1089.7,
+          "bytes": 396,
+          "headers": [
+            "cache-control: no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::hwwx4-1796967356139-2979cc2de7c4"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 854.6,
+          "total_ms": 856.9,
+          "bytes": 396,
+          "headers": [
+            "cache-control: no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::22ls2-1796967356464-9029ddafa8f7"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 924.5,
+          "total_ms": 924.7,
+          "bytes": 396,
+          "headers": [
+            "cache-control: no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::66j6n-1796967358027-fd4bc7a7392f"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 437.7,
+          "total_ms": 438,
+          "bytes": 396,
+          "headers": [
+            "cache-control: no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::5sw76-1796967358023-41d8523e4908"
+          ]
+        }
+      ],
+      "expected_statuses": [
+        200
+      ]
+    },
+    {
+      "name": "invitation_link_consent",
+      "path": "/r/kfEdgBdcl3M3sOeN",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 0,
+      "statuses": {
+        "302": 12
+      },
+      "p50_ms": 922,
+      "p95_ms": 1035.2,
+      "p99_ms": 1035.2,
+      "total_p50_ms": 922.2,
+      "total_p95_ms": 1035.3,
+      "total_p99_ms": 1035.3,
+      "bytes_p50": 0,
+      "server_timing": null,
+      "cache_control": [
+        "cache-control: no-store"
+      ],
+      "vercel_ids": [
+        "x-vercel-id: hnd1::iad1::smxck-1796967359761-8f98d59e6415",
+        "x-vercel-id: hnd1::iad1::q69kb-1796967359677-f8c85ffd0e2e",
+        "x-vercel-id: hnd1::iad1::hwwx4-1796967361545-c58f230de047",
+        "x-vercel-id: hnd1::iad1::fv4jq-1796967361313-f55a062e8f28",
+        "x-vercel-id: hnd1::iad1::nvsvz-1796967363260-37883f25ee27",
+        "x-vercel-id: hnd1::iad1::vgkr5-1796967363425-9c0f1ddd3640",
+        "x-vercel-id: hnd1::iad1::gnzxx-1796967365008-7a8063963077",
+        "x-vercel-id: hnd1::iad1::w2gf6-1796967365003-6c76e47fc3a4",
+        "x-vercel-id: hnd1::iad1::df4r7-1796967366661-c671a0d5eb9b",
+        "x-vercel-id: hnd1::iad1::22ls2-1796967366638-268cc9bd6676",
+        "x-vercel-id: hnd1::iad1::rdrrh-1796967368490-b0c188c2124a",
+        "x-vercel-id: hnd1::iad1::s8254-1796967368595-e342c6f2b9d9"
+      ],
+      "samples": [
+        {
+          "status": 302,
+          "ttfb_ms": 885.5,
+          "total_ms": 885.6,
+          "bytes": 0,
+          "headers": [
+            "cache-control: no-store",
+            "x-vercel-id: hnd1::iad1::smxck-1796967359761-8f98d59e6415"
+          ]
+        },
+        {
+          "status": 302,
+          "ttfb_ms": 926.8,
+          "total_ms": 927,
+          "bytes": 0,
+          "headers": [
+            "cache-control: no-store",
+            "x-vercel-id: hnd1::iad1::q69kb-1796967359677-f8c85ffd0e2e"
+          ]
+        },
+        {
+          "status": 302,
+          "ttfb_ms": 909.5,
+          "total_ms": 909.6,
+          "bytes": 0,
+          "headers": [
+            "cache-control: no-store",
+            "x-vercel-id: hnd1::iad1::hwwx4-1796967361545-c58f230de047"
+          ]
+        },
+        {
+          "status": 302,
+          "ttfb_ms": 1035.2,
+          "total_ms": 1035.3,
+          "bytes": 0,
+          "headers": [
+            "cache-control: no-store",
+            "x-vercel-id: hnd1::iad1::fv4jq-1796967361313-f55a062e8f28"
+          ]
+        },
+        {
+          "status": 302,
+          "ttfb_ms": 928.7,
+          "total_ms": 928.9,
+          "bytes": 0,
+          "headers": [
+            "cache-control: no-store",
+            "x-vercel-id: hnd1::iad1::nvsvz-1796967363260-37883f25ee27"
+          ]
+        },
+        {
+          "status": 302,
+          "ttfb_ms": 852,
+          "total_ms": 852,
+          "bytes": 0,
+          "headers": [
+            "cache-control: no-store",
+            "x-vercel-id: hnd1::iad1::vgkr5-1796967363425-9c0f1ddd3640"
+          ]
+        },
+        {
+          "status": 302,
+          "ttfb_ms": 922,
+          "total_ms": 922.2,
+          "bytes": 0,
+          "headers": [
+            "cache-control: no-store",
+            "x-vercel-id: hnd1::iad1::gnzxx-1796967365008-7a8063963077"
+          ]
+        },
+        {
+          "status": 302,
+          "ttfb_ms": 926.2,
+          "total_ms": 926.3,
+          "bytes": 0,
+          "headers": [
+            "cache-control: no-store",
+            "x-vercel-id: hnd1::iad1::w2gf6-1796967365003-6c76e47fc3a4"
+          ]
+        },
+        {
+          "status": 302,
+          "ttfb_ms": 987.8,
+          "total_ms": 987.9,
+          "bytes": 0,
+          "headers": [
+            "cache-control: no-store",
+            "x-vercel-id: hnd1::iad1::df4r7-1796967366661-c671a0d5eb9b"
+          ]
+        },
+        {
+          "status": 302,
+          "ttfb_ms": 988.9,
+          "total_ms": 989,
+          "bytes": 0,
+          "headers": [
+            "cache-control: no-store",
+            "x-vercel-id: hnd1::iad1::22ls2-1796967366638-268cc9bd6676"
+          ]
+        },
+        {
+          "status": 302,
+          "ttfb_ms": 894.4,
+          "total_ms": 894.5,
+          "bytes": 0,
+          "headers": [
+            "cache-control: no-store",
+            "x-vercel-id: hnd1::iad1::rdrrh-1796967368490-b0c188c2124a"
+          ]
+        },
+        {
+          "status": 302,
+          "ttfb_ms": 510.5,
+          "total_ms": 510.7,
+          "bytes": 0,
+          "headers": [
+            "cache-control: no-store",
+            "x-vercel-id: hnd1::iad1::s8254-1796967368595-e342c6f2b9d9"
+          ]
+        }
+      ],
+      "expected_statuses": [
+        302
+      ],
+      "expected_redirects": 12
+    },
+    {
+      "name": "affiliate_page_shell",
+      "path": "/partners",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 0,
+      "statuses": {
+        "200": 12
+      },
+      "p50_ms": 42,
+      "p95_ms": 235.4,
+      "p99_ms": 235.4,
+      "total_p50_ms": 46.4,
+      "total_p95_ms": 240,
+      "total_p99_ms": 240,
+      "bytes_p50": 26191,
+      "server_timing": "server-timing: catalogue;dur=12.4",
+      "cache_control": [
+        "cache-control: public, max-age=0"
+      ],
+      "vercel_ids": [
+        "x-vercel-id: hnd1::iad1::r74qf-1796967370143-5a3e04ccbf59",
+        "x-vercel-id: hnd1::iad1::smxck-1796967370131-aa2ffde61cc4",
+        "x-vercel-id: hnd1::iad1::tdfmh-1796967371276-5f6e9ba2142d",
+        "x-vercel-id: hnd1::iad1::pj2px-1796967371114-bee2a45f039a",
+        "x-vercel-id: hnd1::iad1::t8k87-1796967372043-00613e4bd406",
+        "x-vercel-id: hnd1::iad1::tdfmh-1796967372091-af0fa13ae7de",
+        "x-vercel-id: hnd1::iad1::66j6n-1796967372873-1efa6e3573a0",
+        "x-vercel-id: hnd1::iad1::tdfmh-1796967372909-5964cca84c36",
+        "x-vercel-id: hnd1::iad1::6rsk7-1796967373691-2606eb9e93be",
+        "x-vercel-id: hnd1::iad1::smxck-1796967373662-d92e84f85b3c",
+        "x-vercel-id: hnd1::iad1::dflv8-1796967374681-278e3f6b4bd8",
+        "x-vercel-id: hnd1::iad1::tdfmh-1796967374463-9e8d909200b1"
+      ],
+      "samples": [
+        {
+          "status": 200,
+          "ttfb_ms": 234.4,
+          "total_ms": 238.9,
+          "bytes": 26191,
+          "headers": [
+            "cache-control: public, max-age=0",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: catalogue;dur=12.4",
+            "x-vercel-id: hnd1::iad1::r74qf-1796967370143-5a3e04ccbf59"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 235.4,
+          "total_ms": 240,
+          "bytes": 26191,
+          "headers": [
+            "cache-control: public, max-age=0",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: catalogue;dur=14.4",
+            "x-vercel-id: hnd1::iad1::smxck-1796967370131-aa2ffde61cc4"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 35.7,
+          "total_ms": 41.2,
+          "bytes": 26191,
+          "headers": [
+            "cache-control: public, max-age=0",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: catalogue;dur=12.4",
+            "x-vercel-id: hnd1::iad1::tdfmh-1796967371276-5f6e9ba2142d"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 36.1,
+          "total_ms": 39.8,
+          "bytes": 26191,
+          "headers": [
+            "cache-control: public, max-age=0",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: catalogue;dur=12.4",
+            "x-vercel-id: hnd1::iad1::pj2px-1796967371114-bee2a45f039a"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 42,
+          "total_ms": 46.4,
+          "bytes": 26191,
+          "headers": [
+            "cache-control: public, max-age=0",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: catalogue;dur=12.4",
+            "x-vercel-id: hnd1::iad1::t8k87-1796967372043-00613e4bd406"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 41.9,
+          "total_ms": 46.4,
+          "bytes": 26191,
+          "headers": [
+            "cache-control: public, max-age=0",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: catalogue;dur=12.4",
+            "x-vercel-id: hnd1::iad1::tdfmh-1796967372091-af0fa13ae7de"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 37.9,
+          "total_ms": 42.5,
+          "bytes": 26191,
+          "headers": [
+            "cache-control: public, max-age=0",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: catalogue;dur=12.4",
+            "x-vercel-id: hnd1::iad1::66j6n-1796967372873-1efa6e3573a0"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 37.5,
+          "total_ms": 43.8,
+          "bytes": 26191,
+          "headers": [
+            "cache-control: public, max-age=0",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: catalogue;dur=12.4",
+            "x-vercel-id: hnd1::iad1::tdfmh-1796967372909-5964cca84c36"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 54.7,
+          "total_ms": 59.1,
+          "bytes": 26191,
+          "headers": [
+            "cache-control: public, max-age=0",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: catalogue;dur=12.4",
+            "x-vercel-id: hnd1::iad1::6rsk7-1796967373691-2606eb9e93be"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 47.4,
+          "total_ms": 53.1,
+          "bytes": 26191,
+          "headers": [
+            "cache-control: public, max-age=0",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: catalogue;dur=12.4",
+            "x-vercel-id: hnd1::iad1::smxck-1796967373662-d92e84f85b3c"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 53.5,
+          "total_ms": 57.1,
+          "bytes": 26191,
+          "headers": [
+            "cache-control: public, max-age=0",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: catalogue;dur=12.4",
+            "x-vercel-id: hnd1::iad1::dflv8-1796967374681-278e3f6b4bd8"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 67,
+          "total_ms": 71.4,
+          "bytes": 26191,
+          "headers": [
+            "cache-control: public, max-age=0",
+            "content-type: text/html; charset=utf-8",
+            "server-timing: catalogue;dur=12.4",
+            "x-vercel-id: hnd1::iad1::tdfmh-1796967374463-9e8d909200b1"
+          ]
+        }
+      ],
+      "expected_statuses": [
+        200
+      ]
+    },
+    {
+      "name": "auth_callback_shell",
+      "path": "/auth/callback",
+      "count": 12,
+      "concurrency": 2,
+      "errors": 0,
+      "statuses": {
+        "200": 12
+      },
+      "p50_ms": 216.9,
+      "p95_ms": 237,
+      "p99_ms": 237,
+      "total_p50_ms": 219.5,
+      "total_p95_ms": 239.5,
+      "total_p99_ms": 239.5,
+      "bytes_p50": 2983,
+      "server_timing": null,
+      "cache_control": [
+        "cache-control: private, no-store"
+      ],
+      "vercel_ids": [
+        "x-vercel-id: hnd1::iad1::q566v-1796967375483-ae519591dc23",
+        "x-vercel-id: hnd1::iad1::xdgf2-1796967375686-ad70cf6b80e2",
+        "x-vercel-id: hnd1::iad1::rmx77-1796967376819-8c419e89ec9d",
+        "x-vercel-id: hnd1::iad1::s8254-1796967376801-b295992ae34a",
+        "x-vercel-id: hnd1::iad1::df4r7-1796967377785-0a5baf36c2e4",
+        "x-vercel-id: hnd1::iad1::w2gf6-1796967377794-d50b26f258ea",
+        "x-vercel-id: hnd1::iad1::km5zq-1796967378713-7d9476d7b46f",
+        "x-vercel-id: hnd1::iad1::hww9j-1796967379008-fe6b42be618d",
+        "x-vercel-id: hnd1::iad1::w2gf6-1796967379939-de2c740f592c",
+        "x-vercel-id: hnd1::iad1::df4r7-1796967379949-c98a2c349ac6",
+        "x-vercel-id: hnd1::iad1::w2gf6-1796967381044-7abdc38ce20e",
+        "x-vercel-id: hnd1::iad1::xdgf2-1796967380910-d5a49a4c55dc"
+      ],
+      "samples": [
+        {
+          "status": 200,
+          "ttfb_ms": 221.5,
+          "total_ms": 221.7,
+          "bytes": 2983,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::q566v-1796967375483-ae519591dc23"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 198.7,
+          "total_ms": 201.1,
+          "bytes": 2983,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::xdgf2-1796967375686-ad70cf6b80e2"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 219.8,
+          "total_ms": 219.9,
+          "bytes": 2983,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::rmx77-1796967376819-8c419e89ec9d"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 219.7,
+          "total_ms": 222.3,
+          "bytes": 2983,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::s8254-1796967376801-b295992ae34a"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 214.4,
+          "total_ms": 216.9,
+          "bytes": 2983,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::df4r7-1796967377785-0a5baf36c2e4"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 211.9,
+          "total_ms": 216.5,
+          "bytes": 2983,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::w2gf6-1796967377794-d50b26f258ea"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 216.9,
+          "total_ms": 219.5,
+          "bytes": 2983,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::km5zq-1796967378713-7d9476d7b46f"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 226.5,
+          "total_ms": 228.8,
+          "bytes": 2983,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::hww9j-1796967379008-fe6b42be618d"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 237,
+          "total_ms": 239.5,
+          "bytes": 2983,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::w2gf6-1796967379939-de2c740f592c"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 227.5,
+          "total_ms": 229.7,
+          "bytes": 2983,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::df4r7-1796967379949-c98a2c349ac6"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 210.6,
+          "total_ms": 213.1,
+          "bytes": 2983,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::w2gf6-1796967381044-7abdc38ce20e"
+          ]
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 215,
+          "total_ms": 217.4,
+          "bytes": 2983,
+          "headers": [
+            "cache-control: private, no-store",
+            "content-type: text/html; charset=utf-8",
+            "x-vercel-id: hnd1::iad1::xdgf2-1796967380910-d5a49a4c55dc"
+          ]
+        }
+      ],
+      "expected_statuses": [
+        200
+      ]
+    }
+  ],
+  "limits": [
+    "Staging catalogue has no SEO-indexable products; product route uses the synthetic noindex/no-store fixture 990992. It measures SSR code and DB reads but not public product CDN cache behavior or representative public SEO content.",
+    "Vercel protection was bypassed for authenticated measurement via Vercel CLI; this does not test anonymous public accessibility.",
+    "12 observations per route make p95/p99 equal the maximum sample. No sustained capacity, browser CWV, mobile browser, or field LCP is certified.",
+    "At the time of this run the SSR function was in iad1 while the Staging Supabase project is in ap-northeast-1; the two slow uncached product reads are investigated in the hnd1 comparison evidence."
+  ],
+  "deployment_id": "dpl_22ou1gN1aqiAsLwLDt4TYwseNYNp",
+  "vercel_function_region": "iad1",
+  "staging_supabase_region": "ap-northeast-1"
+}
