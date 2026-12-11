@@ -12,6 +12,10 @@ Status: **DRAFT / NOT APPROVED**. These proposals are implementation inputs for 
 - Operations alert recipient: **welmes0001@gmail.com**, explicitly supplied by the user. Staging uses **WELMES Operations <alerts@welmes.business>**, from the Resend-verified `welmes.business` domain. Matching opened/resolved delivery IDs were observed in that Gmail inbox. The Resend credential is stored only in staging Supabase Secrets. Backup ownership and incident response times still require an operations decision.
 - The user reconfirmed receipt of the prior test messages in this continuation. Inbox configuration and staging delivery/actual receipt are **complete**; no new test email or recipient setup is required. The authenticated staging admin smoke also showed the existing opened/resolved delivery and receipt timestamps. Remaining operations decisions concern named primary/backup, coverage and escalation. GitHub's independent external watchdog execution/notification verification remains a separate open item.
 
+## Latest operations evidence
+
+The new external Watchdog sender key is Sending-access only for welmes.business and stored in GitHub Secrets; no existing mail credentials changed. Real external opened/resolved alerts reached operator Gmail, duplicate suppression and incident close passed. Native scheduled-run evidence is still missing and is not approved by receipt of dispatch alarms. Appoint primary/backup/escalation; human legal/privacy/tax/business approvals remain pending.
+
 ## Decisions requiring accountable approval
 
 | Decision | Proposed behavior | Accountable owner | Evidence document | Effective date | Unresolved exceptions | State |

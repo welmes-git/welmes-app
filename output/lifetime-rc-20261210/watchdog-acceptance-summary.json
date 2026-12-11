@@ -1,0 +1,92 @@
+{
+  "observed_at": "2026-12-11T12:16:25.359Z",
+  "status": "PARTIAL ACCEPTANCE — actual alert/dedup/recovery path accepted; native GitHub schedule NOT ACCEPTED",
+  "resend_key": {
+    "id": "c5845d07-1b32-4dab-b8ea-392b58069a2c",
+    "name": "WELMES external watchdog 2026-12-11",
+    "permission": "Sending access",
+    "domain": "welmes.business",
+    "secure_store": "GitHub Secret WELMES_WATCHDOG_RESEND_API_KEY",
+    "existing_keys_unchanged": true,
+    "existing_mail_system_unchanged": true,
+    "raw_key_in_chat_log_git": false,
+    "temporary_key_files_removed": true
+  },
+  "real_github_runs": {
+    "first_fault_no_mail": 48776942212,
+    "second_fault_opened_mail": 48777137810,
+    "third_fault_duplicate_suppressed": 48777352316,
+    "first_healthy_no_recovery_mail": 48777559009,
+    "second_healthy_recovery_mail": 48777756907,
+    "third_healthy_incident_cleared": 48778123011,
+    "all_event_type": "workflow_dispatch; never relabelled as schedule"
+  },
+  "incident": "6bb55dc1-f745-4803-84c9-a44be4e2fee8",
+  "mail": {
+    "recipient": "welmes0001@gmail.com",
+    "opened_message_id": "1a264f2fe4eb326c",
+    "opened_at": "2026-12-11T11:52:55+00:00",
+    "resolved_message_id": "1a264f6d38ba5d13",
+    "resolved_at": "2026-12-11T11:57:06+00:00",
+    "opened_count": 1,
+    "resolved_count": 1,
+    "resend_delivered": true,
+    "gmail_inbox_received": true,
+    "human_acknowledgement": false
+  },
+  "native_schedule": {
+    "workflow_id": 449633386,
+    "state": "active",
+    "default_branch": "main",
+    "cron": "4-59/5 * * * *",
+    "schedule_configuration_commit": "1d4dcb14368adeb97746eca711cbd03256341348",
+    "native_schedule_run_count": 0,
+    "runs": [],
+    "status": "NOT ACCEPTED — no native schedule event emitted; dispatch runs cannot substitute"
+  },
+  "self_monitoring": {
+    "independent_supabase_observer_stale_schedule_detected": true,
+    "actual_operator_inbox_alert_received": true,
+    "message_id": "1a264e2a6733ce1c",
+    "at": "2026-12-11T11:35:04+00:00",
+    "open_schedule_alert_intentionally_not_cleared": true
+  },
+  "operational_checks": {
+    "workflow_default_main_active": true,
+    "enabled_variable": "true",
+    "synthetic_staging_drill_final": "false",
+    "production_healthy_during_all_drills": true,
+    "no_service_fault_injected": true,
+    "no_new_app_code": true,
+    "no_full_regression_repeated": true,
+    "existing_713_and_ssr14_evidence_reused": true
+  },
+  "production": {
+    "id": "dpl_8gaCLeEhrWQ5RR7DCv6AGJv8YX3i",
+    "sha": "1d4dcb14368adeb97746eca711cbd03256341348",
+    "state": "READY",
+    "target": "production"
+  },
+  "business_flags": {
+    "lifetime_acquisition": false,
+    "invitation_links": false,
+    "payout_requests": false,
+    "lifetime_rate_boundary_started": null,
+    "referrals": 0,
+    "ledger_rows": 0,
+    "orders": 13,
+    "members": 31
+  },
+  "remaining_acceptance_blocker": "GitHub native scheduler emitted no event=schedule despite active default main5min schedule, explicit enablement, successful dispatch, and one staggered schedule re-registration. No additional code/test phase added. First actual normal native schedule run and observer recovery still required; manual run cannot pass this gate.",
+  "launch": "DISABLED — law/privacy/Pilot approvals remain separate",
+  "first_payout": "NO GO — DEFERRED — FIRST PAYOUT GATE",
+  "evidence": [
+    "watchdog-acceptance-key-and-start.json",
+    "watchdog-acceptance-drill-runs.json",
+    "watchdog-acceptance-mail-receipts.json",
+    "watchdog-acceptance-mime-confirmation.json",
+    "watchdog-acceptance-native-schedule-final.json",
+    "watchdog-acceptance-native-scheduler-observer.json",
+    "watchdog-acceptance-production-state.json"
+  ]
+}

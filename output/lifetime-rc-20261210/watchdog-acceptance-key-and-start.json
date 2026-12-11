@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-12-11T11:51:24.778Z",
+  "key": {
+    "name": "WELMES external watchdog 2026-12-11",
+    "id": "c5845d07-1b32-4dab-b8ea-392b58069a2c",
+    "permission": "Sending access",
+    "domain": "welmes.business",
+    "github_secret": "WELMES_WATCHDOG_RESEND_API_KEY",
+    "secret_updated_at": "2026-12-11T11:50:03Z",
+    "secret_logged": false,
+    "existing_keys_untouched": true
+  },
+  "workflow_enabled": true,
+  "activation": "true",
+  "staging_synthetic_drill": true,
+  "production_probe_unchanged": true,
+  "initial_run_ids": [
+    48776942212,
+    48766829170
+  ],
+  "temporary_key_files_removed": true,
+  "persistent_location": "GitHub repository Secret WELMES_WATCHDOG_RESEND_API_KEY; Resend retains provider key; no key in Git/log/chat",
+  "ui_scope_after_creation": {
+    "permission": "Sending access",
+    "domain": "welmes.business",
+    "uses_observed": 2
+  },
+  "existing_resend_keys_and_mail_system_untouched": true,
+  "safe_drill_variable_final": "false",
+  "schedule_reregistered_commit": "1d4dcb14368adeb97746eca711cbd03256341348",
+  "schedule": "4-59/5 * * * *",
+  "reregister_reason": "Native schedule event not emitted despite active default-branch workflow/manual success; only staggered schedule registration was changed, no app code."
+}

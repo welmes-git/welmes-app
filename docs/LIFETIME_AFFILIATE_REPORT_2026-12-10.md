@@ -1,5 +1,26 @@
 # WELMES Lifetime Affiliate — Final Release Candidate Readiness
 
+## Watchdog key and real alarm acceptance — 2026-12-11 latest
+
+A new Resend key **WELMES external watchdog2026-12-11**, ID c5845d07-1b32-4dab-b8ea-392b58069a2c, was created after explicit user approval with **Sending access**, domain restricted to **welmes.business**. It is registered only as GitHub Secret **WELMES_WATCHDOG_RESEND_API_KEY**. Existing Resend keys and existing email systems were not modified. Raw key was never printed in chat/log/Git; transient transfer files were deleted.
+
+The real GitHub Staging-only synthetic verdict drill proved: first failure48776942212 no email; second failure48777137810 opened one incident/mail; third failure48777352316 same incident with notification:null; first recovery48777559009 no resolved email; second recovery48777756907 resolved email; third healthy48778123011 cleared the incident. Production probes stayed healthy throughout and no service outage, signup, order, payment or finance event was created. Incident6bb55dc1-f745-4803-84c9-a44be4e2fee8 has exactly one opened and one resolved email. Resend Delivered and actual Gmail INBOX receipt were confirmed at11:52:55Z and11:57:06Z. Gmail receipt does not claim a human has read/acknowledged the messages.
+
+**Alert/dedup/recovery path ACCEPTED; native scheduling NOT ACCEPTED.** GitHub native event=schedule count is still0 despite active default-main workflow, ENABLED=true, successful dispatch runs and one staggered4-59/5UTC cron re-registration. Manual dispatch is never labelled scheduled. The independent Supabase observer correctly detected missing native schedule and sent external_watchdog_schedule_stale to the operator Gmail at11:35:04Z; the open scheduler alert is preserved until actual native recovery. No further application development/full regression was performed.
+
+The staggered-cron-only commit1d4dcb14368adeb97746eca711cbd03256341348 is live Production dpl_8gaCLeEhrWQ5RR7DCv6AGJv8YX3i READY; app/api/server/src/public/package/config files remain byte-identical to approved RCc5c6ec3. New acquisition/invitation/payout requests remain false, boundary=NULL, referral0/ledger0, orders13/members31 preserved. Staging drill variable is false.
+
+Remaining requirements before legal/privacy-approved limited Pilot:
+
+- First actual healthy native GitHub schedule and independent observer recovery; named primary/backup response/escalation.
+- Named legal/privacy/tax review, effective terms/privacy version/date, countries, disclosure, retention/deletion/cross-border handling and existing rights on account/program termination.
+- Business/finance approval for return hold, partner tax/receiving-account clearance and the forward eligible-product100bps boundary; historic rates/ledger untouched.
+- Explicit Pilot account/country/exposure/stop conditions and reconciliation signoff. Acquisition flags are global; do not claim an internal-buyer allowlist exists.
+- Existing public/CDN freshness and initial capacity acceptance remains before broad public use. No new broad performance phase is introduced.
+- Actual payout stays **NO GO — DEFERRED — FIRST PAYOUT GATE**, requiring normally dated Hosted month-close/no-transfer payout/refund-after-payout after2027-01-01 before any funds.
+
+[Acceptance evidence](../output/lifetime-rc-20261210/watchdog-acceptance-summary.json), [real runs](../output/lifetime-rc-20261210/watchdog-acceptance-drill-runs.json), [Gmail/provider receipts](../output/lifetime-rc-20261210/watchdog-acceptance-mail-receipts.json), [native scheduler status](../output/lifetime-rc-20261210/watchdog-acceptance-native-schedule-final.json).
+
 ## Actual Production deployment — latest execution result
 
 **DEPLOYED.** Approved RC **c5c6ec354689867726f7b0e85151581e30af031d** was fast-forwarded to remote main and deployed as Vercel **dpl_3rp2QnoFG2JzKt4hDZkk1g2QLwb4**, READY. Subsequent authorized Watchdog-only configuration commit **6209b220c5db796ff3777634d15d5d2813dce353** is current remote main/current Production **dpl_E8RNYJbNUJpZp1445yC8khTT28XU**, READY, at www.welmes.business. The later commit changes only the GitHub workflow, external-monitor scripts and boundary tests; api/server/src/public/package/vercel configuration files match the approved RC. Original local main worktree/index and four staged migration renames are preserved.
@@ -10,7 +31,7 @@ Exactly **20270114–20270120 (7 migrations)** applied in one reviewed Productio
 
 Production Affiliate Edge Worker was deployed from existing RC code with a unique Production worker secret;5-minute Worker and monitor schedules have real succeeded cron runs and health200. Initial claimed/processed0. No financial event or customer-mail outbox was processed. GitHub external Watchdog workflow449633386 is active on main with Production/Staging target-bound credentials and5-minute cron; manual run48766829170 passed all3health probes for each environment. Native GitHub schedule run is not yet observed. Supabase independently checks GitHub latest run/schedule every10minutes and will alert via existing operations mail on45-minute execution or60-minute native schedule staleness, with1-hour startup grace.
 
-**External alert acceptance is not complete:** creating a new Resend Sending-access key restricted to welmes.business is at the final browser confirmation step. Chrome security instructions require action-time confirmation for new security-sensitive credentials; a concise request is pending. No key was created, no external opened/resolved test mail sent, and no inbox receipt is claimed. Customer-side service faults are not injected; planned fault verdict drill is Staging-only.
+**Superseded key checkpoint:** the user subsequently approved the restricted key; it is now created/stored securely and real opened/resolved Gmail receipt+duplicate suppression+incident close passed. See the latest Watchdog acceptance section above. Native GitHub schedule remains the only unaccepted execution gate; no customer-service fault was injected.
 
 The automatic GitHub push CI ran npm run verify successfully. Its separate broad browser-audit stage failed on Vite fixture startup timeouts. Existing713/14evidence is reused and live Production browser Smoke passes; no full regression rerun or unrelated application fixes were introduced. Watchdog targeted tests14/14pass.
 

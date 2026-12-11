@@ -1,0 +1,37 @@
+{
+  "observed_at": "2026-12-11T12:16:25.359Z",
+  "native_scheduler": {
+    "workflow_id": 449633386,
+    "state": "active",
+    "default_branch": "main",
+    "cron": "4-59/5 * * * *",
+    "schedule_configuration_commit": "1d4dcb14368adeb97746eca711cbd03256341348",
+    "native_schedule_run_count": 0,
+    "runs": [],
+    "status": "NOT ACCEPTED — no native schedule event emitted; dispatch runs cannot substitute"
+  },
+  "variables": [
+    {
+      "name": "WELMES_AFFILIATE_WATCHDOG_ENABLED",
+      "value": "true"
+    },
+    {
+      "name": "WELMES_AFFILIATE_WATCHDOG_STAGING_DRILL",
+      "value": "false"
+    }
+  ],
+  "resend_secret": [
+    {
+      "name": "WELMES_WATCHDOG_RESEND_API_KEY",
+      "updated_at": "2026-12-11T11:50:03Z"
+    }
+  ],
+  "live_deployment": {
+    "id": "dpl_8gaCLeEhrWQ5RR7DCv6AGJv8YX3i",
+    "sha": "1d4dcb14368adeb97746eca711cbd03256341348",
+    "state": "READY",
+    "target": "production"
+  },
+  "app_code_unchanged_from_approved_rc": true,
+  "no_full_regression_repeated": true
+}

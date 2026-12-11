@@ -8,10 +8,10 @@
     "sha": "c5c6ec354689867726f7b0e85151581e30af031d"
   },
   "actual_production_deployment": {
-    "id": "dpl_E8RNYJbNUJpZp1445yC8khTT28XU",
+    "id": "dpl_8gaCLeEhrWQ5RR7DCv6AGJv8YX3i",
     "url": "welmes-3lvpr0oef-welmes0001-8815s-projects.vercel.app",
     "state": "READY",
-    "sha": "6209b220c5db796ff3777634d15d5d2813dce353",
+    "sha": "1d4dcb14368adeb97746eca711cbd03256341348",
     "target": "production",
     "aliases": [
       "www.welmes.business",
@@ -21,7 +21,7 @@
       "welmes-app-git-main-welmes0001-8815s-projects.vercel.app"
     ]
   },
-  "watchdog_configuration_commit": "6209b220c5db796ff3777634d15d5d2813dce353",
+  "watchdog_configuration_commit": "1d4dcb14368adeb97746eca711cbd03256341348",
   "watchdog_changes_scope": "Only workflows/scripts/watchdog unit test target configuration and safe Staging synthetic verdict drill; no api/server/src/public/package/vercel app code changes from approved RC",
   "repository": {
     "name": "welmes-git/welmes-app",
@@ -69,9 +69,18 @@
     "manual_run_id": 48766829170,
     "manual_run_result": "success for production/staging3checks",
     "scheduled_event_observed": false,
-    "alert_email": "Not yet sent: sending-only welmes.business key creation awaits per-action user confirmation under Chrome security policy",
-    "external_alert_acceptance": "NOT ACCEPTED",
-    "new_key_creation_ui": "Name WELMES external watchdog2026-12-11, Sending access, welmes.business domain; not yet created"
+    "alert_email": "Actual opened and resolved Gmail inbox receipts verified;1each; no duplicate",
+    "external_alert_acceptance": "ALERT PATH ACCEPTED; native scheduling not accepted",
+    "new_key_creation_ui": "Name WELMES external watchdog2026-12-11, Sending access, welmes.business domain; not yet created",
+    "key_created": true,
+    "key_permission": "Sending access",
+    "key_domain": "welmes.business",
+    "key_secret_registered": true,
+    "actual_opened_and_resolved_mail_inbox_receipts": true,
+    "duplicate_alarm_suppression_verified": true,
+    "schedule": "4-59/5 * * * *",
+    "schedule_reregistered_commit": "1d4dcb14368adeb97746eca711cbd03256341348",
+    "evidence": "watchdog-acceptance-summary.json"
   },
   "ci": {
     "automatic_github_push_run": 48760069159,
@@ -108,8 +117,8 @@
   },
   "rollback": "Not required; preserve additive schema/relationships/ledger. Previous active deployment dpl_HnqViYdcFvyg3mtDVarguWNcxCrZ retained as compatible code rollback target; acquisition/payoutOFF.",
   "remaining_launch_gates": [
-    "External watchdog actual scheduled success + fault/dedup/recovery/operator inbox receipts",
-    "Approved sending-only mail key and named primary/backup/escalation",
+    "First normal native GitHub scheduled run; actual fault/dedup/recovery/operator inbox receipts passed, independent schedule-stale alert received",
+    "Named primary/backup operator response and escalation; legal/privacy/tax approvals and global-flag Pilot scope approval",
     "Legal/privacy/tax/country/return hold/Lifetime-forward-product100bps approvals",
     "Controlled pilot approval and scope: acquisition flags global; no buyer-only allowlist claimed",
     "Representative public indexable Staging/CDN/capacity acceptance before broad launch",

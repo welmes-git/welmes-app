@@ -1,0 +1,58 @@
+{
+  "observed_at": "2026-12-11T12:03:47.104Z",
+  "source": "Independent Supabase-native scheduled GitHub observer; Production read-only check",
+  "data": [
+    {
+      "x": {
+        "cron_runs": [
+          {
+            "job": "welmes-external-watchdog-check",
+            "start": "2026-12-11T12:03:00.566042+00:00",
+            "status": "succeeded"
+          },
+          {
+            "job": "welmes-external-watchdog-request",
+            "start": "2026-12-11T12:01:00.139829+00:00",
+            "status": "succeeded"
+          },
+          {
+            "job": "welmes-external-watchdog-check",
+            "start": "2026-12-11T11:53:00.316495+00:00",
+            "status": "succeeded"
+          },
+          {
+            "job": "welmes-external-watchdog-request",
+            "start": "2026-12-11T11:51:00.079059+00:00",
+            "status": "succeeded"
+          }
+        ],
+        "observed_at": "2026-12-11T12:03:45.527298+00:00",
+        "github_observer": {
+          "scope": "Independent Supabase observer of GitHub scheduler and workflow result",
+          "healthy": false,
+          "latest_at": "2026-12-11T11:59:19Z",
+          "http_status": 200,
+          "observed_at": "2026-12-11T12:03:00.565987+00:00",
+          "scheduled_at": null,
+          "latest_run_id": "48778123011",
+          "latest_conclusion": "success"
+        },
+        "scheduler_alerts": [
+          {
+            "status": "open",
+            "opened_at": "2026-12-11T11:33:00.385853+00:00",
+            "resolved_at": null
+          }
+        ],
+        "scheduler_deliveries": [
+          {
+            "kind": "opened",
+            "status": "sent",
+            "received_at": null,
+            "provider_reference": "01a264e2-a14b-7a53-b1f9-8c9b55a51803"
+          }
+        ]
+      }
+    }
+  ]
+}

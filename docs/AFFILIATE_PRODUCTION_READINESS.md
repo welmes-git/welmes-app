@@ -1,8 +1,12 @@
 # WELMES Partners Phase II production readiness
 
+## Latest Watchdog acceptance — 2026-12-11
+
+Restricted Sending-access/welmes.business key and GitHub Secret are configured; existing keys untouched. Actual opened/resolved Gmail INBOX receipts, repeated-fault dedup and recovery/incident close passed. Production probes remain healthy and all new referral/invitation/payout flagsOFF. Native GitHub schedule event still0: final Watchdog scheduling acceptance is **NOT ACCEPTED**, with independent missing-schedule alert delivered. No app changes/full regression repeated. Commercial Launch remains **NO GO**; law/privacy/business/Pilot approval gates remain. [Summary](../output/lifetime-rc-20261210/watchdog-acceptance-summary.json).
+
 ## Actual deployment status — 2026-12-11
 
-Deployment Readiness **GO**; Production **DEPLOYED**, actual SHA6209b220c5db796ff3777634d15d5d2813dce353, Vercel dpl_E8RNYJbNUJpZp1445yC8khTT28XU READY. Approved RCc5c6ec3 application files remain identical; later commit is external-Watchdog configuration only. Seven migrations applied atomically, data/finance preserved, acquisition/invitation/payoutOFF. Core limited read-only Smoke **PASS**. Commercial Launch Readiness **NO GO**, launch **DISABLED**; First Payout **NO GO — DEFERRED — FIRST PAYOUT GATE**. External Watchdog manual run succeeds and schedule enabled; native schedule/mail fault+recovery receipt not yet accepted. Legal/privacy/pilot/capacity gates remain. Latest Lifetime report/manifest supersede the older statuses below.
+Deployment Readiness **GO**; Production **DEPLOYED**, actual SHA1d4dcb14368adeb97746eca711cbd03256341348, Vercel dpl_8gaCLeEhrWQ5RR7DCv6AGJv8YX3i READY. Approved RCc5c6ec3 application files remain identical; later commit is external-Watchdog configuration only. Seven migrations applied atomically, data/finance preserved, acquisition/invitation/payoutOFF. Core limited read-only Smoke **PASS**. Commercial Launch Readiness **NO GO**, launch **DISABLED**; First Payout **NO GO — DEFERRED — FIRST PAYOUT GATE**. External fault/dedup/recovery and Gmail receipts pass; native schedule event is still absent and not accepted. Legal/privacy/pilot/capacity gates remain. Latest Lifetime report/manifest supersede the older statuses below.
 
 ## 2026-12-11 Commercial readiness update
 

@@ -1,0 +1,87 @@
+{
+  "observed_at": "2026-12-11T12:07:29.116Z",
+  "opened": [
+    {
+      "id": "1a264f2fe4eb326c",
+      "internal_date": "1796989975000",
+      "headers": [
+        {
+          "name": "From",
+          "value": "WELMES Operations <alerts@welmes.business>"
+        },
+        {
+          "name": "To",
+          "value": "welmes0001@gmail.com"
+        },
+        {
+          "name": "Subject",
+          "value": "[WELMES staging watchdog] opened"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<010601a264f2fbcf-115043e5-77cb-4c39-a803-5002592ec16e-000000@ap-northeast-1.amazonses.com>"
+        },
+        {
+          "name": "Date",
+          "value": "Fri, 11 Dec 2026 11:52:55 +0000"
+        }
+      ],
+      "snippet": "Independent GitHub watchdog: opened Incident: 6bb55dc1-f745-4803-84c9-a44be4e2fee8 Opened: 2026-12-11T11:52:55.080Z worker_and_financial_integrity: healthy website: WATCHDOG_SYNTHETIC_STAGING_DRILL"
+    }
+  ],
+  "resolved": [
+    {
+      "id": "1a264f6d38ba5d13",
+      "internal_date": "1796990226000",
+      "headers": [
+        {
+          "name": "From",
+          "value": "WELMES Operations <alerts@welmes.business>"
+        },
+        {
+          "name": "To",
+          "value": "welmes0001@gmail.com"
+        },
+        {
+          "name": "Subject",
+          "value": "[WELMES staging watchdog] resolved"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<010601a264f6cf80-77547fd4-eca9-4478-9d28-c1b127f76b61-000000@ap-northeast-1.amazonses.com>"
+        },
+        {
+          "name": "Date",
+          "value": "Fri, 11 Dec 2026 11:57:06 +0000"
+        }
+      ],
+      "snippet": "Independent GitHub watchdog: resolved Incident: 6bb55dc1-f745-4803-84c9-a44be4e2fee8 Opened: 2026-12-11T11:52:55.080Z worker_and_financial_integrity: healthy website: healthy auth_configuration:"
+    }
+  ],
+  "inbox_receipts": [
+    {
+      "id": "1a264f6d38ba5d13",
+      "subject": "[WELMES staging watchdog] resolved",
+      "timestamp": "2026-12-11T11:57:06+00:00",
+      "inbox": true,
+      "from": "WELMES Operations alerts@welmes.business",
+      "to": [
+        "welmes0001@gmail.com"
+      ],
+      "thread": "1a264f6d38ba5d13"
+    },
+    {
+      "id": "1a264f2fe4eb326c",
+      "subject": "[WELMES staging watchdog] opened",
+      "timestamp": "2026-12-11T11:52:55+00:00",
+      "inbox": true,
+      "from": "WELMES Operations alerts@welmes.business",
+      "to": [
+        "welmes0001@gmail.com"
+      ],
+      "thread": "1a264f2fe4eb326c"
+    }
+  ],
+  "operator_human_acknowledgement": false,
+  "mailbox_receipt_verified": true
+}

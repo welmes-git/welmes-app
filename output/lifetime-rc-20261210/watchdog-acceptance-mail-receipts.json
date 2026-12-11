@@ -1,0 +1,52 @@
+{
+  "observed_at": "2026-12-11T12:02:13.261Z",
+  "source": "Connected Gmail, recipient welmes0001@gmail.com",
+  "mailbox_receipt_confirmed": true,
+  "human_acknowledgement": false,
+  "incident": "6bb55dc1-f745-4803-84c9-a44be4e2fee8",
+  "messages": [
+    {
+      "id": "1a264f6d38ba5d13",
+      "thread_id": "1a264f6d38ba5d13",
+      "subject": "[WELMES staging watchdog] resolved",
+      "from": "WELMES Operations alerts@welmes.business",
+      "to": [
+        "welmes0001@gmail.com"
+      ],
+      "timestamp": "2026-12-11T11:57:06+00:00",
+      "inbox": true,
+      "snippet": "Independent GitHub watchdog: resolved Incident: 6bb55dc1-f745-4803-84c9-a44be4e2fee8 Opened: 2026-12-11T11:52:55.080Z worker_and_financial_integrity: healthy website: healthy auth_configuration:",
+      "link": "https://mail.google.com/mail/u/?authuser=welmes0001%40gmail.com#all/1a264f6d38ba5d13"
+    },
+    {
+      "id": "1a264f2fe4eb326c",
+      "thread_id": "1a264f2fe4eb326c",
+      "subject": "[WELMES staging watchdog] opened",
+      "from": "WELMES Operations alerts@welmes.business",
+      "to": [
+        "welmes0001@gmail.com"
+      ],
+      "timestamp": "2026-12-11T11:52:55+00:00",
+      "inbox": true,
+      "snippet": "Independent GitHub watchdog: opened Incident: 6bb55dc1-f745-4803-84c9-a44be4e2fee8 Opened: 2026-12-11T11:52:55.080Z worker_and_financial_integrity: healthy website: WATCHDOG_SYNTHETIC_STAGING_DRILL",
+      "link": "https://mail.google.com/mail/u/?authuser=welmes0001%40gmail.com#all/1a264f2fe4eb326c"
+    }
+  ],
+  "provider_receipts": [
+    {
+      "kind": "opened",
+      "id": "01a264f2-faa0-7891-aedd-86f4049e71fb",
+      "status": "Delivered"
+    },
+    {
+      "kind": "resolved",
+      "id": "01a264f6-ce27-7a74-b717-f18abe2bdf9f",
+      "status": "Delivered"
+    }
+  ],
+  "duplicate_alarm_observation": "Third Staging fault run48777352316 kept same incident, notification:null; mailbox has1opened/1resolved only",
+  "limits": [
+    "Mailbox receipt verified without changing Gmail read/acknowledgement state.",
+    "Native GitHub cron event is a separate pending gate."
+  ]
+}

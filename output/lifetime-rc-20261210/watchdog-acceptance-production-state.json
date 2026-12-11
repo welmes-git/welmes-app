@@ -1,0 +1,45 @@
+{
+  "observed_at": "2026-12-11T12:17:03.220Z",
+  "scope": "Final read-only Production state; no customer or finance writes",
+  "rows": [
+    {
+      "evidence": {
+        "flags": {
+          "applications": false,
+          "program_public": false,
+          "payout_requests": false,
+          "invitation_links": false,
+          "lifetime_acquisition": false,
+          "lifetime_boundary_started": null
+        },
+        "ledger": {
+          "net": 0,
+          "count": 0
+        },
+        "orders": 13,
+        "worker": {
+          "due_count": 0,
+          "observed_at": "2026-12-11T12:17:03.030958+00:00",
+          "oldest_due_at": null,
+          "exhausted_count": 0,
+          "last_success_at": "2026-12-11T12:15:02.517208+00:00",
+          "batch_mismatch_count": 0,
+          "consecutive_failures": 0
+        },
+        "members": 31,
+        "observer": {
+          "scope": "Independent Supabase observer of GitHub scheduler and workflow result",
+          "healthy": false,
+          "latest_at": "2026-12-11T11:59:19Z",
+          "http_status": 200,
+          "observed_at": "2026-12-11T12:13:00.12696+00:00",
+          "scheduled_at": null,
+          "latest_run_id": "48778123011",
+          "latest_conclusion": "success"
+        },
+        "referrals": 0,
+        "observed_at": "2026-12-11T12:17:03.038271+00:00"
+      }
+    }
+  ]
+}

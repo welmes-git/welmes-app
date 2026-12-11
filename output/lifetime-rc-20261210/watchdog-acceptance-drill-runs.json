@@ -1,0 +1,332 @@
+{
+  "observed_at": "2026-12-11T12:01:40.281Z",
+  "scope": "Real GitHub dispatch executions with Staging-only synthetic failure verdict; no application outage or financial mutations",
+  "key_id": "c5845d07-1b32-4dab-b8ea-392b58069a2c",
+  "domain": "welmes.business",
+  "permission": "Sending access",
+  "secret_name": "WELMES_WATCHDOG_RESEND_API_KEY",
+  "runs": [
+    {
+      "id": 48776942212,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-11T11:51:24Z",
+      "url": "https://github.com/welmes-git/welmes-app/actions/runs/48776942212",
+      "head_sha": "6209b220c5db796ff3777634d15d5d2813dce353",
+      "results": [
+        {
+          "environment": "staging",
+          "healthy": false,
+          "checks": [
+            {
+              "name": "worker_and_financial_integrity",
+              "healthy": true
+            },
+            {
+              "name": "website",
+              "healthy": false,
+              "error_code": "WATCHDOG_SYNTHETIC_STAGING_DRILL"
+            },
+            {
+              "name": "auth_configuration",
+              "healthy": true
+            }
+          ],
+          "incident": null,
+          "notification": null
+        },
+        {
+          "environment": "production",
+          "healthy": true,
+          "checks": [
+            {
+              "name": "worker_and_financial_integrity",
+              "healthy": true
+            },
+            {
+              "name": "website",
+              "healthy": true
+            },
+            {
+              "name": "auth_configuration",
+              "healthy": true
+            }
+          ],
+          "incident": null,
+          "notification": null
+        }
+      ]
+    },
+    {
+      "id": 48777137810,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-11T11:52:42Z",
+      "url": "https://github.com/welmes-git/welmes-app/actions/runs/48777137810",
+      "head_sha": "6209b220c5db796ff3777634d15d5d2813dce353",
+      "results": [
+        {
+          "environment": "staging",
+          "healthy": false,
+          "checks": [
+            {
+              "name": "worker_and_financial_integrity",
+              "healthy": true
+            },
+            {
+              "name": "website",
+              "healthy": false,
+              "error_code": "WATCHDOG_SYNTHETIC_STAGING_DRILL"
+            },
+            {
+              "name": "auth_configuration",
+              "healthy": true
+            }
+          ],
+          "incident": "6bb55dc1-f745-4803-84c9-a44be4e2fee8",
+          "notification": "opened"
+        },
+        {
+          "environment": "production",
+          "healthy": true,
+          "checks": [
+            {
+              "name": "worker_and_financial_integrity",
+              "healthy": true
+            },
+            {
+              "name": "website",
+              "healthy": true
+            },
+            {
+              "name": "auth_configuration",
+              "healthy": true
+            }
+          ],
+          "incident": null,
+          "notification": null
+        }
+      ]
+    },
+    {
+      "id": 48777352316,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-11T11:54:08Z",
+      "url": "https://github.com/welmes-git/welmes-app/actions/runs/48777352316",
+      "head_sha": "6209b220c5db796ff3777634d15d5d2813dce353",
+      "results": [
+        {
+          "environment": "production",
+          "healthy": true,
+          "checks": [
+            {
+              "name": "worker_and_financial_integrity",
+              "healthy": true
+            },
+            {
+              "name": "website",
+              "healthy": true
+            },
+            {
+              "name": "auth_configuration",
+              "healthy": true
+            }
+          ],
+          "incident": null,
+          "notification": null
+        },
+        {
+          "environment": "staging",
+          "healthy": false,
+          "checks": [
+            {
+              "name": "worker_and_financial_integrity",
+              "healthy": true
+            },
+            {
+              "name": "website",
+              "healthy": false,
+              "error_code": "WATCHDOG_SYNTHETIC_STAGING_DRILL"
+            },
+            {
+              "name": "auth_configuration",
+              "healthy": true
+            }
+          ],
+          "incident": "6bb55dc1-f745-4803-84c9-a44be4e2fee8",
+          "notification": null
+        }
+      ]
+    },
+    {
+      "id": 48777559009,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T11:55:30Z",
+      "url": "https://github.com/welmes-git/welmes-app/actions/runs/48777559009",
+      "head_sha": "6209b220c5db796ff3777634d15d5d2813dce353",
+      "results": [
+        {
+          "environment": "production",
+          "healthy": true,
+          "checks": [
+            {
+              "name": "worker_and_financial_integrity",
+              "healthy": true
+            },
+            {
+              "name": "website",
+              "healthy": true
+            },
+            {
+              "name": "auth_configuration",
+              "healthy": true
+            }
+          ],
+          "incident": null,
+          "notification": null
+        },
+        {
+          "environment": "staging",
+          "healthy": true,
+          "checks": [
+            {
+              "name": "worker_and_financial_integrity",
+              "healthy": true
+            },
+            {
+              "name": "website",
+              "healthy": true
+            },
+            {
+              "name": "auth_configuration",
+              "healthy": true
+            }
+          ],
+          "incident": "6bb55dc1-f745-4803-84c9-a44be4e2fee8",
+          "notification": null
+        }
+      ]
+    },
+    {
+      "id": 48777756907,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T11:56:50Z",
+      "url": "https://github.com/welmes-git/welmes-app/actions/runs/48777756907",
+      "head_sha": "6209b220c5db796ff3777634d15d5d2813dce353",
+      "results": [
+        {
+          "environment": "staging",
+          "healthy": true,
+          "checks": [
+            {
+              "name": "worker_and_financial_integrity",
+              "healthy": true
+            },
+            {
+              "name": "website",
+              "healthy": true
+            },
+            {
+              "name": "auth_configuration",
+              "healthy": true
+            }
+          ],
+          "incident": "6bb55dc1-f745-4803-84c9-a44be4e2fee8",
+          "notification": "resolved"
+        },
+        {
+          "environment": "production",
+          "healthy": true,
+          "checks": [
+            {
+              "name": "worker_and_financial_integrity",
+              "healthy": true
+            },
+            {
+              "name": "website",
+              "healthy": true
+            },
+            {
+              "name": "auth_configuration",
+              "healthy": true
+            }
+          ],
+          "incident": null,
+          "notification": null
+        }
+      ]
+    },
+    {
+      "id": 48778123011,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T11:59:19Z",
+      "url": "https://github.com/welmes-git/welmes-app/actions/runs/48778123011",
+      "head_sha": "6209b220c5db796ff3777634d15d5d2813dce353",
+      "results": [
+        {
+          "environment": "production",
+          "healthy": true,
+          "checks": [
+            {
+              "name": "worker_and_financial_integrity",
+              "healthy": true
+            },
+            {
+              "name": "website",
+              "healthy": true
+            },
+            {
+              "name": "auth_configuration",
+              "healthy": true
+            }
+          ],
+          "incident": null,
+          "notification": null
+        },
+        {
+          "environment": "staging",
+          "healthy": true,
+          "checks": [
+            {
+              "name": "worker_and_financial_integrity",
+              "healthy": true
+            },
+            {
+              "name": "website",
+              "healthy": true
+            },
+            {
+              "name": "auth_configuration",
+              "healthy": true
+            }
+          ],
+          "incident": null,
+          "notification": null
+        }
+      ]
+    }
+  ],
+  "incident": "6bb55dc1-f745-4803-84c9-a44be4e2fee8",
+  "expected_failure_runs": [
+    48776942212,
+    48777137810,
+    48777352316
+  ],
+  "drill_disabled": true,
+  "production_healthy_throughout": true,
+  "opened_emails": 1,
+  "resolved_emails": 1,
+  "mailbox_receipt_confirmed": true,
+  "human_acknowledgement": false,
+  "native_schedule_status": "Pending; no event=schedule observed yet"
+}
