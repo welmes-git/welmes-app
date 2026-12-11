@@ -1,0 +1,26 @@
+{
+  "observed_at": "2026-12-11T13:40:21.903501+00:00",
+  "branch": {
+    "sha": "1d4dcb14368adeb97746eca711cbd03256341348",
+    "protected": false
+  },
+  "workflow_file": {
+    "sha": "4197e7d712f12a30096829461909a74d254333c3",
+    "content": "name: Affiliate external watchdog\non:\n  workflow_dispatch:\n  schedule:\n    - cron: '4-59/5 * * * *'\npermissions:\n  contents: read\nconcurrency:\n  group: affiliate-external-watchdog\n  cancel-in-progress: false\njobs:\n  heartbeat:\n    if: ${{ vars.WELMES_AFFILIATE_WATCHDOG_ENABLED == 'true' }}\n    runs-on: ubuntu-latest\n    timeout-minutes: 3\n    strategy:\n      fail-fast: false\n      matrix:\n        environment: [production, staging]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '24'\n      - uses: actions/cache/restore@v4\n        with:\n          path: .watchdog/state.json\n          key: affiliate-watchdog-v2-${{ matrix.environment }}-${{ github.run_id }}\n          restore-keys: affiliate-watchdog-v2-${{ matrix.environment }}-\n      - run: node scripts/affiliate-watchdog.mjs\n        env:\n          WELMES_WATCHDOG_STATE_FILE: .watchdog/state.json\n          WELMES_AFFILIATE_WATCHDOG_ENVIRONMENT: ${{ matrix.environment }}\n          WELMES_WATCHDOG_STAGING_DRILL: ${{ matrix.environment == 'staging' && vars.WELMES_AFFILIATE_WATCHDOG_STAGING_DRILL == 'true' && 'true' || 'false' }}\n          WELMES_AFFILIATE_SITE_URL: ${{ matrix.environment == 'production' && 'https://www.welmes.business' || 'https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app' }}\n          WELMES_AFFILIATE_WORKER_URL: ${{ matrix.environment == 'production' && 'https://thookpcnwjbtjoiyzesh.supabase.co/functions/v1/affiliate-worker' || 'https://zkzxrpfmoskwhitkaudu.supabase.co/functions/v1/affiliate-worker' }}\n          WELMES_AFFILIATE_WORKER_SECRET: ${{ matrix.environment == 'production' && secrets.WELMES_PRODUCTION_AFFILIATE_WORKER_SECRET || secrets.WELMES_AFFILIATE_WORKER_SECRET }}\n          WELMES_PRODUCTION_ANON_KEY: ${{ secrets.WELMES_PRODUCTION_ANON_KEY }}\n          WELMES_STAGING_ANON_KEY: ${{ secrets.WELMES_STAGING_ANON_KEY }}\n          WELMES_STAGING_PROTECTION_BYPASS: ${{ matrix.environment == 'staging' && secrets.WELMES_STAGING_PROTECTION_BYPASS || '' }}\n          WELMES_WATCHDOG_RESEND_API_KEY: ${{ secrets.WELMES_WATCHDOG_RESEND_API_KEY }}\n      - uses: actions/cache/save@v4\n        if: ${{ always() && hashFiles('.watchdog/state.json') != '' }}\n        with:\n          path: .watchdog/state.json\n          key: affiliate-watchdog-v2-${{ matrix.environment }}-${{ github.run_id }}\n"
+  },
+  "github_status": {
+    "status": {
+      "indicator": "none",
+      "description": "All Systems Operational"
+    },
+    "actions": [
+      {
+        "name": "Actions",
+        "status": "operational",
+        "updated_at": "2026-12-10T17:28:16.168Z"
+      }
+    ],
+    "incidents": []
+  },
+  "assessment": "Workflow/default main/cron/enabled variable/repository Actions permissions valid; no native schedule event after elapsed slots. Provider scheduler cause not established; no claim of PASS or silent dispatch substitution. Escalate GitHub Support with workflow and timestamp if still absent."
+}

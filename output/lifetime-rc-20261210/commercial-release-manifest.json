@@ -117,21 +117,25 @@
     "total_p99_ms": 2191
   },
   "readiness": {
-    "deployment": "GO — deployed with new acquisition/invitation/payoutOFF",
+    "deployment": "GO \u2014 deployed with new acquisition/invitation/payoutOFF",
     "commercial_launch": "NO GO",
-    "first_payout": "NO GO — DEFERRED — FIRST PAYOUT GATE",
-    "first_payout_gate": "DEFERRED — FIRST PAYOUT GATE",
+    "first_payout": "NO GO \u2014 DEFERRED \u2014 FIRST PAYOUT GATE",
+    "first_payout_gate": "DEFERRED \u2014 FIRST PAYOUT GATE",
     "deployment_conditions": [
       "Completed: authorized7schema/app deployment, data preservation, exact source/region, low-volume HTTP/browser smoke, flagsOFF. Long-term monitoring and commercial activation gates remain separate."
     ]
   },
   "blocked_or_unverified": [
-    "Native GitHub event=schedule still absent; key creation, real opened/resolved inbox delivery, duplicate suppression, incident close and independent scheduler-stale alert verified. Final Watchdog scheduling acceptance is blocked on first real native scheduled run.",
-    "GitHub external watchdog publish/enable/scheduled failure and mail-receipt acceptance",
-    "Public indexable product SSR/CDN, public browser/CWV and actual Hosted mobile customer/admin acceptance",
-    "Sustained 50-user/3x peak capacity",
-    "Legal/privacy/tax/country/return hold and forward product-affiliate 100bps boundary approvals",
-    "Normal-calendar same Hosted order settlement/virtual payout/post-payout refund before first actual payout"
+    "First real event=schedule run completed successfully for both Production and Staging; independent Supabase observer naturally resolves scheduler-stale alert. Existing alarm/recovery receipts reused. If still missing, escalate the timestamped valid-workflow/no-run evidence to GitHub Support. Name primary, backup, response time and escalation.",
+    "Approve the prospective 100bps Lifetime and product-affiliate boundary, \u00a51,000 minimum, JPY/JST month-close/carry-forward, actual transfer schedule/fees and return hold (30 days from final evidenced delivery is a proposal only; longer applicable window wins). Historical order rates/ledger stay unchanged; the boundary cannot be undone by disabling acquisition.",
+    "Review lifetime-1 terms, eligible product-first/nonduplicate earnings, refund/chargeback/setoff, holds and appeal, withdrawal/re-registration/same-business accounts, succession and programme/service termination rights; approve disclosure for selected country/channel, governing language/version/effective date and required notice/consent. Publish an effective version only under separate owner approval.",
+    "Approve actual cookie/claim/referral/ledger inventory, consent and withdrawal handling, retention/deletion/accounting/backup exceptions, processors and international transfers, rights-request procedure/contact and launch-language notice. Review src/content/legal/privacy-ko.md and its Lifetime appendix, not only older docs/legal copy.",
+    "Approve explicit country/partner-type list, JPY payout rail and receiving-account clearance, invoicing/withholding/reporting/fees and private document store; no default tax rate or automatic JP approval. File human evidence through Release policies / Partner clearances with independent administrator review.",
+    "Before acquisition, authorize and provision Production-only AFFILIATE_COOKIE_SECRET in secure environment, deploy same frozen app with flagsOFF and perform only targeted consent/signup smoke using approved identities. Do not reuse Staging key. Email-only Pilot may keep GoogleOFF; if Google is offered, separately approve/configure exact Production provider/callback/UI flag and targeted smoke.",
+    "Close only remaining Hosted acceptance: representative indexable product cold/warm SSR/CDN and supply/content freshness/purge after approved isolated edits; real email/consent/referral/mobile partner flow at proposed Pilot envelope. Before broad launch accept the existing 50-concurrent/3x-peak capacity target, pool/error evidence and representative mobile rendering. No Production load, full regression or new optimisation phase.",
+    "Approve named Pilot accounts/country/dates/caps/stop criteria and global-flag exposure. Existing partner approval/clearance restricts issuers; there is no buyer allowlist, automatic signup cap or expiry. If unintended external exposure is unacceptable, keep ProductionOFF and run isolated Staging Pilot only.",
+    "Keep payout_requests_enabled=false and no manual transfer/batch approval/start/funds. Record deferred FIRST PAYOUT GATE and truthful payment timing without an unconditional payout date; legal/business must accept any accrual liability and deferred-payment risk before Pilot/public launch. Normally dated Hosted month close/no-transfer payout/refund-after-payout remains mandatory after 2027-01-01 before first actual payout.",
+    "After ACT-01..09 applicable conditions, separately authorize exact limited Pilot flag change; reconcile Pilot and sign off before a separate public-launch authorization. Code deployment approval is not activation/terms-publication/payout approval."
   ],
   "preservation": {
     "new_referral_acquisition": "off",
@@ -182,7 +186,7 @@
     "final_staging_upload_verified_identical_files": 578
   },
   "migration_delta_rehearsal": {
-    "environment": "isolated PGlite, exact local baseline through 20270113; synthetic historical affiliate account, 200bps product rule, and +¥100 append-only ledger",
+    "environment": "isolated PGlite, exact local baseline through 20270113; synthetic historical affiliate account, 200bps product rule, and +\u00a5100 append-only ledger",
     "applied_delta": [
       "20270114_affiliate_lifetime_acquisition.sql",
       "20270115_affiliate_lifetime_commission.sql",
@@ -285,7 +289,7 @@
     },
     "migrations": {
       "count": 7,
-      "versions": "20270114–20270120",
+      "versions": "20270114\u201320270120",
       "http": 201,
       "transaction": "one reviewed additive bundle; no migration ledger invented",
       "bundle_sha256": "d916b8a75ba131738a96d8030e90d74e6cc5dd95e6523d42171f98cae07c8de9",
@@ -303,7 +307,7 @@
       "external_watchdog_sentinel": "Supabase independently polls public GitHub latest run/schedule every10min, flags45min run/60min schedule staleness with1hour initial grace; existing operational alert delivery reused"
     },
     "smoke": {
-      "status": "PASS — limited live read-only routes + existing signed-in browser/session; provider mutations excluded",
+      "status": "PASS \u2014 limited live read-only routes + existing signed-in browser/session; provider mutations excluded",
       "http_evidence": "production-http-smoke.json",
       "browser_evidence": "production-browser-smoke.json",
       "postgres_evidence": "production-postdeploy-preservation.json",
@@ -346,7 +350,7 @@
     },
     "commercial_launch": "DISABLED",
     "commercial_launch_readiness": "NO GO",
-    "first_payout": "NO GO — DEFERRED — FIRST PAYOUT GATE",
+    "first_payout": "NO GO \u2014 DEFERRED \u2014 FIRST PAYOUT GATE",
     "flags": {
       "lifetime_acquisition": false,
       "invitation_links": false,
@@ -381,10 +385,10 @@
     ]
   },
   "production_deployment_state": "DEPLOYED",
-  "production_smoke_state": "PASS — LIMITED READONLY SMOKE; provider signup/payment mutations not run",
+  "production_smoke_state": "PASS \u2014 LIMITED READONLY SMOKE; provider signup/payment mutations not run",
   "watchdog_acceptance": {
     "observed_at": "2026-12-11T12:16:25.359Z",
-    "status": "PARTIAL ACCEPTANCE — actual alert/dedup/recovery path accepted; native GitHub schedule NOT ACCEPTED",
+    "status": "PARTIAL ACCEPTANCE \u2014 actual alert/dedup/recovery path accepted; native GitHub schedule NOT ACCEPTED",
     "resend_key": {
       "id": "c5845d07-1b32-4dab-b8ea-392b58069a2c",
       "name": "WELMES external watchdog 2026-12-11",
@@ -426,7 +430,8 @@
       "schedule_configuration_commit": "1d4dcb14368adeb97746eca711cbd03256341348",
       "native_schedule_run_count": 0,
       "runs": [],
-      "status": "NOT ACCEPTED — no native schedule event emitted; dispatch runs cannot substitute"
+      "status": "NOT ACCEPTED \u2014 no native event=schedule after elapsed slots; read-only diagnosis valid configuration, cause unestablished",
+      "last_checked_at": "2026-12-11T13:44:34.077551+00:00"
     },
     "self_monitoring": {
       "independent_supabase_observer_stale_schedule_detected": true,
@@ -462,8 +467,8 @@
       "members": 31
     },
     "remaining_acceptance_blocker": "GitHub native scheduler emitted no event=schedule despite active default main5min schedule, explicit enablement, successful dispatch, and one staggered schedule re-registration. No additional code/test phase added. First actual normal native schedule run and observer recovery still required; manual run cannot pass this gate.",
-    "launch": "DISABLED — law/privacy/Pilot approvals remain separate",
-    "first_payout": "NO GO — DEFERRED — FIRST PAYOUT GATE",
+    "launch": "DISABLED \u2014 law/privacy/Pilot approvals remain separate",
+    "first_payout": "NO GO \u2014 DEFERRED \u2014 FIRST PAYOUT GATE",
     "evidence": [
       "watchdog-acceptance-key-and-start.json",
       "watchdog-acceptance-drill-runs.json",
@@ -472,6 +477,19 @@
       "watchdog-acceptance-native-schedule-final.json",
       "watchdog-acceptance-native-scheduler-observer.json",
       "watchdog-acceptance-production-state.json"
-    ]
+    ],
+    "last_native_schedule_confirmation_at": "2026-12-11T13:44:34.077551+00:00",
+    "last_native_schedule_run_count": 0,
+    "final_activation_packet": "watchdog-acceptance-remaining-launch-actions.json"
+  },
+  "final_activation_review": {
+    "observed_at": "2026-12-11T13:44:34.077551+00:00",
+    "scope": "read-only operating approval finalization; no new code/deploy/activation/tests",
+    "settings_evidence": "activation-operational-settings.json",
+    "runtime_evidence": "activation-runtime-metadata.json",
+    "checklist": "docs/LIFETIME_AFFILIATE_RUNBOOK.md#operator-approval-checklist",
+    "approval_packet": "watchdog-acceptance-remaining-launch-actions.json",
+    "pilot": "PROPOSED ONLY; global flags/no buyer allowlist",
+    "watchdog_native_schedule": "NOT ACCEPTED \u2014 0 real schedule events"
   }
 }

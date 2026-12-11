@@ -1,5 +1,13 @@
 # WELMES Partners Phase II production readiness
 
+## Final activation approval checkpoint — 2026-12-11 13:44 UTC
+
+Production remains DEPLOYED at1d4dcb14368adeb97746eca711cbd03256341348; acquisition/invitations/payout and other affiliate flagsOFF. Native Watchdog schedule count still0 after elapsed slots; active main/cron/Actions/variables and GitHub Status normal, underlying cause unproven. Resend opened/resolved/dedup receipts reused, independent observer detects the still-open stale scheduler. No new application code, full regression, alarm drill or performance workload.
+
+Production reads confirm dormant pilot-1 direct200bps/indirect100bps, active product rules0, boundaryNULL; fixed Lifetime100bps begins only with the prospective product100bps boundary approval. ¥1,000/JPY/JST month close, holdNULL, country/global approvals and partner clearances0, international/payoutOFF. Production AFFILIATE_COOKIE_SECRET is absent from env-name metadata and must be securely provisioned before acquisition. Google may remainOFF for an email-only Pilot.
+
+Only unresolved Hosted CDN freshness/representative cold-warm rendering, actual consent/email/referral/partner acceptance and existing sustained capacity remain; representative public/mobile/admin read-only smoke is already complete. Human legal/privacy/tax/business approvals, global-flag Pilot exposure acceptance and separate activation authorization remain. Proposed 1JP Affiliate/3buyers/7days Pilot has manual caps and no buyer allowlist. [One final checklist](LIFETIME_AFFILIATE_RUNBOOK.md#operator-approval-checklist). Commercial NO GO/DISABLED; First Payout NO GO — DEFERRED — FIRST PAYOUT GATE. Earlier checkpoints below are historical.
+
 ## Latest Watchdog acceptance — 2026-12-11
 
 Restricted Sending-access/welmes.business key and GitHub Secret are configured; existing keys untouched. Actual opened/resolved Gmail INBOX receipts, repeated-fault dedup and recovery/incident close passed. Production probes remain healthy and all new referral/invitation/payout flagsOFF. Native GitHub schedule event still0: final Watchdog scheduling acceptance is **NOT ACCEPTED**, with independent missing-schedule alert delivered. No app changes/full regression repeated. Commercial Launch remains **NO GO**; law/privacy/business/Pilot approval gates remain. [Summary](../output/lifetime-rc-20261210/watchdog-acceptance-summary.json).

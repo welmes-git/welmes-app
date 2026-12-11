@@ -1,5 +1,24 @@
 # WELMES Lifetime Affiliate — Final Release Candidate Readiness
 
+## 최종 운영 활성화 승인 검토 — 2026-12-11 13:44 UTC
+
+Feature Freeze 유지. 추가 앱 개발·배포·전체 회귀·성능 최적화·경보 재발송 없이 기존713 PASS/SSR14 PASS와 실제 Resend opened/resolved 수신을 재사용했다. Production 배포 SHA `1d4dcb14368adeb97746eca711cbd03256341348` 유지; 획득·초대·지급 요청과 기타 제휴 활성화 flag 모두 OFF. 법률/개인정보/Pilot/공개 승인을 실행하지 않았다.
+
+GitHub Workflow449633386 전체 `event=schedule`은13:44UTC에도0건. 예정 시각 이후 기본 main·active·cron·Actions 권한·변수와 GitHub Status를 확인했으나 설정 오류나 서비스 전체 장애는 발견하지 못했다. 실제 미발행 원인은 미확정이고 native 수락은 NOT ACCEPTED. 독립 Supabase observer는13:33UTC succeeded, scheduler-stale 경보는 open이다. 기존 실제 경보1/복구1 수신·중복 억제는 유효하며 반복하지 않았다. 다음 운영자 조치는 첫 native 성공/observer 자연복구 확보 또는 이 증빙으로 GitHub Support 문의다.
+
+Production DB 실측: `pilot-1`의 비활성 기본 direct200bps/indirect100bps, 현재 적격 상품 규칙0, 실제 적립OFF, 첫 Lifetime boundary=NULL. Lifetime 고정100bps와 **최초 활성화가 향후 상품 제휴도100bps로 만드는 불가역 경계**를 구분했다. 역사적 주문/원장 소급 변경 없음. 최소¥1,000, JPY/JST 월 마감/미달 이월, 수동 증빙 지급; 실제 송금일/비용 승인 필요. 반품 hold=NULL(30일은 제안), 승인 정책/국가/partner clearance0, international payoutsOFF. 일본도 자동 지급 가능 국가가 아니다. 세무율·원천징수는 승인된 설정이 없다.
+
+Vercel Production 환경 이름에서 `AFFILIATE_COOKIE_SECRET` 부재를 재확인했다. 획득 전 보안 등록·동일 frozen 앱 배포·승인 계정 최소 smoke가 필요하다. Google은 기존OFF이며 이메일 전용 Pilot이면 그대로 유지할 수 있다. 추가 신기능은 필요하지 않다.
+
+완료된 대표 public 상품/모바일/가격 접근제어·관리자 read-only smoke는 미해결 목록에서 제거했다. 남은 Hosted 수락만 public CDN 재고/내용 갱신·대표 cold/warm/렌더링, 실제 consent/email/referral/partner 흐름과 기존 지속 용량이다. 정식 확대 전 필요하며 Production 부하는 수행하지 않았다.
+
+운영자(요율 경계·지급/hold·범위·책임자), 법률 전문가(영구 권리/종료·계정·환불/상계·광고), 개인정보 전문가(동의·보존/삭제·국외 처리), 세무/재무(국가·유형·지급수단·세무 증빙) 승인 항목을 분리했다. 실제 Legal 원문은 `src/content/legal`이며 두 Lifetime 부록은 여전히 초안이다. 제한 Pilot은 JP Affiliate1명/독립 신규 구매자3명/7일/20방문일/동시3을 제안한다. 수동 한도이고 구매자 allowlist가 없어 전역 노출 위험을 별도 수락해야 한다; 수락 불가 시 ProductionOFF/Staging만 사용한다. Production 주문/결제/환불/지급은 별도 승인 없이는0건.
+
+**하나의 최종 체크리스트와 Pilot 활성화/중단 방법:** [Runbook](LIFETIME_AFFILIATE_RUNBOOK.md#operator-approval-checklist). [실측](../output/lifetime-rc-20261210/activation-operational-settings.json), [환경 metadata](../output/lifetime-rc-20261210/activation-runtime-metadata.json), [승인 packet](../output/lifetime-rc-20261210/watchdog-acceptance-remaining-launch-actions.json).
+
+판정은 Deployment GO / DEPLOYED, 기존 제한적 Production Smoke PASS, Commercial Launch NO GO / DISABLED. First Payout **NO GO — DEFERRED — FIRST PAYOUT GATE**: 정상 달력의 동일 Hosted 월 마감·가상 지급·지급 후 환불은2027-01-01 이후 첫 실제 지급 전에 별도 검증한다. 날짜·정산 정책 우회나 PASS 처리는 하지 않는다.
+
+
 ## Watchdog key and real alarm acceptance — 2026-12-11 latest
 
 A new Resend key **WELMES external watchdog2026-12-11**, ID c5845d07-1b32-4dab-b8ea-392b58069a2c, was created after explicit user approval with **Sending access**, domain restricted to **welmes.business**. It is registered only as GitHub Secret **WELMES_WATCHDOG_RESEND_API_KEY**. Existing Resend keys and existing email systems were not modified. Raw key was never printed in chat/log/Git; transient transfer files were deleted.

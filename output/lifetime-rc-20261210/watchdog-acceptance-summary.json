@@ -1,6 +1,6 @@
 {
   "observed_at": "2026-12-11T12:16:25.359Z",
-  "status": "PARTIAL ACCEPTANCE — actual alert/dedup/recovery path accepted; native GitHub schedule NOT ACCEPTED",
+  "status": "PARTIAL ACCEPTANCE \u2014 actual alert/dedup/recovery path accepted; native GitHub schedule NOT ACCEPTED",
   "resend_key": {
     "id": "c5845d07-1b32-4dab-b8ea-392b58069a2c",
     "name": "WELMES external watchdog 2026-12-11",
@@ -42,7 +42,8 @@
     "schedule_configuration_commit": "1d4dcb14368adeb97746eca711cbd03256341348",
     "native_schedule_run_count": 0,
     "runs": [],
-    "status": "NOT ACCEPTED — no native schedule event emitted; dispatch runs cannot substitute"
+    "status": "NOT ACCEPTED \u2014 no native event=schedule after elapsed slots; read-only diagnosis valid configuration, cause unestablished",
+    "last_checked_at": "2026-12-11T13:44:34.077551+00:00"
   },
   "self_monitoring": {
     "independent_supabase_observer_stale_schedule_detected": true,
@@ -78,8 +79,8 @@
     "members": 31
   },
   "remaining_acceptance_blocker": "GitHub native scheduler emitted no event=schedule despite active default main5min schedule, explicit enablement, successful dispatch, and one staggered schedule re-registration. No additional code/test phase added. First actual normal native schedule run and observer recovery still required; manual run cannot pass this gate.",
-  "launch": "DISABLED — law/privacy/Pilot approvals remain separate",
-  "first_payout": "NO GO — DEFERRED — FIRST PAYOUT GATE",
+  "launch": "DISABLED \u2014 law/privacy/Pilot approvals remain separate",
+  "first_payout": "NO GO \u2014 DEFERRED \u2014 FIRST PAYOUT GATE",
   "evidence": [
     "watchdog-acceptance-key-and-start.json",
     "watchdog-acceptance-drill-runs.json",
@@ -89,6 +90,7 @@
     "watchdog-acceptance-native-scheduler-observer.json",
     "watchdog-acceptance-production-state.json"
   ],
-  "last_native_schedule_confirmation_at": "2026-12-11T12:23:07.288529+00:00",
-  "last_native_schedule_run_count": 0
+  "last_native_schedule_confirmation_at": "2026-12-11T13:44:34.077551+00:00",
+  "last_native_schedule_run_count": 0,
+  "final_activation_packet": "watchdog-acceptance-remaining-launch-actions.json"
 }

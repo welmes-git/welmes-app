@@ -8,41 +8,61 @@ Full regression713/0/0, SSR14/0/0, admin browser13, Watchdog13, migration upgrad
 
 <a id="operator-approval-checklist"></a>
 
-## Operator approval checklist
+## Operator approval checklist — 최종 활성화 승인 (2026-12-11)
 
-**Latest Watchdog acceptance:** sending-only/domain-limited Resend key created after user approval and stored in GitHub Secret; raw value/temporary files absent. Real Staging fault→one Gmail opened receipt→third fault no duplicate→two healthy observations→one resolved Gmail receipt→incident clear passed, Production healthy. Native GitHub event=schedule is still absent; that specific scheduler gate remains NOT ACCEPTED and its independent stale-schedule alarm is intentionally open. Cron staggered4-59/5UTC, ENABLED=true, STAGING_DRILL=false. No application development/full regression repeated; acquisition/invitation/payoutOFF. See watchdog-acceptance-summary.json. Older key-approval-pending notes below are historical.
+Production은 **DEPLOYED**, SHA `1d4dcb14368adeb97746eca711cbd03256341348`. 승인 RC `c5c6ec3`의 앱은 그대로이며 7개 신규 migration 적용·금융 보존·제한적 Production Smoke는 완료했다. **713 PASS / SSR 14 PASS를 재사용**하며 이번 확인은 읽기 전용 운영 설정과 GitHub 실행 이력뿐이다. Commercial Launch **NO GO / DISABLED**, First Payout **NO GO — DEFERRED — FIRST PAYOUT GATE**. 아래 목록이 이전 배포 전 체크리스트를 대체한다.
 
-**Actual execution:** Production is DEPLOYED, current native-schedule-only SHA1d4dcb14368adeb97746eca711cbd03256341348, Vercel dpl_8gaCLeEhrWQ5RR7DCv6AGJv8YX3i READY; app files match approved RCc5c6ec3. Seven migrations, preservation, core limited Smoke and Production Worker/monitor schedules passed. New scoped Resend key, real opened/resolved inbox receipts and incident dedup/close pass. GitHub native schedule has not fired; that acceptance gate and legal/privacy/Pilot approval remain open. All acquisition/invitation/payout flagsOFF.
+### 현재 운영 설정과 승인 경계
 
-**Historical approval checkpoint:** The prior predeployment wait and sending-key confirmation were superseded by explicit user approvals and the actual deployment/key creation above. They are not current blockers.
-
-Independent verdicts: **Deployment GO — DEPLOYED / Commercial Launch NO GO / First Payout NO GO — DEFERRED — FIRST PAYOUT GATE**. The 2027-01-01 time-dependent payout exercise is deferred by the user, does not stop other release work, and must pass before the first real commission payout.
-
-Final source-preserving merge RC is c5c6ec354689867726f7b0e85151581e30af031d, with Production f40ac79 as ancestor and identical file tree to its first parent. Deployed application source is09a0441a496f8c096935e2fdb6d480bef1f157a1. Evidence commits do not change app files. [Release manifest](../output/lifetime-rc-20261210/commercial-release-manifest.json).
-
-- Latest verified Production Vercel deployment: dpl_HnqViYdcFvyg3mtDVarguWNcxCrZ; source SHA f40ac79627dd9fb268b18b8aedf3093ecedcfb3d; source branch work/affiliate-admin-staging-20261210. The Production upload included Administrator UI changes that were uncommitted in the preserved release checkout. The Lifetime candidate began at common parent 1902ea7 and has 18 later commits. The candidate integrates that Administrator UI; final Staging dry-upload verified578 regular files against evidence commit 5fe36dda089ff16b275beb835267bee4eafa8669 with zero file-content differences. See the Staging upload manifest. Production-source upload comparison remains a release action.
-- The active Production source SHA was recovered from Vercel deployment metadata and the local preserved release checkout; the remote Git host does not advertise the old SHA. The old checkout also contains a separate worktree with uncommitted admin changes.
-- Last read-only Production database baseline: Supabase thookpcnwjbtjoiyzesh, 123 public tables, no migration ledger, Lifetime schema/functions absent, approved policies0, all affiliate flags closed, hold NULL and ledger0/¥0. Staging is zkzxrpfmoskwhitkaudu in Tokyo ap-northeast-1, with preserved referrals3 and ledger22/net ¥5,780; Lifetime acquisition and invitations remain false, approved policies0 and hold NULL.
-- Exact additive Production migration set is 20270114–20270120 (7 files); the existing 32-file bundle through 20270113 is already applied per the prior deployment record. Current native snapshot restore and exact7-file rehearsal passed with all160table/71,864row hashes preserved. Recheck current metadata and refresh the backup if business state changes before rollout; the new DB/Storage delta archives now have matching iCloud destination hashes and isUploaded=true. Reconfirm the recovery evidence at actual rollout. The2026-12-09 full Storage byte archive is historical. Do not re-run all SQL or invent a migration ledger.
-- Staging final SSR function hnd1 matches Supabase Tokyo. The 30-read synthetic product fixture p50/p95/p99 TTFB is 88/1,945/2,187ms, zero errors, at concurrency2. There is no indexable catalogue item in Staging; public CDN behavior, real public product SEO page, sustained 50-user/3x peak, global field LCP and mobile purchase remain open.
-- The final integrated source regression is 713 PASS / 0 FAIL / 0 SKIP; SSR14/14, admin browser13, Watchdog13, policy/ops16, SSR/cache25, mobile Partner1, migration delta rehearsal, build/lint/API types and125 migration preflight passed. Earlier707/14 evidence is preserved.
-
-| Operator action | Required completion evidence |
+| 항목 | Production 실측 / 남은 결정 |
 |---|---|
-| RC-REL-01 source integration — completed locally; approval pending | Compare active f40ac79 production code and deployed-but-uncommitted admin UI with the final integrated candidate. The isolated RC merge resolved13 overlaps using the validated Lifetime/admin/Watchdog sources; merged tree equals its first parent. Production source is now an ancestor. Main/its dirty index remain untouched. The current Staging dry upload matches the local evidence commit; final Production input must be rebuilt from the reviewed merge and checked against its exact upload manifest. Do not deploy old main or a partial Lifetime branch. |
-| RC-REL-02 recovery point — complete as of current snapshot | Fresh current DB native backup, private PostgreSQL17.6 restore+7-file transaction and160table/71,864row hashes passed. AES256GCM authenticated decryption and plaintext cleanup passed. Storage8979 unchanged version/metadata reuse +1new93063-byte object hash verified; DB/delta archives copied to existing iCloud Backup folder with matching hash and provider isUploaded=true. Recheck at actual rollout; refresh only if business state changed. |
-| RC-REL-03 exact DB change | The exact seven-file delta passed an isolated PGlite exercise with legacy 200bps product rule and +¥100 ledger hashes preserved; see the [rehearsal](../output/lifetime-rc-20261210/commercial-migration-upgrade-rehearsal.json). A fresh current native Production snapshot has also passed the seven-file single transaction on a private PostgreSQL17.6 restore with all160table/71,864row hashes preserved and sampled functions matching Production before/Staging after. Current read-only security metadata records27Affiliate RLS tables,24policies,58functions,97indexes and190constraints. Repeat time-sensitive checks at rollout. |
-| RC-OPS-01 capacity | Authorized isolated Staging sustained 50-user / 3x peak, Auth/checkout/settlement mutation tests, pool/memory/lock/error/throughput evidence. No Production load. Measure true indexable product and field CWV. |
-| RC-OPS-02 external watchdog | Workflow is Staging-only and unaccepted. User has not authorized push/merge/secret changes or new mail. After approval, install it on the repository default branch; set WELMES_AFFILIATE_WORKER_SECRET, WELMES_STAGING_ANON_KEY, WELMES_STAGING_PROTECTION_BYPASS and WELMES_WATCHDOG_RESEND_API_KEY in approved GitHub secrets, then WELMES_AFFILIATE_WATCHDOG_ENABLED=true. Observe scheduled healthy→safe fault→one mail/admin receipt→normal recovery→resolved receipt, retry/dedup and cache-loss behavior; assign primary/backup/SLA and an independent check for missing GitHub schedules. Existing internal Worker mail/unit tests do not complete acceptance. |
-| RC-OPS-03 auth/webhook coverage | Current external auth probe checks the Supabase Auth settings endpoint only; it does not perform a signup. Reconcile missing referral claim only after successful Auth inserts. Provider webhook delivery failures need provider delivery logs and bounded safe redelivery; the DB monitor cannot detect a provider event that never reached Supabase. Test both in isolated Staging with disposable approved identities and sandbox orders. |
-| RC-UX-01 | Dashboard Lifetime labels cover all13 site locales; local public layout passed 375/390/768/1024/1440 widths. Translate/review public acquisition copy for launch locales; admin Lifetime details/legacy labels still need a Japanese and English review. |
-| RC-POLICY-01 irreversible rate boundary | Historical 2%/1–3% product pilot rates are not Lifetime terms. Finance/product owner must explicitly accept migration 20270117 also fixing future eligible product rules at 100bps when Lifetime starts. Existing financial snapshots remain unchanged. |
-| RC-LEGAL-01 | Named legal/privacy/tax/business approval for effective terms/date, countries/partner types, disclosure, withholding/payout, return hold, account duplication/withdrawal/re-registration, deletion/retention/cross-border processing, succession and program termination. Current Korean terms/privacy are draft only. |
-| First payout gate | After 2027-01-01, verify normal month close, virtual no-transfer payout and provider refund-after-payout on the retained Hosted order or approved equivalent, using the normal calendar/policies/reviews. No date/threshold/reviewer bypass. Block first real payout until PASS. |
-| Separate authorizations | Production code+schema deployment with flags off; limited acquisition activation; public launch/terms publication; and first real payout require separate explicit approvals. |
+| 신규 추천·초대·지급 | `lifetime_acquisition_enabled=false`, `invitation_links_enabled=false`, `payout_requests_enabled=false`; 기타 제휴 활성화 flags도 OFF |
+| 적용 요율 | 적립 OFF, 활성 상품별 규칙 0개. 과거 `pilot-1` 기본 직접 200bps(2%), 간접 100bps(1%)가 비활성 값으로 남음. Lifetime은 고정100bps(1%); 최초 활성화가 향후 적격 상품 제휴도100bps로 고정하며 과거 주문 snapshot/원장은 보존. `lifetime_policy_started_at=NULL` |
+| 지급 최소·통화 | ¥1,000 / JPY. 미달분 이월. 자동 송금 provider 없음; 승인된 수동 지급과 증빙 대사 방식 |
+| 정산·송금일 | Asia/Tokyo 월 마감, 다음 달1일00:00 JST 이전 확정 건과 미지급 이월, 이후 음수 조정 반영. 실제 송금일·처리기한·수수료 부담은 운영 승인 필요; 월 마감이 자동 지급일이라는 의미가 아님 |
+| 반품 보류 | `commission_return_hold_days=NULL` — 확정 차단. 최종 배송 증빙 후30일 또는 더 긴 계약/분쟁 기간은 **제안**이며 미승인 |
+| 지급 국가·세무 | 승인 국가/정책/파트너 clearance 각0. `international_payouts_enabled=false`; 일본도 자동 승인 아님. 국가별 파트너 유형·JPY 수취·원천징수·청구/신고·증빙을 전문가/재무가 결정 |
+| 추천 후보 | 가입 전24시간, 확정 관계에는 만료 없음. 기존 회원 소급 귀속/자기 추천/다단계 금지 |
+| Production 서명키 | Vercel Production metadata에 `AFFILIATE_COOKIE_SECRET` 없음. 획득 전 보안 등록·동일 앱 재배포·한정 smoke 필요. Google은 OFF 유지 가능; 제공할 때만 별도 승인/설정 필요 |
 
-The exact Production source comparison preserved six admin support files byte-identically; AffiliateCenter and the two admin locale maps integrate Lifetime additions. The actual merge resolved13overlaps on the isolated RC branch; its tree is identical to the first parent, Production f40ac79 is now an ancestor, and original main/index remain untouched.
-## Production release order after the open approvals close
+[실측 설정](../output/lifetime-rc-20261210/activation-operational-settings.json), [환경 이름만 확인](../output/lifetime-rc-20261210/activation-runtime-metadata.json). 비밀값·고객 데이터는 기록하지 않았다.
+
+### Watchdog 현재 수락
+
+2026-12-11 **13:44 UTC** GitHub 전체 workflow의 실제 `event=schedule` **0건**. 예정 시각 경과 후에만 조사했다. 기본 `main`, active workflow449633386, `4-59/5 * * * *`, Actions 사용 권한, ENABLED=true, STAGING_DRILL=false가 정상이고 GitHub Status도 정상이다. 미발행의 실제 원인은 확정하지 못했다. 기존 활성화/cron 재등록을 반복하거나 dispatch를 schedule로 대체하지 않는다. GitHub 소유자는 [이력/설정](../output/lifetime-rc-20261210/watchdog-acceptance-native-schedule-final.json)과 [진단](../output/lifetime-rc-20261210/watchdog-acceptance-native-scheduler-diagnosis.json)으로 GitHub Support에 문의할 수 있다. 실제 native 성공과 독립 observer의 자연 복구 전에는 **NOT ACCEPTED**.
+
+Resend Sending-only/welmes.business 제한 키, 실제 운영자 Gmail opened1·resolved1 수신, 중복 억제·장애 해제는 기존 증빙을 재사용한다. 새 키·메일·장애 주입은 수행하지 않았다. Supabase 독립 observer는13:33UTC 정상 실행됐고 missing-schedule 경보는 open 상태다. 수동 해제하지 않는다.
+
+### 최종 승인 체크리스트 — 모두 담당자·증거·시행일 기록
+
+- [ ] **ACT-01 운영/Watchdog:** 첫 native schedule가 Production·Staging 모두 success, 독립 observer 복구. 실명 primary/backup, 대응시간·에스컬레이션 확정.
+- [ ] **ACT-02 운영자/재무:** 향후 상품 제휴까지100bps가 되는 최초 활성화 경계, ¥1,000 최소·JPY/JST 월 마감·이월, 송금일/비용, 반품 보류기간 승인. 기존 주문·원장 소급 변경 금지. 활성화 후 OFF로 경계를 되돌릴 수 없음을 수락.
+- [ ] **ACT-03 법률 전문가 + 운영자:** `lifetime-1`의 기존 권리·프로그램/서비스 종료·승계, 탈퇴/재가입·동일 사업자 복수 계정, 환불/상계·부정행위/보류·이의제기, 국가별 광고 표시를 검토하고 최종 언어·버전·시행일·통지/동의 방식 승인. 시행본 공개는 별도 승인.
+- [ ] **ACT-04 개인정보 전문가/책임자:** 추천 cookie/가입 claim/영구 관계/원장 데이터의 목적·동의/철회, 보존/삭제·회계/백업 예외, 실제 수탁자·국외 처리, 권리요청 창구/절차 및 대상 언어 고지 승인.
+- [ ] **ACT-05 세무 전문가 + 재무/법률:** 국가·개인/법인 유형·JPY 지급수단·계좌/세무 clearance, 원천징수/청구/신고/수수료와 비공개 증빙 저장소 승인. 국가0이므로 JP도 미승인. Release policies/Partner clearances에 검토문서·담당자·시행일을 등록하고 다른 관리자가 승인.
+- [ ] **ACT-06 운영 환경:** Production 전용 `AFFILIATE_COOKIE_SECRET` 보안 등록·동일 frozen 앱 재배포·승인된 계정의 consent/signup 최소 smoke. Google을 제공할 경우에만 별도 Production provider/callback/flag 승인 및 확인; 이메일 전용 Pilot은 Google OFF 유지.
+- [ ] **ACT-07 미해결 Hosted 수락:** 대표 public 상품의 cold/warm SSR/CDN·공개 재고/내용 갱신 SLA와 purge, 실제 이메일/동의/추천 모바일 흐름을 제한된 범위에서 수락. 정식 확대 전 기존50동시/3배 peak 용량·pool/error·대표 모바일 렌더링 수락. 기존 read-only public/admin/390px·가격 접근제어 smoke와713/14는 재실행하지 않음. Production 부하 금지.
+- [ ] **ACT-08 Pilot 운영 승인:** 아래 실명 대상·국가·기간·한도·중단 기준과 전역 flag의 외부 노출 가능성을 승인. 구매자 allowlist/자동 인원·기간 제한이 없으므로 제한을 기술적으로 보장한다고 안내하지 않음.
+- [ ] **ACT-09 첫 지급 통제:** `payout_requests_enabled=false`, 수동 송금·batch 승인/start·자금 이동 금지. 실제 지급 검증 보류와 지급 일정/조건을 오해 없이 안내하고 발생 채무·지급 보류의 계약 위험을 법률/재무가 수락. 2027-01-01 이후 정상 Hosted 월 마감→무자금 가상 지급→지급 후 환불 검증은 첫 실제 지급 전 필수이며 현재 PASS가 아님.
+- [ ] **ACT-10 별도 활성화 승인:** 위 필수 조건 충족 후 정확한 Pilot flag 변경을 운영자가 승인. Pilot 대사·중단 확인을 마친 뒤 정식 공개는 다시 별도 승인. 기존 배포 승인은 기능 활성화·약관 시행·실제 지급 승인이 아님.
+
+검토 원문은 실제 Legal 페이지가 사용하는 [약관](../src/content/legal/terms-ko.md)과 [개인정보 처리방침](../src/content/legal/privacy-ko.md)의 Lifetime 부록이다. 이전 `docs/legal` 기본 초안만으로 Lifetime 검토를 완료하지 않는다. [정책 승인 register](AFFILIATE_POLICY_APPROVALS.md)와 [기계 판독 체크리스트](../output/lifetime-rc-20261210/watchdog-acceptance-remaining-launch-actions.json)에 책임/증거를 기록한다. AI는 전문가/운영자 승인을 대신하지 않는다.
+
+### 제한적 Pilot 제안 — 아직 미승인
+
+먼저 격리 Hosted Staging의 기존 승인 테스트 계정·Sandbox 증빙으로 반복/다른 상품/직접 방문/상품 우선·중복 방지를 재사용한다. Production Pilot은 법률·개인정보·운영 조건 완료와 별도 승인 후 **실명 JP Affiliate1명, 서로 독립적인 동의한 신규 구매자 최대3명, 7일, 링크 방문20회/일·계획 동시3세션**을 제안한다. JP는 제안이며 지급 국가 승인으로 보지 않는다. 자기 추천·동일 사업자 변칙 가입을 하지 않는다. 별도 거래 승인 없이는 Production 주문·결제·환불·지급0건으로 가입·관계·표시만 수락한다. 금융 귀속은 기존 격리 증거를 사용하며 Production 구매 검증으로 표시하지 않는다.
+
+한도는 **운영자 수동 감시/중단 기준**이다. 기존 파트너 심사·국가 정책·clearance는 링크 발급자를 제한할 수 있으나 구매자 allowlist는 없다. 비공개 개별 초대·광고/외부 모집 금지, 승인된 대상 외 관계 발생 즉시 중단한다. 외부 공유 가능성을 수락할 수 없으면 Production은 OFF를 유지하고 Staging Pilot만 수행한다. 숫자 한도나7일 만료를 자동 강제하는 기능은 추가하지 않는다.
+
+기존 Affiliate Center에서 승인 정책/파트너 clearance/`lifetime-1` 동의·적격 상품을 준비하고, 승인된 창에서 감사 사유와 함께 기존 flag RPC를 사용한다. 상품/초대 경로에 필요한 `program_public`, `link_creation_enabled`, `attribution_enabled`, `lifetime_acquisition_enabled`, `invitation_links_enabled`를 승인된 조합으로 켜며 첫 활성화는 direct100bps와 향후 상품100bps 경계를 설정한다. indirect/campaign/cross-device/international/payout은 OFF 유지. 불특정 신청을 열지 않으며 지정 파트너 신청이 필요하면 그 창만 별도 승인한다. **이번 작업에서는 어떤 flag도 변경하지 않았다.**
+
+개인정보·가격 노출, 비대상/자기 추천, 기존 회원 재귀속, 수수료 누락/중복·원장 불일치가1건이라도 발견되거나 한도 도달·반복 인증/API 오류·감시 불능이면 즉시 신규 획득/초대를 OFF한다. 7일 종료 시에도 OFF하고 가입/관계/집계를 대사한다. 기존 관계·주문·원장·`lifetime_policy_started_at`은 유지하고 Worker·환불/대사는 계속한다. 획득 중단이 기존 관계의 미래 적립까지 취소하지 않음을 운영자가 이해해야 한다.
+
+### Hosted에서 실제 남은 범위
+
+완료된 Chrome 연결·대표 public 상품5997/SEO/이미지·390px 레이아웃·비회원 가격 접근제어·관리자 Lifetime read-only 화면은 더 이상 blocker가 아니다. 미완료는 대표 public 상품 CDN 갱신/재고 표시·cold/warm/현장 렌더링, 실제 동의→이메일 가입→추천/파트너 흐름의 Production 수락(현재 파트너0), 기존 목표의 지속 용량이다. 합성30회/동시2/p95 1.968초를 전체 공개 상품/50사용자 보증으로 확대하지 않는다. 출시 국가·Pilot 범위에 필요한 public 안내/법률 번역·JP/EN 운영 문구 검토만 남기며13개 언어의 이미 완료된 Lifetime label을 다시 개발하지 않는다. 광범위 공개 전 기존 목표를 수락하거나 낮춘 노출 한도를 명시적으로 승인한다; 낮은 한도는 용량 PASS가 아니다.
+
+## Historical Production deployment sequence — completed with activation OFF
 
 1. Review the completed source-preserving merge of f40ac79 plus its deployed-but-uncommitted Operator UI;13conflicts were resolved in the isolated branch. Protect the existing main worktree/index. Confirm the reviewed integration SHA and its existing713/14 regression evidence; capture a dry-upload list and compare every regular file/hash.
 2. Verify the completed current backup/recovery evidence: private native PostgreSQL17.6 restore+7-file transaction,160table/71,864row hashes, authenticated encrypted DB/Storage delta, iCloud destination hash and provider upload. Repeat timestamped Production metadata/baseline immediately before change; refresh/rehearse only if business state has changed.

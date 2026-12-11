@@ -1,21 +1,168 @@
 {
-  "business_owner": [
-    "Named operator/backup and response/escalation SLA",
-    "Launch country/partner allowlist, exposure cap and stop criteria",
-    "Return/claim hold and forward product-affiliate100bps activation boundary",
-    "Separate controlled Pilot permission; current global flags cannot limit buyers by account"
+  "observed_at": "2026-12-11T13:44:34.077551+00:00",
+  "status": "Production DEPLOYED / Commercial Launch NO GO / Pilot PROPOSED / acquisition-invitations-payoutOFF",
+  "deployed_sha": "1d4dcb14368adeb97746eca711cbd03256341348",
+  "approved_rc": "c5c6ec354689867726f7b0e85151581e30af031d",
+  "current_settings": {
+    "applications_open": false,
+    "attribution_enabled": false,
+    "attribution_window_hours": 24,
+    "b2b_quote_attribution_enabled": false,
+    "campaigns_enabled": false,
+    "commission_return_hold_days": null,
+    "cross_device_enabled": false,
+    "default_direct_rate_bps": 200,
+    "default_indirect_rate_bps": 100,
+    "direct_commission_enabled": false,
+    "id": true,
+    "indirect_commission_enabled": false,
+    "international_payouts_enabled": false,
+    "invitation_links_enabled": false,
+    "lifetime_acquisition_enabled": false,
+    "lifetime_policy_started_at": null,
+    "link_creation_enabled": false,
+    "minimum_payout_minor": 1000,
+    "payout_requests_enabled": false,
+    "policy_version": "pilot-1",
+    "program_public": false,
+    "settlement_currency": "JPY",
+    "settlement_timezone": "Asia/Tokyo",
+    "updated_at": "2026-12-09T16:16:55.928786+00:00"
+  },
+  "active_product_rules": [],
+  "approved_policies": [],
+  "approved_clearances": 0,
+  "watchdog": {
+    "native_schedule_count": 0,
+    "latest_run_event": "workflow_dispatch",
+    "fault_dedup_recovery_receipts": "REUSED — exactly1 opened /1 resolved operator INBOX; no new alarm sent",
+    "native_acceptance": "NOT ACCEPTED",
+    "diagnosis": "Default main, workflow active, cron, Actions enabled, enabled variable true, drill false, GitHub Status operational; underlying no-schedule cause remains unknown. Do not substitute dispatch.",
+    "independent_observer": {
+      "healthy": false,
+      "http_status": 200,
+      "latest_at": "2026-12-11T11:59:19Z",
+      "latest_conclusion": "success",
+      "latest_run_id": "48778123011",
+      "observed_at": "2026-12-11T13:33:00.138328+00:00",
+      "scheduled_at": null,
+      "scope": "Independent Supabase observer of GitHub scheduler and workflow result"
+    },
+    "scheduler_alerts": [
+      {
+        "opened_at": "2026-12-11T11:33:00.385853+00:00",
+        "resolved_at": null,
+        "status": "open"
+      }
+    ],
+    "final_checked_at": "2026-12-11T13:44:34.077551+00:00"
+  },
+  "runtime": {
+    "observed_at": "2026-12-11T13:41:51.202811+00:00",
+    "project_id": "prj_nW7n2bWxPnOPwFWJ8zlNBL7RqF8r",
+    "scope": "Production environment variable metadata only; no secret values requested or emitted",
+    "names": [
+      "CRON_SECRET",
+      "GSC_SERVICE_ACCOUNT_JSON",
+      "PAYPAL_CLIENT_SECRET",
+      "PAYPAL_ENV",
+      "PAYPAL_WEBHOOK_ID",
+      "SUPABASE_SERVICE_ROLE_KEY",
+      "TRAFFIC_ANALYTICS_ENABLED",
+      "VITE_PAYPAL_CLIENT_ID",
+      "VITE_SUPABASE_ANON_KEY",
+      "VITE_SUPABASE_URL",
+      "VITE_TRAFFIC_ANALYTICS_ENABLED"
+    ],
+    "affiliate_cookie_secret_present": false,
+    "google_status": "Previously verified disabled; remain outside required pilot if email-only; separate approved activation if offered",
+    "google_auth_flag_name": "VITE_GOOGLE_AUTH_ENABLED",
+    "google_auth_flag_present": false
+  },
+  "pilot_proposal": {
+    "state": "PROPOSED ONLY — no activation, signup or funds executed",
+    "first_step": "Reuse isolated Hosted Staging and existing approved synthetic identities / sandbox finance evidence for financial attribution; do not rerun calendar payout gate.",
+    "production_scope": "Only after legal/privacy/business/country/runtime/watchdog prerequisites and separate owner approval: 1 named JP-resident/business Affiliate and up to 3 named consenting independent new buyers for 7 days, email Auth only. JP is a proposed starting country, not approved eligibility; no self-referral or common-business manipulation.",
+    "caps": {
+      "active_partners": 1,
+      "new_buyers": 3,
+      "days": 7,
+      "daily_link_visits": 20,
+      "planned_concurrent_sessions": 3,
+      "production_orders_payments_refunds_payouts": "0 absent a separate explicit transaction approval",
+      "enforcement": "manual monitoring / stop thresholds, not technical caps"
+    },
+    "activation_method": "Use existing Admin Affiliate Center policies, independent approval, partner clearance and lifetime-1 acceptance; configure approved eligible products. At the approved window use audited admin_set_affiliate_flags for program_public/link_creation_enabled/attribution_enabled and lifetime_acquisition_enabled/invitation_links_enabled with prerequisite existing flags. First activation sets future product/direct100bps and direct_commission_enabled; indirect/campaign/cross-device/international/payout remainOFF. No buyer-specific allowlist exists and shared links can reach other new buyers. Applications are opened only if separately approved for named enrollment, then closed.",
+    "exposure_limit": "One approved issuer and no public advertising/recruitment; invite privately. Numeric/date caps are operator-enforced. If global leakage risk is not approved, Production Pilot cannot be treated as restricted: stayOFF and use Staging.",
+    "success": "Named buyers only, product and invitation first valid touch; existing member cannot acquire; no buyer data leak; dashboard/admin referral totals agree. Existing isolated evidence covers repeat/direct/other-product/product-first/nonduplicate finance; no production purchase claimed without separate approval. Record end-of-window reconciliation.",
+    "stop": "Immediately disable new acquisition and invitation for any unauthorized referral/self-referral, identity/price/privacy exposure, duplicate/missing commission, any ledger mismatch, unknown participant or cap reached; monitoring unavailable or repeated auth/API failure also stops enrollment. End after7 days even if caps not reached.",
+    "preservation": "Do not delete referrals/orders/ledger or reset lifetime_policy_started_at. Keep worker/reconciliation/refund processing for existing rights; no down migration or blanket DB restore. Disabling acquisition does not end existing rights or their future accrual."
+  },
+  "final_activation_checklist": [
+    {
+      "id": "ACT-01",
+      "owner": "Operations / GitHub owner",
+      "requirement": "First real event=schedule run completed successfully for both Production and Staging; independent Supabase observer naturally resolves scheduler-stale alert. Existing alarm/recovery receipts reused. If still missing, escalate the timestamped valid-workflow/no-run evidence to GitHub Support. Name primary, backup, response time and escalation.",
+      "state": "PENDING — native scheduled runs 0; provider-side cause unproven"
+    },
+    {
+      "id": "ACT-02",
+      "owner": "Business / finance",
+      "requirement": "Approve the prospective 100bps Lifetime and product-affiliate boundary, ¥1,000 minimum, JPY/JST month-close/carry-forward, actual transfer schedule/fees and return hold (30 days from final evidenced delivery is a proposal only; longer applicable window wins). Historical order rates/ledger stay unchanged; the boundary cannot be undone by disabling acquisition.",
+      "state": "PENDING"
+    },
+    {
+      "id": "ACT-03",
+      "owner": "Legal counsel + business owner",
+      "requirement": "Review lifetime-1 terms, eligible product-first/nonduplicate earnings, refund/chargeback/setoff, holds and appeal, withdrawal/re-registration/same-business accounts, succession and programme/service termination rights; approve disclosure for selected country/channel, governing language/version/effective date and required notice/consent. Publish an effective version only under separate owner approval.",
+      "state": "PENDING HUMAN REVIEW"
+    },
+    {
+      "id": "ACT-04",
+      "owner": "Privacy counsel / accountable privacy owner",
+      "requirement": "Approve actual cookie/claim/referral/ledger inventory, consent and withdrawal handling, retention/deletion/accounting/backup exceptions, processors and international transfers, rights-request procedure/contact and launch-language notice. Review src/content/legal/privacy-ko.md and its Lifetime appendix, not only older docs/legal copy.",
+      "state": "PENDING HUMAN REVIEW"
+    },
+    {
+      "id": "ACT-05",
+      "owner": "Tax adviser + finance / legal",
+      "requirement": "Approve explicit country/partner-type list, JPY payout rail and receiving-account clearance, invoicing/withholding/reporting/fees and private document store; no default tax rate or automatic JP approval. File human evidence through Release policies / Partner clearances with independent administrator review.",
+      "state": "PENDING — no approved country/global policies or partner clearances"
+    },
+    {
+      "id": "ACT-06",
+      "owner": "Operations / release owner",
+      "requirement": "Before acquisition, authorize and provision Production-only AFFILIATE_COOKIE_SECRET in secure environment, deploy same frozen app with flagsOFF and perform only targeted consent/signup smoke using approved identities. Do not reuse Staging key. Email-only Pilot may keep GoogleOFF; if Google is offered, separately approve/configure exact Production provider/callback/UI flag and targeted smoke.",
+      "state": "PENDING — Production cookie secret metadata absent"
+    },
+    {
+      "id": "ACT-07",
+      "owner": "Operations / commercial owner",
+      "requirement": "Close only remaining Hosted acceptance: representative indexable product cold/warm SSR/CDN and supply/content freshness/purge after approved isolated edits; real email/consent/referral/mobile partner flow at proposed Pilot envelope. Before broad launch accept the existing 50-concurrent/3x-peak capacity target, pool/error evidence and representative mobile rendering. No Production load, full regression or new optimisation phase.",
+      "state": "PENDING — synthetic 30-read result and read-only public/admin smoke already accepted within their limits"
+    },
+    {
+      "id": "ACT-08",
+      "owner": "Business + operations / privacy",
+      "requirement": "Approve named Pilot accounts/country/dates/caps/stop criteria and global-flag exposure. Existing partner approval/clearance restricts issuers; there is no buyer allowlist, automatic signup cap or expiry. If unintended external exposure is unacceptable, keep ProductionOFF and run isolated Staging Pilot only.",
+      "state": "PROPOSAL ONLY — not authorized"
+    },
+    {
+      "id": "ACT-09",
+      "owner": "Finance + operations",
+      "requirement": "Keep payout_requests_enabled=false and no manual transfer/batch approval/start/funds. Record deferred FIRST PAYOUT GATE and truthful payment timing without an unconditional payout date; legal/business must accept any accrual liability and deferred-payment risk before Pilot/public launch. Normally dated Hosted month close/no-transfer payout/refund-after-payout remains mandatory after 2027-01-01 before first actual payout.",
+      "state": "NO GO — DEFERRED — FIRST PAYOUT GATE; blocking controls retained"
+    },
+    {
+      "id": "ACT-10",
+      "owner": "Accountable operator",
+      "requirement": "After ACT-01..09 applicable conditions, separately authorize exact limited Pilot flag change; reconcile Pilot and sign off before a separate public-launch authorization. Code deployment approval is not activation/terms-publication/payout approval.",
+      "state": "PENDING — acquisition/invitations/payout allOFF"
+    }
   ],
-  "legal_privacy_tax": [
-    "Effective Lifetime1% terms and privacy notice approval/version/effective date",
-    "Retention/deletion/withdrawal/re-registration, same-business multiple accounts, cross-border processors and program-termination rights",
-    "Advertising disclosure, country/tax/withholding and payment/recipient clearance"
-  ],
-  "technical_before_public": [
-    "Native GitHub schedule success remains under observation; fault/dedup/recovery Gmail receipts already verified",
-    "Representative public/CDN freshness/capacity acceptance per existing report; no new full regression",
-    "Production Google OAuth/callback/cookie secret only if separately approved before activation",
-    "Internal Pilot must reconcile first touch, repeat/product-first fallback and append-only ledger without actual funds"
-  ],
-  "first_payout": "NO GO — DEFERRED — FIRST PAYOUT GATE; normal-calendar Hosted month close/virtual payout/provider after-payout refund after2027-01-01 remains mandatory before real payout",
-  "current_flags": "Lifetime acquisition=false; invitation links=false; payout requests=false; no feature activation"
+  "first_payout": "NO GO — DEFERRED — FIRST PAYOUT GATE",
+  "no_application_change": true,
+  "no_full_regression_repeated": true,
+  "existing_713_ssr14_reused": true,
+  "settings_observed_at": "2026-12-11T13:40:45.177717+00:00"
 }

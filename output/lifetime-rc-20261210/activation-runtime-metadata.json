@@ -1,0 +1,22 @@
+{
+  "observed_at": "2026-12-11T13:41:51.202811+00:00",
+  "project_id": "prj_nW7n2bWxPnOPwFWJ8zlNBL7RqF8r",
+  "scope": "Production environment variable metadata only; no secret values requested or emitted",
+  "names": [
+    "CRON_SECRET",
+    "GSC_SERVICE_ACCOUNT_JSON",
+    "PAYPAL_CLIENT_SECRET",
+    "PAYPAL_ENV",
+    "PAYPAL_WEBHOOK_ID",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "TRAFFIC_ANALYTICS_ENABLED",
+    "VITE_PAYPAL_CLIENT_ID",
+    "VITE_SUPABASE_ANON_KEY",
+    "VITE_SUPABASE_URL",
+    "VITE_TRAFFIC_ANALYTICS_ENABLED"
+  ],
+  "affiliate_cookie_secret_present": false,
+  "google_status": "Previously verified disabled; remain outside required pilot if email-only; separate approved activation if offered",
+  "google_auth_flag_name": "VITE_GOOGLE_AUTH_ENABLED",
+  "google_auth_flag_present": false
+}
