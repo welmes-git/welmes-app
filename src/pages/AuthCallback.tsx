@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { clearGoogleSignInAttempt, completeGoogleSignIn } from '../lib/googleAuth';
+import { clearGoogleSignInAttempt, completeGoogleSignIn, startGoogleSignIn } from '../lib/googleAuth';
 import { useStore } from '../store/useStore';
 
 export default function AuthCallback() {
@@ -36,7 +36,14 @@ export default function AuthCallback() {
   return <main className="mx-auto max-w-lg space-y-5 px-6 py-16" data-auth-callback-error={error ? errorCode : undefined}>
     <h1 className="font-serif text-3xl">{t('authFlow.googleTitle')}</h1>
     {error ? <><p role="alert">{t('authFlow.googleFailed')}</p>
-      <button type="button" onClick={() => { setError(false); setRetry(value => value + 1); }} className="min-h-12 rounded-sm border border-line px-5">{t('authFlow.googleRetry')}</button>
+      <button type="button" onClick={() => {
+        setError(false);
+        if (errorCode === 'OAUTH_ATTEMPT_INVALID') {
+          // Cancellation removes the one-use attempt. Restart provider consent;
+          // replaying completion without a verifier can never recover.
+          void startGoogleSignIn().catch(() => setError(true));
+        } else setRetry(value => value + 1);
+      }} className="min-h-12 rounded-sm border border-line px-5">{t('authFlow.googleRetry')}</button>
       <Link to="/login" className="block underline">{t('signin.signIn')}</Link></> : <p role="status">{t('common.loading')}</p>}
   </main>;
 }

@@ -17,7 +17,7 @@ before(async()=>{
 });
 after(async()=>{await browser?.close();server?.kill('SIGTERM');});
 
-async function wireAuth(page,{cancel=false,existing=false,noReferral=false}={}){
+async function wireAuth(page,{cancel=false,cancelAttempts=0,existing=false,noReferral=false}={}){
  const events={prepared:0,completed:[],authorize:[],exchanged:0,codeVerifiers:[],authUser:[],requests:[],memberResponses:[]};
  const memberRow=existing?{...member,status:'approved',application_state:'submitted'}:member;
  page.on('request',request=>{
@@ -42,7 +42,7 @@ async function wireAuth(page,{cancel=false,existing=false,noReferral=false}={}){
   events.requests.push({path:url.pathname,method:request.method(),query:url.search});
   if(url.pathname==='/auth/v1/authorize'){
    events.authorize.push({provider:url.searchParams.get('provider'),redirectTo:url.searchParams.get('redirect_to')});
-   if(cancel)return route.fulfill({status:302,headers:{location:`${base}/auth/callback?error=access_denied&error_description=User%20cancelled`}});
+   if(cancel || events.authorize.length<=cancelAttempts)return route.fulfill({status:302,headers:{location:`${base}/auth/callback?error=access_denied&error_description=User%20cancelled`}});
    return route.fulfill({status:302,headers:{location:`${base}/auth/callback?code=mock-google-code`}});
   }
   if(url.pathname==='/auth/v1/token'){
@@ -88,8 +88,8 @@ test('Google PKCE signup keeps referral receipt server-side and completes verifi
  }finally{await page.close();}
 });
 
-test('cancelled Google consent does not call referral completion or keep the OAuth attempt',async()=>{
- const page=await pageWithLocale();const events=await wireAuth(page,{cancel:true});
+test('cancelled Google consent clears the claim attempt and retry starts fresh provider consent',async()=>{
+ const page=await pageWithLocale();const events=await wireAuth(page,{cancelAttempts:1});
  try{
   await page.goto(`${base}/login`,{waitUntil:'domcontentloaded'});
   await page.getByRole('button',{name:'Continue with Google'}).click();
@@ -97,6 +97,12 @@ test('cancelled Google consent does not call referral completion or keep the OAu
   await page.getByText('Google sign-in could not be completed. Try again or use email sign-in.',{exact:true}).waitFor();
   assert.equal(events.prepared,1);assert.equal(events.exchanged,0);assert.equal(events.completed.length,0);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('welmes-google-oauth-attempt')),null);
+  await page.getByRole('button',{name:'Try again',exact:true}).click();
+  await page.waitForURL(`${base}/register`,{timeout:15000});
+  assert.equal(events.prepared,2,'retry prepares a new server-verified attempt');
+  assert.equal(events.authorize.length,2,'retry actually restarts Google consent');
+  assert.equal(events.exchanged,1);assert.equal(events.completed.length,1);
+  assert.notEqual(events.codeVerifiers[0],undefined);
  }finally{await page.close();}
 });
 
