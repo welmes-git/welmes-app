@@ -255,5 +255,65 @@
     "plaintext_removed": true,
     "off_device_upload_confirmed": true,
     "evidence": "commercial-current-storage-delta-backup.json"
+  },
+  "deployment_execution": {
+    "observed_at": "2026-12-11T09:15:02.231Z",
+    "release_commit": "c5c6ec354689867726f7b0e85151581e30af031d",
+    "production_deployment": "NOT DEPLOYED",
+    "production_smoke_test": "NOT RUN — post-RC deployment; predeployment existing-service checks completed",
+    "commercial_launch": "DISABLED",
+    "first_payout": "NO GO — DEFERRED — FIRST PAYOUT GATE",
+    "approval_status": "Requested through user input; awaiting explicit deployment/remote push/main approval per user section9",
+    "production_target": {
+      "repository": "welmes-git/welmes-app",
+      "remote_main": "1902ea7bf4a64c048525993066315f8d892a6f8a",
+      "vercel_project": "prj_nW7n2bWxPnOPwFWJ8zlNBL7RqF8r",
+      "domain": "www.welmes.business",
+      "supabase": "thookpcnwjbtjoiyzesh"
+    },
+    "source_changed_since_rc": false,
+    "production_changed_since_last_release": false,
+    "backup_current_against_db_counts_and_function_settings_ledger": true,
+    "production_dry_upload_files": 578,
+    "production_dry_upload_differences": 0,
+    "existing_auth": {
+      "http": 200,
+      "site_url": "https://www.welmes.business",
+      "signup_disabled": false,
+      "email_enabled": true,
+      "email_confirmation_required": true,
+      "google_enabled": false,
+      "smtp_configured": true,
+      "redirects": [
+        "https://www.welmes.business/",
+        "https://www.welmes.business/register",
+        "https://welmes.business/register",
+        "https://www.welmes.business/reset-password",
+        "https://welmes.business/reset-password"
+      ]
+    },
+    "existing_paypal_environment": "live",
+    "production_credential_metadata": "Sensitive runtime service/PayPal/cron values withheld by Vercel; names/scopes known, existing daily worker succeeded. Ownership review remains a rollout condition.",
+    "github": {
+      "owner_cli_account": "welmes-git",
+      "admin": true,
+      "connector_account_permissions": "read only",
+      "heartbeat_schedule_in_default_branch": false,
+      "existing_watchdog_secrets": [
+        "WELMES_AFFILIATE_WORKER_SECRET",
+        "WELMES_STAGING_ANON_KEY"
+      ],
+      "activation_variable_present": false,
+      "mutation_performed": false
+    },
+    "browser": "Chrome DevTools connected after explicit user remote-debugging approval; existing Production admin/public product and Staging lifetime admin/mobile product observed read-only",
+    "pilot": "NOT RUN; acquisition/invitation flags are global and no internal-buyer-only allowlist is implemented; approval/clearance limits eligible partners, not the whole signup audience.",
+    "planned_order": "Apply seven reviewed schema files atomically first, validate preservation and flags off, then approved release/main push that may trigger Vercel Production Git deployment; verify deployed exact SHA and smoke. Never push main before schema preflight.",
+    "evidence": [
+      "production-deployment-current-preflight.json",
+      "production-deployment-input-review.json",
+      "production-background-environment-preflight.json",
+      "production-deployment-browser-preflight.json"
+    ]
   }
 }

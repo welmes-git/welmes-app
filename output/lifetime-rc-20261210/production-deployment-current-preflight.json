@@ -1,0 +1,107 @@
+{
+  "observed_at": "2026-12-11T09:15:02.231Z",
+  "mode": "Production read-only predeployment check; no DB/config changes",
+  "project_ref": "thookpcnwjbtjoiyzesh",
+  "current": {
+    "ledger": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "net_minor": 0
+    },
+    "orders": 13,
+    "tables": 123,
+    "members": 31,
+    "policies": 0,
+    "products": 5991,
+    "settings": {
+      "id": true,
+      "updated_at": "2026-12-09T16:16:55.928786+00:00",
+      "policy_version": "pilot-1",
+      "program_public": false,
+      "applications_open": false,
+      "campaigns_enabled": false,
+      "attribution_enabled": false,
+      "settlement_currency": "JPY",
+      "settlement_timezone": "Asia/Tokyo",
+      "cross_device_enabled": false,
+      "minimum_payout_minor": 1000,
+      "link_creation_enabled": false,
+      "default_direct_rate_bps": 200,
+      "payout_requests_enabled": false,
+      "attribution_window_hours": 24,
+      "default_indirect_rate_bps": 100,
+      "direct_commission_enabled": false,
+      "commission_return_hold_days": null,
+      "indirect_commission_enabled": false,
+      "b2b_quote_attribution_enabled": false,
+      "international_payouts_enabled": false
+    },
+    "functions": {
+      "affiliate_worker_health": "7c1c3179b28a0374576793a2b42c2345",
+      "admin_set_affiliate_flags": "d6b8afd26090df256f21b78c036cd869",
+      "complete_affiliate_signup": "MISSING",
+      "evaluate_affiliate_alerts": "6ccbf83e93c5e78965ed052f929d60aa",
+      "affiliate_lifetime_metrics": "MISSING",
+      "place_order_with_affiliate": "6c4240a593f0f5a5f90eb87e0851b83e",
+      "affiliate_lifetime_admin_report": "MISSING"
+    },
+    "observed_at": "2026-12-11T09:15:01.051927+00:00",
+    "storage_objects": 8980,
+    "lifetime_present": false,
+    "migration_ledger_present": false
+  },
+  "unchanged_since_native_snapshot": {
+    "functions_equal": true,
+    "settings_equal": true,
+    "ledger_equal": true,
+    "commerce_counts_equal": true,
+    "tables_equal": true
+  },
+  "authentication": {
+    "http": 200,
+    "site_url": "https://www.welmes.business",
+    "signup_disabled": false,
+    "email_enabled": true,
+    "email_confirmation_required": true,
+    "google_enabled": false,
+    "smtp_configured": true,
+    "redirects": [
+      "https://www.welmes.business/",
+      "https://www.welmes.business/register",
+      "https://welmes.business/register",
+      "https://www.welmes.business/reset-password",
+      "https://welmes.business/reset-password"
+    ]
+  },
+  "exact_migration_files": [
+    {
+      "file": "20270114_affiliate_lifetime_acquisition.sql",
+      "sha256": "4b6476fcd4333055e2b103902afadc743e2a61f0d9049df0c60d9379168b0171"
+    },
+    {
+      "file": "20270115_affiliate_lifetime_commission.sql",
+      "sha256": "c433d44b6c9c74472eb59a74edce419581fcf49ccaa15ee5feb0f0ca65fdb9cd"
+    },
+    {
+      "file": "20270116_affiliate_lifetime_reporting.sql",
+      "sha256": "8851e1cc7a37769d2038f2a1bb489fb14f9555484d24bd6c0e76cd31cf1a5fa2"
+    },
+    {
+      "file": "20270117_affiliate_lifetime_rate_boundary.sql",
+      "sha256": "7a7ebdbbc87f568d8ec04d9e63123e3e8c0a8b1705e8dbcb5152c91138393c71"
+    },
+    {
+      "file": "20270118_affiliate_admin_report_load.sql",
+      "sha256": "7b95e96bad3b1c26c0669b2b5dc0b06df9671ae58c30a3346d83c839cbdd61b0"
+    },
+    {
+      "file": "20270119_member_review_status_grant.sql",
+      "sha256": "6cead086d70bbbe91217d1af2cff1a63cd56185370d285a6359f0718c2c5802e"
+    },
+    {
+      "file": "20270120_affiliate_release_integrity_monitor.sql",
+      "sha256": "5df5e945937fe5263a4b57080f77932e53b5a8526147ad85aea0312fd34f65b6"
+    }
+  ],
+  "production_writes": false
+}

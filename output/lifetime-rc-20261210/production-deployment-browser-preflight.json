@@ -1,0 +1,125 @@
+{
+  "observed_at": "2026-12-11T09:37:36.999Z",
+  "connection": "Chrome DevTools; user approved native remote-debugging prompt; connected",
+  "mode": "Existing sessions and one anonymous isolated browser context; DOM and one anonymous same-path GET only; no business mutation",
+  "production_product_desktop": {
+    "url": "https://www.welmes.business/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+    "title": "SUN FLORE Natural Treatment Shampoo 280ml Wholesale | WELMES",
+    "h1": "SUN FLORE Natural Treatment Shampoo 280ml",
+    "status": 200,
+    "cache": "public, max-age=0",
+    "region": "hnd1::iad1",
+    "robots": "index,follow",
+    "canonical": "https://www.welmes.business/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+    "publicPriceFieldsPresent": false,
+    "bootstrapPublicOnly": true,
+    "locked": true,
+    "images": [
+      {
+        "loaded": true
+      },
+      {
+        "loaded": true
+      },
+      {
+        "loaded": true
+      },
+      {
+        "loaded": true
+      },
+      {
+        "loaded": true
+      },
+      {
+        "loaded": true
+      },
+      {
+        "loaded": true
+      },
+      {
+        "loaded": true
+      },
+      {
+        "loaded": true
+      },
+      {
+        "loaded": true
+      },
+      {
+        "loaded": true
+      },
+      {
+        "loaded": true
+      },
+      {
+        "loaded": true
+      }
+    ],
+    "overflow": false,
+    "ttfb_ms": 6.300000071525574,
+    "dom_content_loaded_ms": 801.2000000476837
+  },
+  "production_product_mobile": {
+    "url": "https://www.welmes.business/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+    "width": 390,
+    "h1": "SUN FLORE Natural Treatment Shampoo 280ml",
+    "overflow": false,
+    "priceHidden": true,
+    "mainImages": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "staging_product_mobile": {
+    "url": "https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app/products/990992/synthetic-product-b-990992",
+    "width": 390,
+    "h1": "Synthetic product B",
+    "overflow": false,
+    "alerts": [],
+    "checkoutButton": [
+      {
+        "label": "Add to Cart",
+        "disabled": false
+      }
+    ]
+  },
+  "staging_lifetime_admin": {
+    "url": "https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app/admin?tab=affiliates&affiliateView=lifetime",
+    "loaded": true,
+    "loading": false,
+    "error": [],
+    "boundPaging": [
+      {
+        "label": "Previous",
+        "disabled": true
+      },
+      {
+        "label": "Next",
+        "disabled": true
+      }
+    ]
+  },
+  "production_admin_before": {
+    "authenticated_existing_session": true,
+    "operator_language": "Korean",
+    "applications": 0,
+    "settlement_queues": 0,
+    "open_alerts": 0,
+    "approved_policy_count": 0,
+    "partner_clearance_count": 0,
+    "payout_requests_enabled": false
+  },
+  "limitations": [
+    "This is pre-deployment existing Production smoke, not post-RC Production smoke.",
+    "Staging existing session is admin/member but not active Affiliate; partner portal correctly denied access.",
+    "Production OAuth Google remains disabled; provider signup/email submissions were not rerun.",
+    "No capacity test, signup/order/payment/refund/payout/alert mail performed.",
+    "Screenshot local path rejected by DevTools workspace boundary; structured DOM evidence saved instead."
+  ],
+  "production_deployment_approval": "pending explicit user reply",
+  "customer_activation": "not authorized; flags off",
+  "first_payout": "NO GO — DEFERRED — FIRST PAYOUT GATE"
+}
+

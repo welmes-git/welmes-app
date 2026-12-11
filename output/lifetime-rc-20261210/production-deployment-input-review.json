@@ -1,0 +1,8 @@
+{
+  "observed_at": "2026-12-11T09:15:05.636Z",
+  "rc": "c5c6ec354689867726f7b0e85151581e30af031d",
+  "target": "production dry-run only; no deployment",
+  "regular_files": 578,
+  "differences": [],
+  "excluded_sensitive_paths": []
+}

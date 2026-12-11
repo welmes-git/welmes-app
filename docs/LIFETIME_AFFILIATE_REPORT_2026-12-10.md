@@ -1,5 +1,30 @@
 # WELMES Lifetime Affiliate — Final Release Candidate Readiness
 
+## Production deployment execution — 2026-12-11 approval checkpoint
+
+RC c5c6ec354689867726f7b0e85151581e30af031d and713/14 validation are reused; application code unchanged. Current live Production is still dpl_HnqViYdcFvyg3mtDVarguWNcxCrZ / f40ac79. Supabase thookpcnwjbtjoiyzesh settings, seven key function hashes, tables123, orders13/members31/products5991/Storage8980 and ledger0 match the current native restore evidence. Backup local/iCloud archive hashes and provider uploaded status were rechecked. Exact Production dry upload578 regular files matches RC; no excluded env/SQL/test/private artifacts.
+
+Existing owner CLI account welmes-git has repository admin/push permission; connected GitHub plugin account is read-only. Remote main remains1902ea7. Independent heartbeat workflow is absent from default main, existing draftPR1 is only historical unit evidence, the activation variable is absent, and only two old Staging secrets exist. Workflow publishing/main push/Repository Secret changes are awaiting explicit operator approval. No external fault/alert email has been sent.
+
+Chrome DevTools is now connected after the user approved Chrome remote debugging. Existing authenticated Production admin and real public product5997 were read-only checked. Anonymous product HTML excludes wholesale/original/set-option price fields, canonical/index and images render, mobile390px has no horizontal overflow. Staging final admin/Lifetime aggregate renders without errors. The current member session is not an active partner and the partner portal correctly denies access. This is predeployment evidence, not a post-RC Production Smoke PASS.
+
+Production email Auth is enabled with verification required and SMTP configured; Production Google OAuth and UI flag remain OFF. PAYPAL_ENV=live. Affiliate Cookie Secret is absent from Production metadata, and protected runtime service/cron/PayPal values are withheld; no keys are copied from Staging. These settings remain unchanged in disabled code release. Production uses daily Vercel affiliate outbox; no Supabase Affiliate Edge Worker/monitor is installed. External Staging watchdog operating acceptance and Production monitoring remain distinct.
+
+Pilot uses global acquisition/invitation flags plus existing partner policies/clearance, not an internal-buyer allowlist. No pilot/customer activation is permitted before legal/privacy/business approval and separate owner authorization. Payout requests=false, approved policy0 and clearance0 keep first real payout blocked; do not test or bypass the deferred normal calendar gate.
+
+| Execution area | Current result |
+|---|---|
+| Deployment Readiness | CONDITIONAL GO — preflight/backup valid; explicit Production/remote write approval pending |
+| Production Deployment | NOT DEPLOYED |
+| Production Smoke Test | NOT RUN — post-RC; existing live-service prechecks passed |
+| Commercial Launch Readiness | NO GO — legal/privacy/Watchdog/public capacity acceptance pending |
+| Commercial Launch | DISABLED |
+| First Payout Readiness | NO GO — DEFERRED — FIRST PAYOUT GATE |
+
+User section9 requires explicit approval for Production DB change/main merge/remote Push/deployment. A single concrete approval request covers RC, exact target, seven migrations, protected local main, backup/rollback, and optional Staging Watchdog secret/variable/test-mail setup. Schema first, then approved remote-main update to avoid automatic Vercel code deployment before the DB is compatible. Actual customers, legal publication, Google activation and money movement remain outside that approval.
+
+Evidence: [current Production preflight](../output/lifetime-rc-20261210/production-deployment-current-preflight.json), [Production upload review](../output/lifetime-rc-20261210/production-deployment-input-review.json), [background/auth environment](../output/lifetime-rc-20261210/production-background-environment-preflight.json), [DevTools DOM/mobile prechecks](../output/lifetime-rc-20261210/production-deployment-browser-preflight.json).
+
 ## 2026-12-11 Production Optimization & Commercial Readiness
 
 최종 통합 RC: **c5c6ec354689867726f7b0e85151581e30af031d**. 앱 코드·Staging source SHA:09a0441a496f8c096935e2fdb6d480bef1f157a1; 앱 파일이 동일한 source-preserving merge다. 최종 READY Staging: **dpl_9VvDXV5oEDYbvcvxW3hjLhwiDFLq**, custom environment staging, SSR hnd1, application-source SHA verified; Production source preserved in merged RC. [최종 release manifest](../output/lifetime-rc-20261210/commercial-release-manifest.json).

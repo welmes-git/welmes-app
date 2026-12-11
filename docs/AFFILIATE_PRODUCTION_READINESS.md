@@ -2,6 +2,8 @@
 
 ## 2026-12-11 Commercial readiness update
 
+**Deployment execution checkpoint:** current Production source/schema and backup are unchanged;578-file Production dry input matches RC. Chrome DevTools existing-session admin/public product and390px checks passed before deployment. Production Google OAuth remains disabled and payout/acquisition flags stay off. Explicit Production DB/main/Push/deployment approval was requested under user section9 and is pending. Production Deployment=NOT DEPLOYED; post-RC Smoke=NOT RUN; Commercial Launch=DISABLED; First Payout=NO GO — DEFERRED. No full regression rerun or app change. See the latest Lifetime report/manifest for current evidence.
+
 Final merged RC is c5c6ec354689867726f7b0e85151581e30af031d; deployed app source09a0441a496f8c096935e2fdb6d480bef1f157a1, READY Staging dpl_9VvDXV5oEDYbvcvxW3hjLhwiDFLq in hnd1. Full regression713/713, SSR14/14, admin browser13/13, Watchdog13/13, isolated 7-file upgrade rehearsal, build/lint/API types and125 migration preflight passed. No Production deployment, remote push or main merge was performed. The previous Production source was merged only into the isolated RC branch. See the Lifetime release manifest.
 
 | Readiness gate | Current result | Evidence / remaining condition |
