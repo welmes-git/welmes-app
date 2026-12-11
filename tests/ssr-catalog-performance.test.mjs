@@ -45,6 +45,25 @@ test('public product cache coalesces reads, refreshes briefly stale data and nev
  assert.equal(privateCalls,2);
 });
 
+test('an upstream outage for a product outside the snapshot never becomes a cacheable 404', async () => {
+ const {loadPublicProduct}=await import('../server/catalog.mjs');
+ let observedSignal;
+ const failure=new DOMException('Upstream deadline exceeded','TimeoutError');
+ const fetchImpl=async(_url,init)=>{observedSignal=init.signal;throw failure;};
+ await assert.rejects(loadPublicProduct(990992,{env,fetchImpl}),error=>error===failure);
+ assert.ok(observedSignal instanceof AbortSignal);
+ const handler=createSsrHandler({env,loadProduct:id=>loadPublicProduct(id,{env,fetchImpl})});
+ const result=await handler(new Request('https://www.welmes.business/products/990992/synthetic-product-b-990992'));
+ assert.equal(result.status,503);
+ assert.equal(result.headers.get('cache-control'),'no-store');
+});
+
+test('confirmed absent live product still returns 404 without stale resurrection', async () => {
+ const {loadPublicProduct}=await import('../server/catalog.mjs');
+ const fetchImpl=async()=>Response.json([]);
+ assert.equal(await loadPublicProduct(990992,{env,fetchImpl}),null);
+});
+
 test('public SSR loads only the two 12-card queries and aggregated facets', async () => {
  const queries=[];
  const handler=createSsrHandler({env,loadFacets:async()=>facets,loadPage:async(query)=>{queries.push(query);return {total:5990,items:[]};},listCatalog:async()=>{throw new Error('full scan forbidden');}});
