@@ -33,5 +33,7 @@
     "target": "production"
   },
   "app_code_unchanged_from_approved_rc": true,
-  "no_full_regression_repeated": true
+  "no_full_regression_repeated": true,
+  "last_native_schedule_confirmation_at": "2026-12-11T12:23:07.288221+00:00",
+  "last_native_schedule_run_count": 0
 }

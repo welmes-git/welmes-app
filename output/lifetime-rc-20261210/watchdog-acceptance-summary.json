@@ -88,5 +88,7 @@
     "watchdog-acceptance-native-schedule-final.json",
     "watchdog-acceptance-native-scheduler-observer.json",
     "watchdog-acceptance-production-state.json"
-  ]
+  ],
+  "last_native_schedule_confirmation_at": "2026-12-11T12:23:07.288529+00:00",
+  "last_native_schedule_run_count": 0
 }
