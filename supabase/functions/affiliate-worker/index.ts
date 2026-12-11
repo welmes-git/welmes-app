@@ -14,7 +14,9 @@ Deno.serve(async request => {
       if(error)throw Error('HEALTH_UNAVAILABLE');
       const stale=!data.last_success_at || Date.now()-Date.parse(data.last_success_at)>15*60000;
       const overdue=data.oldest_due_at && Date.now()-Date.parse(data.oldest_due_at)>15*60000;
-      const healthy=!stale && !overdue && data.consecutive_failures<3 && data.exhausted_count===0 && data.batch_mismatch_count===0;
+      const integrityKeys=['pending_verified_referrals','missing_accruals','duplicate_accruals','refund_net_mismatches','unprocessed_webhooks','failed_payouts','stalled_payouts','paid_ledger_mismatches'];
+      const healthy=!stale && !overdue && data.consecutive_failures<3 && data.exhausted_count===0 && data.batch_mismatch_count===0
+        && integrityKeys.every(key=>data[key]===0);
       return Response.json({healthy,observed_at:data.observed_at,last_success_at:data.last_success_at}, {status:healthy?200:503});
     }
     if (input.mode && input.mode!=='run' && input.mode!=='monitor') return Response.json({code:'INVALID_MODE'},{status:400});
