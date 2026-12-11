@@ -1,5 +1,32 @@
 # WELMES Lifetime Affiliate — Final Release Candidate Readiness
 
+## Actual Production deployment — latest execution result
+
+**DEPLOYED.** Approved RC **c5c6ec354689867726f7b0e85151581e30af031d** was fast-forwarded to remote main and deployed as Vercel **dpl_3rp2QnoFG2JzKt4hDZkk1g2QLwb4**, READY. Subsequent authorized Watchdog-only configuration commit **6209b220c5db796ff3777634d15d5d2813dce353** is current remote main/current Production **dpl_E8RNYJbNUJpZp1445yC8khTT28XU**, READY, at www.welmes.business. The later commit changes only the GitHub workflow, external-monitor scripts and boundary tests; api/server/src/public/package/vercel configuration files match the approved RC. Original local main worktree/index and four staged migration renames are preserved.
+
+Exactly **20270114–20270120 (7 migrations)** applied in one reviewed Production transaction, HTTP201, bundle SHA256 d916b8a75ba131738a96d8030e90d74e6cc5dd95e6523d42171f98cae07c8de9. Postapply public tables127; sampled function hashes match the Staging-verified implementation. Orders13, members31, products5991, Storage metadata8980, Affiliate accounts0 and ledger0/net¥0 are preserved. New Lifetime relations0, approved policies0, boundary_started=NULL and all activation flags—including acquisition/invitations/payout requests—remain false. Lifetime RLS and raw-order/worker role denials pass.
+
+**Core Production read-only Smoke PASS.** Homepage, actual public product5997, catalogue/partner/login/register/callback/privacy/terms and JA/KO routes return expected200; protected worker401 and webhook/signup wrong-method405. Anonymous price/source/set fields are absent from product HTML; canonical/index/images and390px mobile layout are valid. Existing signed-in administrator, Lifetime aggregate, settingsOFF and My Account load without error. Registration/login forms render; Google remains intentionally disabled. No new signup/email/order/payment/refund/payout/customer notification was submitted. Vercel last-hour request5xx/runtime-error observations were0matches. This is not a full provider Golden Path or capacity certification.
+
+Production Affiliate Edge Worker was deployed from existing RC code with a unique Production worker secret;5-minute Worker and monitor schedules have real succeeded cron runs and health200. Initial claimed/processed0. No financial event or customer-mail outbox was processed. GitHub external Watchdog workflow449633386 is active on main with Production/Staging target-bound credentials and5-minute cron; manual run48766829170 passed all3health probes for each environment. Native GitHub schedule run is not yet observed. Supabase independently checks GitHub latest run/schedule every10minutes and will alert via existing operations mail on45-minute execution or60-minute native schedule staleness, with1-hour startup grace.
+
+**External alert acceptance is not complete:** creating a new Resend Sending-access key restricted to welmes.business is at the final browser confirmation step. Chrome security instructions require action-time confirmation for new security-sensitive credentials; a concise request is pending. No key was created, no external opened/resolved test mail sent, and no inbox receipt is claimed. Customer-side service faults are not injected; planned fault verdict drill is Staging-only.
+
+The automatic GitHub push CI ran npm run verify successfully. Its separate broad browser-audit stage failed on Vite fixture startup timeouts. Existing713/14evidence is reused and live Production browser Smoke passes; no full regression rerun or unrelated application fixes were introduced. Watchdog targeted tests14/14pass.
+
+| Area | Current result |
+|---|---|
+| Deployment Readiness | GO — disabled code/schema deployed, core smoke passed |
+| Production Deployment | DEPLOYED — actual SHA6209b22; app files identical to approved RCc5c6ec3 |
+| Production Smoke Test | PASS — limited read-only live HTTP/browser/security/preservation scope |
+| Commercial Launch Readiness | NO GO — legal/privacy/ops/Watchdog/pilot/public-capacity gates remain |
+| Commercial Launch | DISABLED |
+| First Payout Readiness | NO GO — DEFERRED — FIRST PAYOUT GATE |
+
+Production Google activation, Affiliate Cookie Secret/new acquisition, policies/hold/clearance, internal/customer pilot and actual funds remain outside this deployment activation. Acquisitions use global flags and there is no buyer-only internal allowlist. Legal/privacy/tax/country/return-hold/product100bps-boundary decisions and final public-launch owner approval remain required. Normal-calendar Hosted month close/no-transfer payout/refund-after-payout stays deferred after2027-01-01 and blocks first real payout.
+
+Evidence: [deployment execution](../output/lifetime-rc-20261210/production-release-execution.json), [migration result](../output/lifetime-rc-20261210/production-migrations-applied.json), [preserved data/flags/RLS](../output/lifetime-rc-20261210/production-postdeploy-preservation.json), [HTTP smoke](../output/lifetime-rc-20261210/production-http-smoke.json), [browser smoke](../output/lifetime-rc-20261210/production-browser-smoke.json), [Worker scheduled successes](../output/lifetime-rc-20261210/production-worker-scheduled-runs.json), [independent monitor sentinel](../output/lifetime-rc-20261210/production-external-watchdog-sentinel.json).
+
 ## Production deployment execution — 2026-12-11 approval checkpoint
 
 RC c5c6ec354689867726f7b0e85151581e30af031d and713/14 validation are reused; application code unchanged. Current live Production is still dpl_HnqViYdcFvyg3mtDVarguWNcxCrZ / f40ac79. Supabase thookpcnwjbtjoiyzesh settings, seven key function hashes, tables123, orders13/members31/products5991/Storage8980 and ledger0 match the current native restore evidence. Backup local/iCloud archive hashes and provider uploaded status were rechecked. Exact Production dry upload578 regular files matches RC; no excluded env/SQL/test/private artifacts.

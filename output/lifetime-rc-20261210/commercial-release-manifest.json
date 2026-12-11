@@ -15,18 +15,18 @@
     "note": "Untracked local browser output only; docs/tests/output excluded from Vercel upload."
   },
   "production": {
-    "deployment_id": "dpl_HnqViYdcFvyg3mtDVarguWNcxCrZ",
-    "source_sha": "f40ac79627dd9fb268b18b8aedf3093ecedcfb3d",
-    "source_ref": "work/affiliate-admin-staging-20261210",
+    "deployment_id": "dpl_E8RNYJbNUJpZp1445yC8khTT28XU",
+    "source_sha": "6209b220c5db796ff3777634d15d5d2813dce353",
+    "source_ref": "main",
     "git_dirty": "1",
     "release_scope": "affiliate-admin-localized-ui",
     "latest_ledger_present": false,
-    "table_count": 123,
+    "table_count": 127,
     "ledger_rows": 0,
     "approved_policies": 0,
     "activation_flags": "all off",
-    "lifetime_schema_present": false,
-    "changes_performed": false
+    "lifetime_schema_present": true,
+    "changes_performed": true
   },
   "tests": {
     "full_regression": {
@@ -117,25 +117,21 @@
     "total_p99_ms": 2191
   },
   "readiness": {
-    "deployment": "CONDITIONAL GO",
+    "deployment": "GO — deployed with new acquisition/invitation/payoutOFF",
     "commercial_launch": "NO GO",
-    "first_payout": "NO GO",
+    "first_payout": "NO GO — DEFERRED — FIRST PAYOUT GATE",
     "first_payout_gate": "DEFERRED — FIRST PAYOUT GATE",
     "deployment_conditions": [
-      "Operator explicitly approves Production schema/code deployment of the final merged RC with acquisition/invitation flags OFF",
-      "Review Production runtime credential/project ownership and environment configuration without copying Staging credentials",
-      "Repeat timestamped schema/RLS/grant and commerce baseline immediately before rollout; refresh backup only if state changes",
-      "Run pre/post Production smoke, role-denial, worker/schedule and finance-preservation checks before declaring deployment complete"
+      "Completed: authorized7schema/app deployment, data preservation, exact source/region, low-volume HTTP/browser smoke, flagsOFF. Long-term monitoring and commercial activation gates remain separate."
     ]
   },
   "blocked_or_unverified": [
-    "Disabled Production deployment: final operator approval, runtime credential/environment ownership review and time-sensitive pre/post rollout smoke remain; current native backup/restore+7-file delta, Storage delta and off-device provider upload verification are complete",
+    "External watchdog active and manual success; first native GitHub schedule event and mail fault/recovery receipt acceptance pending. Sending-only Resend key creation awaits Chrome action-time user confirmation.",
     "GitHub external watchdog publish/enable/scheduled failure and mail-receipt acceptance",
     "Public indexable product SSR/CDN, public browser/CWV and actual Hosted mobile customer/admin acceptance",
     "Sustained 50-user/3x peak capacity",
     "Legal/privacy/tax/country/return hold and forward product-affiliate 100bps boundary approvals",
-    "Normal-calendar same Hosted order settlement/virtual payout/post-payout refund before first actual payout",
-    "Final Production action must use approved exact RC, current environment/secret ownership and rollout smoke; no authorization to deploy is implied"
+    "Normal-calendar same Hosted order settlement/virtual payout/post-payout refund before first actual payout"
   ],
   "preservation": {
     "new_referral_acquisition": "off",
@@ -146,17 +142,18 @@
     "historical_707_pass_evidence_preserved": true,
     "historical_ssr14_evidence_preserved": true,
     "original_main_worktree_and_index_untouched": true,
-    "remote_push": false,
-    "main_merge": false,
-    "production_deployment": false,
-    "production_db_write": false,
+    "remote_push": true,
+    "main_merge": "Remote fast-forward only; original local main/index protected",
+    "production_deployment": true,
+    "production_db_write": "authorized exact7migrations plus operational worker/watchdog scheduler config",
     "real_funds": false,
     "customer_notifications": false,
     "terms_published": false,
     "new_backup_encrypted_and_plaintext_removed": true,
     "off_device_new_archives_hash_and_provider_upload_verified": true,
     "original_main_staged_migration_renames_preserved": 4,
-    "production_source_merged_only_into_isolated_review_branch": true
+    "production_source_merged_only_into_isolated_review_branch": true,
+    "remote_main_updated": true
   },
   "source_compatibility": {
     "evidence": "commercial-production-source-compatibility.json",
@@ -257,63 +254,123 @@
     "evidence": "commercial-current-storage-delta-backup.json"
   },
   "deployment_execution": {
-    "observed_at": "2026-12-11T09:15:02.231Z",
-    "release_commit": "c5c6ec354689867726f7b0e85151581e30af031d",
-    "production_deployment": "NOT DEPLOYED",
-    "production_smoke_test": "NOT RUN — post-RC deployment; predeployment existing-service checks completed",
-    "commercial_launch": "DISABLED",
-    "first_payout": "NO GO — DEFERRED — FIRST PAYOUT GATE",
-    "approval_status": "Requested through user input; awaiting explicit deployment/remote push/main approval per user section9",
-    "production_target": {
-      "repository": "welmes-git/welmes-app",
-      "remote_main": "1902ea7bf4a64c048525993066315f8d892a6f8a",
-      "vercel_project": "prj_nW7n2bWxPnOPwFWJ8zlNBL7RqF8r",
-      "domain": "www.welmes.business",
-      "supabase": "thookpcnwjbtjoiyzesh"
+    "observed_at": "2026-12-11T10:54:01.322523+00:00",
+    "operator_authorization": "User explicitly approved RCc5c6ec3 Production7migrations, GitHub Push/main, actual domain deploy, external watchdog scheduling/operator test alarms and required smoke; acquisition/invitation/payout remain OFF.",
+    "approved_rc": "c5c6ec354689867726f7b0e85151581e30af031d",
+    "initial_rc_production_deployment": {
+      "id": "dpl_3rp2QnoFG2JzKt4hDZkk1g2QLwb4",
+      "state": "READY",
+      "sha": "c5c6ec354689867726f7b0e85151581e30af031d"
     },
-    "source_changed_since_rc": false,
-    "production_changed_since_last_release": false,
-    "backup_current_against_db_counts_and_function_settings_ledger": true,
-    "production_dry_upload_files": 578,
-    "production_dry_upload_differences": 0,
-    "existing_auth": {
-      "http": 200,
-      "site_url": "https://www.welmes.business",
-      "signup_disabled": false,
-      "email_enabled": true,
-      "email_confirmation_required": true,
-      "google_enabled": false,
-      "smtp_configured": true,
-      "redirects": [
-        "https://www.welmes.business/",
-        "https://www.welmes.business/register",
-        "https://welmes.business/register",
-        "https://www.welmes.business/reset-password",
-        "https://welmes.business/reset-password"
+    "actual_production_deployment": {
+      "id": "dpl_E8RNYJbNUJpZp1445yC8khTT28XU",
+      "url": "welmes-3lvpr0oef-welmes0001-8815s-projects.vercel.app",
+      "state": "READY",
+      "sha": "6209b220c5db796ff3777634d15d5d2813dce353",
+      "target": "production",
+      "aliases": [
+        "www.welmes.business",
+        "welmes-app.vercel.app",
+        "welmes.business",
+        "welmes-app-welmes0001-8815s-projects.vercel.app",
+        "welmes-app-git-main-welmes0001-8815s-projects.vercel.app"
       ]
     },
-    "existing_paypal_environment": "live",
-    "production_credential_metadata": "Sensitive runtime service/PayPal/cron values withheld by Vercel; names/scopes known, existing daily worker succeeded. Ownership review remains a rollout condition.",
-    "github": {
-      "owner_cli_account": "welmes-git",
-      "admin": true,
-      "connector_account_permissions": "read only",
-      "heartbeat_schedule_in_default_branch": false,
-      "existing_watchdog_secrets": [
-        "WELMES_AFFILIATE_WORKER_SECRET",
-        "WELMES_STAGING_ANON_KEY"
-      ],
-      "activation_variable_present": false,
-      "mutation_performed": false
+    "watchdog_configuration_commit": "6209b220c5db796ff3777634d15d5d2813dce353",
+    "watchdog_changes_scope": "Only workflows/scripts/watchdog unit test target configuration and safe Staging synthetic verdict drill; no api/server/src/public/package/vercel app code changes from approved RC",
+    "repository": {
+      "name": "welmes-git/welmes-app",
+      "remote_main": "6209b220c5db796ff3777634d15d5d2813dce353",
+      "push": "fast-forward; owner account; original local main/index untouched"
     },
-    "browser": "Chrome DevTools connected after explicit user remote-debugging approval; existing Production admin/public product and Staging lifetime admin/mobile product observed read-only",
-    "pilot": "NOT RUN; acquisition/invitation flags are global and no internal-buyer-only allowlist is implemented; approval/clearance limits eligible partners, not the whole signup audience.",
-    "planned_order": "Apply seven reviewed schema files atomically first, validate preservation and flags off, then approved release/main push that may trigger Vercel Production Git deployment; verify deployed exact SHA and smoke. Never push main before schema preflight.",
-    "evidence": [
-      "production-deployment-current-preflight.json",
-      "production-deployment-input-review.json",
-      "production-background-environment-preflight.json",
-      "production-deployment-browser-preflight.json"
+    "migrations": {
+      "count": 7,
+      "versions": "20270114–20270120",
+      "http": 201,
+      "transaction": "one reviewed additive bundle; no migration ledger invented",
+      "bundle_sha256": "d916b8a75ba131738a96d8030e90d74e6cc5dd95e6523d42171f98cae07c8de9",
+      "postcondition": "tables127;7sample function hashes match Staging; flagsOFF; policy0;referral0;commerce/ledger counts preserved",
+      "evidence": "production-migrations-applied.json"
+    },
+    "background_operations": {
+      "edge": "affiliate-worker deployed from RC source via Supabase API without Docker",
+      "worker_every_5min": true,
+      "monitor_every_5min": true,
+      "scheduled_worker_and_monitor_runs": "succeeded; see production-worker-scheduled-runs.json",
+      "initial_claimed": 0,
+      "health_http": 200,
+      "production_financial_rows_processed": 0,
+      "external_watchdog_sentinel": "Supabase independently polls public GitHub latest run/schedule every10min, flags45min run/60min schedule staleness with1hour initial grace; existing operational alert delivery reused"
+    },
+    "smoke": {
+      "status": "PASS — limited live read-only routes + existing signed-in browser/session; provider mutations excluded",
+      "http_evidence": "production-http-smoke.json",
+      "browser_evidence": "production-browser-smoke.json",
+      "postgres_evidence": "production-postdeploy-preservation.json",
+      "runtime_errors": "Production request>=500/runtime-error query0matching records for both deployed versions, within last1hour window; not a long reliability certification",
+      "google_oauth": "Production remains disabled; not provider-tested",
+      "email_signup": "Enabled+confirmation required+SMTP configured; screen only, no new account/email submitted",
+      "payments": "PAYPAL_ENV live and webhook GET405/authenticated worker denial401; no payment/refund/order/payout created"
+    },
+    "watchdog": {
+      "workflow": "Affiliate external watchdog",
+      "branch": "main",
+      "enabled_variable": true,
+      "cadence": "*/5 * * * *",
+      "environments": [
+        "production",
+        "staging"
+      ],
+      "manual_run_id": 48766829170,
+      "manual_run_result": "success for production/staging3checks",
+      "scheduled_event_observed": false,
+      "alert_email": "Not yet sent: sending-only welmes.business key creation awaits per-action user confirmation under Chrome security policy",
+      "external_alert_acceptance": "NOT ACCEPTED",
+      "new_key_creation_ui": "Name WELMES external watchdog2026-12-11, Sending access, welmes.business domain; not yet created"
+    },
+    "ci": {
+      "automatic_github_push_run": 48760069159,
+      "npm_run_verify": "success",
+      "watchdog_unit_run": 48760069147,
+      "watchdog_unit_result": "success",
+      "browser_audit": "failure: Vite startup timeout in GitHub test fixture; does not represent Production browser regression; not rerun or changed under feature freeze"
+    },
+    "commercial_launch": "DISABLED",
+    "commercial_launch_readiness": "NO GO",
+    "first_payout": "NO GO — DEFERRED — FIRST PAYOUT GATE",
+    "flags": {
+      "lifetime_acquisition": false,
+      "invitation_links": false,
+      "payout_requests": false,
+      "program_public": false,
+      "applications_open": false,
+      "link_creation": false,
+      "attribution": false,
+      "direct_commissions": false,
+      "indirect_commissions": false,
+      "policy_boundary_started": null
+    },
+    "data_preserved": {
+      "orders": 13,
+      "members": 31,
+      "products": 5991,
+      "storage_objects": 8980,
+      "affiliate_accounts": 0,
+      "ledger_rows": 0,
+      "ledger_net": 0,
+      "lifetime_referrals": 0,
+      "approved_policies": 0
+    },
+    "rollback": "Not required; preserve additive schema/relationships/ledger. Previous active deployment dpl_HnqViYdcFvyg3mtDVarguWNcxCrZ retained as compatible code rollback target; acquisition/payoutOFF.",
+    "remaining_launch_gates": [
+      "External watchdog actual scheduled success + fault/dedup/recovery/operator inbox receipts",
+      "Approved sending-only mail key and named primary/backup/escalation",
+      "Legal/privacy/tax/country/return hold/Lifetime-forward-product100bps approvals",
+      "Controlled pilot approval and scope: acquisition flags global; no buyer-only allowlist claimed",
+      "Representative public indexable Staging/CDN/capacity acceptance before broad launch",
+      "First real payout stays gated until normally dated Hosted month close/no-transfer payout/refund-after-payout test after2027-01-01"
     ]
-  }
+  },
+  "production_deployment_state": "DEPLOYED",
+  "production_smoke_state": "PASS — LIMITED READONLY SMOKE; provider signup/payment mutations not run"
 }

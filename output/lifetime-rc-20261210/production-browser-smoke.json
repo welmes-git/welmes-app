@@ -1,0 +1,74 @@
+{
+  "observed_at": "2026-12-11T10:54:54.506Z",
+  "environment": "Production Chrome DevTools existing signed-in session + isolated anonymous context; no business data submission",
+  "production_product_mobile": {
+    "url": "https://www.welmes.business/products/5997/sun-flore-natural-treatment-shampoo-280ml",
+    "status": 200,
+    "region": "hnd1::hnd1",
+    "wholesale_source_set_price_fields_in_anon_html": false,
+    "priceLocked": true,
+    "width": 390,
+    "horizontalOverflow": false,
+    "canonical_and_index_preserved": true,
+    "images_loaded": true
+  },
+  "lifetime_admin": {
+    "url": "https://www.welmes.business/admin?tab=affiliates&affiliateView=lifetime",
+    "lifetimeLoaded": true,
+    "error": [],
+    "metrics": [
+      "Affiliate accounts\n0\nQualified referral touches\n0\nProduct priority decisions\n0\nDeduplicated order retries\n0\nOpen business identity reviews\n0\nSignup conversion per qualified touch\n—\nPurchase conversion\n—\nRepeat purchase rate\n—\nCommission / attributed eligible purchases\n—\nObserved eligible purchases per referred member\n—\nObserved commission cost per acquired member\n—\nGross profit and contribution margin\nVerified immutable cost and margin snapshots are required."
+    ],
+    "overflow": false
+  },
+  "public_partner_page": {
+    "url": "https://www.welmes.business/partners",
+    "title": "WELMES Partners | Affiliate program",
+    "h1": "Refer Once. Earn for a Lifetime.",
+    "rateOnePercent": true,
+    "messageCorrect": true,
+    "applicationsClosed": true,
+    "exampleRemoved": true,
+    "signupHref": "https://www.welmes.business/partners/apply"
+  },
+  "flags_ui": {
+    "all13shown_checkboxes_false": true,
+    "lifetime_acquisition_false": true,
+    "invitation_false": true,
+    "payout_requests_false": true
+  },
+  "existing_account": {
+    "url": "https://www.welmes.business/account",
+    "h1": "My Account",
+    "authenticated": true,
+    "errors": []
+  },
+  "login_page": {
+    "url": "https://www.welmes.business/login",
+    "emailInput": true,
+    "passwordInput": true,
+    "googleButton": false,
+    "errors": []
+  },
+  "registration_page": {
+    "email_form_present": true,
+    "password_form_present": true,
+    "google_button": false,
+    "no_errors": true,
+    "no_submission": true
+  },
+  "mutations": {
+    "signup": false,
+    "order": false,
+    "payment": false,
+    "refund": false,
+    "payout": false,
+    "customer_notification": false
+  },
+  "limits": [
+    "Production Google is intentionally disabled; no OAuth provider signup/login was executed.",
+    "Existing logged-in session used; no fresh credentials/password exchange was tested.",
+    "No order/payment/refund/payout or customer notice was created.",
+    "No capacity/performance workload; low-volume smoke only."
+  ]
+}

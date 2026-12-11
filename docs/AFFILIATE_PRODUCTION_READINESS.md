@@ -1,5 +1,9 @@
 # WELMES Partners Phase II production readiness
 
+## Actual deployment status — 2026-12-11
+
+Deployment Readiness **GO**; Production **DEPLOYED**, actual SHA6209b220c5db796ff3777634d15d5d2813dce353, Vercel dpl_E8RNYJbNUJpZp1445yC8khTT28XU READY. Approved RCc5c6ec3 application files remain identical; later commit is external-Watchdog configuration only. Seven migrations applied atomically, data/finance preserved, acquisition/invitation/payoutOFF. Core limited read-only Smoke **PASS**. Commercial Launch Readiness **NO GO**, launch **DISABLED**; First Payout **NO GO — DEFERRED — FIRST PAYOUT GATE**. External Watchdog manual run succeeds and schedule enabled; native schedule/mail fault+recovery receipt not yet accepted. Legal/privacy/pilot/capacity gates remain. Latest Lifetime report/manifest supersede the older statuses below.
+
 ## 2026-12-11 Commercial readiness update
 
 **Deployment execution checkpoint:** current Production source/schema and backup are unchanged;578-file Production dry input matches RC. Chrome DevTools existing-session admin/public product and390px checks passed before deployment. Production Google OAuth remains disabled and payout/acquisition flags stay off. Explicit Production DB/main/Push/deployment approval was requested under user section9 and is pending. Production Deployment=NOT DEPLOYED; post-RC Smoke=NOT RUN; Commercial Launch=DISABLED; First Payout=NO GO — DEFERRED. No full regression rerun or app change. See the latest Lifetime report/manifest for current evidence.

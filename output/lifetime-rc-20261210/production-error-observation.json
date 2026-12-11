@@ -1,0 +1,64 @@
+{
+  "observed_at": "2026-12-11T10:52:04.853Z",
+  "scope": "Vercel Production request/runtime error observation; no request query strings or log messages copied",
+  "deployments": [
+    {
+      "id": "dpl_3rp2QnoFG2JzKt4hDZkk1g2QLwb4",
+      "sources": [
+        {
+          "source": "requests",
+          "matching_records": 0,
+          "summary_keys": [
+            "type",
+            "recordsReturned",
+            "timeRange",
+            "pagination",
+            "excludedIntervals"
+          ],
+          "available": true
+        },
+        {
+          "source": "runtime",
+          "matching_records": 0,
+          "summary_keys": [
+            "type",
+            "recordsReturned",
+            "timeRange",
+            "pagination",
+            "excludedIntervals"
+          ],
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "dpl_E8RNYJbNUJpZp1445yC8khTT28XU",
+      "sources": [
+        {
+          "source": "requests",
+          "matching_records": 0,
+          "summary_keys": [
+            "type",
+            "recordsReturned",
+            "timeRange",
+            "pagination",
+            "excludedIntervals"
+          ],
+          "available": true
+        },
+        {
+          "source": "runtime",
+          "matching_records": 0,
+          "summary_keys": [
+            "type",
+            "recordsReturned",
+            "timeRange",
+            "pagination",
+            "excludedIntervals"
+          ],
+          "available": true
+        }
+      ]
+    }
+  ]
+}

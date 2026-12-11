@@ -1,0 +1,44 @@
+{
+  "observed_at": "2026-12-11T10:00:58.65101+00:00",
+  "project_ref": "thookpcnwjbtjoiyzesh",
+  "unchanged_vs_readonly_snapshot": true,
+  "unchanged_vs_native_restore_counts": true,
+  "migration_count": 7,
+  "migration_hashes": [
+    {
+      "file": "20270114_affiliate_lifetime_acquisition.sql",
+      "sha256": "4b6476fcd4333055e2b103902afadc743e2a61f0d9049df0c60d9379168b0171"
+    },
+    {
+      "file": "20270115_affiliate_lifetime_commission.sql",
+      "sha256": "c433d44b6c9c74472eb59a74edce419581fcf49ccaa15ee5feb0f0ca65fdb9cd"
+    },
+    {
+      "file": "20270116_affiliate_lifetime_reporting.sql",
+      "sha256": "8851e1cc7a37769d2038f2a1bb489fb14f9555484d24bd6c0e76cd31cf1a5fa2"
+    },
+    {
+      "file": "20270117_affiliate_lifetime_rate_boundary.sql",
+      "sha256": "7a7ebdbbc87f568d8ec04d9e63123e3e8c0a8b1705e8dbcb5152c91138393c71"
+    },
+    {
+      "file": "20270118_affiliate_admin_report_load.sql",
+      "sha256": "7b95e96bad3b1c26c0669b2b5dc0b06df9671ae58c30a3346d83c839cbdd61b0"
+    },
+    {
+      "file": "20270119_member_review_status_grant.sql",
+      "sha256": "6cead086d70bbbe91217d1af2cff1a63cd56185370d285a6359f0718c2c5802e"
+    },
+    {
+      "file": "20270120_affiliate_release_integrity_monitor.sql",
+      "sha256": "5df5e945937fe5263a4b57080f77932e53b5a8526147ad85aea0312fd34f65b6"
+    }
+  ],
+  "rc": "c5c6ec354689867726f7b0e85151581e30af031d",
+  "production_dry_upload": {
+    "regular_files": 578,
+    "differences": 0
+  },
+  "explicit_authorization_received": true,
+  "production_write": false
+}

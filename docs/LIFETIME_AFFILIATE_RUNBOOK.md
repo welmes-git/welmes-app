@@ -10,6 +10,8 @@ Full regression713/0/0, SSR14/0/0, admin browser13, Watchdog13, migration upgrad
 
 ## Operator approval checklist
 
+**Actual execution update:** authorized7migrations+RCc5c6ec3 deployed. Watchdog-only6209b22 is current remote main/Production SHA with app files unchanged; Vercel dpl_E8RNYJbNUJpZp1445yC8khTT28XU READY. Core read-only Smoke PASS; data/finance preserved and all acquisition/invitation/payout flagsOFF. Production5-minute Worker/monitor scheduled runs succeeded. External Watchdog manual run passed; native schedule and opened/resolved alert mail receipts remain unaccepted, with sending-key action-time confirmation pending. No pilot/customer activation or money. See production-release-execution.json. Earlier approval-pending statements below are historical.
+
 **Current execution:** RC unchanged; Production preflight/backup/input verification complete. Chrome DevTools connected and existing-service desktop/mobile prechecks passed. Explicit Production DB + remote Push/main + deployment approval requested and pending under user section9. No new Production deployment, signup/order/payment/payout or test email. Apply schema before approved remote main push because Vercel Git is linked to main.
 
 Independent verdicts: **Deployment CONDITIONAL GO / Commercial Launch NO GO / First Payout NO GO — DEFERRED — FIRST PAYOUT GATE**. The 2027-01-01 time-dependent payout exercise is deferred by the user, does not stop other release work, and must pass before the first real commission payout.

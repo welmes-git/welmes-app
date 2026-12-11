@@ -1,0 +1,47 @@
+{
+  "observed_at": "2026-12-11T09:57:50.211Z",
+  "production_ref": "thookpcnwjbtjoiyzesh",
+  "mode": "read-only metadata and relation names only",
+  "evidence": {
+    "tables": 123,
+    "database": "postgres",
+    "settings": {
+      "id": true,
+      "updated_at": "2026-12-09T16:16:55.928786+00:00",
+      "policy_version": "pilot-1",
+      "program_public": false,
+      "applications_open": false,
+      "campaigns_enabled": false,
+      "attribution_enabled": false,
+      "settlement_currency": "JPY",
+      "settlement_timezone": "Asia/Tokyo",
+      "cross_device_enabled": false,
+      "minimum_payout_minor": 1000,
+      "link_creation_enabled": false,
+      "default_direct_rate_bps": 200,
+      "payout_requests_enabled": false,
+      "attribution_window_hours": 24,
+      "default_indirect_rate_bps": 100,
+      "direct_commission_enabled": false,
+      "commission_return_hold_days": null,
+      "indirect_commission_enabled": false,
+      "b2b_quote_attribution_enabled": false,
+      "international_payouts_enabled": false
+    },
+    "observed_at": "2026-12-11T09:57:50.04722+00:00",
+    "server_address": "2406:da14:1d4f:7400:3a7:3890:30e6:125f",
+    "function_hashes": {
+      "affiliate_worker_health": "7c1c3179b28a0374576793a2b42c2345",
+      "admin_set_affiliate_flags": "d6b8afd26090df256f21b78c036cd869",
+      "complete_affiliate_signup": "MISSING",
+      "evaluate_affiliate_alerts": "6ccbf83e93c5e78965ed052f929d60aa",
+      "affiliate_lifetime_metrics": "MISSING",
+      "place_order_with_affiliate": "6c4240a593f0f5a5f90eb87e0851b83e",
+      "affiliate_lifetime_admin_report": "MISSING"
+    },
+    "lifetime_relations": [],
+    "public_function_surface": null
+  },
+  "resolution": "No external schema change. The preapply comparison incorrectly compared lifetime_present with missing old lifetime_present; old key is lifetime_relation_present. Read-only recheck confirmed absent relation and123tables. Corrected preapply verified unchanged state before authorized7migration transaction.",
+  "production_changed_externally": false
+}

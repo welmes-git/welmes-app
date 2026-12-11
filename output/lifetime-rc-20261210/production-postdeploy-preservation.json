@@ -1,0 +1,42 @@
+{
+  "project_ref": "thookpcnwjbtjoiyzesh",
+  "http": 201,
+  "result": [
+    {
+      "post_deploy": {
+        "flags": {
+          "links": false,
+          "hold_days": null,
+          "attribution": false,
+          "invitations": false,
+          "applications": false,
+          "program_public": false,
+          "payout_requests": false,
+          "direct_commissions": false,
+          "indirect_commissions": false,
+          "lifetime_acquisition": false,
+          "rate_boundary_started": null
+        },
+        "ledger": {
+          "net": 0,
+          "count": 0,
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "orders": 13,
+        "members": 31,
+        "products": 5991,
+        "security": {
+          "lifetime_tables_rls": true,
+          "worker_claim_authenticated": false,
+          "worker_finish_authenticated": false,
+          "raw_base_order_authenticated": false
+        },
+        "referrals": 0,
+        "observed_at": "2026-12-11T10:50:21.439296+00:00",
+        "storage_objects": 8980,
+        "approved_policies": 0,
+        "affiliate_accounts": 0
+      }
+    }
+  ]
+}
