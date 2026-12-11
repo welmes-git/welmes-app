@@ -132,6 +132,20 @@
       "name": "legal/privacy/tax",
       "status": "PENDING_APPROVAL",
       "evidence": "../../docs/AFFILIATE_POLICY_APPROVALS.md"
+    },
+    {
+      "name": "new integrity monitor scale check",
+      "command": "LIFETIME_BENCH_DATABASE_URL=postgres://postgres@127.0.0.1:55438/welmes_lifetime_release_20261210 node output/lifetime-rc-20261210/benchmark-integrity-final.mjs",
+      "code_sha": "dd3c02f64da9dcad55b0bf9452962e067af404f6",
+      "environment": "isolated PostgreSQL125 migrations;1000/10000/100000 synthetic referrals and375/3750/37500orders; full rollback",
+      "status": "VERIFIED_DATABASE",
+      "p95_ms": [
+        5,
+        2,
+        15
+      ],
+      "evidence": "lifetime-scale-integrity-monitor.json",
+      "limitations": "5samples/size; not hosted capacity"
     }
   ],
   "final_state": {

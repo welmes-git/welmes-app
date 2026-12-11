@@ -2,12 +2,12 @@
 
 2026-12-11 후속 기록 · reviewed Staging Release Candidate · 운영 공개 NO GO.
 
-최종 코드 `2e20ff7063b5bc6c217859acc00451d76bbcd425`, Staging migration `20270119`. 실제 Hosted Google/이메일 인증 및 Sandbox 캡처·부분 환불·수수료 조정 증거를 추가했다. 신규 획득·초대는 닫혀 있고 실제 생성된 관계 2건/원장과 불변 1% 경계는 보존한다. 자세한 상태와 미검증은 [최신 보고서](LIFETIME_AFFILIATE_REPORT_2026-12-10.md)를 따른다.
+최종 코드 `dd3c02f64da9dcad55b0bf9452962e067af404f6`, Staging migration `20270120`·Edge worker8. Hosted Google 잔여 사례, 결함 수정, 금융 누락 모니터·실제 장애/복구 알림·규모별 성능을 확인했다. 신규 획득·초대는 닫혀 있고 실제 관계3건·금융 원장과 불변1% 경계를 보존한다. 동일 주문의 정상 월 정산·가상 지급·지급 후 환불 및 운영 수락은 미완료다. 자세한 상태와 미검증은 [최신 보고서](LIFETIME_AFFILIATE_REPORT_2026-12-10.md)를 따른다.
 
 ## 적용 전
 
 1. [검증 보고서](LIFETIME_AFFILIATE_REPORT_2026-12-10.md)와 남은 출시 차단 조건을 검토한다. 원격 운영 배포·DB 쓰기·실제 결제/환불/송금/알림은 별도 승인 대상이다.
-2. 기존 `20270113`까지의 실제 함수·권한·데이터와 신규 SQL `20270114`–`20270119` 해시를 비교한다. 운영에는 migration ledger가 없으므로 전체 디렉터리를 무조건 push/reset/replay하지 않는다.
+2. 기존 `20270113`까지의 실제 함수·권한·데이터와 신규 SQL `20270114`–`20270120` 해시를 비교한다. 운영에는 migration ledger가 없으므로 전체 디렉터리를 무조건 push/reset/replay하지 않는다.
 3. 원본 계정·링크·상품 규칙·귀속·원장·정산·정책·설정과 백업/복구 방법을 확보한다. 기존 코드 후보의 Git 출처를 정리한다. 이번 작업의 기본 브랜치나 미커밋 전체를 즉시 운영 소스로 사용하지 않는다.
 4. `(order_item_id)`의 기존 중복, accrual/confirmation 중복, null/잘못된 FK를 조회한다. 중복이 있으면 금융 데이터를 삭제·재계산하지 말고 근거를 검토한다. UNIQUE 추가 실패는 전체 트랜잭션을 롤백한다.
 5. 신규 획득·초대 플래그 false 상태로 승인된 Staging에 설치한다. 설치 SQL은 선행 스키마를 요구한다. 이미 적용된 migration을 강제로 재실행하지 않는다.
@@ -61,7 +61,7 @@
 
 `output/lifetime-affiliate-20261210/`에 코드/마이그레이션 manifest, 로컬 SQL·브라우저·PostgreSQL 결과, 정확한 Staging SQL과 결과를 보관했다. Staging SQL은 최종 ROLLBACK을 포함하며 운영 프로젝트에서 실행하지 않는다. 합성 정책 승인과 가입·주문·지급 기록은 운영 승인이 아니다.
 
-Staging 전후 계정·링크·원장 건수/합계, 기존 설정, 기존 함수 해시가 같고 신규 Lifetime 테이블이 없는지 확인한다. 변경이 남으면 새 작업을 진행하지 말고 해당 트랜잭션·환경·동시 작업을 조사한다. 운영에서는 읽기 전용 조사만 수행했다.
+초기 rollback-only checkpoint에서는 계정·링크·원장/함수/설정 동일성과 신규 테이블 제거를 확인했다. 현재 Hosted 배포에는 Lifetime 스키마와 검증된 관계/금융 기록이 의도적으로 남아 있으므로 테이블 부재를 요구하지 않는다. 최신 baseline과 승인된 delta를 비교하고 설명되지 않은 변경은 조사한다. Production 쓰기나 배포는 수행하지 않았다.
 
 
 ## Final Staging deployment and safety state
