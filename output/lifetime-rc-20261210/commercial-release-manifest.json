@@ -127,12 +127,11 @@
     ]
   },
   "blocked_or_unverified": [
-    "JapanFreelanceAct applicability/service remuneration date vs30dayhold/monthly15th/JPY1000carry; CivilCode lifetime termination/setoff/succession",
-    "APPIactual provider/access country/legal route and implemented unneeded-data retention/deletion; verified registered address",
-    "Recipient-specific tax/invoice/withholding and country clearance; no foreign approval presumed",
-    "Real independentadministrator review of3owner-approved policies; oneadmin currently exists; no fake identity",
-    "Existing sustained50user/3xpeak/fieldCWV capacity not certified; narrowCDNacceptance passed",
-    "Normal-calendar firstHosted payout lifecycle deferred until2027-01-01+ and before actual funds"
+    "SpecificJPlegalclassification/actualservice-dateandpaymentdeadlinevs30dayhold/JPY1000carry/next15; domesticcorporatenotautomaticallyexempt",
+    "Actualregisteredaddress/providerDPA/accesscountry/APPIrouteandpracticableretention/deletion; recipient-specifictax/invoice/accountclearance",
+    "Co-representativeotaro@welmes.businessinvited/appadminregistered; personallyconfirmemail/loginandindependentlyreview3policies; noagentapproval",
+    "HostedcapacityNOT ACCEPTED:3497requests35errors/autostop;3xpeakandrecoveryphaseNOTRUN; boundeddiagnosisrecorded. Noadditionaldevelopmentorunchangedrerun",
+    "FirstPayoutNO GO\u2014DEFERRED; do notcreateactualpaidexternalobligationswhoselegal/contractduedatecannotbemetwithpayoutOFF"
   ],
   "preservation": {
     "new_referral_acquisition": "off",
@@ -594,5 +593,117 @@
     },
     "final_jobs_last_observed": "2026-12-11T14:48:06Z; all3enabledlastStatus1; validhealthURLs",
     "dedup_scope": "Newcorrected503incident exactly1failuremail+1recoverymail; earlierURL404incidentmultiplefaultsonefailuremail; existingResenddedupandobserverrollbackdedupreused."
+  },
+  "final_business_approval": {
+    "task": "Final domestic business approval; no newfeatures/fullregression/watchdog/pilot/deployrepeat",
+    "owner_direction_date": "2026-12-12 supplied environment; runtime evidence timestamps preserved inUTC",
+    "domestic_scope": {
+      "eligible_partner_country": "JP",
+      "allowed_partner_type": [
+        "business"
+      ],
+      "corporate_facts_review": "Japanese registration/tax residence/JPY corporate bank account and actual officers/employees; legal/tax review before clearance",
+      "excluded_until_classified": [
+        "foreignpartners",
+        "individuals",
+        "soleproprietors",
+        "single-representative corporations without employees/otherofficers",
+        "anyunclearpaymentdeadlinecohort"
+      ],
+      "automatic_checks": [
+        "effective JP country policy/types",
+        "activepartner",
+        "independentclearance",
+        "privacy/disclosure",
+        "lifetime terms"
+      ],
+      "manual_checks": [
+        "corporateidentity",
+        "FreelanceAct/\u53d6\u9069\u6cd5 applicability",
+        "tax/invoice/recipientaccount"
+      ],
+      "unimplemented_limits": [
+        "buyer-countryallowlist",
+        "automatic corporateverification",
+        "perpartner early/smallpayout exception"
+      ],
+      "foreign_payout_flag": false,
+      "activation_performed": false
+    },
+    "corepresentative": {
+      "email": "otaro@welmes.business",
+      "invited": true,
+      "app_admin_granted": true,
+      "admin_scope": "existingfulladmin; no reviewer-onlyrole",
+      "auth_id": "b7ebf146-72be-48e1-a339-e0c4412452e0",
+      "email_confirmation": "pendinghumanacceptance",
+      "independent_review": "3policyrowsremainpending; agentdidnotreview",
+      "earlier_requested_email_privileges_changed": false
+    },
+    "payment_examples": [
+      {
+        "service_received": "2026-12-01",
+        "delivery": "2026-12-20",
+        "hold_end": "2027-01-19",
+        "scheduled": "2027-02-15",
+        "elapsed_days": 76,
+        "60day_addition_illustration": "2027-01-30",
+        "legal_counting": "Counselmustverifyactualreceiptanddaycalculation; bankweekendmayrequireearlierexecution"
+      },
+      {
+        "service_received": "2026-12-01",
+        "delivery": "2026-12-01",
+        "hold_end": "2026-12-31",
+        "scheduled": "2027-01-15",
+        "elapsed_days": 45
+      },
+      {
+        "service_received": "2026-12-01",
+        "confirmed_commission_jpy": 600,
+        "no_future_activity": true,
+        "risk": "Minimumcarrycanbeindefinite; doesnotextendmandatoryorcontractdeadline"
+      },
+      {
+        "service_received": "2026-12-20",
+        "delivery": "2026-12-20",
+        "hold_end": "2027-01-19",
+        "scheduled": "2027-02-15",
+        "elapsed_days": 57
+      }
+    ],
+    "minimum_operating_resolution": "Ordinary30dayhold/minJPY1000/15thonlywherelegalandcontractpermit; no newpaid externalengagementifactualpayoutOFFcannotmeetdeadline. Excludecovered/unclearcohortsuntilreview; no systemdate/financialsnapshotbypassorfictionalearlierconfirmation. Earliermandatorypaymentrequiresrealapprovedfinanceabilitybeforeenrollment.",
+    "review_packet": "docs/AFFILIATE_POLICY_APPROVALS.md",
+    "terms_sha256": "d635e7cdffea5d08fdca8c848e542df8415b5b5c2e3bbb6ba1a5208e8bfacce3",
+    "privacy_sha256": "7cf09c046cd9111d4be5bac8f3b56442807b75e2c73b8680389a9a376b111d00",
+    "professional_opinion_received": false,
+    "effective_publication": false,
+    "first_payout": "NO GO \u2014 DEFERRED \u2014 FIRST PAYOUT GATE",
+    "capacity": {
+      "result": "NOT ACCEPTED \u2014 safety abort",
+      "requests": 3497,
+      "errors": 35,
+      "error_rate": 0.010008578781812983,
+      "elapsed_seconds": 699.538931292,
+      "peak3x": "NOT RUN",
+      "recoveryphase": "NOT RUN",
+      "db_connection_max": 24,
+      "db_configured_connections": 60,
+      "platform_peak_memory_mb": 563,
+      "platform_memory_mb": 2048,
+      "financial_hash_preserved": true,
+      "evidence": "final-business-hosted-capacity.json",
+      "no_code_fix_or_repeat_load": true
+    },
+    "cohort_scope_caveat": "JPbusinessmeansissuergeography/type, notbuyercountrylimit. IfbothissuerandbuyerJapanonlyisrequired,currentcodecannotenforcebuyercountryrestrictionandglobalflagsmustremainOFF.",
+    "payment_law_other": "\u53d6\u9069\u6cd5currentofficialstatuteaddedtoexpertquestion; corporationoutsideFreelanceActmaystillbesubjecttocapital/employee/transaction-scopepaymentrules.",
+    "statute_extract_sha256": "24eb785500e52130103d5d6c3cbb8a2b6e3fb9796a08e8eaf0bf820a8b7bbec4",
+    "completed_at": "2026-12-11T15:39:10.616088+00:00",
+    "readiness": {
+      "deployment": "DEPLOYED \u2014 prior evidence reused",
+      "commercial": "NO GO / DISABLED",
+      "first_payout": "NO GO \u2014 DEFERRED \u2014 FIRST PAYOUT GATE"
+    },
+    "review_packet_sha256": "48a74c9864be629423b0e5372c88ee8855f0efec3657d8211623b9e62b7e7b66",
+    "final_flags_evidence": "final-business-production-close.json"
   }
 }

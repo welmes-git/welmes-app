@@ -1,0 +1,63 @@
+[
+  {
+    "evidence": {
+      "activity": [
+        {
+          "application": "pg_net 0.20.4",
+          "n": 1,
+          "state": "idle",
+          "wait_type": "Extension"
+        },
+        {
+          "application": "",
+          "n": 7,
+          "state": null,
+          "wait_type": "Activity"
+        },
+        {
+          "application": "pg_cron scheduler",
+          "n": 1,
+          "state": null,
+          "wait_type": "Extension"
+        },
+        {
+          "application": "PostgREST 17.1",
+          "n": 1,
+          "state": "idle",
+          "wait_type": "Client"
+        },
+        {
+          "application": "Supavisor (auth_query)",
+          "n": 1,
+          "state": "idle",
+          "wait_type": "Client"
+        },
+        {
+          "application": "mgmt-api",
+          "n": 1,
+          "state": "active",
+          "wait_type": null
+        },
+        {
+          "application": "",
+          "n": 2,
+          "state": "idle",
+          "wait_type": "Client"
+        },
+        {
+          "application": "postgres_exporter",
+          "n": 1,
+          "state": "idle",
+          "wait_type": "Client"
+        }
+      ],
+      "dbstats": {
+        "deadlocks": 0,
+        "sessions": 47952,
+        "sessions_abandoned": 11,
+        "sessions_fatal": 0,
+        "stats_reset": "2026-11-19T16:32:01.457779+00:00"
+      }
+    }
+  }
+]

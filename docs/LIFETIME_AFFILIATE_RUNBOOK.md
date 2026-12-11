@@ -1,5 +1,24 @@
 # Lifetime Affiliate 전환·복구 Runbook
 
+## 최종 사업 승인 후속 — 현재 기준
+
+Hosted 지속 조회 용량은 **NOT ACCEPTED**다. 격리Staging5RPS/50가상세션 첫구간699.5초에3,497요청/35오류(33상품404+2타임아웃),1.0009%로자동중단했다.3배peak/후속구간NOT RUN. 상품p95 213ms이지만p99 4.95초이며오류를percentile로숨기지않는다. DB44표본연결최대24/60·활성4·잠금/교착0, Vercel676invocation중675hot/1cold, peak563/2048MB. 404origin11건은모두hot이며CDN404기록34건중23HIT/11MISS다. DB/메모리포화나coldstart원인이라고단정하지않는다. 실제fixture/배포는유지됐고중단후단건200; upstream일시실패시번들snapshot에없는합성ID의nullfallback가능성은있으나개별upstream원인은미확정이다. 금융22행/¥5,780/hash와추천4건보존. 추가코드수정·재부하·기능/회귀검증없음.
+
+
+이번 범위는 일본 국내 법인 출시 가능 범위, 지급기한 충돌, 전문가 검토 자료 하나, 실제 공동대표 등록, 미수락 Hosted 지속 용량이다. 새 기능 개발과 Watchdog·Pilot·전체 회귀·Production 배포 검증은 반복하지 않는다.
+
+**otaro@welmes.business를 두 번째 Production 앱 관리자로 초대·등록했다.** 초대 요청은 2026-12-11 15:21:45 UTC에 수락됐고, `members.is_admin=true` 및 감사 기록이 저장됐다. 공동대표가 직접 초대 메일을 열어 인증해야 한다. 기존 구매자 승인 상태는 변경하지 않았으며, 앱은 인증된 관리자에게 별도로 관리 접근을 허용한다. 현재 역할은 전체 관리자이고 심사 전용 역할은 없다. 잘못 지정됐던 이전 주소에는 권한을 부여하지 않았다. 에이전트는 공동대표로 로그인하거나 정책을 승인하지 않았고, 사업 정책3건은 검토 대기다.
+
+현재 자료는 [국내 출시·전문가 검토 묶음](AFFILIATE_POLICY_APPROVALS.md) 하나다. JP/business 국가 정책·계정별 clearance가 제한하는 범위, 법인 자동 검증 및 구매자 국가 제한이 없는 한계,76/45/57일 지급 예시와¥600 이월 위험, 최소 수정 조항과 현재 hard minimum의 한계, 법률/개인정보/세무 질문, 실제 회사·처리업체 확인사항 및 공동대표의 직접 승인 절차를 포함한다. 과거 “관리자1명”과 일반 사업승인 대기 표시는 이 기준으로 대체한다.
+
+초기 파트너는 일본 법인 중 등기·실제 임원/근로자·납세·계좌·활동·지급기한 검토를 통과한 계정에 한정한다. 개인·개인사업자·대표1명 외 임원/근로자가 없는 법인과 불명확한 거래는 별도 판정 전 제외한다. 해외 국가 정책/clearance를 승인하지 않고 해외 지급 flag는 OFF를 유지한다. `business` 유형은 법인 검증이 아니므로 비공개 증빙을 심사한 계정에만 clearance를 부여한다.
+
+파트너별 조기·소액 지급 예외 기능은 없다. 예외가 필요한 거래는 적법 지급 능력을 확보하기 전 최초 모집에서 제외한다. 실제 지급 OFF와 법정·계약기한을 동시에 지킬 수 없다면 외부 유상 활동을 시작하지 않는다. 이미 발생한 보수채무를 검증 일정으로 지연시키거나 날짜/원장/임계값을 우회하지 않는다. 신규 획득 중단으로 기존 권리가 소멸하지 않는다.
+
+격리 Staging의 지속 읽기 부하는 첫50가상세션/5RPS구간에서오류율중단조건에도달했다. 결과는 `final-business-hosted-capacity.json`에 기록했고3배peak·후속구간은실행하지않았다. 전체지속용량은미수락이며원인조치없는반복부하는수행하지않는다. 이범위는대용량데이터·주문/결제변경부하·fieldCWV·24시간soak를보증하지않는다.
+
+전문가 판정·개인정보 실제 사실·수취인 정책·공동대표의 독립 승인 등 필수 조건 전에는 공개하지 않는다. 조건 충족 후에는 이미 위임된 활성화 권한으로 진행하며, 실제 지급은 별도 검증·승인 전OFF다.
+
 ## Final operational result — 2026-12-11 14:44 UTC
 
 **Alternate external Watchdog ACCEPTED.** cron-job.org automatically executed website and boolean Worker/Auth/finance health probes; actual Staging-only synthetic503 twice→one operator Gmail failure receipt14:41:09UTC→normal200→one recovery receipt14:42:13UTC. No job edit during that corrected incident; repeated-failure notification suppression and recovery passed. Production remained healthy, Staging drill=false and all3jobs restored5min. IndependentSupabaseobserver actual14:31/33 and14:41/43UTCcronruns succeeded and confirmed required2Productionjobs healthy. GitHubnative schedule remains0 and is not claimed repaired; alternate replaces its operating role. [Final acceptance](../output/lifetime-rc-20261210/activation-watchdog-acceptance-summary.json). Independent observer404failure→oneopen/outbox→dedup→healthy→resolved/outbox also passed inrollback; actualProductionjobsneverstopped and no extraemail emitted. All3jobswereenabled/healthyat14:48UTC. Existing restrictedResend actual mail evidence remains valid; new provider key/password stored only in GitHubSecrets/Vault, raw values absent.

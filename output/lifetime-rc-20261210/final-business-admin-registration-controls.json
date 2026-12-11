@@ -1,0 +1,25 @@
+[
+  {
+    "evidence": {
+      "admin_count": 1,
+      "columns": [
+        {
+          "column": "status",
+          "privilege": "UPDATE"
+        },
+        {
+          "column": "is_admin",
+          "privilege": "UPDATE"
+        }
+      ],
+      "triggers": [
+        "CREATE TRIGGER affiliate_business_identity_review AFTER UPDATE OF application_state, business_number, business_country ON public.members FOR EACH ROW EXECUTE FUNCTION review_affiliate_business_identity()",
+        "CREATE TRIGGER affiliate_member_business_identity AFTER UPDATE OF application_state, business_number, business_country ON public.members FOR EACH ROW EXECUTE FUNCTION review_affiliate_referral_business_identity()",
+        "CREATE TRIGGER guard_approved_member_identity BEFORE UPDATE ON public.members FOR EACH ROW EXECUTE FUNCTION guard_approved_member_identity()",
+        "CREATE TRIGGER guard_member_application BEFORE INSERT OR UPDATE ON public.members FOR EACH ROW EXECUTE FUNCTION guard_member_application()",
+        "CREATE TRIGGER member_access_state_guard BEFORE INSERT OR UPDATE ON public.members FOR EACH ROW EXECUTE FUNCTION guard_member_access_state()",
+        "CREATE TRIGGER member_application_events AFTER UPDATE ON public.members FOR EACH ROW EXECUTE FUNCTION member_application_events()"
+      ]
+    }
+  }
+]

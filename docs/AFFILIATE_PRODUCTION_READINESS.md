@@ -1,5 +1,14 @@
 # WELMES Partners Phase II production readiness
 
+## 최종 국내 사업 검토 — 현재
+
+공동대표otaro@welmes.business를두번째Production앱관리자로초대·등록했다. 본인인증및3개사업정책독립승인은아직대기다. 기존일반사업/조건부활성화권한을재요청하지않는다. 일본법인발급자범위는JP/business국가정책+계정심사/clearance로제한할수있으나법인실질자동확인·구매자국가allowlist는없다. 해외지급OFF.
+
+Hosted 지속 조회 용량은 **NOT ACCEPTED**다. 격리Staging5RPS/50가상세션 첫구간699.5초에3,497요청/35오류(33상품404+2타임아웃),1.0009%로자동중단했다.3배peak/후속구간NOT RUN. 상품p95 213ms이지만p99 4.95초이며오류를percentile로숨기지않는다. DB44표본연결최대24/60·활성4·잠금/교착0, Vercel676invocation중675hot/1cold, peak563/2048MB. 404origin11건은모두hot이며CDN404기록34건중23HIT/11MISS다. DB/메모리포화나coldstart원인이라고단정하지않는다. 실제fixture/배포는유지됐고중단후단건200; upstream일시실패시번들snapshot에없는합성ID의nullfallback가능성은있으나개별upstream원인은미확정이다. 금융22행/¥5,780/hash와추천4건보존. 추가코드수정·재부하·기능/회귀검증없음.
+
+정식공개NO GO: 지급기한/최소액/보류의전문가판정, 실제등기주소·APPI처리업체/삭제사실·수취인세무, 공동대표본인승인과미수락용량이남았다. 한개의[전문가검토자료](AFFILIATE_POLICY_APPROVALS.md)에원문·예시·최소안·본인승인절차를모았다. 첫실제지급은NO GO—DEFERRED. Watchdog/Pilot/713/SSR14/Production배포검증을반복하지않았다.
+
+
 ## Final operational result — 2026-12-11 14:44 UTC
 
 **Alternate external Watchdog ACCEPTED.** cron-job.org automatically executed website and boolean Worker/Auth/finance health probes; actual Staging-only synthetic503 twice→one operator Gmail failure receipt14:41:09UTC→normal200→one recovery receipt14:42:13UTC. No job edit during that corrected incident; repeated-failure notification suppression and recovery passed. Production remained healthy, Staging drill=false and all3jobs restored5min. IndependentSupabaseobserver actual14:31/33 and14:41/43UTCcronruns succeeded and confirmed required2Productionjobs healthy. GitHubnative schedule remains0 and is not claimed repaired; alternate replaces its operating role. [Final acceptance](../output/lifetime-rc-20261210/activation-watchdog-acceptance-summary.json). Existing restrictedResend actual mail evidence remains valid; new provider key/password stored only in GitHubSecrets/Vault, raw values absent.

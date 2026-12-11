@@ -12,25 +12,25 @@
   ],
   "operator_only_remaining": [
     {
-      "action": "EngageJapanesecounsel",
-      "material": "activation-legal-review-summary.json + officialsourcearticles + src/content/legal terms appendix",
-      "specific": "FreelanceActcoverage/serviceclock/60dayvs30day+monthly15th+minimumcarry; lifetime succession/termination/refundoffset; decide minimalmandatoryexceptions"
+      "action": "Co-representativeotaro@welmes.business",
+      "specific": "Appadmininvitationandregistrationdone; personallyconfirmemail/loginandreviewOWNER-DECISION-20261211Lifetime/hold/settlement3rows. Agenthasnotapproved."
     },
     {
-      "action": "Privacyowner/counselactualfacts",
-      "specific": "Verifyregisteredaddress, actualproviderDPA/support/subprocessor/country/APPI28route; approve executable unusedtouch/intent/claim retention/erasure and rightsrequestprocedure"
+      "action": "Lawyer/privacy/taxreview",
+      "material": "docs/AFFILIATE_POLICY_APPROVALS.md \u2014 singlecompactpacketwithexistingterms/privacyandconcretepaymentexamples",
+      "specific": "Domesticcorporateactualcohort/applicability/date/paymentlimits;APPIactualfactsandretention;recipienttax"
     },
     {
-      "action": "Taxadviser/finance recipientclearance",
-      "specific": "ClassifyJPindividual/corporation/activity/invoicing/withholding/reporting; do not assume0/10.21% and excludeunclearedforeigncohorts"
+      "action": "Operatoractualfacts",
+      "specific": "Latestregisteredcorporatename/number/address; actualprocessorDPA/subprocessors/supportcountries/retentionandbackup/privatefinancialdocumentstore; nosecretsinpublicdocs"
     },
     {
-      "action": "Realindependentreviewer + operationalbackup",
-      "specific": "3ownerpoliciessubmitted; only1Productionadmin; use existing independent-review workflow with realauthorizedperson, no fictitiousreviewer. Namebackupandcoverage."
+      "action": "Hostingtechnicalowner",
+      "specific": "Capacityunacceptedafter3497requests35errors>1%;assignresolutionofSSR404/timeoutsandfutureapplicableacceptance;3xpeaknotrun; noPASSpromotionbyscopeclaim"
     }
   ],
   "technical_unaccepted": [
-    "Existing50user/3xpeakcapacity/fieldCWV and actualprice-stockeditrefresh not fullycertified; narrowCDN/contentflow only. Nofullsuiteoroptimisationrequired."
+    "See final-business-hosted-capacity.json: automaticerrorratestop,notfullsustain/3xacceptance; DB/financialpreservationobserved"
   ],
   "conditional_next": "After genuineprofessional/privacy/recipient/systemconditionspass, existing delegatedlaunchpermission is sufficient; publish reviewedversion/launchlocale copy, turn onapprovedflags, targetedsmoke. No funds.",
   "flags": {
@@ -43,5 +43,6 @@
     "staging_payout_requests": false,
     "staging_watchdog_synthetic_verdict": false
   },
-  "first_payout": "NO GO \u2014 DEFERRED \u2014 FIRST PAYOUT GATE"
+  "first_payout": "NO GO \u2014 DEFERRED \u2014 FIRST PAYOUT GATE",
+  "latest_business_review": "final-business-review-manifest.json"
 }

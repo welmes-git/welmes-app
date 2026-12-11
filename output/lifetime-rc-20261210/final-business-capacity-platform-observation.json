@@ -1,0 +1,123 @@
+{
+  "scope": "Read-only Vercel function/request records for exact Staging deployment/product/time; no arbitrary runtime message or customer metadata retained",
+  "window": "2026-12-11T15:19:00Z..15:32:00Z",
+  "invocation_records": 676,
+  "statuses": {
+    "404": 11,
+    "200": 665
+  },
+  "regions": {
+    "hnd1": 676
+  },
+  "starts": {
+    "hot": 675,
+    "cold": 1
+  },
+  "memory_mb": {
+    "max": 563,
+    "provisioned": [
+      2048
+    ]
+  },
+  "duration_ms": {
+    "p95": 153,
+    "p99": 5118,
+    "max": 10912
+  },
+  "server_404_invocations": [
+    {
+      "timestamp": "2026-12-11T15:30:48.471Z",
+      "start": "hot",
+      "region": "hnd1",
+      "duration_ms": 847,
+      "peak_memory_mb": 563,
+      "error_code": ""
+    },
+    {
+      "timestamp": "2026-12-11T15:30:47.462Z",
+      "start": "hot",
+      "region": "hnd1",
+      "duration_ms": 1925,
+      "peak_memory_mb": 563,
+      "error_code": ""
+    },
+    {
+      "timestamp": "2026-12-11T15:30:46.468Z",
+      "start": "hot",
+      "region": "hnd1",
+      "duration_ms": 2928,
+      "peak_memory_mb": 563,
+      "error_code": ""
+    },
+    {
+      "timestamp": "2026-12-11T15:30:45.462Z",
+      "start": "hot",
+      "region": "hnd1",
+      "duration_ms": 3940,
+      "peak_memory_mb": 563,
+      "error_code": ""
+    },
+    {
+      "timestamp": "2026-12-11T15:30:44.462Z",
+      "start": "hot",
+      "region": "hnd1",
+      "duration_ms": 4932,
+      "peak_memory_mb": 563,
+      "error_code": ""
+    },
+    {
+      "timestamp": "2026-12-11T15:30:43.467Z",
+      "start": "hot",
+      "region": "hnd1",
+      "duration_ms": 5935,
+      "peak_memory_mb": 563,
+      "error_code": ""
+    },
+    {
+      "timestamp": "2026-12-11T15:30:42.464Z",
+      "start": "hot",
+      "region": "hnd1",
+      "duration_ms": 6915,
+      "peak_memory_mb": 563,
+      "error_code": ""
+    },
+    {
+      "timestamp": "2026-12-11T15:30:41.463Z",
+      "start": "hot",
+      "region": "hnd1",
+      "duration_ms": 7929,
+      "peak_memory_mb": 563,
+      "error_code": ""
+    },
+    {
+      "timestamp": "2026-12-11T15:30:40.479Z",
+      "start": "hot",
+      "region": "hnd1",
+      "duration_ms": 8907,
+      "peak_memory_mb": 563,
+      "error_code": ""
+    },
+    {
+      "timestamp": "2026-12-11T15:30:39.462Z",
+      "start": "hot",
+      "region": "hnd1",
+      "duration_ms": 9925,
+      "peak_memory_mb": 563,
+      "error_code": ""
+    },
+    {
+      "timestamp": "2026-12-11T15:30:38.466Z",
+      "start": "hot",
+      "region": "hnd1",
+      "duration_ms": 10912,
+      "peak_memory_mb": 563,
+      "error_code": ""
+    }
+  ],
+  "404_request_records": 34,
+  "404_cache_results": {
+    "HIT": 23,
+    "MISS": 11
+  },
+  "limits": "Best-effort paged provider records; one failed upstream read/fallback origin not directly traced; sampled invocation count can differ from client observations; no claim that all33client404s are separateoriginfailures."
+}

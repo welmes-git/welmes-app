@@ -1,0 +1,12 @@
+{
+  "alias_id": "cde5f7993ee96cb59138db2aca5dfd4b2acb0ee75f585553e66ae547bac3f25b1969c3699455fbbc71509d73393f89fbd0b85743c49775e3cab82e7e6d35ca18",
+  "deployment_id": "dpl_9VvDXV5oEDYbvcvxW3hjLhwiDFLq",
+  "readyState": "READY",
+  "target": null,
+  "git_sha": null,
+  "customEnvironment": {
+    "id": "env_tdmxRpXGTMeu4fLbjUnLYZqYFPdg",
+    "slug": "staging"
+  },
+  "created": 1796975122508
+}

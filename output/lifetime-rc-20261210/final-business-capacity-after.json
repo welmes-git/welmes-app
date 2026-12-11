@@ -1,0 +1,43 @@
+[
+  {
+    "evidence": {
+      "fixture": {
+        "exists_public": true,
+        "id": 990992,
+        "name": "Synthetic product B",
+        "seo_slug": null,
+        "status": "active",
+        "updated_at": "2026-12-11T14:17:21.014687+00:00"
+      },
+      "integrity": {
+        "duplicate_accruals": 0,
+        "failed_payouts": 0,
+        "missing_accruals": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0,
+        "refund_net_mismatches": 0,
+        "stalled_payouts": 0,
+        "unprocessed_webhooks": 0
+      },
+      "ledger": {
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "net": 5780,
+        "rows": 22
+      },
+      "settings": {
+        "acquisition": false,
+        "invitation": false,
+        "payout": false
+      },
+      "worker": {
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0,
+        "due_count": 0,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T15:30:03.269204+00:00",
+        "observed_at": "2026-12-11T15:32:49.399169+00:00",
+        "oldest_due_at": null
+      }
+    }
+  }
+]

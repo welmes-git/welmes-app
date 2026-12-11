@@ -1,0 +1,25 @@
+[
+  {
+    "evidence": {
+      "corepresentative": {
+        "email_confirmed": false,
+        "independent_from_submitter": true,
+        "is_admin": true
+      },
+      "flags": {
+        "acquisition": false,
+        "international_payouts": false,
+        "invitations": false,
+        "payout": false
+      },
+      "ledger": {
+        "net": 0,
+        "rows": 0
+      },
+      "observed_at": "2026-12-11T15:39:50.461722+00:00",
+      "old_target_admin": false,
+      "pending_owner_policies": 3,
+      "referrals": 0
+    }
+  }
+]

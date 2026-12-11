@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-11T15:22:31.214552+00:00",
+  "invitation": {
+    "at": "2026-12-11T15:21:45.364240+00:00",
+    "target": "thookpcnwjbtjoiyzesh",
+    "email": "otaro@welmes.business",
+    "auth_id": "b7ebf146-72be-48e1-a339-e0c4412452e0",
+    "invitation_requested": true,
+    "email_confirmed": false,
+    "policies_reviewed_or_approved": false,
+    "raw_invitation_tokens_output": false
+  },
+  "registration": [
+    {
+      "evidence": {
+        "admin_count": 2,
+        "auth_id": "b7ebf146-72be-48e1-a339-e0c4412452e0",
+        "email_confirmed": false,
+        "flags": {
+          "acquisition": false,
+          "invitations": false,
+          "payout": false
+        },
+        "independent_from_submitter": true,
+        "is_admin": true,
+        "member_status": "pending",
+        "policies": [
+          {
+            "kind": "lifetime_referral",
+            "reviewed_by": null,
+            "status": "pending"
+          },
+          {
+            "kind": "return_hold",
+            "reviewed_by": null,
+            "status": "pending"
+          },
+          {
+            "kind": "settlement",
+            "reviewed_by": null,
+            "status": "pending"
+          }
+        ],
+        "target": "otaro@welmes.business"
+      }
+    }
+  ],
+  "policy_approval_performed_by_agent": false,
+  "former_requested_email_admin_grant": false,
+  "role_limit": "Existingfullappadmin; policyreview-onlypermissionnotavailable; thisrolewasexplainedbeforeenrollment",
+  "verification_limit": "ProvideracceptedAuthinvitation; recipientdelivery/read/acceptancenotclaimed"
+}

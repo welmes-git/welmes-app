@@ -1,0 +1,50 @@
+[
+  {
+    "evidence": {
+      "functions": {
+        "applications_open": true,
+        "attribution_enabled": true,
+        "attribution_window_hours": 24,
+        "b2b_quote_attribution_enabled": false,
+        "campaigns_enabled": false,
+        "commission_return_hold_days": null,
+        "cross_device_enabled": false,
+        "default_direct_rate_bps": 100,
+        "default_indirect_rate_bps": 100,
+        "direct_commission_enabled": true,
+        "id": true,
+        "indirect_commission_enabled": false,
+        "international_payouts_enabled": false,
+        "invitation_links_enabled": false,
+        "lifetime_acquisition_enabled": false,
+        "lifetime_policy_started_at": "2026-12-10T15:49:13.443705+00:00",
+        "link_creation_enabled": true,
+        "minimum_payout_minor": 1000,
+        "payout_requests_enabled": false,
+        "policy_version": "pilot-1",
+        "program_public": true,
+        "settlement_currency": "JPY",
+        "settlement_timezone": "Asia/Tokyo",
+        "updated_at": "2026-12-11T14:11:00.709163+00:00"
+      },
+      "ledger": {
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "net": 5780,
+        "rows": 22
+      },
+      "member_count": 14,
+      "pg_stats": {
+        "connections": 16,
+        "dbsize": 25671347,
+        "locks_waiting": 0,
+        "max_connections": "60"
+      },
+      "project": "zkzxrpfmoskwhitkaudu",
+      "report_fn": [
+        "affiliate_lifetime_metrics",
+        "affiliate_partner_report",
+        "affiliate_settlement_balance"
+      ]
+    }
+  }
+]

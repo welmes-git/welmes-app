@@ -1,5 +1,16 @@
 # WELMES Lifetime Affiliate — Final Release Candidate Readiness
 
+## 최종 사업 승인 — 일본 국내 범위·공동대표 등록
+
+Hosted 지속 조회 용량은 **NOT ACCEPTED**다. 격리Staging5RPS/50가상세션 첫구간699.5초에3,497요청/35오류(33상품404+2타임아웃),1.0009%로자동중단했다.3배peak/후속구간NOT RUN. 상품p95 213ms이지만p99 4.95초이며오류를percentile로숨기지않는다. DB44표본연결최대24/60·활성4·잠금/교착0, Vercel676invocation중675hot/1cold, peak563/2048MB. 404origin11건은모두hot이며CDN404기록34건중23HIT/11MISS다. DB/메모리포화나coldstart원인이라고단정하지않는다. 실제fixture/배포는유지됐고중단후단건200; upstream일시실패시번들snapshot에없는합성ID의nullfallback가능성은있으나개별upstream원인은미확정이다. 금융22행/¥5,780/hash와추천4건보존. 추가코드수정·재부하·기능/회귀검증없음.
+
+
+정정된 `otaro@welmes.business` 계정을 초대하고 두 번째 Production 앱 관리자로 등록했다. 초대 요청은2026-12-11 15:21:45UTC에 수락됐고 권한 변경 감사 기록이 남았다. 본인 이메일 인증·독립 정책 심사는 아직 수행하지 않았으며,3개 정책은 모두 대기 상태다. 기존에 제시됐던 다른 주소에는 권한을 부여하지 않았다. 심사 전용 역할이 없어 기존 전체 관리자 역할을 사용한다.
+
+[기존 정책 문서를 하나의 간결한 검토 자료](AFFILIATE_POLICY_APPROVALS.md)로 정리했다. 일본 법인 발급자 제한과 수동 법인 실질 심사의 차이, 구매자 국가 제한 부재,76/45/57일·¥600 이월 사례, 최소 지급 조항 수정과 현행 예외 처리 한계, 전문가 질문·실제 확인정보·공동대표 승인 절차를 포함한다. 법인이라는 이유만으로 프리랜서법/取適法 적용을 배제하지 않는다.
+
+미완료 Hosted 지속 용량만 격리 환경에서 확인했고 오류 중단으로 미수락을 확정했다. 완료된 Watchdog·Pilot·회귀·배포 검증은 반복하지 않는다. Production 신규 추천·초대·지급 요청은OFF이며 금융 기록을 보존했다. 첫 지급은NO GO—DEFERRED. 측정의 범위와 미실행 구간을 구분하며, 법률·개인정보·수취인 등 미해결 필수조건은 그대로 유지한다.
+
 ## Final operational result — 2026-12-11 14:44 UTC
 
 **Alternate external Watchdog ACCEPTED.** cron-job.org automatically executed website and boolean Worker/Auth/finance health probes; actual Staging-only synthetic503 twice→one operator Gmail failure receipt14:41:09UTC→normal200→one recovery receipt14:42:13UTC. No job edit during that corrected incident; repeated-failure notification suppression and recovery passed. Production remained healthy, Staging drill=false and all3jobs restored5min. IndependentSupabaseobserver actual14:31/33 and14:41/43UTCcronruns succeeded and confirmed required2Productionjobs healthy. GitHubnative schedule remains0 and is not claimed repaired; alternate replaces its operating role. [Final acceptance](../output/lifetime-rc-20261210/activation-watchdog-acceptance-summary.json). Independent observer404failure→oneopen/outbox→dedup→healthy→resolved/outbox also passed inrollback; actualProductionjobsneverstopped and no extraemail emitted. All3jobswereenabled/healthyat14:48UTC. Existing restrictedResend actual mail evidence remains valid; new provider key/password stored only in GitHubSecrets/Vault, raw values absent.

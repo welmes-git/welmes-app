@@ -1,107 +1,88 @@
-# Affiliate launch policy approval register
+# WELMES Lifetime Affiliate — 최종 국내 출시·전문가 검토 자료
 
-## Delegated operating decision — 2026-12-11 autonomous activation authority
+운영자 지시: 2026-12-12. 사업 정책·조건부 활성화 권한은 이미 위임되었다. 본 자료는 일본 법률·개인정보·세무 전문가 및 공동대표의 **한 번의 검토**를 위한 기존 약관 검토 묶음이다. 전문가 의견을 실제 수령한 것으로 기록하지 않으며, 필수 검토 완료 전 외부 모집·신규 획득·초대·지급은 OFF를 유지한다. 완료한 Production 배포·Watchdog·Staging Pilot·713/SSR14 증빙은 재사용한다.
 
-The owner explicitly approved: Lifetime100bps and future eligible product100bps; ¥1,000 carry-forward minimum; JPY/JST month-end; planned remittance on the15th of the following month;30days after evidenced delivery; WELMES pays domestic Japan transfer fees; overseas countries open only after country/legal/tax/rail clearance; all existing rates, relationships and financial history preserved. These business decisions no longer require reapproval. Production Release policies now contains three `OWNER-DECISION-20261211` submissions (Lifetime, settlement, return_hold) with the exact owner authorization reference. They remain `pending` because existing RPC/database constraints require a different administrator to review; a second fictitious human reviewer was not created or impersonated. Expert approvals remain separate.
+## 확정 정책과 최초 출시 범위
 
-The first normal-calendar month-close/virtual payout/after-payout refund and actual transfer remain NO GO — DEFERRED — FIRST PAYOUT GATE. The planned15th is not permission to defer a legally due payment while testing. Do not create a payable external contract until the applicable payment deadline and first-payout controls can both be met.
+평생 추천 및 향후 적격 상품 제휴는1%, 적격 상품 순액 기준·배송비/세금/관세 제외·상품 귀속 우선·동일 라인 중복 금지. 최소¥1,000 미달 이월, JPY/JST 월말, 익월15일(비영업일이면 직전 은행 영업일), 배송 완료 증빙 후30일 보류, 일본 국내 송금 수수료 WELMES 부담. 기존 관계·요율 snapshot·주문·금융 기록 보존. 실제 첫 지급은 정상 월말/가상 지급/지급 후 환불 검증 및 별도 승인 전까지 금지한다.
 
-### Minimal adjustments prepared under delegation
+최초 파트너는 **일본 소재/납세·일본 법인 등기·일본 국내 JPY 수취계좌와 법인 실질이 검증되고, 아래 지급기한·계약·세무·개인정보 검토를 통과한 법인**으로 한정한다. 프리랜서법 검토 전에는 개인·개인사업자·대표1명 외 임원/근로자가 없는 법인·불명확한 법인을 승인하지 않는다. 다른 임원이나 근로자가 있는 법인도 자동 준법으로 간주하지 않으며 거래 내용·회사 규모에 따른 取適法 적용을 함께 판정한다. 해외 지급/파트너는 보류한다. 일본 고객만 구매해야 하는 별도 제한은 구현되어 있지 않다.
 
-Domestic transfer day is a planned15th; if it is not a banking business day, use the preceding banking day so ordinary scheduling does not itself delay payment. A legally earlier mandatory deadline prevails. This routine detail does not change1% or historical rights. More material exemptions from30dayhold/JPY1,000carry apply only after counsel determines the covered cohort/service receipt date; the implementation was not silently changed. The first-payout gate must complete before legally due external remuneration can arise, or that cohort stays closed.
+| 현재 제어 | 실제 제한 가능한 범위 / 한계 |
+|---|---|
+| 국가 정책 | `country=JP`, `partner_types:["business"]`, `payout_currency:"JPY"`만 승인. 미승인 국가의 계정 활성화/링크 귀속은 서버 정책에서 거절 |
+| 계정별 승인·clearance | 국가 정책+활성 Affiliate+독립 승인된 세무/수취 프로필+개인정보/광고 정책+`lifetime-1` 동의가 있어야 발급·신규 추천 가능. 미심사 신청은 승인하지 않음 |
+| 법인 실질 | `business`는 신청 유형이며 법인등기·임원/근로자 유무·세무 적법성을 자동 검증하지 않음. 비공개 증빙과 사람의 심사로 적격 계정에만 clearance 부여 |
+| 모집 범위 | 공개 신청 폼에는 국적/유형 입력 자체를 제한하는 allowlist가 없음. 초기에는 지정 파트너의 신청 창만 열고 닫으며 미승인자는 발급/획득 불가. JP/business 정책만으로 법인 자동심사가 된다고 안내하지 않음 |
+| 해외 지급 | `international_payouts_enabled=false` 유지. 이는 해외 신규 추천 자체를 차단하는 flag가 아니므로 JP 이외 국가 정책/clearance를 승인하지 않는 통제도 병행 |
+| 신규 획득 중지 | 전역 acquisition/invitation OFF는 새로운 관계 수집 중단. 기존 영구 관계·향후 적격 적립·환불/원장은 유지. 기존 부적격 계약을 단순 삭제하는 용도가 아님 |
 
-No actual overseas tax/country clearance is fabricated. Japan can launch independently once its real contract/recipient/privacy prerequisites pass. A Japanese corporation label alone does not avoid FreelanceAct coverage: a one-representative corporation without other officers/employees may be covered; classify facts rather than assume.
+Production 읽기 전용 함수/정책 대조: [통제 증빙](../output/lifetime-rc-20261210/final-business-production-controls.json), [범위](../output/lifetime-rc-20261210/final-business-domestic-launch-scope.json). 2026-12-11 기준 승인 국가·clearance는 없으며 공개 기능은 OFF다. 신규 국가 정책·개인정보·광고·세무 승인과 개별 clearance는 기존3건의 사업 정책 승인과 별도다.
 
-### Official-source findings and specific unresolved professional questions
+## 지급기한 충돌 사례 및 최소 수정안
 
-- Consumer Affairs Agency [stealth marketing notice](https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/): advertiser-directed third-party posts can be advertiser representations; distinguish advertising clearly. WELMES retains advertiser responsibility. Apply visible `広告`/`PR` plus economic-interest wording beside the link; do not hide disclosure in a profile/terms page; preserve promotion/approval evidence and remove misleading claims.
-- [Civil Code](https://laws.e-gov.go.jp/law/129AC0000000089),522/548-2..4/505: contract offer/acceptance and disclosed terms govern; unilateral standard-term changes have statutory conditions and notice requirements; setoff requires applicable conditions. Lifetime rights cannot simply be deleted by a flag. Counsel must settle programme/service termination, successor/death/account deletion, fraud termination and post-payout setoff clauses while preserving accrued and immutable facts.
-- [Freelance Act](https://laws.e-gov.go.jp/law/505AC0000000025),2..5: if actual parties/engagement are covered, remuneration generally needs a due date within60days of receiving the service; testing, inspection or a minimum payout threshold is not a general extension. Example: assuming service receivedDec1 and deliveryDec20,30day hold→Jan19 confirmation→Jan month-close→Feb15 planned remittance can exceed60days. This is a conditional conflict, not a finding that the Act necessarily applies. A Japanese lawyer must classify the actual affiliate engagement, service receipt/accrual date, partner/company employee/officer status, minimum carry/return deduction and termination notice. Minimum adjustment proposed: only legally eligible cohorts use ordinary hold/carry; mandatory earlier due dates override the planned schedule and require the normal finance approval, never a time/ledger bypass. Until classified, exclude actual covered/uncertain external partners; do not mislabel them corporate to evade the Act.
-- PPC [general guidance](https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/) (retrieved page states June2026 amendment), [overseas guidance](https://www.ppc.go.jp/personalinfo/legal/guidelines_offshore/) (December2025 amendment), [server/cloud FAQ12-3](https://www.ppc.go.jp/all_faq_index/faq1-q12-3/): identify purposes, safeguard/supervise, minimize and delete unnecessary personal data; cookie identifiers can become personal data when linked. The existing optional consent, HttpOnly24h signed first-party cookie and no buyer contact/details in partner reports are retained. Do not claim APPI invariably requires consent for every cookie; this service elects opt-in for referral tracking. Tokyo DB location alone does not resolve foreign provider/support access. Review actual processor DPA/subprocessors/support countries and28(1) legal route, onward-transfer safeguards and ongoing information duties before effective notice. Provider public DPAs were retrieved, not signed or accepted by this review.
-- [Income Tax Act](https://laws.e-gov.go.jp/law/340AC0000000033),204/205/212: resident remuneration withholding is category-based; sales-agent (`外交員`), writing/model/design or other contracted activity can matter, while nonresident domestic-source payments need separate analysis. Do not universally apply0% or10.21% to affiliate commissions. Tax adviser must classify each JP individual/corporation/activity, consumption tax/invoice basis, necessary withholding/reporting, account verification and retention. National Tax Agency Tax Answer2792/2795/2884/5930 and PDF routes returned503 on this network; no unavailable NTA text was represented as read. The e-Gov statute was retrieved successfully; current NTA application and reconstruction surtax/treaties remain professional follow-up.
+다음은 용역 수령일을 가정한 달력 예시다. Affiliate 용역의 실제 수령/성과 발생일과 60일 기산은 변호사가 확인해야 하며, 주문·배송·회원 가입일을 임의로 기산일로 바꾸지 않는다. 계약기한이나 다른 강행 규정이 더 이르면 그 기한을 우선한다.
 
-No legal/privacy/tax professional opinion was obtained. These are source-based implementation/contract review findings, not a signed counsel clearance. Countries pending review do not block a cleared country, but **no country/recipient cohort currently has evidence resolving the above Japan-specific issues**. Production activation therefore remains conditional rather than assumed legal.
-
-
-Status: **OWNER BUSINESS POLICIES APPROVED / PROFESSIONAL AND INDEPENDENT SYSTEM REVIEW PENDING**. Latest delegated decisions above supersede earlier proposed business rows. No country/recipient legal or tax clearance and no professional opinion is claimed.
-
-## Historical predelegation Production approval boundary — superseded for business permission
-
-Read-only Production check13:40UTC: minimum payout¥1,000/JPY/Asia-Tokyo; return holdNULL; effective approved policies0 and partner clearances0; international/payout/acquisition/invitationsOFF. Active product rules0; dormant pilot-1 defaults direct200bps/indirect100bps do not mean active commission. Lifetime remains fixed100bps; first activation also locks future eligible product100bps, with prior snapshots/ledger protected. Settlement cutoff exists; a contractual transfer date/processing SLA/fee policy has not been approved.30-day hold and JP-first Pilot are proposals, not approvals. There is no approved payout country, including JP, and no approved withholding default.
-
-Review the actual deployed Legal sources [terms](../src/content/legal/terms-ko.md) and [privacy](../src/content/legal/privacy-ko.md), especially their Lifetime appendices; older docs/legal copies omit that appendix. Named counsel/privacy/tax evidence, final version/language/effective date and independent administrative approval remain required. Do not publish these drafts as effective terms. The operational, professional and Pilot decisions are consolidated into [one final activation checklist](LIFETIME_AFFILIATE_RUNBOOK.md#operator-approval-checklist); this register is its evidence record, not a second activation authorization.
-
-## Launch choices already supplied
-
-- Public multi-country recruitment; only approved countries and cleared partners activate contract/link/accrual/payout boundaries.
-- Initial capacity: 100 active partners, 50 concurrent users, 10,000 daily clicks; validate a threefold peak.
-- Proposed return hold: 30 days after final evidenced delivery, or a longer applicable contract/claim window. Approval is required before the operational NULL setting changes.
-- Existing hosting/scheduler resources first. No paid service purchase is authorized.
-- The Lifetime member-referral rate is fixed at 100bps. The earlier 200bps direct and 100–300bps product pilot values are historical assumptions and are not Lifetime terms. Migration `20270117` also fixes future eligible product rules at 100bps on first activation while preserving prior order snapshots and financial entries. A finance/business owner must review and explicitly approve this existing boundary before activation; no current approval is recorded.
-- Operations alert recipient: **welmes0001@gmail.com**, explicitly supplied by the user. Staging uses **WELMES Operations <alerts@welmes.business>**, from the Resend-verified `welmes.business` domain. Matching opened/resolved delivery IDs were observed in that Gmail inbox. The Resend credential is stored only in staging Supabase Secrets. Named backup ownership and incident response times still require an operations decision.
-- The user reconfirmed receipt of the prior test messages in this continuation. Inbox configuration and staging delivery/actual receipt are **complete**; no new test email or recipient setup is required. The authenticated staging admin smoke also showed the existing opened/resolved delivery and receipt timestamps. Remaining operations decisions concern named primary/backup, coverage and escalation. GitHub external fault/dedup/recovery notifications are now verified; only native scheduled execution/recovery remains unaccepted.
-
-## Latest operations evidence
-
-The new external Watchdog sender key is Sending-access only for welmes.business and stored in GitHub Secrets; no existing mail credentials changed. Real external opened/resolved alerts reached operator Gmail, duplicate suppression and incident close passed. Native scheduled-run evidence is still missing and is not approved by receipt of dispatch alarms. Appoint primary/backup/escalation; human legal/privacy/tax/business approvals remain pending.
-
-## Decisions requiring accountable approval
-
-| Decision | Proposed behavior | Accountable owner | Evidence document | Effective date | Unresolved exceptions | State |
-|---|---|---|---|---|---|---|
-| Settlement cutoff | Confirmed before next month 00:00 JST, carry unpaid prior earnings; newer confirmations excluded; later negative adjustments can reduce payable | Finance/operations owner (name unassigned) | Worked examples and signed policy decision reference not recorded | Not set | Owner assignment, final examples, and independent approval | Pending |
-| Payout minimum / transfer service | Retain ¥1,000/JPY threshold and carry-forward; monthly cutoff is not an automatic transfer date | Finance/operations owner (name unassigned) | Approved actual transfer day/processing SLA, payout rail and fee handling not recorded | Not set | Truthful deferred-first-payment disclosure and accrual-liability review before enrollment | Pending |
-| Return/claim hold | 30-day proposal, longer contractual window wins; unresolved claim/dispute still holds payout | Legal/operations owner (name unassigned) | Buyer terms and partner contract review not recorded | Not set | Jurisdiction and product-specific claim periods | Pending |
-| Country eligibility | Explicit two-letter country policy and permitted partner types; unknown countries held | Legal and finance owners (names unassigned) | Per-country eligibility and payout feasibility review not recorded | Not set | Residence/type, contract language, and payout rail for each launch country | Pending |
-| Tax/withholding | Record applicable tax basis and required private documentation; do not hard-code an unreviewed tax rate | Licensed tax adviser and finance owner (names unassigned) | Signed tax decision and private-document handling reference not recorded | Not set | Invoice, withholding, reporting, and remittance responsibilities by country | Pending |
-| Privacy | Exact data inventory, purposes, processor/cross-border transfer review, access controls, retention/deletion schedule and accounting exceptions | Privacy/legal owner (name unassigned) | Reviewed data inventory and retention decision not recorded | Not set | Processor, cross-border, deletion, and accounting exceptions | Pending |
-| Advertising disclosure | Reviewed economic-interest wording, placement and channel/language requirements for each launch country | Legal and marketing owners (names unassigned) | Approved wording and placement reference not recorded | Not set | Country, channel, and language coverage | Pending |
-| Receiving account | Private payout profile reference; no bank account/tax document in public or analytics data | Independent finance reviewer (name unassigned) | Private account verification evidence not recorded per partner | Not set | Partner-specific verification and secure evidence-store access | Pending per partner |
-| Alert ownership | Supplied primary address and verified sender are configured; separate delivery/receipt records | Operations primary and backup (names unassigned) | Gmail receipt evidence exists; backup and response-coverage record not recorded | Not set | Named backup, response time, and escalation coverage | Primary delivery verified; backup/coverage pending |
-| Lifetime/product rate boundary | 100bps on eligible Lifetime purchases; first activation also fixes subsequent eligible product rules at 100bps; historical order rates and ledger stay unchanged | Finance/product owner (name unassigned) | Migration `20270117_affiliate_lifetime_rate_boundary.sql`, SHA recorded in the current release report; decision document/signature absent | Not set | Confirm this forward product-affiliate rate impact, its effective date, affected active rules and partner notice | Pending before activation |
-
-## Final terms review matrix
-
-The existing Korean legal appendix and privacy appendix are the review drafts; do not publish them or assign an effective date until the named owners approve.
-
-| Topic | Current draft / implementation match | Required decision |
+| 사례 | 기존 정책 적용 결과 | 위험과 최소 대응 |
 |---|---|---|
-| Lifetime meaning and 1% | No inactivity/time expiry; direct member referral, eligible item amount, JPY line-level floor; shipping/tax/duties excluded | Definition and jurisdiction wording; no unconditional payout on every order |
-| Attribution and duplication | First valid new-account referral, existing-member backfill forbidden, valid product-line attribution first, one economic commission | Exact eligibility/exclusions and link consent copy |
-| Cancel/refund/chargeback | Existing append-only adjustment, holds, independent allocation/review; paid history retained | Contractual offset/recovery and claim window, including negative balances after termination |
-| Account change / re-registration | Auth member identity carries referral; email/device/cookie changes do not reassign it; no business-wide account merger or organization referral exists | Deletion/re-registration, fraud identity review, account transfer/succession, duplicate accounts of one business and appeals |
-| Privacy retention and cross-border processing | Signed first-party cookie, hashed touch, opaque referral IDs and aggregate reports; no customer contact/order contents shown to partners | Data purposes, legal basis, retention/deletion schedule, processors and international transfers, statutory exceptions |
-| Rights / program termination | Existing relation and finance facts remain protected when acquisition is disabled | Surviving lifetime rights if company/program/service ends; termination notice, accrued balances and remedy/appeals |
-| Advertising and overseas payouts | Disclosure examples are drafts; country/type policy and independent tax/account clearance guards exist | Approved channel/language text, launch countries/JPY rail, invoicing, withholding/reporting and private evidence storage |
+| 용역12/1, 배송12/20, 보류 종료1/19 | 1월 확정/월 마감 후2/15 지급, 용역 후76일. 60일 단순 가산 예시는1/30 | 적용 거래라면 법정기한 초과 가능. 배송/환불 검토로 기산을 늦추지 말고, 최소한 법정기한 이전 지급 가능한 파트너만 출시 |
+| 용역·배송 모두12/1, 보류 종료12/31 | 12월말 이전 확정이 되면1/15,45일 | 해당 가정에서는60일 이내이나, 확인 실패/월말경계 지연 시2/15로 밀릴 수 있음. 실제 확정시각과 지급일을 개별 대조 |
+| 12/1 용역에 대한 확정 수수료¥600, 추가 활동 없음 | ¥1,000 도달 전 무기한 이월 가능 | 적용 법정/개별 계약기한은 최소액으로 연장되지 않음. 기한 도래분은 소액이어도 지급해야 할 수 있음 |
+| 12/20 용역·배송,1/19 보류 종료 |2/15 지급,57일 | 달력상 여유가 작음. 은행 휴일·세무 서류 지연·검증 보류가 기한 연장 근거는 아님 |
+| 첫 지급 검증/승인이 아직 미완료 | 실제 지급 OFF가 계속될 수 있음 | 이미 발생한 보수채무의 기한을 시스템 준비로 미룰 수 없음. 최초 외부 계약·적립 전에 기한 내 실제 지급을 할 수 있음을 확인; 불가하면 모집/계약/획득 시작 금지 |
 
-All rows remain **PENDING HUMAN REVIEW**. UI or database approval fixtures are not legal/privacy/tax approval. The fixed 1% Lifetime policy does not authorize retroactively rewriting a 2% or 1–3% historical order snapshot.
+**확정할 운영 원칙:** ① 기존¥1,000/30일/15일 정책은 법률·계약상 허용 범위에서만 적용한다. ② 지급 의무가 발생하면 비공개 지급기한 목록에 수령일 근거·법정/계약기한·예정일·금액·담당자를 기록하고, 최소액·반품 보류·서류 부족·내부 검증을 이유로 기한을 넘기지 않는다. ③ 더 이른 기한이 필요한 거래는 최초 출시에서 제외하고 별도 법률 판정 후 처리한다. ④ 실제 지급 OFF와 법정기한을 동시에 지킬 수 없는 외부 유상 활동은 시작하지 않는다. 이미 채무가 있으면 신규 활동을 중단하고 즉시 전문가/재무 책임자에게 기한 내 적법 지급 방안을 올린다.
 
-## Recording approved decisions
+**최소 약관 수정안(전문가 검토용):** “최소 지급액 미달분의 이월과 배송 후 보류는 적용 법률 및 개별 계약의 지급기한을 연장하지 않습니다. 해당 기한이 도래하는 보수에는 최소액·일반 지급일보다 우선하는 적법한 지급 절차를 적용하며, 환불·취소·상계는 그 요건과 명세·통지에 따라 별도로 처리합니다. 신규 참여는 회사가 해당 기한을 준수할 수 있는 범위에서 승인합니다.”
 
-Before submitting or approving each policy, complete every register field above: named accountable owner, evidence document/version, effective date, and explicit unresolved exceptions (write “None” only when the reviewer confirms none). Use Affiliate Center → Release policies to submit the kind, country/global scope, version, effective/expiry time, private document reference and decision JSON. Record the human approver and signed evidence in the referenced document. Another administrator approves; self-approval is denied. Country decisions contain `partner_types` and `payout_currency: "JPY"`; settlement basis is `confirmed_before_month_end`; return-hold decision uses `days: 30` only after approval. If a required register field is missing, keep the decision pending and do not infer approval from an RPC record.
+현재 프로그램에는 **¥1,000 hard minimum·확정/월마감 guard가 있고 파트너별 조기/소액 지급 예외 기능은 없다**. 시스템 시간을 바꾸거나 과거 확정일·원장을 수정해 예외를 만들지 않는다. 이번에는 기능을 추가하지 않으므로, 예외가 필요한/적용이 불명확한 파트너를 제외하는 범위 제한이 최소 실행안이다. 30일/최소액을 전체0으로 변경하거나 기존 주문에 소급 적용하지 않는다.
 
-Use Partner clearances to submit a country-policy ID plus private tax/payout-profile references, then require independent approval. Reference stores must have staff-only access; the affiliate application must never become a repository for bank or tax documents.
+## 전문가에게 보낼 핵심 질문 — 이 자료와 아래 원문만 전달
 
-Record named human approvers and signed/reviewed evidence in the referenced document. An administrator clicking Approve is not a substitute for the legal/tax review. Suspension or expiry blocks new activity and payout eligibility without deleting historical orders, adjustments or audit rows.
+| 담당 | 서면으로 답변받을 질문 |
+|---|---|
+| 일본 변호사 — 적용·기한 | 실제 상품 공유/추천·성과형 반복 수수료 계약이 프리랜서법의 업무위탁인지, WELMES/상대방의 임원·근로자 실질과 取適法의 규모/거래 유형상 적용 여부는? 반복 구매 수수료의 각 용역 수령·보수채권 발생·지급기한은 언제인가? 위4사례의30일보류/¥1,000이월/15일을 허용할 수 있는 정확한 파트너 범위와 필요한 최소 예외는? |
+| 일본 변호사 — 계약 | 평생 권리·서비스/회사 종료·양도/상속·계정 탈퇴/재가입·동일 사업자 복수 계정, 부정행위 보류/이의제기 및 지급 후 환불 상계 조항이 기존 권리를 침해하지 않는가? 최초1% 상품 경계가 기존 계약과 충돌하는가? 승인문구·시행일/통지·광고PR 표시를 확정해 달라 |
+| 개인정보 전문가/책임자 | 아래 실제 처리업체 사실에 기초한 APPI28조의 경로·고지/동의 또는 기준적합체제·지속확인의 근거는? 24시간 cookie 이후 서버 touch/intent/claim의 불필요 데이터 삭제/익명화·회계 예외·탈퇴·백업 재반영을 어떤 실행 절차와 기간으로 운영해야 하는가? 현재 append-only 제한과 권리 보호를 양립할 승인 절차는? |
+| 일본 세무사/재무 | 선정 일본 법인/활동에 대한 원천징수·인보이스/소비세·신고·회계 계상 시점·보존기간은? 1% 수수료의 세무상 포함/별도 표시와 수취인/명의 검증을 어떻게 해야 하는가? 개인의 경우 원고·모델·외교원 등 분류가 달라지는가? 해외는 이번 판정에서 제외해 달라 |
 
-Do not issue a production GO until every intended launch country and every required global policy has an effective approval and the operations recipient has confirmed receipt.
+검토자는 이름·자격/역할·문서 버전·대상 파트너/국가·시행일·잔여 예외를 명시한다. AI 공식자료 대조나 관리자의 Approve 클릭을 전문가 검토 완료로 대신하지 않는다.
 
-## Review packet — proposed, not approved
+**동봉 원문:** [현재 약관 전체 및 lifetime-1 부록](../src/content/legal/terms-ko.md), [개인정보 처리방침 및 Lifetime 부록](../src/content/legal/privacy-ko.md). 두 파일은 로컬 검토본이며 아직 시행본 공개가 아니다. 사업 승인 원문: [등록된3정책](../output/lifetime-rc-20261210/activation-business-policy-authority.json). 검토 조항은 약관 부록과 위 최소 수정안에 집중하고, 기존 상품/주문 계약을 재작성하지 않는다.
 
-Finance should approve concrete month-end examples: a November confirmation before December 1 00:00 JST is eligible for the November batch; a confirmation after that instant waits for a later batch; unpaid earlier earnings carry forward; a later refund or negative balance reduces the next payable amount. Immutable batch allocations prevent a line from being reserved twice. The implemented cutoff is available for review, but its company policy remains pending.
+**공식 근거:** [프리랜서법2–5조](https://laws.e-gov.go.jp/law/505AC0000000025), [取適法](https://laws.e-gov.go.jp/law/331AC0000000120), [민법522·548의2–4·505](https://laws.e-gov.go.jp/law/129AC0000000089), [PPC 통칙](https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/), [국외 처리](https://www.ppc.go.jp/personalinfo/legal/guidelines_offshore/), [해외 서버FAQ12-3](https://www.ppc.go.jp/all_faq_index/faq1-q12-3/), [소비자청 PR](https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/), [소득세법204·205·212](https://laws.e-gov.go.jp/law/340AC0000000033). 기존 공식자료 사본·hash를 재사용했다. 이전 NTA 페이지503을 읽은 것으로 표시하지 않는다.
 
-Operations/legal should determine whether 30 days from the last evidenced delivery covers each product, contract and destination. Longer contractual claim periods and unresolved returns/disputes must continue to hold the affected partner. No physical delivery is inferred from payment. NULL remains the staging operational hold until this decision has written approval.
+## 운영자가 확인할 실제 정보만
 
-For each proposed country, record the permitted individual/business partner types, contract language, advertising disclosure wording, payout rail and JPY acceptance, recipient verification, required tax documents, withholding/invoice responsibilities, and restrictions determined by the responsible adviser. A public recruitment page does not approve link issuance, commission confirmation or payout for an unapproved country. Do not fill unknown rates or eligibility with a default.
+| 대상 | 확인할 사실 / 제공할 자료 |
+|---|---|
+| WELMES株式会社 | 최신 등기부의 정확한 상호·법인번호·우편번호·본점 등기주소(건물/호수 포함), 계약 대표자 및 개인정보 책임자. 서비스/반송주소가 다르면 별도 표시. 주소를 추정하거나 기존 예시주소를 사용하지 않음 |
+| Supabase | Production 계정에 적용되는 계약법인/DPA·subprocessor 목록/변경통지, Auth/DB/Storage/로그/백업 보관설정, support 접근국·권한. DB도쿄는 이미 확인됐으므로 다시 확인할 필요 없음 |
+| Vercel | 실제 계정의 DPA/계약법인, 요청·오류로그 및 지원/보안 접근국·subprocessor·보관기간. SSR도쿄 확인을 전체 처리국 일본으로 확대하지 않음 |
+| Resend | 인증/운영 메일의 본문·주소·전달로그 처리국/보관기간·삭제 및 support/subprocessor. 도메인·제한 키·실제 발송 검증은 완료했으므로 반복하지 않음 |
+| 백업·비공개 세무/계좌 증빙 | 현재 암호화백업이 있는 iCloud/Apple 계정의 계약주체·실제 보관/접근지역·접근자·삭제주기, 직원만 접근하는 세무/계좌 원문 저장소의 위치/권한. 암호화·업로드hash를 다시 검증하라는 요청은 아님 |
+| 선택 서비스 | Google은 Production OFF 유지 시 신규OAuth 처리로 고지하지 않음. PayPal은 현행 거래 공유정보/계약주체만 확인(신규 실제 거래 없음). 국내 송금 은행은 실제 채택 시 확인. cron-job.org/GitHub에는 고객/금융 세부가 가지 않지만 운영계정 연락처·실행로그 보관을 목록에 포함 |
 
-The privacy reviewer should approve the following actual inventory and retention schedule before activation:
+공개DPA를 읽은 사실과 실제 계약 적용은 구분한다. 위 사실을 받은 뒤 전문가가 법적 경로·보관기간을 정하고 시행 개인정보 문구에 반영한다. 일본 법인만 모집해도 해외 클라우드 접근 관련 검토는 자동 면제되지 않는다.
 
-| Data | Purpose and access | Retention decision needed |
-|---|---|---|
-| Partner contact, business/country and channel details | Enrollment/contract review; owner and authorized staff | Rejected-application deletion window and active/terminated contract retention |
-| Opaque referral cookie and qualified session hash | Consented attribution; cookie uses a signed HttpOnly token; browser report excludes buyer identity | Cookie/session expiry versus evidence retention and consent revocation handling |
-| Order-line rate snapshot, ledger and payout allocation | Accounting and reconciliation; scoped partner reporting and staff access | Statutory accounting retention, dispute holds and deletion exceptions |
-| Tax and receiving-account document references | Private finance review; underlying documents must remain staff-only | Approved secure document store, access review, deletion and cross-border processing |
-| Worker/alert/audit identifiers | Operational response and accountability; administrators only | Log retention and primary/backup access. Alert emails omit partner/payment details |
+## 공동대표 독립 관리자 — 등록 완료, 본인 검토 필요
 
-Human review evidence must identify the accountable person, reviewed document version, effective date, jurisdictions and remaining exceptions. Submit that evidence reference through Release policies and obtain an independent administrator decision. Test-account approval and synthetic test fixtures are never company legal/tax approval.
+운영자가 지정한 **otaro@welmes.business**에 Production Auth 초대를 요청하고 기존 `members.is_admin` 권한을 부여했다. 기존 제출자와 다른Auth ID이며 현재 관리자2명이다. 이전에 잘못 지정한 이메일에는 권한을 부여하지 않았다. [등록 증빙](../output/lifetime-rc-20261210/final-business-corepresentative-registration.json). 역할은 기존 **전체 관리자**이며 심사 전용 역할은 없다. 정책 승인·송금은 에이전트가 대행하지 않았다.
+
+1. 공동대표가 본인 메일함의 WELMES 초대를 열어 인증한다. 초대 링크·비밀번호·세션을 다른 사람/채팅에 전달하지 않는다. 링크 만료 시 기존 관리자가 같은 이메일에 초대를 재전송하고, 비밀번호가 필요하면 사이트의 비밀번호 재설정으로 **본인이** 설정한다. 확인되지 않은 계정을 강제 email-confirm 처리하지 않는다.
+2. 공동대표가 별도 브라우저/프로필에서 [Production 정책 화면](https://www.welmes.business/admin?tab=affiliates&affiliateView=policies)에 직접 로그인한다. Supabase 프로젝트 관리자 초대만으로 앱 관리자 권한이 되는 것은 아니다; 이번에는 앱 권한이 실제 등록돼 있다.
+3. `OWNER-DECISION-20261211`의 `lifetime_referral`, `return_hold`, `settlement`3건을 위 전문가 의견·정책·증빙과 대조한다. 시행 전에 수정이 필요하면 새버전으로 제출하고 기존 초안을 무조건 승인하지 않는다. 승인 사유에 검토문서 버전·본인 이름/역할·적용일을 남긴다.
+4. 공동대표가 **정책 승인**을 누른다. 서버는 `submitted_by != reviewed_by`를 강제하며 본인 제출 건은 승인할 수 없다. 관리자 계정만 바꿔 같은 사람이 독립 검토한 것처럼 처리하지 않는다.
+5. 3건 승인만으로 일반 공개/지급이 자동 시작되지 않는다. `return_hold` 승인 시30일 설정이 적용되지만 획득·초대·지급 요청은 별도 flag다. 국가/개인정보/광고/세무 정책과 파트너별 clearance도 필요한 검토를 마친 뒤 독립 승인해야 한다. 실제 지급은 FIRST PAYOUT GATE와 별도 승인 전 OFF.
+
+정책ID: Lifetime `97d338d4-949e-4644-b507-dca0c664d14a`; return hold `b0238286-cb3a-45ff-b063-2dfaea785c32`; settlement `dcbcbf56-f625-4519-8f28-aa074fe8c9ca`. 기존 제출자는 현재 운영자 관리자이며 공동대표가 직접 검토한다. 필요하면 제출자·검토자·감사기록을 화면에서 확인한다.
+
+## Hosted 지속 용량 — 미수락 결과
+
+격리 Staging에서50가상세션/5RPS15분→150세션/15RPS5분→50세션/5RPS10분의 읽기 전용시험을 시작했으나 **첫 구간 약699.5초에서 오류율1% 초과로 자동 중단**했다.3,497요청 중35오류(상품SSR40433건·네트워크타임아웃2건), 오류율1.0009%.3배peak와후속회복구간은NOT RUN. 50/150세션은각세션10초간격의staggered가상세션이며 실제동시in-flight최대37이었다. 기존회귀·Watchdog·Pilot·배포는반복하지않았다.
+
+상품SSR700건의p50/p95/p99전체응답57/213/4,950ms;파트너보고700건33/647/5,122ms. 금융원장22행/¥5,780/hash와추천4건은보존됐다.15초간격DB44표본에서연결최대24/설정60,활성최대4,잠금대기/교착0으로DB포화는관측되지않았다. Vercel676개invocation에서메모리최대563/2048MB,404origin11건은모두hot였다.404요청기록34건중23건이CDNHIT로관측돼전체오류를독립origin실패로세지않는다. 상품은active/public존재·갱신시각불변,Staging대상배포도유지됐고중단후단건조회200이었다. 합성상품990992는기존번들fallback목록에없어upstream일시실패시fallbacknull→404경로가가능하지만,개별오류의upstream추적없이는근본원인을단정하지않는다. 원인조사를추가개발/최적화로확장하지않았다.
+
+[지속 용량 원본](../output/lifetime-rc-20261210/final-business-hosted-capacity.json), [중단 후 보존](../output/lifetime-rc-20261210/final-business-capacity-after.json), [플랫폼 관측](../output/lifetime-rc-20261210/final-business-capacity-platform-observation.json). 이번범위의조회용량은**NOT ACCEPTED**이며작은Staging데이터·읽기부하로Production대용량/주문/결제변경·24시간가용성을보증하지않는다. 남은운영자조치는현재목표의미수락을인지하고Host측원인조치/대상한도결정이가능한책임자에게넘기는것이다. 실패를낮은노출한도선언만으로PASS처리하지않는다.
+
+**공개 판단:** 필수 법률/개인정보/세무 사실과 공동대표의 독립 승인, 미수락 기술 조건 전에는 NO GO. 이미 위임된 조건부 활성화 권한은 유효하며 같은 사업 승인 요청을 반복하지 않는다. 실제 보수채무를 만들기 전에 법정/계약 지급기한 준수 가능성을 확인한다. 실제 지급은 `NO GO — DEFERRED — FIRST PAYOUT GATE`.
