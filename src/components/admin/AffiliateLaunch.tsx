@@ -5,7 +5,7 @@ import {BUSINESS_COUNTRIES} from '../../config/businessCountryCodes';
 type Policy={id:string;kind:string;country:string;version:string;types?:string[]};
 type Partner={id:string;partner_type:string;country_code:string;contact_name:string;business_name:string|null;version:string|null;accepted_at:string|null;blockers:string[]};
 type Status={released:boolean;checks:{confirmed:boolean;refs:Record<string,string>;recorded_at:string}|null;missing:string[];products:number;lifetime:number;hold:number|null;policies:Policy[];partners:Partner[]};
-type Props={settings:Record<string,unknown>;refresh:()=>Promise<void>;navigate:(view:'applications'|'products'|'policies'|'clearances'|'settlements')=>void};
+type Props={partnerOnly?:boolean;settings:Record<string,unknown>;refresh:()=>Promise<void>;navigate:(view:'applications'|'products'|'policies'|'clearances'|'settlements')=>void};
 const names:Record<string,string>={
  evidence:'외부 계약·개인정보·지급 실행 증빙',lifetime_referral:'평생 1% 정책',return_hold:'반품 보류기간',catalog:'추천 대상 상품',
  partner:'약관 동의 및 지급 요건을 충족한 파트너 1명 이상',country:'국가·유형 정책',clearance:'독립 세무·지급 프로필 심사',
@@ -24,7 +24,7 @@ const stop={lifetime_acquisition_enabled:false,invitation_links_enabled:false,li
 function formData(e:FormEvent<HTMLFormElement>){e.preventDefault();return new FormData(e.currentTarget);}
 function Reason(){return <label>권한·변경 사유<input name="reason" required minLength={3} maxLength={900} className={field}/></label>;}
 
-export function AffiliateLaunch({settings,refresh,navigate}:Props){
+export function AffiliateLaunch({settings,refresh,navigate,partnerOnly}:Props){
  const [status,setStatus]=useState<Status>();
  const [issue,setIssue]=useState('');
  const [notice,setNotice]=useState('');
@@ -71,9 +71,31 @@ export function AffiliateLaunch({settings,refresh,navigate}:Props){
  const chosen=status?.partners.find(p=>p.id===selected);
  const missing=status?[...status.missing,...(products&&!status.products?['상품 링크 대상 상품']:[]),...(!products&&!invites?['초대 또는 상품 링크 선택']:[])]:[];
  const active=Boolean(settings.lifetime_acquisition_enabled);
+ const agreement=status&&(
+   <details open={partnerOnly}><summary className="cursor-pointer font-semibold"> 파트너별 계약 원문 및 전자 동의</summary>
+    <p>승인 후 계약 원문을 등록하세요. 파트너 본인의 전자 동의와 독립 지급 심사가 모두 필요합니다. 새 버전 등록 시 재동의 전까지 신규 수익 활동이 중지됩니다.</p>
+    {!status.partners.length?<p>승인 파트너가 없습니다.</p>:<form className={box} key={selected} onSubmit={e=>{
+     const f=formData(e);
+     if(chosen&&window.confirm((chosen.business_name||chosen.contact_name)+' · 이 계약 원문을 파트너에게 공개합니까?'))
+      void save('admin_issue_affiliate_offer',{p_partner:selected,p_version:f.get('version'),p_terms:f.get('terms')},'계약 원문을 등록했습니다. 파트너 동의가 필요합니다.');
+    }}>
+     <label>승인 파트너<select required className={field} value={selected} onChange={e=>setSelected(e.target.value)}><option value="">선택</option>{status.partners.map(p=><option key={p.id} value={p.id}>{p.country_code} · {p.business_name||p.contact_name} · {p.id}</option>)}</select></label>
+     <label>계약 버전<input className={field} required name="version" maxLength={80}/></label>
+     <label className="sm:col-span-2">회사에서 확정한 유상 제휴 계약 전문<textarea className={field} required name="terms" rows={10} minLength={30} maxLength={100000}/></label>
+     <button className={button} disabled={!chosen||busy}>계약 원문 등록</button>
+    </form>}
+    {chosen&&<p>{chosen.version} · {chosen.accepted_at?new Date(chosen.accepted_at).toLocaleDateString():'동의 대기'} · {labels(chosen.blockers)}</p>}
+   </details>
+ );
+ if(partnerOnly)return <section className="grid gap-3 border border-line p-4 text-sm">
+  <div className="flex gap-4"><button className="underline" onClick={()=>navigate('applications')}>신청 심사</button>
+   <button className="underline" onClick={()=>navigate('clearances')}>지급 프로필 심사 →</button></div>
+  {issue&&<p role="alert">{issue}</p>}{notice&&<p role="status">{notice}</p>}
+  {agreement}
+ </section>;
  return <section lang="ko" className="space-y-4 text-sm leading-6">
   <div className="flex flex-wrap items-center gap-3">
-   <h3 className="font-semibold text-lg">Lifetime Affiliate · {active?'신규 추천 활성':'신규 추천 중지'}</h3>
+   <h3 className="font-semibold text-lg">Lifetime Affiliate · {active?'신규 추천 활성':settings.launch_armed?'자동 활성화 예약':'신규 추천 중지'}</h3>
    <button className={button} onClick={()=>{setIssue('');setRevision(n=>n+1);void refresh();}}>조건 새로고침</button>
   </div>
   <div className="flex flex-wrap gap-4">{([['applications','신청 심사'],['products','대상 상품'],['policies','정책 기록·정지'],['clearances','지급 프로필 심사'],['settlements','월별·예외 정산']] as const).map(([key,text])=><button key={key} className="underline" onClick={()=>navigate(key)}>{text}</button>)}</div>
@@ -81,14 +103,14 @@ export function AffiliateLaunch({settings,refresh,navigate}:Props){
   {notice&&<p role="status" className="border border-green-300 p-3">{notice}</p>}
   {status&&<>
    <div className="border border-line p-4">
-    <p className="font-semibold">{missing.length?'활성화에 필요한 항목 · '+labels(missing):'선택한 조건으로 활성화 가능'}</p>
+    <p className="font-semibold">{settings.launch_armed&&missing.length===1&&missing[0]==='partner'?'운영 준비 완료 · 첫 계약 동의와 지급 심사 대기':missing.length?'활성화에 필요한 항목 · '+labels(missing):'선택한 조건으로 활성화 가능'}</p>
     <p>평생 추천 상품 {status.lifetime}종 · 상품 링크 {status.products}종 · 반품 보류 {status.hold??'미설정'}일 · 최소 지급 ¥{String(settings.minimum_payout_minor)}</p>
     <p>지급 요청 {settings.payout_requests_enabled?'ON':'OFF'} · 해외 지급 {settings.international_payouts_enabled?'ON':'OFF'} · 초대 {settings.invitation_links_enabled?'ON':'OFF'} · 상품 링크 {settings.link_creation_enabled?'ON':'OFF'}</p>
     <p>현재 유효한 정책 · {status.policies.map(p=>[labels([p.kind]),p.country,p.types?.join('/'),p.version].filter(Boolean).join(' ')).join(' · ')||'없음'}</p>
     {!!group.filter(k=>!status.policies.some(p=>p.kind===k)).length&&<p>미등록 정책 · {labels(group.filter(k=>!status.policies.some(p=>p.kind===k)))}</p>}
     {status.partners.map(p=><p className="break-words border-t border-line py-2" key={p.id}>{p.business_name||p.contact_name} · {p.country_code} · {labels([p.partner_type])} · {p.id}<br/>{p.version} {p.accepted_at&&new Date(p.accepted_at).toLocaleString()} · {labels(p.blockers)||'참여 조건 충족'}</p>)}
    </div>
-   <details><summary className="cursor-pointer font-semibold">1. 운영 증빙 · {status.checks?.confirmed?'확인 기록 있음':'미확인'}</summary>
+   <details><summary className="cursor-pointer font-semibold">운영 증빙 · {status.checks?.confirmed?'확인 기록 있음':'미확인'}</summary>
     <p>실제 완료된 증빙의 내부 참조만 입력하세요. 비밀키, 세무·계좌 원문은 입력하지 마세요. 미전환 신청은 90일, 미귀속 가입 슬롯은 30일 후 자동 정리됩니다.</p>
     <button disabled={busy} className={button} onClick={()=>{
      const why=window.prompt('기한이 지난 미전환 신청과 미귀속 가입 슬롯만 삭제합니다. 기존 추천·동의·회계 기록은 유지됩니다. 실행 사유를 입력하세요.');
@@ -98,13 +120,13 @@ export function AffiliateLaunch({settings,refresh,navigate}:Props){
     <form className={box} onSubmit={e=>{
       const f=formData(e);
       void save('admin_record_affiliate_checks',{p_refs:Object.fromEntries(refs.map(k=>[k,f.get(k)])),p_confirmed:true,p_reason:f.get('reason')},'운영 증빙을 기록했습니다.');
-    }}>{refs.map(k=><label key={k}>{names[k]}<input required minLength={3} maxLength={500} className={field} name={k}/></label>)}<Reason/>
+    }}>{refs.map(k=><label key={k}>{names[k]}<input required minLength={3} maxLength={500} className={field} name={k} key={status.checks?.recorded_at} defaultValue={status.checks?.refs?.[k]||''}/></label>)}<Reason/>
      <label><input type="checkbox" required/> 계약, 개인정보 국외 처리·보존·삭제 및 기한 내 지급 체계를 실제 확인했습니다.</label>
      <button className={button} disabled={busy}>증빙 기록</button>
     </form>
     {status.checks?.confirmed&&<button className={button} disabled={busy} onClick={()=>{const why=window.prompt('확인 철회 및 신규 수익 활동 중지 사유');if(why)void save('admin_record_affiliate_checks',{p_refs:{},p_confirmed:false,p_reason:why},'확인을 철회하고 신규 수익 활동을 중지했습니다.');}}>확인 철회 및 중지</button>}
    </details>
-   <details><summary className="cursor-pointer font-semibold">2. 국가·유형 및 운영 정책 설정</summary>
+   <details><summary className="cursor-pointer font-semibold">국가·유형 및 운영 정책 설정</summary>
     <p>실제로 결정한 정책을 항목별로 등록하세요. 국가별 유형은 선택한 전체 목록으로 교체됩니다. 정산은 JPY · JST 월말 · 익월 15일 예정이며 더 빠른 지급기한을 우선합니다.</p>
     <form className={box} onSubmit={authorize}>
      <label>정책 종류<select className={field} value={kind} onChange={e=>setKind(e.target.value)}>{group.map(k=><option key={k} value={k}>{names[k]}</option>)}</select></label>
@@ -120,20 +142,7 @@ export function AffiliateLaunch({settings,refresh,navigate}:Props){
      <button className={button} disabled={busy}>최소 지급액 저장</button>
     </form>
    </details>
-   <details><summary className="cursor-pointer font-semibold">3. 파트너별 계약 원문 및 전자 동의</summary>
-    <p>국가 정책 등록 → 신청 승인 → 계약 원문 등록 → 파트너 대시보드에서 본인 동의 → 지급 프로필 심사 순으로 진행하세요. 새 버전 등록 시 재동의 전까지 신규 수익 활동이 중지됩니다.</p>
-    <form className={box} key={selected} onSubmit={e=>{
-     const f=formData(e);
-     if(chosen&&window.confirm((chosen.business_name||chosen.contact_name)+' · 이 계약 원문을 파트너에게 공개합니까?'))
-      void save('admin_issue_affiliate_offer',{p_partner:selected,p_version:f.get('version'),p_terms:f.get('terms')},'계약 원문을 등록했습니다. 파트너 동의가 필요합니다.');
-    }}>
-     <label>승인 파트너<select required className={field} value={selected} onChange={e=>setSelected(e.target.value)}><option value="">선택</option>{status.partners.map(p=><option key={p.id} value={p.id}>{p.country_code} · {p.business_name||p.contact_name} · {p.id}</option>)}</select></label>
-     <label>계약 버전<input className={field} required name="version" maxLength={80}/></label>
-     <label className="sm:col-span-2">회사에서 확정한 유상 제휴 계약 전문<textarea className={field} required name="terms" rows={10} minLength={30} maxLength={100000}/></label>
-     <button className={button} disabled={!chosen||busy}>계약 원문 등록</button>
-    </form>
-    {chosen&&<p className="break-all">파트너 ID · {chosen.id}<br/>국가 정책 ID · {status.policies.find(p=>p.kind==='country'&&p.country===chosen.country_code)?.id||'미등록'}</p>}
-   </details>
+   {agreement}
    <details><summary className="cursor-pointer font-semibold">FIRST PAYOUT GATE · {status.released?'별도 승인 기록 있음':'차단'}</summary>
     <p>최초 지급을 위한 별도 승인 이후에만 기록하세요. 은행 송금은 실행되지 않으며 정산 배치 독립 승인은 그대로 유지됩니다.</p>
     <form className={box} onSubmit={e=>{
@@ -151,7 +160,7 @@ export function AffiliateLaunch({settings,refresh,navigate}:Props){
     if(!window.confirm('신규 추천과 평생 1% 적립을 활성화합니까? 최초 적용 후 기존 귀속과 확정 요율은 되돌릴 수 없습니다.'))return;
     void save('admin_set_affiliate_flags',{p_flags:{...actions,invitation_links_enabled:invites,link_creation_enabled:products,international_payouts_enabled:international,payout_requests_enabled:payout},p_reason:f.get('reason')},'수익형 설정을 적용했습니다.');
    }}>
-    <h4 className="sm:col-span-2 font-semibold">4. 신규 영구 추천 및 평생 1% 적립</h4>
+    <h4 className="sm:col-span-2 font-semibold">신규 영구 추천 및 평생 1% 적립</h4>
     <label><input type="checkbox" checked={invites} onChange={e=>setInvites(e.target.checked)}/> 개인 초대 링크</label>
     <label><input type="checkbox" checked={products} onChange={e=>setProducts(e.target.checked)}/> 상품 링크</label>
     <label><input type="checkbox" checked={international} onChange={e=>{setStatus(undefined);setInternational(e.target.checked);}}/> 승인 국가 해외 지급 허용</label>

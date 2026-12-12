@@ -1,8 +1,8 @@
 import {AffiliateLaunch, AffiliateCatalog} from './AffiliateLaunch';
 import LifetimeAffiliateReport from './LifetimeAffiliateReport';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowRight, BellRing, ClipboardCheck, RefreshCw, WalletCards } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
+import AffiliateHome, { type HomeStatus } from './AffiliateHome';
 import { supabase } from '../../lib/supabase';
 import { useAdminLanguage } from '../../context/AdminLanguageContext';
 import { useSearchParams } from 'react-router-dom';
@@ -12,25 +12,19 @@ const views = [
   'orders', 'ledger', 'refunds', 'fulfilment', 'risk', 'reconciliation',
   'audit', 'policies', 'clearances', 'worker', 'alerts', 'settings',
 ] as const;
-type View = typeof views[number];
+export type View = typeof views[number];
 type Row = Record<string, unknown>;
 type Policy = { id: string; status: string; kind: string; country_code: string; decision: Record<string, unknown>; effective_at: string; created_at: string; expires_at: string | null };
-type Overview = {
+export type Overview = {
+  home: HomeStatus | null;
   applicationCount: number | null;
-  applications: Row[];
   requestCount: number | null;
-  requests: Row[];
   batchCount: number | null;
-  batches: Row[];
   openAlertCount: number | null;
-  openAlerts: Row[];
   deliveryCount: number | null;
-  deliveries: Row[];
   refundCount: number | null;
   riskCount: number | null;
   activePartnerCount: number | null;
-  clearanceCount: number | null;
-  eligibleProductCount: number | null;
   settings: Row | null;
   policies: Policy[];
   policiesLoaded: boolean;
@@ -76,7 +70,7 @@ const selections: Record<Exclude<View, 'overview'>, string> = {
   applications: 'id,auth_user_id,partner_type,country_code,preferred_language,contact_name,contact_email,business_name,channels,status,review_reason,created_at',
   partners: 'id,auth_user_id,application_id,partner_type,status,approved_at,created_at',
   products: 'id,product_id,eligible,lifetime_eligible,direct_rate_bps,valid_from,valid_until,policy_version,reason,actor_id',
-  links: 'id,partner_id,code,product_id,channel_label,campaign_label,status,created_at',
+  links: 'id,partner_id,code,link_type,product_id,channel_label,campaign_label,status,created_at',
   orders: 'id,order_id,commission_type,member_referral_id,partner_id,link_id,attributed_at,policy_version,currency,attribution_window_hours,reason',
   ledger: 'id,partner_id,order_line_id,transaction_type,commission_status,amount_minor,currency,idempotency_key,source_event,reason,created_at',
   refunds: 'id,refund_id,order_id,order_line_id,refunded_product_minor,evidence_reference,allocation_basis,status,submitted_at,review_reason',
@@ -89,7 +83,7 @@ const selections: Record<Exclude<View, 'overview'>, string> = {
   clearances: 'partner_id,country_policy_id,status,submitted_by,reviewed_by,updated_at',
   worker: 'id,source,started_at,finished_at,status,claimed,processed,deferred,error_code',
   alerts: 'id,alert_id,kind,status,attempts,provider_reference,last_error,received_at,acknowledged_by',
-  settings: 'id,lifetime_acquisition_enabled,invitation_links_enabled,program_public,applications_open,link_creation_enabled,attribution_enabled,direct_commission_enabled,indirect_commission_enabled,campaigns_enabled,payout_requests_enabled,cross_device_enabled,international_payouts_enabled,b2b_quote_attribution_enabled,policy_version,default_direct_rate_bps,default_indirect_rate_bps,attribution_window_hours,minimum_payout_minor,settlement_currency,settlement_timezone,commission_return_hold_days,updated_at',
+  settings: 'id,launch_armed,lifetime_acquisition_enabled,invitation_links_enabled,program_public,applications_open,link_creation_enabled,attribution_enabled,direct_commission_enabled,indirect_commission_enabled,campaigns_enabled,payout_requests_enabled,cross_device_enabled,international_payouts_enabled,b2b_quote_attribution_enabled,policy_version,default_direct_rate_bps,default_indirect_rate_bps,attribution_window_hours,minimum_payout_minor,settlement_currency,settlement_timezone,commission_return_hold_days,updated_at',
 };
 const statusKeys: Record<string, string> = {
   submitted: '제출됨', under_review: '검토 중', changes_requested: '보완 요청',
@@ -128,28 +122,6 @@ function timestamp(value: unknown, locale: string) {
   }).format(date);
 }
 
-function ReviewCard({
-  icon: Icon, title, value, detail, holdReason, holdValues, action, onClick,
-}: {
-  icon: LucideIcon; title: string; value: number | null; detail: string;
-  holdReason?: string; holdValues?: unknown[]; action: string; onClick: () => void;
-}) {
-  const { a, locale } = useAdminLanguage();
-  return (
-    <section className="min-w-0 border border-line bg-white p-4 sm:p-5">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2"><Icon size={18} className="shrink-0 text-ink-500"/><h3 className="text-sm font-semibold">{a(title)}</h3></div>
-        <span className="shrink-0 font-mono text-xl tabular-nums">{value === null ? '—' : new Intl.NumberFormat(locale).format(value)}</span>
-      </div>
-      <p className="mt-3 text-sm leading-6 text-ink-700"><span className="font-medium">{a('다음 조치')}:</span> {a(detail)}</p>
-      {holdReason && <p className="mt-2 text-sm leading-6 text-amber-900"><span className="font-medium">{a('보류 사유')}:</span> {a(holdReason,...(holdValues||[]))}</p>}
-      <button type="button" onClick={onClick} className="mt-4 inline-flex min-h-10 items-center gap-2 border border-line-strong px-3 text-sm font-medium hover:bg-sunken">
-        {a(action)}<ArrowRight size={15} aria-hidden="true"/>
-      </button>
-    </section>
-  );
-}
-
 const deadlineLabels = {
   ko: ['지급기한 예외', '원장 주문 항목 ID', '역무 제공·급부 수령일', '적용 지급기한', '증빙 관리번호', '기한 기록', '정산 초안 작성', '수령일 포함 60일과 입력 기한 중 빠른 날을 기록합니다. 해당 항목에 한해 30일 대기와 최소액을 면제합니다. 지급 검토와 첫 송금 승인은 유지됩니다.', '수정할 수 없는 기한 기록입니다. 항목과 증빙을 확인했습니까?', '기록된 기한 · 지급 상태는 배치에서 확인하세요.'],
   ja: ['支払期限の例外', '台帳の注文明細ID', '役務提供・給付受領日', '適用支払期日', '証憑管理番号', '期限を記録', '精算案を作成', '受領日を含む60日目と入力期限の早い方を記録します。この明細のみ30日待機と最低額を免除します。支払審査と初回送金承認は必要です。', '変更できない記録です。明細と証憑を確認しましたか？', '記録済みの期限です。支払状況はバッチで確認してください。'],
@@ -157,11 +129,11 @@ const deadlineLabels = {
 };
 
 export default function AffiliateCenter() {
-  const { a, locale } = useAdminLanguage();
+  const { a, locale, language } = useAdminLanguage();
   const [params,setParams]=useSearchParams();
   const rawView=params.get('affiliateView');
   const view:View=views.includes(rawView as View)?rawView as View:'overview';
-  const setView=(next:View)=>setParams(previous=>{const updated=new URLSearchParams(previous);updated.set('affiliateView',next);return updated;});
+  const setView=(next:View)=>{window.scrollTo(0,0);setParams(previous=>{const updated=new URLSearchParams(previous);updated.set('affiliateView',next);return updated;});};
   const [rows, setRows] = useState<Row[]>([]);
   const deadlineText = deadlineLabels[useAdminLanguage().language];
   const [deadlines,setDeadlines] = useState<Row[] | null>(null);
@@ -190,6 +162,7 @@ export default function AffiliateCenter() {
   const [refundAmount, setRefundAmount] = useState('');
   const [refundEvidence, setRefundEvidence] = useState('');
   const [refundBasis, setRefundBasis] = useState('provider_item_detail');
+  const [linkFilter,setLinkFilter]=useState('all');
   const [applicationFilter, setApplicationFilter] = useState('all');
   const [requestFilter, setRequestFilter] = useState('all');
   const [batchFilter, setBatchFilter] = useState('all');
@@ -203,15 +176,9 @@ export default function AffiliateCenter() {
     }
     return [...current.values()].filter(policy=>policy.status==='approved'&&(!policy.expires_at||Date.parse(policy.expires_at)>Date.now()));
   }, [overview?.policies]);
-  const activePolicyKinds = useMemo(() => new Set(activePolicies.map(policy => policy.kind)), [activePolicies]);
-  const missingPayoutPolicies = useMemo(
-    () => ['country', 'privacy', 'disclosure', 'tax', 'settlement', 'return_hold'].filter(kind => !activePolicyKinds.has(kind)),
-    [activePolicyKinds],
-  );
-
   const loadOverview = useCallback(async () => {
     const now = new Date().toISOString();
-    const [applications, requests, batches, alerts, deliveries, refunds, risks, settingsResult, policies, partners, clearances, products] = await Promise.all([
+    const [applications, requests, batches, alerts, deliveries, refunds, risks, settingsResult, policies, partners, home] = await Promise.all([
       supabase.from('affiliate_applications').select('id,country_code,partner_type,status,created_at,review_reason', { count: 'exact' }).in('status', ['submitted', 'under_review']).order('created_at', { ascending: false }).limit(5),
       supabase.from('affiliate_payout_requests').select('id,partner_id,amount_minor,currency,status,period_start,period_end,reason,requested_at', { count: 'exact' }).in('status', ['requested', 'under_review']).order('requested_at', { ascending: false }).limit(5),
       supabase.from('affiliate_payout_batches').select('id,period_start,period_end,currency,status,total_minor,reason,created_at', { count: 'exact' }).in('status', ['draft', 'approved', 'processing', 'reconciliation_required']).order('created_at', { ascending: false }).limit(5),
@@ -222,26 +189,19 @@ export default function AffiliateCenter() {
       supabase.from('affiliate_program_settings').select('id,program_public,applications_open,link_creation_enabled,attribution_enabled,direct_commission_enabled,indirect_commission_enabled,payout_requests_enabled,policy_version,minimum_payout_minor,settlement_currency,settlement_timezone,commission_return_hold_days').eq('id', true).maybeSingle(),
       supabase.from('affiliate_release_policies').select('id,status,kind,country_code,decision,effective_at,created_at,expires_at', {count:'exact'}).neq('status','pending').lte('effective_at', now).order('effective_at',{ascending:false}).limit(100),
       supabase.from('affiliate_accounts').select('id', { count: 'exact', head: true }).eq('status', 'active'),
-      supabase.from('affiliate_partner_clearances').select('partner_id', { count: 'exact', head: true }).eq('status', 'approved'),
-      supabase.from('affiliate_product_rules').select('id', { count: 'exact', head: true }).eq('eligible', true).lte('valid_from', now).or(`valid_until.is.null,valid_until.gt.${now}`),
+      supabase.rpc('admin_affiliate_home'),
     ]);
-    const failed = [applications, requests, batches, alerts, deliveries, refunds, risks, settingsResult, policies, partners, clearances, products].some(result => result.error);
+    const failed = [applications, requests, batches, alerts, deliveries, refunds, risks, settingsResult, policies, partners, home].some(result => result.error);
     setOverview({
+      home: !home.error && Array.isArray(home.data?.setup) ? home.data : null,
       applicationCount: applications.error ? null : applications.count,
-      applications: asRows(applications.data),
       requestCount: requests.error ? null : requests.count,
-      requests: asRows(requests.data),
       batchCount: batches.error ? null : batches.count,
-      batches: asRows(batches.data),
       openAlertCount: alerts.error ? null : alerts.count,
-      openAlerts: asRows(alerts.data),
       deliveryCount: deliveries.error ? null : deliveries.count,
-      deliveries: asRows(deliveries.data),
       refundCount: refunds.error ? null : refunds.count,
       riskCount: risks.error ? null : risks.count,
       activePartnerCount: partners.error ? null : partners.count,
-      clearanceCount: clearances.error ? null : clearances.count,
-      eligibleProductCount: products.error ? null : products.count,
       settings: settingsResult.error ? null : (settingsResult.data as unknown as Row | null),
       policies: policies.error ? [] : asRows(policies.data) as unknown as Policy[],
       policiesLoaded: !policies.error && policies.count!==null && policies.count<=asRows(policies.data).length,
@@ -291,6 +251,7 @@ export default function AffiliateCenter() {
     const orderBy = view === 'applications' || view === 'fulfilment' || view === 'policies'
       ? 'created_at' : view === 'worker' ? 'started_at' : view === 'clearances' ? 'updated_at' : 'id';
     query = query.order(orderBy, { ascending: false });
+    if (view === 'links' && linkFilter !== 'all') query = query.eq('link_type',linkFilter);
     if (view === 'applications' && applicationFilter !== 'all') query = query.eq('status', applicationFilter);
     if (view === 'alerts') query = query.order('available_at', { ascending: false });
     const result = await query;
@@ -309,7 +270,7 @@ export default function AffiliateCenter() {
       }
     }
     setLoading(false);
-  }, [applicationFilter, batchFilter, loadOverview, requestFilter, view]);
+  }, [linkFilter, applicationFilter, batchFilter, loadOverview, requestFilter, view]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => void refresh(), 0);
@@ -450,65 +411,40 @@ export default function AffiliateCenter() {
     return policy && types.includes(partnerType) ? '' : 'COUNTRY_POLICY_BLOCK';
   }
 
-  const policyKindLabels: Record<string, string> = {
-    country: '국가 정책', privacy: '개인정보 정책', disclosure: '광고 표시 정책',
-    tax: '세무 정책', settlement: '정산 정책', return_hold: '반품 보류 정책',
-  };
-  const approvedKinds = new Set(activePolicies.map(policy => policy.kind));
-  const settingsLoaded = overview?.settings !== null && overview?.settings !== undefined;
-  const appFlag = settingsLoaded ? Boolean(overview?.settings?.applications_open && overview?.settings?.program_public) : null;
-  const linkFlag = settingsLoaded ? Boolean(overview?.settings?.link_creation_enabled && overview?.settings?.program_public) : null;
-  const attributionFlag = settingsLoaded ? Boolean(overview?.settings?.attribution_enabled && (overview?.settings?.direct_commission_enabled || overview?.settings?.indirect_commission_enabled)) : null;
+  const settingsLoaded = overview?.settings != null;
+  const daily: View[] = ['overview','applications','partners','clearances','products','links','lifetime','orders','ledger','settlements','refunds','risk'];
   const payoutFlag = settingsLoaded ? Boolean(overview?.settings?.payout_requests_enabled) : null;
-  const missingPayoutLabels = missingPayoutPolicies.map(kind => a(policyKindLabels[kind] || kind));
-
   return <section className="space-y-5">
+    {view!=='overview'&&<>
     <header className="flex flex-wrap items-end justify-between gap-3">
-      <div><h2 className="text-xl font-semibold">{a('제휴 관리')}</h2><p className="mt-1 max-w-3xl text-sm leading-6 text-ink-600">{a('운영 데이터와 정책 상태를 확인합니다. 재무 원장은 추가 기록 방식이며 승인 변경은 사유와 함께 감사 기록에 남습니다.')}</p><p className="mt-1 text-xs text-ink-500">{a('조회 기준 시각은 일본 표준시(JST)입니다.')}</p></div>
+      <div><h2 className="text-xl font-semibold">{a('제휴 관리')}</h2></div>
       <button type="button" disabled={loading} onClick={()=>void refresh()} title={a('새로고침')} className="inline-flex min-h-10 items-center gap-2 border border-line-strong px-3 text-sm disabled:opacity-50"><RefreshCw size={15} aria-hidden="true" className={loading?'animate-spin':''}/>{a('새로고침')}</button>
     </header>
 
     <nav aria-label={a('제휴 운영 메뉴')} className="flex gap-1 overflow-x-auto border-b border-line pb-2">
-      {views.map(item=><button key={item} type="button" aria-current={view===item?'page':undefined} onClick={()=>setView(item)} className={`min-h-10 shrink-0 border-b-2 px-3 text-sm ${view===item?'border-ink-900 font-medium text-ink-900':'border-transparent text-ink-600 hover:bg-sunken'}`}>{a(labels[item])}</button>)}
+      {daily.map(item=><button key={item} type="button" aria-current={view===item?'page':undefined} onClick={()=>setView(item)} className={`min-h-10 shrink-0 border-b-2 px-3 text-sm ${view===item?'border-ink-900 font-medium text-ink-900':'border-transparent text-ink-600 hover:bg-sunken'}`}>{item==='clearances'?({ko:'지급 심사',ja:'支払審査',en:'Payee review'})[language]:a(labels[item])}</button>)}
     </nav>
+    <details open={!daily.includes(view)}>
+      <summary className="cursor-pointer text-sm">{a('프로그램 설정')} · {a('감사 기록')}</summary>
+      <div className="mt-2 flex flex-wrap gap-2">{views.filter(item=>!daily.includes(item)).map(item=>
+        <button key={item} type="button" aria-current={view===item?'page':undefined} onClick={()=>setView(item)} className="min-h-10 border border-line px-3 text-sm aria-[current=page]:font-semibold">{a(labels[item])}</button>)}</div>
+    </details>
+    </>}
     {notice&&<p role="status" className="border border-green-300 bg-green-50 p-3 text-sm text-green-900">{a(notice)}</p>}
     {error&&<p role="alert" className="border border-red-300 bg-red-50 p-3 text-sm text-red-900">{a(errorMessage(error))}</p>}
     {dataError&&<p role="alert" className="border border-red-300 bg-red-50 p-3 text-sm text-red-900">{a(errorMessage(dataError))}</p>}
-    {view==='overview'&&<button className="border border-line-strong px-4 py-3 font-semibold" onClick={()=>setView('settings')}>Lifetime Affiliate · 1% · {a('프로그램 설정')}</button>}
     {view==='lifetime'&&<LifetimeAffiliateReport />}
     {view==='overview'&&overviewError&&<p role="alert" className="border border-red-300 bg-red-50 p-3 text-sm text-red-900">{a(errorMessage(overviewError))}</p>}
     {loading&&<p aria-live="polite" className="text-sm text-ink-500">{a('조회 중입니다…')}</p>}
 
-    {view==='overview'&&overview&&<div className="space-y-6">
-      <div className="grid gap-3 lg:grid-cols-3">
-        <ReviewCard icon={ClipboardCheck} title="신청 심사 대기" value={overview.applicationCount} detail="신청서를 검토하고 근거를 기록하세요." holdReason={overview.policiesLoaded&&overview.applicationCount&&missingPayoutPolicies.includes('country')?'승인 전에 해당 국가의 유효한 국가 정책이 필요합니다.':undefined} action="신청 심사 내역" onClick={()=>setView('applications')}/>
-        <ReviewCard icon={WalletCards} title="수수료·정산 검토" value={overview.requestCount===null||overview.batchCount===null?null:overview.requestCount+overview.batchCount} detail="요청별 보류 사유를 확인하고 정산 배치를 검토하세요." holdReason={payoutFlag===null?'설정 조회가 되지 않아 활성화 상태를 확인할 수 없습니다.':payoutFlag&&overview.policiesLoaded&&missingPayoutLabels.length?'필수 정책 미승인: {0}':undefined} holdValues={[missingPayoutLabels.join(' · ')]} action="정산 배치" onClick={()=>setView('settlements')}/>
-        <ReviewCard icon={BellRing} title="확인이 필요한 경보" value={overview.openAlertCount===null||overview.deliveryCount===null?null:overview.openAlertCount+overview.deliveryCount} detail="실제 수신함에서 알림을 확인한 뒤 수신 확인을 기록하세요." holdReason={overview.deliveryCount?'미수신 알림이 {0}건 있습니다.':overview.openAlertCount?'열린 운영 경보의 담당자 확인이 필요합니다.':undefined} holdValues={[overview.deliveryCount]} action="경보 확인" onClick={()=>setView('alerts')}/>
-      </div>
-
-      <div className="flex flex-wrap gap-3 text-sm">
-        <button type="button" onClick={()=>setView('refunds')} className="inline-flex min-h-10 items-center gap-2 border border-line-strong px-3">{a('환불 검토 대기')} <span className="font-mono">{overview.refundCount===null?'—':new Intl.NumberFormat(locale).format(overview.refundCount)}</span><ArrowRight size={14}/></button>
-        <button type="button" onClick={()=>setView('risk')} className="inline-flex min-h-10 items-center gap-2 border border-line-strong px-3">{a('고위험 확인 대기')} <span className="font-mono">{overview.riskCount===null?'—':new Intl.NumberFormat(locale).format(overview.riskCount)}</span><ArrowRight size={14}/></button>
-      </div>
-      <section className="border-y border-line py-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2"><h3 className="text-base font-semibold">{a('운영 차단 조건')}</h3><span className="text-xs text-ink-500">{overview.activePartnerCount===null?'—':new Intl.NumberFormat(locale).format(overview.activePartnerCount)} {a('활성 파트너')} · {overview.eligibleProductCount===null?'—':new Intl.NumberFormat(locale).format(overview.eligibleProductCount)} {a('적격 상품 규칙')}</span></div>
-        <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <GateRow title="신청 접수" state={appFlag} reason={appFlag===null?'설정 조회가 되지 않아 활성화 상태를 확인할 수 없습니다.':appFlag&&approvedKinds.has('country')?'신청서의 국가·파트너 유형을 검토하고 심사 근거를 남기세요.':appFlag?'신청 접수는 열려 있습니다. 파트너 승인은 국가 정책 승인 전까지 서버에서 거부됩니다.':'신청 접수가 닫혀 있습니다. 정책과 출시 범위를 검토한 후 승인된 설정 변경을 진행하세요.'}/>
-          <GateRow title="링크 생성" state={linkFlag} reason={linkFlag===null?'설정 조회가 되지 않아 활성화 상태를 확인할 수 없습니다.':linkFlag?(!overview.policiesLoaded?'정책을 모두 조회하지 못해 승인 여부를 확인할 수 없습니다.':missingPayoutPolicies.some(kind=>['country','privacy','disclosure'].includes(kind))||overview.clearanceCount===0?'링크 설정은 열려 있지만 정책 또는 파트너 클리어런스가 준비되지 않았습니다.':'승인된 국가 정책과 개인정보·광고 표시 정책이 필요합니다.'):'링크 생성 설정이 꺼져 있습니다.'}/>
-          <GateRow title="주문 귀속·수수료 적립" state={attributionFlag} reason={attributionFlag===null?'설정 조회가 되지 않아 활성화 상태를 확인할 수 없습니다.':attributionFlag?(!overview.policiesLoaded?'정책을 모두 조회하지 못해 승인 여부를 확인할 수 없습니다.':missingPayoutPolicies.some(kind=>['country','privacy','disclosure'].includes(kind))||overview.clearanceCount===0?'귀속 설정은 열려 있지만 유효 정책 승인이 없어 추적이 차단됩니다.':'파트너별 정책·현재 약관·적격 클릭과 주문 조건을 확인하세요.'):'귀속 또는 수수료 설정이 꺼져 있습니다.'}/>
-          <GateRow title="지급 요청" state={payoutFlag} reason={payoutFlag===null?'설정 조회가 되지 않아 활성화 상태를 확인할 수 없습니다.':payoutFlag?'지급 요청 설정은 열려 있지만 정책·잔액·정산 기간 검증을 통과해야 합니다.':'지급 요청 설정이 꺼져 있습니다.'}/>
-        </div>
-      </section>
-
-      <section className="space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-2"><h3 className="text-base font-semibold">{a('승인 정책')}</h3><span className="text-xs text-ink-500">{overview.policiesLoaded?new Intl.NumberFormat(locale).format(activePolicies.length):'—'} {a('승인됨')} · {overview.clearanceCount===null?'—':new Intl.NumberFormat(locale).format(overview.clearanceCount)} {a('파트너 클리어런스')}</span></div>
-        {!settingsLoaded&&<p role="status" className="border border-amber-300 p-3 text-sm">{a('설정 조회가 되지 않아 활성화 상태를 확인할 수 없습니다.')}</p>}
-        {!overview.policiesLoaded&&<p role="status" className="border border-amber-300 p-3 text-sm">{a('정책을 모두 조회하지 못해 승인 여부를 확인할 수 없습니다.')}</p>}
-        {overview.policiesLoaded&&settingsLoaded&&missingPayoutLabels.length>0&&<p role="status" className="border border-amber-300 bg-amber-50 p-3 text-sm leading-6">{a('필수 정책 미승인: {0}',missingPayoutLabels.join(' · '))}{overview.clearanceCount===0?` · ${a('파트너별 세무·지급계좌 확인이 없습니다.')}`:''}{overview.settings?.commission_return_hold_days==null?` · ${a('반품 보류 기간이 정해지지 않았습니다.')}`:''}</p>}
-        <div className="flex flex-wrap gap-x-5 gap-y-2 border-y border-line py-3 text-sm">{Object.entries(policyKindLabels).map(([kind,label])=><span key={kind} className="inline-flex items-center gap-2"><span className={`h-2 w-2 rounded-full ${overview.policiesLoaded&&approvedKinds.has(kind)?'bg-green-600':'bg-amber-500'}`}/>{a(label)}: {a(!overview.policiesLoaded?'조회 불가':approvedKinds.has(kind)?'승인됨':'미승인')}</span>)}</div>
-        <div className="flex flex-wrap gap-2"><button type="button" onClick={()=>setView('policies')} className="min-h-10 border border-line-strong px-3 text-sm">{a('출시 정책')}</button><button type="button" onClick={()=>setView('clearances')} className="min-h-10 border border-line-strong px-3 text-sm">{a('파트너 클리어런스')}</button></div>
-      </section>
+    {view==='overview'&&overview&&<AffiliateHome overview={overview} busy={loading} refresh={refresh} navigate={setView} labels={labels}/>}
+    {view==='links'&&<div className="flex flex-wrap gap-3 text-sm">
+      <select className="min-h-10 border border-line px-3" aria-label={a('링크')} value={linkFilter} onChange={e=>setLinkFilter(e.target.value)}>
+        <option value="all">{a('전체')}</option><option value="invitation">{a('일반 초대 링크')}</option><option value="product">{a('상품 링크')}</option>
+      </select>
+      <button type="button" onClick={()=>setView('settings')} className="underline">{a('링크 생성')} · {a('프로그램 설정')}</button>
     </div>}
+    {view==='partners'&&overview&&<AffiliateLaunch settings={overview?.settings||{}} refresh={refresh} navigate={setView} partnerOnly/>}
 
     {view==='applications'&&<section className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3"><div><h3 className="text-base font-semibold">{a('신청 심사 내역')}</h3><p className="mt-1 max-w-3xl text-sm leading-6 text-ink-600">{a('승인 전에 해당 국가의 유효한 국가 정책이 필요합니다.')}</p></div><label className="grid gap-1 text-xs">{a('신청 상태 필터')}<select aria-label={a('신청 상태 필터')} value={applicationFilter} onChange={event=>setApplicationFilter(event.target.value)} className="h-10 min-w-44 border border-line-strong bg-white px-2 text-sm"><option value="all">{a('전체 상태')}</option>{['submitted','under_review','changes_requested','approved','rejected'].map(status=><option key={status} value={status}>{statusLabel(status,a)}</option>)}</select></label></div>
@@ -589,14 +525,6 @@ export default function AffiliateCenter() {
   </section>;
 }
 
-function GateRow({title,state,reason}:{title:string;state:boolean|null;reason:string}) {
-  const {a}=useAdminLanguage();
-  return <div className="min-w-0 border-l-2 border-line pl-3">
-    <div className="flex flex-wrap items-center gap-2"><h4 className="text-sm font-medium">{a(title)}</h4><span className={`text-xs font-medium ${state===null?'text-amber-800':state?'text-green-800':'text-ink-500'}`}>{a(state===null?'조회 불가':state?'켜짐':'꺼짐')}</span></div>
-    <p className="mt-1 text-sm leading-6 text-ink-600">{a(reason)}</p>
-  </div>;
-}
-
 function statusLabel(status:string, a:(message:string|TemplateStringsArray,...values:unknown[])=>string) {
   return a(statusKeys[status] || status || '—');
 }
@@ -645,8 +573,28 @@ function ReleasePolicyForms({onAction}:{onAction:Action}) {
 
 function PartnerClearanceForm({onAction}:{onAction:Action}) {
  const {a}=useAdminLanguage();
+ const [options,setOptions]=useState<{id:string;policy:string;name:string}[]|null>();
+ const [selected,setSelected]=useState('');
+ useEffect(()=>{
+  let mounted=true;
+  void supabase.rpc('admin_affiliate_launch_status',{p_international:false}).then(({data,error})=>{
+   if(!mounted)return;
+   if(error||!Array.isArray(data?.partners)){setOptions(null);return;}
+   setOptions(data.partners.flatMap((p:{id:string;partner_type:string;contact_name:string;business_name:string;country_code:string})=>{
+    const rule=data.policies.find((r:{kind:string;country:string;types:string[]})=>r.kind==='country'&&r.country===p.country_code&&r.types?.includes(p.partner_type));
+    return rule?[{id:p.id,policy:rule.id,name:[p.country_code,p.business_name||p.contact_name,p.id.slice(0,8),rule.version].join(' · ')}]:[];
+   }));
+  });
+  return()=>{mounted=false;};
+ },[]);
+ const partner=options?.find(p=>p.id===selected);
+ if(options===null)return <p role="alert">{a(errorMessage('OPERATIONS_LOAD_FAILED'))}</p>;
+ if(!options?.length)return <p>{options?'심사 가능한 승인 파트너가 없습니다.':a('조회 중입니다…')}</p>;
  return <form className="grid gap-3 border p-4 sm:grid-cols-2" onSubmit={event=>{event.preventDefault();const f=new FormData(event.currentTarget);
- void onAction('admin_submit_affiliate_partner_clearance',{p_partner_id:f.get('partner'),p_country_policy_id:f.get('policy'),p_tax_reference:f.get('tax'),p_payout_reference:f.get('payout')});}}>
- {['partner','policy','tax','payout'].map(k=><label key={k} className="grid gap-1 text-xs">{a(k==='partner'?'파트너 ID':k==='policy'?'국가 정책 ID':k==='tax'?'비공개 세무 증빙 참조':'비공개 지급 프로필 참조')}<input name={k} required minLength={3} className="h-10 border p-2"/></label>)}
+ if(partner)void onAction('admin_submit_affiliate_partner_clearance',{p_partner_id:partner.id,p_country_policy_id:partner.policy,p_tax_reference:f.get('tax'),p_payout_reference:f.get('payout')});}}>
+ <label className="grid gap-1 text-xs sm:col-span-2">{a('파트너')} · {a('국가 정책')}
+ <select required value={selected} onChange={e=>setSelected(e.target.value)} className="h-10 min-w-0 border p-2">
+ <option value="">선택</option>{options.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
+ {['tax','payout'].map(k=><label key={k} className="grid gap-1 text-xs">{a(k==='tax'?'비공개 세무 증빙 참조':'비공개 지급 프로필 참조')}<input key={selected} name={k} required minLength={3} className="h-10 border p-2"/></label>)}
  <button className="h-10 border px-3">{a('독립 확인 요청')}</button></form>;
 }
