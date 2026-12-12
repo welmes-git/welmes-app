@@ -6,7 +6,7 @@ import type { Overview, View } from './AffiliateCenter';
 import './AffiliateHome.css';
 
 export type HomeStatus = {
-  setup:string[]; missing:string[]; partner_steps:string[];
+  partner_count?:number; eligible_partners?:number; setup:string[]; missing:string[]; partner_steps:string[];
   armed:boolean; active:boolean; earning:boolean; product_links:boolean; invites:boolean;
   released:boolean; international:boolean; minimum:number; hold:number|null;
   bps:number; products:number; lifetime:number;
@@ -31,9 +31,7 @@ export default function AffiliateHome({overview:o,busy,refresh,navigate,labels}:
   const [saving,setSaving]=useState(false);
   const [error,setError]=useState(false);
   const s=o.home;
-  const waiting=s?.missing.includes('partner');
   const ready=s && !s.setup.length;
-  const pending=Boolean(s?.armed && waiting && ready);
   const running=s?.active && s.earning && (s.invites||s.product_links);
   const count=(n:number|null)=>n??'—';
   const minimum=s?'¥'+s.minimum.toLocaleString('en-US'):'—';
@@ -50,9 +48,7 @@ export default function AffiliateHome({overview:o,busy,refresh,navigate,labels}:
   };
   const describe=(keys:string[])=>keys.map(k=>names[k]||k).join(' · ');
   async function change(enable:boolean) {
-    if(enable && !window.confirm(waiting
-      ?t('첫 일본 파트너의 계약 동의와 지급 심사가 끝나면 수익형 제휴를 자동으로 켭니까?','日本の初回契約同意・支払審査後に自動開始しますか？','Start automatically after the first Japanese partner signs and clears review?')
-      :t('신규 추천과 평생 1% 적립을 시작합니까?','新規紹介と生涯1%報酬を開始しますか？','Start referrals and lifetime 1% accrual?')))return;
+    if(enable && !window.confirm(t('신규 추천과 평생 1% 적립을 시작합니까? 파트너별 계약 및 지급 자격 검사가 적용됩니다.','紹介と生涯1%報酬を開始しますか？個別の契約・支払資格を確認します。','Enable lifetime 1% referrals with individual agreement and payee eligibility checks?')))return;
     setSaving(true);
     setError(false);
     try {
@@ -82,9 +78,9 @@ export default function AffiliateHome({overview:o,busy,refresh,navigate,labels}:
   const checks=[
     [ready, !s?'—':ready?t('운영 정책 및 증빙 확인','運用方針・証憑確認済み','Policies and evidence checked'):describe(s.setup)],
     [s&&s.products>0&&s.lifetime>0,scope],
-    [!waiting&&s, !s?'—':waiting?s.partner_steps.length?describe(s.partner_steps):t('첫 파트너 심사 및 계약 동의 대기','初回審査と契約同意待ち','Awaiting the first reviewed and signed partner'):t('계약 동의 및 지급 심사 완료','契約同意・支払審査済み','Signed and cleared partner available')],
+    [s, !s?'—':t('이용 가능 파트너','利用可能な提携先','Eligible partners')+' '+(s.eligible_partners??0)+' / '+(s.partner_count??0)+' · '+t('파트너별 심사 적용','個別審査を適用','Individual eligibility required')],
   ] as const;
-  const switchLabel=waiting&&ready?t('자동 활성화 예약','自動開始を予約','Schedule activation'):t('정식 활성화','正式開始','Activate');
+  const switchLabel=t('정식 활성화','正式開始','Activate');
   return <div className="affiliate-home"><div className="panel">
     <header className="panel-header">
       <div><div className="title-row"><Mark/><h2 className="panel-title">{a('제휴 관리')}</h2></div>
@@ -99,13 +95,12 @@ export default function AffiliateHome({overview:o,busy,refresh,navigate,labels}:
             <h3 className="status-heading">{t('프로그램 상태','プログラム状況','Program status')}</h3>
             <span className={'pill '+(running?'pill-on':'pill-off')}>{!s?'—':running?'ON':s.active?t('일부 활성','一部稼働','Partial'):'OFF'}</span>
             <span className={'pill '+(ready?'pill-ready':'pill-blocked')}>{!s?t('조회 실패','取得失敗','Unavailable'):!ready?t('미충족','未完了','Missing')+' '+s.setup.length:
-              pending?t('준비 완료 · 자동 활성화 예약','準備完了・自動開始待ち','Ready · scheduled'):waiting?t('준비 완료','準備完了','Setup complete'):running?t('운영 중','稼働中','Live'):t('활성화 가능','開始可能','Ready to activate')}</span>
+              running?t('운영 중','稼働中','Live'):t('활성화 가능','開始可能','Ready to activate')}</span>
           </div>
-          <p className="status-desc">{pending?t('일본 파트너의 유상 계약 동의와 독립 지급 심사가 끝나면 자동으로 시작합니다.','日本の提携先の契約同意・独立支払審査後に自動開始します。','Starts when a Japanese partner signs and clears independent payee review.'):
-            t('초대','招待','Invites')+' '+(!s?'—':s.invites?'ON':'OFF')+' · '+t('상품 링크','商品リンク','Product links')+' '+(!s?'—':s.product_links?'ON':'OFF')+' · '+t('적립','報酬','Accrual')+' '+(!s?'—':s.earning?'ON':'OFF')}</p>
+          <p className="status-desc">{t('초대','招待','Invites')+' '+(!s?'—':s.invites?'ON':'OFF')+' · '+t('상품 링크','商品リンク','Product links')+' '+(!s?'—':s.product_links?'ON':'OFF')+' · '+t('적립','報酬','Accrual')+' '+(!s?'—':s.earning?'ON':'OFF')}</p>
         </div>
         <div className="status-actions">
-          <button type="button" className="btn btn-activate" disabled={!ready||busy||saving||s.active||pending} onClick={()=>void change(true)}>{pending?t('자동 활성화 대기','自動開始待ち','Scheduled'):switchLabel}</button>
+          <button type="button" className="btn btn-activate" disabled={!ready||busy||saving||s.active} onClick={()=>void change(true)}>{switchLabel}</button>
           <button type="button" className="btn btn-stop" disabled={saving} onClick={()=>void change(false)}>{t('긴급 중지','緊急停止','Emergency stop')}</button>
         </div>
       </div>

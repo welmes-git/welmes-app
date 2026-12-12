@@ -95,7 +95,7 @@ export function AffiliateLaunch({settings,refresh,navigate,partnerOnly}:Props){
  </section>;
  return <section lang="ko" className="space-y-4 text-sm leading-6">
   <div className="flex flex-wrap items-center gap-3">
-   <h3 className="font-semibold text-lg">Lifetime Affiliate · {active?'신규 추천 활성':settings.launch_armed?'자동 활성화 예약':'신규 추천 중지'}</h3>
+   <h3 className="font-semibold text-lg">Lifetime Affiliate · {active?'프로그램 ON':'프로그램 OFF'}</h3>
    <button className={button} onClick={()=>{setIssue('');setRevision(n=>n+1);void refresh();}}>조건 새로고침</button>
   </div>
   <div className="flex flex-wrap gap-4">{([['applications','신청 심사'],['products','대상 상품'],['policies','정책 기록·정지'],['clearances','지급 프로필 심사'],['settlements','월별·예외 정산']] as const).map(([key,text])=><button key={key} className="underline" onClick={()=>navigate(key)}>{text}</button>)}</div>
@@ -103,7 +103,7 @@ export function AffiliateLaunch({settings,refresh,navigate,partnerOnly}:Props){
   {notice&&<p role="status" className="border border-green-300 p-3">{notice}</p>}
   {status&&<>
    <div className="border border-line p-4">
-    <p className="font-semibold">{settings.launch_armed&&missing.length===1&&missing[0]==='partner'?'운영 준비 완료 · 첫 계약 동의와 지급 심사 대기':missing.length?'활성화에 필요한 항목 · '+labels(missing):'선택한 조건으로 활성화 가능'}</p>
+    <p className="font-semibold">{missing.length?'활성화에 필요한 항목 · '+labels(missing):'선택한 조건으로 활성화 가능'}</p>
     <p>평생 추천 상품 {status.lifetime}종 · 상품 링크 {status.products}종 · 반품 보류 {status.hold??'미설정'}일 · 최소 지급 ¥{String(settings.minimum_payout_minor)}</p>
     <p>지급 요청 {settings.payout_requests_enabled?'ON':'OFF'} · 해외 지급 {settings.international_payouts_enabled?'ON':'OFF'} · 초대 {settings.invitation_links_enabled?'ON':'OFF'} · 상품 링크 {settings.link_creation_enabled?'ON':'OFF'}</p>
     <p>현재 유효한 정책 · {status.policies.map(p=>[labels([p.kind]),p.country,p.types?.join('/'),p.version].filter(Boolean).join(' ')).join(' · ')||'없음'}</p>

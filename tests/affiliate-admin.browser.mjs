@@ -51,8 +51,8 @@ async function setup(page,{language='ko',policies=true,id=uid,errorTable='',empt
   else if(table==='affiliate_lifetime_admin_report'){calls.push({name:table,args:route.request().postDataJSON()});body={referrals:1,product_signups:1,invitation_signups:0,purchasing_members:1,repeat_purchasing_members:0,eligible_sales_minor:10000,product_commission_minor:0,lifetime_commission_minor:100,product_referral_touches:1,invitation_referral_touches:0,affiliate_eligible_sales_minor:10000,referral_cohort_commission_minor:100,total_earned_minor:100,current_month_earned_minor:100,by_source_link:[],monthly:[],monthly_sales:[],members:[],affiliates:1,deduplicated_order_retries:0,attribution_conflicts:0,fraud_reviews:0,qualified_referral_touches:1};}
   else if(table==='affiliate_lifetime_admin_partners'){calls.push({name:table,args:route.request().postDataJSON()});body={total:1,rows:[{partner_id:'00000000-0000-0000-0000-000000000101'}]};}
   else if(table==='affiliate_lifetime_metrics'){calls.push({name:table,args:route.request().postDataJSON()});body={referrals:1,product_signups:1,invitation_signups:0,purchasing_members:1,repeat_purchasing_members:0,eligible_sales_minor:10000,product_commission_minor:0,lifetime_commission_minor:100,product_referral_touches:1,invitation_referral_touches:0,affiliate_eligible_sales_minor:10000,referral_cohort_commission_minor:100,total_earned_minor:100,current_month_earned_minor:100,by_source_link:[],monthly:[],monthly_sales:[],members:[]};}
-  else if(table==='admin_affiliate_home')body={setup:state.policies?[]:['country'],missing:['partner'],partner_steps:[],products:32,lifetime:52,minimum:1000,hold:30,bps:100,armed:state.armed??true,active:false,earning:false,product_links:false,invites:false,international:false,released:false};
-  else if(table==='admin_switch_affiliate_program'){const args=route.request().postDataJSON();calls.push({name:table,args});state.armed=args.p_enable;body=args.p_enable?'waiting':'stopped';}
+  else if(table==='admin_affiliate_home')body={setup:state.policies?[]:['country'],missing:[],partner_steps:[],partner_count:0,eligible_partners:0,products:32,lifetime:52,minimum:1000,hold:30,bps:100,armed:false,active:state.active??true,earning:state.active??true,product_links:state.active??true,invites:state.active??true,international:false,released:false};
+  else if(table==='admin_switch_affiliate_program'){const args=route.request().postDataJSON();calls.push({name:table,args});state.active=args.p_enable;body=args.p_enable?'active':'stopped';}
   else if(table==='admin_affiliate_launch_status'&&state.partner)body={products:32,lifetime:52,missing:['partner'],checks:null,partners:[{id:'partner-fixture',contact_name:'Example',country_code:'JP',partner_type:'creator',blockers:['clearance','offer']}],policies:[{id:'policy-fixture',kind:'country',country:'JP',types:['creator'],version:'test'}],released:false,hold:30};
   else if(table==='admin_submit_affiliate_partner_clearance'){calls.push({name:table,args:route.request().postDataJSON()});body=null;}
   else if(table==='admin_affiliate_launch_status')body={products:32,lifetime:52,missing:state.ready?[]:['partner','evidence'],checks:null,partners:[],policies:[],released:false,hold:null};
@@ -73,7 +73,7 @@ for(const language of ['ko','ja'])test(`${language} overview, applications and s
  const page=await browser.newPage({viewport:{width:1440,height:1050}});const {calls,queries,errors}=await setup(page,{language});const w=words[language];
  page.on('dialog',dialog=>void dialog.accept('Independent local review reason'));
  try{
-  await page.goto(base+'/admin?tab=affiliates',{waitUntil:'domcontentloaded'});await page.getByRole('heading',{name:w.title,exact:true}).last().waitFor();await page.getByText(language==='ko'?'준비 완료 · 자동 활성화 예약':'準備完了・自動開始待ち',{exact:false}).first().waitFor();
+  await page.goto(base+'/admin?tab=affiliates',{waitUntil:'domcontentloaded'});await page.getByRole('heading',{name:w.title,exact:true}).last().waitFor();await page.getByText(language==='ko'?'운영 중':'稼働中',{exact:false}).first().waitFor();
   const nav=page.getByRole('navigation',{name:w.nav});await page.getByText(language==='ko'?'평생 추천 52 · 상품 링크 32':'生涯紹介 52 · 商品リンク 32',{exact:true}).first().waitFor();await shot(page,language+'-overview.png');
   assert.ok(await page.getByRole('link',{name:language==='ko'?'파트너 포털':'パートナーポータル',exact:false}).count());assert.ok((await page.locator('header').first().innerText()).includes(language==='ko'?'승인 파트너':'承認済みパートナー'));
   await nav.getByRole('button',{name:w.applications,exact:true}).click();await page.getByText('affiliate@example.test',{exact:true}).waitFor();await shot(page,language+'-applications.png');
@@ -163,7 +163,7 @@ test('admin launch controls report missing evidence, keep payout separate and se
  }finally{await page.close();}
 });
 
-test('standby is distinct from missing setup and an admin can stop and re-arm on mobile',async()=>{
+test('live program with zero eligible partners can stop and restart on mobile',async()=>{
  const page=await browser.newPage({viewport:{width:390,height:890}});
  const {state,calls,errors}=await setup(page,{language:'ko',empty:true});
  page.setDefaultTimeout(8000);
@@ -175,8 +175,8 @@ test('standby is distinct from missing setup and an admin can stop and re-arm on
   await shot(page,'ko-standby-mobile.png');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.getByRole('button',{name:'긴급 중지'}).click();
-  await page.getByRole('button',{name:'자동 활성화 예약'}).click();
-  await page.getByText('준비 완료 · 자동 활성화 예약').waitFor();
+  await page.getByRole('button',{name:'정식 활성화'}).click();
+  await page.getByText('운영 중').waitFor();
   assert.deepEqual(calls.map(c=>[c.name,c.args.p_enable]),[['admin_switch_affiliate_program',false],['admin_switch_affiliate_program',true]]);
   state.policies=false;
   await page.locator('.affiliate-home .panel-header button').click();
