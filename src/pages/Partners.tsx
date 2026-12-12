@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+import { affiliateIntakeCopy, intakeVersion } from '../content/affiliateIntake';
 import { LifetimeShare, LifetimeSummary, type LifetimeMetrics } from '../components/LifetimeAffiliate';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -67,6 +69,8 @@ type PartnerReport = {
 
 export default function Partners() {
   const location = useLocation();
+  const { i18n } = useTranslation();
+  const intake = affiliateIntakeCopy(i18n.language);
   const { isAuthenticated } = useStore();
   const [application, setApplication] = useState<Application | null>(null);
   const [accountStatus, setAccountStatus] = useState<'loading' | 'active' | 'none' | 'error'>('loading');
@@ -93,15 +97,17 @@ export default function Partners() {
   const [commissionType, setCommissionType] = useState('all');
   const [reportDays, setReportDays] = useState(30);
   const [payoutSubmitting, setPayoutSubmitting] = useState(false);
-  const [programStatus,setProgramStatus] = useState<{lifetime_acquisition_enabled?:boolean;invitation_links_enabled?:boolean;applications_open:boolean;link_creation_enabled:boolean;payout_requests_enabled:boolean;minimum_payout_minor:number}|null>(null);
+  const [programStatus,setProgramStatus] = useState<{lifetime_acquisition_enabled?:boolean;invitation_links_enabled?:boolean;applications_open:boolean;link_creation_enabled:boolean;payout_requests_enabled:boolean;direct_commission_enabled?:boolean;attribution_enabled?:boolean;minimum_payout_minor:number}|null>(null);
   const [form, setForm] = useState({
-    partnerType: 'creator', country: 'JP', language: 'en', contactName: '', email: '', businessName: '',
+    partnerType: 'business', country: 'JP', language: 'en', contactName: '', email: '', businessName: '',
     channelType: 'website', channelUrl: '', accepted: false,
   });
   const isApply = location.pathname === '/partners/apply';
   const activeNav = navigation.find(item => location.pathname.startsWith(item.path));
   const enabled=programStatus?.applications_open ?? false;
   const linkCreationEnabled=programStatus?.link_creation_enabled ?? false;
+  const earningActive=Boolean(programStatus?.lifetime_acquisition_enabled && programStatus?.direct_commission_enabled && programStatus?.attribution_enabled);
+  const intakeOnly=!earningActive;
 
   useEffect(()=>{
     let live=true;
@@ -268,7 +274,7 @@ export default function Partners() {
       return;
     }
     if (!form.accepted) {
-      setMessage('Accept the program terms and advertising disclosure to continue.');
+      setMessage('Read and acknowledge the application terms and privacy notice to continue.');
       return;
     }
     setSubmitting(true);
@@ -280,7 +286,7 @@ export default function Partners() {
       p_contact_email: form.email.trim(),
       p_business_name: form.businessName.trim() || null,
       p_channels: [{ type: form.channelType, url: form.channelUrl.trim() }],
-      p_terms_version: 'pilot-1',
+      p_terms_version: intakeOnly ? intakeVersion : 'lifetime-1',
     });
     setSubmitting(false);
     if (error) {
@@ -321,29 +327,29 @@ export default function Partners() {
       <section className="grid gap-10 border-b border-line pb-12 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[.12em] text-ink-500">WELMES BUSINESS</p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight text-ink-900 sm:text-5xl">Refer Once. Earn for a Lifetime.</h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-ink-700">Share Japanese beauty and wellness products with your audience. Share products or invite new members. Earn 1% lifetime commission on eligible repeat purchases by customers you refer, subject to attribution rules and program terms.</p>
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight text-ink-900 sm:text-5xl">{earningActive ? 'Refer Once. Earn for a Lifetime.' : intake.title}</h1>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-ink-700">{earningActive ? 'Share products or invite new members. Earn 1% on eligible repeat purchases under the active program agreement.' : intake.summary}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link to={enabled ? '/partners/apply' : '/partners/apply'} className="inline-flex min-h-11 items-center gap-2 bg-ink-900 px-5 text-sm font-medium text-white hover:bg-ink-700">Join WELMES Partners <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link to="/partners/apply" className="inline-flex min-h-11 items-center gap-2 bg-ink-900 px-5 text-sm font-medium text-white hover:bg-ink-700">Apply to WELMES Partners <ArrowRight size={16} aria-hidden="true" /></Link>
             <Link to="/login?returnTo=%2Fpartners%2Fdashboard" className="inline-flex min-h-11 items-center border border-line-strong px-5 text-sm font-medium text-ink-900">Partner login</Link>
           </div>
           {!enabled && <p className="mt-3 text-sm text-ink-500" role="status">Applications are not open yet.</p>}
         </div>
         <div className="grid grid-cols-3 border-y border-line py-5">
-          <div className="pr-3"><p className="text-2xl font-semibold tabular-nums text-ink-900">1%</p><p className="mt-1 text-xs text-ink-500">Eligible purchase commission</p></div>
-          <div className="border-l border-line px-4"><p className="text-2xl font-semibold tabular-nums text-ink-900">Lifetime</p><p className="mt-1 text-xs text-ink-500">Member referral duration</p></div>
-          <div className="border-l border-line pl-4"><p className="text-2xl font-semibold tabular-nums text-ink-900">JPY</p><p className="mt-1 text-xs text-ink-500">Pilot settlement</p></div>
+          <div className="pr-3"><p className="text-2xl font-semibold tabular-nums text-ink-900">1%</p><p className="mt-1 text-xs text-ink-500">{earningActive ? 'Eligible purchase commission' : 'Planned eligible purchase rate · not earning yet'}</p></div>
+          <div className="border-l border-line px-4"><p className="text-2xl font-semibold tabular-nums text-ink-900">Lifetime</p><p className="mt-1 text-xs text-ink-500">{earningActive ? 'Member referral duration' : 'Planned referral duration · not active'}</p></div>
+          <div className="border-l border-line pl-4"><p className="text-2xl font-semibold tabular-nums text-ink-900">JPY</p><p className="mt-1 text-xs text-ink-500">Payouts closed</p></div>
         </div>
       </section>
       <section className="grid gap-10 border-b border-line py-10 md:grid-cols-3">
         {[
           ['01', 'Apply', 'Tell us about your business or publishing channels. Applications are reviewed before access is granted.'],
-          ['02', 'Share', 'Create approved product links and share clear affiliate disclosures with your audience.'],
-          ['03', 'Earn', 'Eligible JPY orders are reviewed for payment, delivery and returns before monthly settlement.'],
+          ['02', intakeOnly ? 'Track your application' : 'Share', intakeOnly ? 'Sign in to your workspace to check your application status. No partner account or earning rights are created by applying.' : 'Create approved product links and clearly disclose affiliate relationships.'],
+          ['03', intakeOnly ? 'Wait for activation' : 'Earn', intakeOnly ? 'Referral links, permanent referrals, commissions and payouts are not available yet. We will provide the applicable agreement before compensated activity starts.' : 'Eligible JPY orders are reviewed for payment, delivery and returns before settlement.'],
         ].map(([n, heading, body]) => <article key={n}><p className="text-xs font-medium text-ink-500">{n}</p><h2 className="mt-3 text-lg font-semibold text-ink-900">{heading}</h2><p className="mt-2 max-w-sm text-sm leading-6 text-ink-700">{body}</p></article>)}
       </section>
       <section className="grid gap-10 border-b border-line py-10 md:grid-cols-[.8fr_1.2fr]">
-        <div><h2 className="text-2xl font-semibold text-ink-900">How commission is calculated</h2><p className="mt-3 text-sm leading-6 text-ink-700">Lifetime referral commission is calculated from eligible net product amounts at the rate fixed for the order.</p></div>
+        <div><h2 className="text-2xl font-semibold text-ink-900">How commission is calculated</h2><p className="mt-3 text-sm leading-6 text-ink-700">{earningActive ? 'Commission uses the eligible net product amount at the rate fixed for the order.' : 'The intended future rate is 1%. Applying does not start commissions or create a right to payment.'}</p></div>
         <div className="max-w-xl border border-line p-5">
           <p className="text-sm font-semibold text-ink-900">Eligible net product amount × 1%</p>
           <p className="mt-3 text-sm leading-6 text-ink-700">Shipping, taxes and duties are excluded. Product attribution takes priority for the matching item, and cancellations, refunds, chargebacks and other program eligibility rules can reduce or remove commission.</p>
@@ -354,16 +360,17 @@ export default function Partners() {
         <div className="mt-4 divide-y divide-line border-y border-line">
           {[
             ['Do I need a wholesale account?', 'No. WELMES Partners access is separate from buyer approval and does not grant wholesale pricing or ordering permissions.'],
-            ['How is an order attributed?', 'A valid product click takes priority for the matching product. Otherwise an eligible purchase is attributed to the permanent direct member referrer. A purchase earns one commission only. New member referrals use the first valid referral before signup; existing accounts are not assigned a new permanent referrer.'],
-            ['Which orders qualify?', 'Only approved products in eligible JPY orders are considered. Self-purchases, unpaid or cancelled orders, excluded products, non-JPY orders and orders without reliable product-level refund allocation are excluded or held.'],
-            ['When are commissions confirmed?', 'A paid order remains pending until eligible product amounts, shipment evidence and the applicable return period have been verified. Refunds can reduce or reverse commission.'],
-            ['How are payouts handled?', 'The pilot proposal uses monthly JPY settlement, a ¥1,000 minimum and manual transfer reconciliation. Payment countries, tax handling and final dates are still under review.'],
+            ['How is an order attributed?', intakeOnly ? 'Referral attribution is not active. No permanent referrer or commission is assigned through this application.' : 'Product attribution takes priority for matching items. An eligible purchase earns one commission only; existing members are not reassigned.'],
+            ['Which orders qualify?', intakeOnly ? 'No new orders earn affiliate commission during application intake. The existing store and wholesale ordering service continue separately.' : 'Only approved products in eligible JPY orders qualify; self-purchases, cancelled orders and excluded products do not.'],
+            ['When are commissions confirmed?', intakeOnly ? 'Commission earning has not started. The applicable delivery, return and payment conditions will be provided before activation.' : 'Payment, eligible amounts, delivery and the return period must be verified. Refunds can reverse commission.'],
+            ['How are payouts handled?', 'Payouts are closed. Applying does not create a payment obligation. Compensated activity will open only where WELMES can meet the applicable contract and legal payment deadlines.'],
           ].map(([question, answer]) => <details key={question} className="group py-4"><summary className="cursor-pointer list-none pr-6 text-sm font-medium text-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{question}</summary><p className="mt-3 max-w-3xl text-sm leading-6 text-ink-700">{answer}</p></details>)}
         </div>
       </section>
       <section id="program-terms" className="border-t border-line py-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-3"><h2 className="text-xl font-semibold text-ink-900">Program terms and privacy</h2><span className="text-xs font-medium text-ink-500">Pilot draft · review pending</span></div>
-        <p className="mt-3 max-w-3xl text-sm leading-6 text-ink-700">Lifetime referral terms (lifetime-1) cover one permanent direct referrer, 1% on eligible purchases without a time limit, first valid touch before new-account verification, product attribution priority, no duplicate commissions, no signup reward or indirect referral commission, advertising disclosure, cancellation and refund adjustments, shipment-based confirmation, JPY monthly settlement and manual payment reconciliation. Both product links and WELMES invitations can acquire new members. Refunds, chargebacks, self-referral and fraud remain subject to review and ledger adjustments. Existing referral rights cannot be reassigned or expired for inactivity. Account deletion, service termination, existing rights on program changes, country eligibility, privacy retention and tax treatment require final legal approval before activation. Do not treat this summary as the final program agreement.</p>
+        <h2 className="text-xl font-semibold text-ink-900">Current availability and application terms</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-ink-700" lang={intake.language}>{intakeOnly ? intake.waiting : 'Earning is available only to approved partners under the applicable program agreement.'}</p>
+        <p className="mt-3 text-sm"><Link to="/partners/apply#application-notice" className="underline">{intake.privacyLink}</Link> · <Link to="/partners/dashboard" className="underline">Application workspace</Link></p>
         <nav className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm underline"><Link to="/terms">Store terms</Link><Link to="/privacy">Privacy notice</Link><Link to="/partners/resources">Advertising guidance</Link></nav>
       </section>
     </> : <div className="grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
@@ -379,23 +386,29 @@ export default function Partners() {
           {accountStatus === 'active' && <span className="border border-[#9ac6ad] px-2.5 py-1 text-xs font-medium text-[#17603b]">Approved partner</span>}
         </div>
         {isApply ? <div className="max-w-3xl py-6">
+          <section id="application-notice" lang={intake.language} className="space-y-3 border-b border-line pb-6 text-sm leading-6">
+            <h2 className="text-lg font-semibold">{intake.privacyTitle}</h2>
+            <p>Effective 2026-12-12 · {intakeVersion} · English / 日本語 / 한국어</p>
+            <p>{intake.terms}</p><p>{intake.data}</p><p>{intake.providers}</p><p>{intake.retention}</p>
+            <p><a href="mailto:welmes0001@gmail.com" className="underline">welmes0001@gmail.com</a> · <a href="https://supabase.com/legal/dpa" className="underline">Supabase DPA</a> · <a href="https://vercel.com/legal/dpa" className="underline">Vercel DPA</a></p>
+          </section>
           {application && <div className="mb-6 border border-line bg-sunken p-4" role="status"><p className="font-medium text-ink-900">Application status: {application.status.replaceAll('_', ' ')}</p>{application.review_reason && <p className="mt-2 text-sm text-ink-700">{application.review_reason}</p>}</div>}
           {!isAuthenticated ? <div className="py-8"><p className="text-sm text-ink-700">Sign in or create a WELMES account to apply.</p><div className="mt-4 flex gap-3"><Link className="bg-ink-900 px-4 py-2.5 text-sm text-white" to="/login?returnTo=%2Fpartners%2Fapply">Sign in</Link><Link className="border border-line-strong px-4 py-2.5 text-sm" to="/register">Create account</Link></div></div> : <form onSubmit={submitApplication} className="grid gap-5 py-6 sm:grid-cols-2">
-            <label className="grid gap-2 text-sm font-medium text-ink-700">Partner type<select className="h-11 border border-line-strong bg-white px-3" value={form.partnerType} onChange={e => setForm({ ...form, partnerType: e.target.value })}><option value="individual">Individual</option><option value="creator">Content creator</option><option value="business">Business partner</option><option value="agency">Agency</option><option value="invited">Invited partner</option></select></label>
-            <label className="grid gap-2 text-sm font-medium text-ink-700">Country or region<input required maxLength={5} className="h-11 border border-line-strong px-3" value={form.country} onChange={e => setForm({ ...form, country: e.target.value.toUpperCase() })} /></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">Partner type<select className="h-11 border border-line-strong bg-white px-3" value={form.partnerType} onChange={e => setForm({ ...form, partnerType: e.target.value })}><option value="business">Business partner</option></select></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">Country or region<input required readOnly maxLength={5} className="h-11 border border-line-strong px-3" value={form.country} onChange={e => setForm({ ...form, country: e.target.value.toUpperCase() })} /></label>
             <label className="grid gap-2 text-sm font-medium text-ink-700">Preferred language<select className="h-11 border border-line-strong bg-white px-3" value={form.language} onChange={e => setForm({ ...form, language: e.target.value })}><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option></select></label>
             <label className="grid gap-2 text-sm font-medium text-ink-700">Contact name<input required maxLength={120} className="h-11 border border-line-strong px-3" value={form.contactName} onChange={e => setForm({ ...form, contactName: e.target.value })} /></label>
             <label className="grid gap-2 text-sm font-medium text-ink-700">Contact email<input required type="email" maxLength={254} className="h-11 border border-line-strong px-3" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></label>
-            <label className="grid gap-2 text-sm font-medium text-ink-700">Business name <span className="font-normal text-ink-500">Optional</span><input maxLength={160} className="h-11 border border-line-strong px-3" value={form.businessName} onChange={e => setForm({ ...form, businessName: e.target.value })} /></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">Business name<input required maxLength={160} className="h-11 border border-line-strong px-3" value={form.businessName} onChange={e => setForm({ ...form, businessName: e.target.value })} /></label>
             <label className="grid gap-2 text-sm font-medium text-ink-700">Primary channel<select className="h-11 border border-line-strong bg-white px-3" value={form.channelType} onChange={e => setForm({ ...form, channelType: e.target.value })}><option value="website">Website</option><option value="social">Social media</option><option value="video">Video channel</option><option value="newsletter">Newsletter</option><option value="other">Other</option></select></label>
             <label className="grid gap-2 text-sm font-medium text-ink-700">Channel URL<input required type="url" pattern="https://.*" maxLength={2048} placeholder="https://" className="h-11 border border-line-strong px-3" value={form.channelUrl} onChange={e => setForm({ ...form, channelUrl: e.target.value })} /></label>
-            <label className="flex items-start gap-3 text-sm leading-6 text-ink-700 sm:col-span-2"><input type="checkbox" required checked={form.accepted} onChange={e => setForm({ ...form, accepted: e.target.checked })} className="mt-1 size-4 accent-black" /><span>I accept the WELMES Partners program terms and agree to clearly disclose affiliate relationships in promotional content.</span></label>
+            <label className="flex items-start gap-3 text-sm leading-6 text-ink-700 sm:col-span-2"><input type="checkbox" required checked={form.accepted} onChange={e => setForm({ ...form, accepted: e.target.checked })} className="mt-1 size-4 accent-black" /><span>{intake.consent}</span></label>
             <div className="sm:col-span-2"><button disabled={!enabled || submitting} className="inline-flex min-h-11 items-center gap-2 bg-ink-900 px-5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50">{submitting ? 'Submitting…' : 'Submit application'} <ArrowRight size={16} aria-hidden="true" /></button>{!enabled && <p className="mt-3 text-sm text-ink-500">Applications are currently closed.</p>}{message && <p className="mt-3 text-sm text-ink-700" role="status">{message}</p>}</div>
           </form>}
         </div> : <div className="py-8">
           {accountStatus === 'loading' && <p className="text-sm text-ink-500" aria-live="polite">Loading partner status…</p>}
           {accountStatus === 'error' && <div role="alert" className="border border-red-300 p-4 text-sm text-ink-700">Partner information is temporarily unavailable. Refresh to try again.</div>}
-          {accountStatus === 'none' && <div className="max-w-2xl border border-line p-5"><h2 className="text-lg font-semibold text-ink-900">Partner access required</h2><p className="mt-2 text-sm leading-6 text-ink-700">Apply to the program and wait for approval to access product links, earnings and settlement details.</p><Link to="/partners/apply" className="mt-4 inline-flex min-h-10 items-center gap-2 bg-ink-900 px-4 text-sm text-white">View application <ArrowRight size={15} aria-hidden="true" /></Link>{application && <p className="mt-4 text-xs text-ink-500">Latest application: {application.status.replaceAll('_', ' ')}</p>}</div>}
+          {accountStatus === 'none' && location.pathname !== '/partners/resources' && <div className="max-w-2xl border border-line p-5" lang={intake.language}><h2 className="text-lg font-semibold text-ink-900">{intake.workspace}</h2><p className="mt-2 text-sm leading-6 text-ink-700">{intake.workspaceHelp}</p><Link to="/partners/apply" className="mt-4 inline-flex min-h-10 items-center gap-2 bg-ink-900 px-4 text-sm text-white">View application <ArrowRight size={15} aria-hidden="true" /></Link>{application && <p className="mt-4 text-xs text-ink-500">Latest application: {application.status.replaceAll('_', ' ')}</p>}</div>}
           {accountStatus === 'active' && !['/partners/products','/partners/links','/partners/resources'].includes(location.pathname) && <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
             <label className="grid gap-1 text-xs text-ink-600">Reporting period<select className="h-10 border border-line-strong bg-white px-3 text-sm" value={reportDays} onChange={event => setReportDays(Number(event.target.value))}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option><option value={365}>Last 365 days</option></select></label>
             {report?.generated_at && <p className="text-xs text-ink-500">Updated {new Date(report.generated_at).toLocaleString()} · JPY · Asia/Tokyo</p>}
@@ -486,7 +499,7 @@ export default function Partners() {
               </article>)}
             </div>
           </div>}
-          {accountStatus === 'active' && location.pathname === '/partners/resources' && <section className="space-y-6"><div><h2 className="text-base font-semibold">Advertising disclosure examples</h2><div className="mt-3 grid gap-3 md:grid-cols-3"><p className="border border-line p-4 text-sm leading-6">This content contains affiliate links. I may earn a commission from qualifying purchases through WELMES Partners.</p><p className="border border-line p-4 text-sm leading-6">【PR】本コンテンツにはアフィリエイトリンクが含まれています。対象商品の購入により報酬を受け取ることがあります。</p><p className="border border-line p-4 text-sm leading-6">이 콘텐츠에는 제휴 링크가 포함되어 있으며, 해당 링크를 통한 구매 시 일정 수수료를 제공받을 수 있습니다.</p></div><p className="mt-3 text-xs text-ink-500">Draft examples require country-specific legal review before publication.</p></div><div><h2 className="text-base font-semibold">Promotion rules</h2><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-ink-700"><li>Disclose the affiliate relationship clearly near each link.</li><li>Do not make unsupported medical, health or product claims.</li><li>Do not use forced redirects, cookie stuffing, spam or misleading placement.</li><li>Only use WELMES product assets that are provided for promotional use.</li></ul></div></section>}
+          {location.pathname === '/partners/resources' && <section className="space-y-6"><div><h2 className="text-base font-semibold">Advertising disclosure examples</h2><div className="mt-3 grid gap-3 md:grid-cols-3"><p className="border border-line p-4 text-sm leading-6">This content contains affiliate links. I may earn a commission from qualifying purchases through WELMES Partners.</p><p className="border border-line p-4 text-sm leading-6">【PR】本コンテンツにはアフィリエイトリンクが含まれています。対象商品の購入により報酬を受け取ることがあります。</p><p className="border border-line p-4 text-sm leading-6">이 콘텐츠에는 제휴 링크가 포함되어 있으며, 해당 링크를 통한 구매 시 일정 수수료를 제공받을 수 있습니다.</p></div><p className="mt-3 text-xs text-ink-500">Use clear disclosure when compensated promotion is authorized. These examples are guidance, not authorization to promote or earn before activation.</p></div><div><h2 className="text-base font-semibold">Promotion rules</h2><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-ink-700"><li>Disclose the affiliate relationship clearly near each link.</li><li>Do not make unsupported medical, health or product claims.</li><li>Do not use forced redirects, cookie stuffing, spam or misleading placement.</li><li>Only use WELMES product assets that are provided for promotional use.</li></ul></div></section>}
         </div>}
         <div className="border-t border-line pt-4 text-xs text-ink-500">WELMES Partners · Questions? <Link to="/support" className="underline">Contact support</Link></div>
       </section>

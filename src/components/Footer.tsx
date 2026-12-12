@@ -38,6 +38,7 @@ export default function Footer() {
             <h4 className="text-white font-bold text-[14px] mb-4">{t('footer.wholesaleInfo')}</h4>
             <p className="text-[12px] leading-relaxed mb-3">{t('footer.tagline')}</p>
             <a href={localePath('/wholesale', i18n.language)} className="mb-4 block text-[12px] leading-5 underline hover:text-white">{wholesale.title}</a>
+            <a href="/partners" className="mb-4 block text-[12px] underline hover:text-white">WELMES Partners</a>
             {!isApproved && <a href={localePath('/register', i18n.language)} className="inline-flex h-9 items-center bg-white text-ink-900 text-[12px] font-bold px-4 rounded-md hover:bg-sunken transition-colors">
               {t('auth.registerTitle')}
             </a>}

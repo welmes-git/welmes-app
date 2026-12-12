@@ -84,7 +84,7 @@ const selections: Record<Exclude<View, 'overview'>, string> = {
   settlements: 'id,period_start,period_end,currency,status,total_minor,idempotency_key,created_by,approved_by,created_at,transfer_reference,evidence_reference,reason',
   reconciliation: 'id,event_key,event_type,aggregate_id,status,attempts,available_at,last_error,created_at',
   audit: 'id,actor_id,action,entity_type,entity_id,reason,prior_value,new_value,created_at',
-  policies: 'id,kind,country_code,version,status,effective_at,expires_at,evidence_reference,decision,submitted_by,reviewed_by,created_at',
+  policies: 'id,kind,country_code,version,status,approval_mode,effective_at,expires_at,evidence_reference,decision,submitted_by,reviewed_by,created_at',
   clearances: 'partner_id,country_policy_id,status,submitted_by,reviewed_by,updated_at',
   worker: 'id,source,started_at,finished_at,status,claimed,processed,deferred,error_code',
   alerts: 'id,alert_id,kind,status,attempts,provider_reference,last_error,received_at,acknowledged_by',
@@ -576,23 +576,26 @@ type Action = (name:string,args:Record<string,unknown>)=>Promise<void>;
 function ReleasePolicyForms({onAction}:{onAction:Action}) {
  const {a}=useAdminLanguage();
  const [error,setError]=useState('');
+ const [mode,setMode]=useState('authorized_operator');
  return <form className="grid gap-3 border border-line p-4 sm:grid-cols-2" onSubmit={event=>{
   event.preventDefault();const f=new FormData(event.currentTarget);let decision:unknown;
   try{decision=JSON.parse(String(f.get('decision')));}catch{setError('INVALID_POLICY_JSON');return;}
   if(!decision||typeof decision!=='object'||Array.isArray(decision)){setError('INVALID_POLICY_JSON');return;}setError('');
-  void onAction('admin_submit_affiliate_release_policy',{p_kind:f.get('kind'),p_country:f.get('country')||'',p_version:f.get('version'),
+  void onAction(mode==='authorized_operator'?'admin_authorize_affiliate_operating_policy':'admin_submit_affiliate_release_policy',{p_kind:f.get('kind'),p_country:f.get('country')||'',p_version:f.get('version'),
     p_effective_at:new Date(String(f.get('effective'))).toISOString(),p_expires_at:f.get('expires')?new Date(String(f.get('expires'))).toISOString():null,
-    p_evidence:f.get('evidence'),p_decision:decision});
+    p_evidence:f.get('evidence'),p_decision:decision,...(mode==='authorized_operator'?{p_reason:f.get('reason')}:{} )});
  }}>
- <p className="text-sm sm:col-span-2">{a('증빙을 제출해 독립 검토를 요청하세요. 제출만으로 정책이 활성화되지 않습니다. 세금 문서와 계좌 번호를 입력하지 말고 비공개 증빙 참조를 사용하세요.')}</p>
+ <p className="text-sm sm:col-span-2">{a('회사에서 위임받은 관리자는 새 OPERATOR- 버전의 운영 정책을 승인할 수 있습니다. 이는 독립 심사나 전문가 의견이 아닙니다. 기존 기록은 변경하지 않으며 실제 지급 승인은 별도입니다. 세무·계좌 원문 대신 비공개 증빙 참조를 사용하세요.')}</p>
+ <label className="grid gap-1 text-xs sm:col-span-2">{a('승인 방식')}<select name="authorization" className="h-10 border p-2" value={mode} onChange={e=>setMode(e.target.value)}><option value="authorized_operator">Company-authorized operator · 회사 위임 운영 승인</option><option value="independent">Independent review · 독립 검토</option></select></label>
  <label className="grid gap-1 text-xs">{a('정책 종류')}<select name="kind" className="h-10 border p-2">{['country','privacy','disclosure','tax','return_hold','settlement','lifetime_referral'].map(k=><option key={k}>{k}</option>)}</select></label>
  <label className="grid gap-1 text-xs">{a('국가 코드 (전역 정책은 비움)')}<input name="country" pattern="[A-Z]{2}" maxLength={2} className="h-10 border p-2"/></label>
- <label className="grid gap-1 text-xs">{a('버전')}<input name="version" required maxLength={80} className="h-10 border p-2"/></label>
+ <label className="grid gap-1 text-xs">{a('버전')}<input name="version" required pattern={mode==='authorized_operator'?'OPERATOR-.+':undefined} placeholder={mode==='authorized_operator'?'OPERATOR-20261212-v1':undefined} maxLength={80} className="h-10 border p-2"/></label>
  <label className="grid gap-1 text-xs">{a('적용 시작')}<input name="effective" required type="datetime-local" className="h-10 border p-2"/></label>
  <label className="grid gap-1 text-xs">{a('만료')}<input name="expires" type="datetime-local" className="h-10 border p-2"/></label>
  <label className="grid gap-1 text-xs">{a('승인 증빙 참조')}<input name="evidence" required minLength={3} maxLength={2000} className="h-10 border p-2"/></label>
  <label className="grid gap-1 text-xs sm:col-span-2">{a('결정 JSON')}<textarea name="decision" required defaultValue="{}" className="border p-2"/></label>
- {error&&<p role="alert" className="sm:col-span-2">{a('정책 결정 JSON 형식을 확인하세요.')}</p>}<button className="h-10 border px-3">{a('독립 정책 심사 요청')}</button>
+ {mode==='authorized_operator'&&<label className="grid gap-1 text-xs sm:col-span-2">{a('회사 권한과 결정 사유')}<input name="reason" required minLength={3} maxLength={2000} className="h-10 border p-2"/></label>}
+ {error&&<p role="alert" className="sm:col-span-2">{a('정책 결정 JSON 형식을 확인하세요.')}</p>}<button className="h-10 border px-3">{a(mode==='authorized_operator'?'새 운영 정책 승인':'독립 정책 심사 요청')}</button>
  </form>;
 }
 
