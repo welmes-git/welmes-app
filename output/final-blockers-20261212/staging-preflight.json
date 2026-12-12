@@ -1,0 +1,31 @@
+[
+  {
+    "evidence": {
+      "counts": {
+        "ledger": 22,
+        "members": 14,
+        "partners": 4,
+        "referrals": 4
+      },
+      "product": {
+        "id": 990992,
+        "status": "active",
+        "seo_slug": null,
+        "updated_at": "2026-12-11T14:17:21.014687+00:00",
+        "seo_content_hash": "62650164eda7dc410482c70c3be767d2"
+      },
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "connections": 14,
+      "max_connections": "60"
+    }
+  }
+]

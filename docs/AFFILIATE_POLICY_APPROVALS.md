@@ -52,18 +52,16 @@ Production 읽기 전용 함수/정책 대조: [통제 증빙](../output/lifetim
 
 **공식 근거:** [프리랜서법2–5조](https://laws.e-gov.go.jp/law/505AC0000000025), [取適法](https://laws.e-gov.go.jp/law/331AC0000000120), [민법522·548의2–4·505](https://laws.e-gov.go.jp/law/129AC0000000089), [PPC 통칙](https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/), [국외 처리](https://www.ppc.go.jp/personalinfo/legal/guidelines_offshore/), [해외 서버FAQ12-3](https://www.ppc.go.jp/all_faq_index/faq1-q12-3/), [소비자청 PR](https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/), [소득세법204·205·212](https://laws.e-gov.go.jp/law/340AC0000000033). 기존 공식자료 사본·hash를 재사용했다. 이전 NTA 페이지503을 읽은 것으로 표시하지 않는다.
 
-## 운영자가 확인할 실제 정보만
+## 직접 확인한 실제 정보와 남은 계약 증거
 
-| 대상 | 확인할 사실 / 제공할 자료 |
-|---|---|
-| WELMES株式会社 | 최신 등기부의 정확한 상호·법인번호·우편번호·본점 등기주소(건물/호수 포함), 계약 대표자 및 개인정보 책임자. 서비스/반송주소가 다르면 별도 표시. 주소를 추정하거나 기존 예시주소를 사용하지 않음 |
-| Supabase | Production 계정에 적용되는 계약법인/DPA·subprocessor 목록/변경통지, Auth/DB/Storage/로그/백업 보관설정, support 접근국·권한. DB도쿄는 이미 확인됐으므로 다시 확인할 필요 없음 |
-| Vercel | 실제 계정의 DPA/계약법인, 요청·오류로그 및 지원/보안 접근국·subprocessor·보관기간. SSR도쿄 확인을 전체 처리국 일본으로 확대하지 않음 |
-| Resend | 인증/운영 메일의 본문·주소·전달로그 처리국/보관기간·삭제 및 support/subprocessor. 도메인·제한 키·실제 발송 검증은 완료했으므로 반복하지 않음 |
-| 백업·비공개 세무/계좌 증빙 | 현재 암호화백업이 있는 iCloud/Apple 계정의 계약주체·실제 보관/접근지역·접근자·삭제주기, 직원만 접근하는 세무/계좌 원문 저장소의 위치/권한. 암호화·업로드hash를 다시 검증하라는 요청은 아님 |
-| 선택 서비스 | Google은 Production OFF 유지 시 신규OAuth 처리로 고지하지 않음. PayPal은 현행 거래 공유정보/계약주체만 확인(신규 실제 거래 없음). 국내 송금 은행은 실제 채택 시 확인. cron-job.org/GitHub에는 고객/금융 세부가 가지 않지만 운영계정 연락처·실행로그 보관을 목록에 포함 |
+[법인·계약·개인정보 사실 확인](LEGAL_FACTS_2026-12-12.md)에 실제 서비스별 이용·계약 근거, 공개 DPA/하위처리자 전체 사본, 처리/지원 국가, 보관·삭제·백업 및 staff-only 재무 증빙 상태를 정리했다. 이 자료와 아래 원문을 함께 검토한다.
 
-공개DPA를 읽은 사실과 실제 계약 적용은 구분한다. 위 사실을 받은 뒤 전문가가 법적 경로·보관기간을 정하고 시행 개인정보 문구에 반영한다. 일본 법인만 모집해도 해외 클라우드 접근 관련 검토는 자동 면제되지 않는다.
+- **법인 사실 해소**: 국세청 최신 공표와 로컬 등기 사본이 일치. Welmes株式会社 / 법인번호4010401202702 / 東京都港区西新橋３丁目４－４オープンレジデンシア虎ノ門５０２. Vercel 실제 Pro 청구서의 법인번호·주소도 일치. 주소·번호를 운영자에게 다시 요청하지 않는다. 적격청구서 발행 등록은 공식 조회 일치 기록이 없어 완료로 표시하지 않는다.
+- **실제 설정 해소**: Supabase 두 프로젝트 도쿄, Production Resend SMTP, Google OAuth ProductionOFF/StagingON, Vercel SSR도쿄·일부API미국, Free plan/로그1일/예약backup entitlement 없음, private 증빙bucket, 분석90/180일 삭제 cron 성공, 현재 PITROFF/backup 목록빈배열을 관리 API에서 확인했다. Resend 경보 도쿄 발송은 수신 헤더, 미국 계정·메일 metadata/log 저장은 공식 region 문서로 확인했다.
+- **계약과 일반 공지 구분**: Vercel Pro 실제 거래 증거, Supabase/Resend 환영 메일(법인 설립 전), Resend PlanetScale 변경통지는 확보했다. 후속 로그인 관리자 확인에서 Supabase의 DPA 자동 편입/별도 서명 불필요와 Resend의 공급자 서명본·가입 시 효력을 확인했다. 현재 법인 Customer 동일성/필요 승계·적용 버전은 별도 확인이다. 최초 Chrome 연결 장애는 사용자 지정 DevTools로 해결했다. 실제 계정 사실은 아래 후속 자료를 따른다.
+- **남은 실제 증거만**: 계정의 현재 법인 계약 명의·수락/승계 이력, 실제 로그 보관/지원 접근 범위, Apple 물리 저장·파기/ADP(공유 OFF는 확인), 별도 외부 직원 접근국/계약, Money Forward 필수 법적 동의 이후 실제 staff-only 증빙·실명 권한·파기 책임. 등록된 Production clearance/payout batch는0으로 실제 원본 저장소 참조가 없다. 새 계약 수락이나 전문가 승인으로 대체하지 않는다.
+
+Supabase 공개 지원 경로는 미국/싱가포르, Vercel은 영국 support 및 미국/스페인 등의 하위처리자, Resend는 미국을 포함한다. 공개 리스트의 모든 AI 서비스에 WELMES 고객정보가 전송됐다고 주장하지 않는다. 웹 폰트 Google Fonts/jsDelivr와 기타 직접 외부 요청도 목록에 포함했다. 일본 법인 대상 출시라도 국외 처리·위탁 감독과 실제 삭제 가능성 검토를 면제하지 않는다.
 
 ## 공동대표 독립 관리자 — 등록 완료, 본인 검토 필요
 
@@ -77,12 +75,19 @@ Production 읽기 전용 함수/정책 대조: [통제 증빙](../output/lifetim
 
 정책ID: Lifetime `97d338d4-949e-4644-b507-dca0c664d14a`; return hold `b0238286-cb3a-45ff-b063-2dfaea785c32`; settlement `dcbcbf56-f625-4519-8f28-aa074fe8c9ca`. 기존 제출자는 현재 운영자 관리자이며 공동대표가 직접 검토한다. 필요하면 제출자·검토자·감사기록을 화면에서 확인한다.
 
-## Hosted 지속 용량 — 미수락 결과
+## Hosted 지속 용량 — 최초 실패 기록과 후속 수락
 
 격리 Staging에서50가상세션/5RPS15분→150세션/15RPS5분→50세션/5RPS10분의 읽기 전용시험을 시작했으나 **첫 구간 약699.5초에서 오류율1% 초과로 자동 중단**했다.3,497요청 중35오류(상품SSR40433건·네트워크타임아웃2건), 오류율1.0009%.3배peak와후속회복구간은NOT RUN. 50/150세션은각세션10초간격의staggered가상세션이며 실제동시in-flight최대37이었다. 기존회귀·Watchdog·Pilot·배포는반복하지않았다.
 
 상품SSR700건의p50/p95/p99전체응답57/213/4,950ms;파트너보고700건33/647/5,122ms. 금융원장22행/¥5,780/hash와추천4건은보존됐다.15초간격DB44표본에서연결최대24/설정60,활성최대4,잠금대기/교착0으로DB포화는관측되지않았다. Vercel676개invocation에서메모리최대563/2048MB,404origin11건은모두hot였다.404요청기록34건중23건이CDNHIT로관측돼전체오류를독립origin실패로세지않는다. 상품은active/public존재·갱신시각불변,Staging대상배포도유지됐고중단후단건조회200이었다. 합성상품990992는기존번들fallback목록에없어upstream일시실패시fallbacknull→404경로가가능하지만,개별오류의upstream추적없이는근본원인을단정하지않는다. 원인조사를추가개발/최적화로확장하지않았다.
 
-[지속 용량 원본](../output/lifetime-rc-20261210/final-business-hosted-capacity.json), [중단 후 보존](../output/lifetime-rc-20261210/final-business-capacity-after.json), [플랫폼 관측](../output/lifetime-rc-20261210/final-business-capacity-platform-observation.json). 이번범위의조회용량은**NOT ACCEPTED**이며작은Staging데이터·읽기부하로Production대용량/주문/결제변경·24시간가용성을보증하지않는다. 남은운영자조치는현재목표의미수락을인지하고Host측원인조치/대상한도결정이가능한책임자에게넘기는것이다. 실패를낮은노출한도선언만으로PASS처리하지않는다.
+[지속 용량 원본](../output/lifetime-rc-20261210/final-business-hosted-capacity.json), [중단 후 보존](../output/lifetime-rc-20261210/final-business-capacity-after.json), [플랫폼 관측](../output/lifetime-rc-20261210/final-business-capacity-platform-observation.json). 이는 최초 실패의 보존 기록이다. 후속 AI 원인 수정 및 Staging 풀 조정 뒤 기존 기준 그대로 **12,000건/0오류 지속·3배Peak·회복 수락**을 완료했다. [수락 증거](../output/final-blockers-20261212/hosted-capacity.json). 별도 기술 담당자에게 문제를 위임하지 않는다. 작은 Staging 데이터·읽기 부하가 Production 대용량 행 수·결제 변경·24시간 가용성 인증을 뜻하지는 않는다.
 
-**공개 판단:** 필수 법률/개인정보/세무 사실과 공동대표의 독립 승인, 미수락 기술 조건 전에는 NO GO. 이미 위임된 조건부 활성화 권한은 유효하며 같은 사업 승인 요청을 반복하지 않는다. 실제 보수채무를 만들기 전에 법정/계약 지급기한 준수 가능성을 확인한다. 실제 지급은 `NO GO — DEFERRED — FIRST PAYOUT GATE`.
+**공개 판단:** 필수 법률/개인정보/세무 사실과 공동대표의 독립 승인 전에는 NO GO. 지속·3배Peak·SSR Production 기술 조건은 후속 수락 완료다. 이미 위임된 조건부 활성화 권한은 유효하며 같은 사업 승인 요청을 반복하지 않는다. 실제 보수채무를 만들기 전에 법정/계약 지급기한 준수 가능성을 확인한다. 실제 지급은 `NO GO — DEFERRED — FIRST PAYOUT GATE`.
+
+
+## 최종 보안·Production 및 관리자 확인 보완 (2026-12-12)
+
+[법인·계약 사실 확인서](LEGAL_FACTS_2026-12-12.md)의 후속 확인이 최초 브라우저 미접근 결론을 보완한다. Supabase 실제 공급자·청구명, 두 업체의 자동 DPA 효력/공급자 서명본, Apple 업로드 완료/공유 OFF, Money Forward의 Welmes株式会社 등록은 확인 완료다. “별도 서명 DPA 원본이 없어서 미체결” 또는 “회계 서비스 이름 자체 미확인”을 운영자 질문으로 남기지 않는다. 남은 질문은 현재 Customer 법인 동일성/필요 승계, 지원/외주 접근국 전체, Apple 보존/ADP/국가, 법적 동의 후 회계 증빙·접근/보존 및 제휴 지급 원본 연결이다. 자동 편입 DPA가 일본 APPI28조 등 전문가 판정을 대체하지 않는다.
+
+사용자가 승인한 SSR 커밋 `6e5e1da589df7c545e81a00eeaab7af87149de5a`를 main에 push하고 Production에 배포했으며 핵심 smoke를 통과했다. Staging HS256는 revoked·legacy API keys는 disabled로 이전 서명을 거부한다. 물리 키 삭제는 공급자30일 유예 후 가능하다. [최종 실행 보고](LIFETIME_SECURITY_PRODUCTION_2026-12-12.md). 신규 추천·초대·해외/실제 지급은 양 환경 OFF이고, 공동대표 독립 승인/전문가 검토를 완료로 바꾸지 않았다.

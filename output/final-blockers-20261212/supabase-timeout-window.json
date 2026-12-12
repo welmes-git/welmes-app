@@ -1,0 +1,2099 @@
+[
+  {
+    "at": "2026-12-11T16:12:59.966000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "672",
+    "upstream_ms": "655",
+    "request_id": "01a265e1-16be-71d8-ba04-522d828ad99f",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:59.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "1019",
+    "upstream_ms": "1010",
+    "request_id": "01a265e1-15f2-703e-b612-a7f83f9f4b5a",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:59.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "1303",
+    "upstream_ms": "1240",
+    "request_id": "01a265e1-152b-739b-9bdf-7c5b495fbd5a",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:59.364000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "1871",
+    "upstream_ms": "1687",
+    "request_id": "01a265e1-1464-702e-9201-bf91b9f96b4a",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:58.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "1414",
+    "upstream_ms": "1407",
+    "request_id": "01a265e1-12d3-78c8-8caf-216bce38e48a",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:58.761000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "2221",
+    "upstream_ms": "2163",
+    "request_id": "01a265e1-1209-700d-89db-3a1af4ddb43b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:58.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "1771",
+    "upstream_ms": "1536",
+    "request_id": "01a265e1-1142-71b9-aa9c-ea26a3c87362",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:58.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "3193",
+    "upstream_ms": "3186",
+    "request_id": "01a265e1-107b-7ddd-bb43-933a56f50d43",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:57.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "2590",
+    "upstream_ms": "2548",
+    "request_id": "01a265e1-0eeb-7e1f-8c48-c2fefe3ebf14",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:57.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "3712",
+    "upstream_ms": "3702",
+    "request_id": "01a265e1-0e22-782d-83a7-eab8f6449b8d",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:57.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "2335",
+    "upstream_ms": "2311",
+    "request_id": "01a265e1-0d5a-7106-8a97-751f6fe423ad",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:57.422000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "2180",
+    "upstream_ms": "2169",
+    "request_id": "01a265e1-0cce-77aa-9512-3f666e550954",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:56.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "958",
+    "upstream_ms": "952",
+    "request_id": "01a265e1-0b03-796f-9949-5efb06fefacd",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:56.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "3845",
+    "upstream_ms": "3821",
+    "request_id": "01a265e1-0a3b-71ba-a9f4-522615c8cdfe",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:56.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "966",
+    "upstream_ms": "956",
+    "request_id": "01a265e1-0973-74bf-ad42-73ff12009650",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:56.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "3376",
+    "upstream_ms": "3330",
+    "request_id": "01a265e1-08ab-74c5-aaba-d4f0aea3db41",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:55.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "4421",
+    "upstream_ms": "4415",
+    "request_id": "01a265e1-071a-76e9-8e0c-f37c2568f231",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:55.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "3127",
+    "upstream_ms": "3083",
+    "request_id": "01a265e1-0652-7fd1-b39d-52221ab8d6a0",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:55.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "1930",
+    "upstream_ms": "1899",
+    "request_id": "01a265e1-058a-7b59-9d1c-4c7801e32419",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:55.364000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "5922",
+    "upstream_ms": "5891",
+    "request_id": "01a265e1-04c4-7a80-9a92-497213c45c53",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:54.964000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "2446",
+    "upstream_ms": "2415",
+    "request_id": "01a265e1-0334-7560-ab4e-af8ceb27ca1b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:54.764000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "1548",
+    "upstream_ms": "1533",
+    "request_id": "01a265e1-026c-7a75-8128-0f8b0cf6b310",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:54.580000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "3126",
+    "upstream_ms": "3087",
+    "request_id": "01a265e1-01b4-7a5c-932d-1ef891c247c0",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:54.364000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "2320",
+    "upstream_ms": "2192",
+    "request_id": "01a265e1-00dc-77e8-99ce-89597c9616a9",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:53.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "4756",
+    "upstream_ms": "4462",
+    "request_id": "01a265e0-ff4b-7689-bcfc-476d54bfcc53",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:53.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "7110",
+    "upstream_ms": "7061",
+    "request_id": "01a265e0-fe82-7b68-9852-6d140e5813b2",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:53.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "2407",
+    "upstream_ms": "2281",
+    "request_id": "01a265e0-fdbb-7697-bef4-edfbbca2f8db",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:53.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "4389",
+    "upstream_ms": "4360",
+    "request_id": "01a265e0-fcf2-73b2-9d8a-99aa77e5587b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:52.964000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "5307",
+    "upstream_ms": "4905",
+    "request_id": "01a265e0-fb64-7d7e-97fd-57f87a8dcd8c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:52.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "2526",
+    "upstream_ms": "2164",
+    "request_id": "01a265e0-fa9a-7ed6-9901-88654eafa731",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:52.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "1025",
+    "upstream_ms": "857",
+    "request_id": "01a265e0-f9d2-7ac0-b744-b555ee75d288",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:52.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "3564",
+    "upstream_ms": "3549",
+    "request_id": "01a265e0-f90b-7bdc-a883-38f18e90f2df",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:51.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "1152",
+    "upstream_ms": "1110",
+    "request_id": "01a265e0-f77b-7248-8c4d-a2991c308a6b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:51.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "2820",
+    "upstream_ms": "2558",
+    "request_id": "01a265e0-f6b2-7d69-89b9-83380fa50171",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:51.565000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "1869",
+    "upstream_ms": "1852",
+    "request_id": "01a265e0-f5ed-7911-8550-f492b10d9c7a",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:51.372000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "2317",
+    "upstream_ms": "2034",
+    "request_id": "01a265e0-f52c-7aba-84c0-037b0d8ff359",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:50.961000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "1569",
+    "upstream_ms": "1562",
+    "request_id": "01a265e0-f391-712c-9f38-45600697a9ed",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:50.764000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "2929",
+    "upstream_ms": "2896",
+    "request_id": "01a265e0-f2cc-75a8-a4ff-c86ea4a5770d",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:50.564000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "1209",
+    "upstream_ms": "1143",
+    "request_id": "01a265e0-f204-72e0-b884-2953b8c8184e",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:50.365000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "3328",
+    "upstream_ms": "3073",
+    "request_id": "01a265e0-f13d-707c-af2d-6f15dcb0a8a8",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:49.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "2196",
+    "upstream_ms": "1968",
+    "request_id": "01a265e0-efab-7e8d-a7f9-42ea153922af",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:49.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "1759",
+    "upstream_ms": "1746",
+    "request_id": "01a265e0-eee2-7189-9717-c08407610222",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:49.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "8329",
+    "upstream_ms": "8293",
+    "request_id": "01a265e0-ee1a-7710-a9cc-b32d2c64a136",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:49.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "1905",
+    "upstream_ms": "1894",
+    "request_id": "01a265e0-ed52-7e5c-801e-27e311e20b07",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:48.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "99",
+    "upstream_ms": "93",
+    "request_id": "01a265e0-ebc3-735a-9a08-98ba26a20cd1",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:48.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "90",
+    "upstream_ms": "84",
+    "request_id": "01a265e0-eafb-7060-bd63-bb45c5a8a653",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:48.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "68",
+    "upstream_ms": "56",
+    "request_id": "01a265e0-ea32-7e7a-a715-0b9ae1f7bb87",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:48.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "178",
+    "upstream_ms": "169",
+    "request_id": "01a265e0-e96b-7d60-98b0-b5c9e22db947",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:47.966000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "75",
+    "upstream_ms": "71",
+    "request_id": "01a265e0-e7de-7088-ab2f-acda4806c218",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:47.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "55",
+    "upstream_ms": "46",
+    "request_id": "01a265e0-e712-7195-bf36-25e32e6f937f",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:47.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "84",
+    "upstream_ms": "77",
+    "request_id": "01a265e0-e64a-7eb6-aa3e-ee6801a9b7b0",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:47.361000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "236",
+    "upstream_ms": "229",
+    "request_id": "01a265e0-e581-71fe-8502-fb1739b9de50",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:46.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "39",
+    "upstream_ms": "33",
+    "request_id": "01a265e0-e3f3-7d82-ac6a-909bc83541c0",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:46.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "83",
+    "upstream_ms": "74",
+    "request_id": "01a265e0-e32a-7e98-9e6f-e01dda07134b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:46.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "138",
+    "upstream_ms": "118",
+    "request_id": "01a265e0-e262-71a2-9f79-dd9ffb654bcb",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:46.364000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "169",
+    "upstream_ms": "156",
+    "request_id": "01a265e0-e19c-72d5-98d5-206d43e8bb55",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:45.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "187",
+    "upstream_ms": "162",
+    "request_id": "01a265e0-e00a-77cf-8102-fa1cc92404f9",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:45.893000",
+    "path": "/rest/v1/products_public",
+    "status": "200",
+    "origin_ms": "690",
+    "upstream_ms": "680",
+    "request_id": "01a265e0-dfc5-7b01-8b52-8faf1615f58e",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:45.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "182",
+    "upstream_ms": "168",
+    "request_id": "01a265e0-df43-7859-b5d6-ccbcd83a3125",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:45.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "99",
+    "upstream_ms": "93",
+    "request_id": "01a265e0-de7b-7979-9dbc-b8f63d8b3794",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:45.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "102",
+    "upstream_ms": "92",
+    "request_id": "01a265e0-ddb2-7bac-8593-e5599c3df917",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:45.215000",
+    "path": "/rest/v1/products_public",
+    "status": "200",
+    "origin_ms": "663",
+    "upstream_ms": "590",
+    "request_id": "01a265e0-dd1f-7395-b08c-22c4416fa699",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:44.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "351",
+    "upstream_ms": "345",
+    "request_id": "01a265e0-dc22-7c48-8b9e-4a31c49b101d",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:44.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "357",
+    "upstream_ms": "332",
+    "request_id": "01a265e0-db5b-7825-83b9-3d2ea377e1cb",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:44.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "287",
+    "upstream_ms": "279",
+    "request_id": "01a265e0-da93-749b-9d2d-2eb00aca944b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:44.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "513",
+    "upstream_ms": "506",
+    "request_id": "01a265e0-d9cb-78d5-89bf-c18b3e984999",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:43.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "593",
+    "upstream_ms": "587",
+    "request_id": "01a265e0-d83a-7f24-b75c-bba39e513d17",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:43.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "703",
+    "upstream_ms": "697",
+    "request_id": "01a265e0-d773-7576-9763-1051e334687f",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:43.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "704",
+    "upstream_ms": "697",
+    "request_id": "01a265e0-d6ab-7ee6-9e9d-9ea2a5980830",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:43.364000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "1394",
+    "upstream_ms": "1381",
+    "request_id": "01a265e0-d5e4-751d-b463-e2702b750204",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:42.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "1199",
+    "upstream_ms": "1106",
+    "request_id": "01a265e0-d453-7884-916b-6158ebaa460d",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:42.761000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "1364",
+    "upstream_ms": "1357",
+    "request_id": "01a265e0-d389-7b70-ad27-ac33ff96da28",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:42.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "1535",
+    "upstream_ms": "1449",
+    "request_id": "01a265e0-d2c3-7c9e-967d-81b3314d46a4",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:42.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "1409",
+    "upstream_ms": "1379",
+    "request_id": "01a265e0-d1fa-711e-88fb-d14983ac0cd8",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:41.964000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "521",
+    "upstream_ms": "515",
+    "request_id": "01a265e0-d06c-7275-a494-b7f1bc18bd4d",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:41.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "556",
+    "upstream_ms": "548",
+    "request_id": "01a265e0-cfa2-7915-8904-672dbae075e7",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:41.564000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "1688",
+    "upstream_ms": "1679",
+    "request_id": "01a265e0-cedc-70c1-9521-648c935cc256",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:41.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "795",
+    "upstream_ms": "776",
+    "request_id": "01a265e0-ce13-7524-b23b-e796a2cdcde5",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:40.965000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "2258",
+    "upstream_ms": "2245",
+    "request_id": "01a265e0-cc85-79b4-a1a1-cc10b7895bcc",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:40.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "1033",
+    "upstream_ms": "1020",
+    "request_id": "01a265e0-cbba-7666-a036-52dba1c3590e",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:40.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "2884",
+    "upstream_ms": "2878",
+    "request_id": "01a265e0-caf3-78b1-a249-0fac451b3f5e",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:40.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "1040",
+    "upstream_ms": "961",
+    "request_id": "01a265e0-ca2a-76de-b079-491beb966ac6",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:39.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "1238",
+    "upstream_ms": "1228",
+    "request_id": "01a265e0-c89b-7bfb-b9d4-5f89fb3017cf",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:39.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "2892",
+    "upstream_ms": "2884",
+    "request_id": "01a265e0-c7d3-781e-bc1e-0738fb01554b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:39.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "1707",
+    "upstream_ms": "1684",
+    "request_id": "01a265e0-c70b-7731-954e-bd95cc90759c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:39.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "1542",
+    "upstream_ms": "1521",
+    "request_id": "01a265e0-c643-78f4-b4ae-f42f42c4bdc5",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:38.964000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "1381",
+    "upstream_ms": "1171",
+    "request_id": "01a265e0-c4b4-7bc6-8e3d-85f7d0777fdb",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:38.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "1889",
+    "upstream_ms": "1399",
+    "request_id": "01a265e0-c3eb-7559-be20-96ec5a56490b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:38.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "1718",
+    "upstream_ms": "1701",
+    "request_id": "01a265e0-c322-764a-b626-ecb5cb61c17f",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:38.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "877",
+    "upstream_ms": "864",
+    "request_id": "01a265e0-c25b-7a31-9b75-786776b199bd",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:37.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "2757",
+    "upstream_ms": "2710",
+    "request_id": "01a265e0-c0cb-7cc1-b667-4411f6e86619",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:37.765000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "2426",
+    "upstream_ms": "2413",
+    "request_id": "01a265e0-c005-78f6-a6b0-b8640aa37cf3",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:37.564000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "3440",
+    "upstream_ms": "3394",
+    "request_id": "01a265e0-bf3c-7ad4-a29c-71755827b446",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:37.364000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "2852",
+    "upstream_ms": "2830",
+    "request_id": "01a265e0-be74-7e90-94ea-5f4fce5bcab0",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:36.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "1335",
+    "upstream_ms": "1297",
+    "request_id": "01a265e0-bce2-7a8d-b901-d92c23271e1b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:36.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "3536",
+    "upstream_ms": "3513",
+    "request_id": "01a265e0-bc1b-7f5c-bb8d-c0670a569328",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:36.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "3544",
+    "upstream_ms": "3501",
+    "request_id": "01a265e0-bb53-705f-88ed-c890b62b8be9",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:36.365000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "2953",
+    "upstream_ms": "2872",
+    "request_id": "01a265e0-ba8d-7d4d-8bea-6c8dc1acd2c5",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:35.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "1635",
+    "upstream_ms": "1362",
+    "request_id": "01a265e0-b8fb-7856-82aa-fafbe75ed891",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:35.764000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "6145",
+    "upstream_ms": "5972",
+    "request_id": "01a265e0-b834-787f-850f-402a293b31ab",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:35.572000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "6588",
+    "upstream_ms": "6468",
+    "request_id": "01a265e0-b774-779f-9bbc-14bae51e05f1",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:35.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "8225",
+    "upstream_ms": "7898",
+    "request_id": "01a265e0-b6a2-7c71-b1bf-6e69d6727035",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:34.964000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "5940",
+    "upstream_ms": "5300",
+    "request_id": "01a265e0-b514-7ace-849e-a9b417f6b23a",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:34.770000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "4429",
+    "upstream_ms": "3693",
+    "request_id": "01a265e0-b452-74eb-8cc8-3cd13382d37c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:34.564000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "6708",
+    "upstream_ms": "6616",
+    "request_id": "01a265e0-b384-75fb-bd05-d0d402e627fe",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:34.365000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "8256",
+    "upstream_ms": "8180",
+    "request_id": "01a265e0-b2bd-703d-bdad-147e5e573477",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:33.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "7481",
+    "upstream_ms": "6996",
+    "request_id": "01a265e0-b12b-72fc-952c-c4c8aa2a3601",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:33.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "9969",
+    "upstream_ms": "9786",
+    "request_id": "01a265e0-b062-7403-92d4-2df4dff40e47",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:33.565000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "8678",
+    "upstream_ms": "8247",
+    "request_id": "01a265e0-af9d-7849-86e4-6e331ea91fb7",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:33.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "9819",
+    "upstream_ms": "9415",
+    "request_id": "01a265e0-aed2-7fbf-8241-7cd05a5d68a6",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:32.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "7584",
+    "upstream_ms": "6475",
+    "request_id": "01a265e0-ac7a-756a-8a71-9f7564fff061",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:31.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "7884",
+    "upstream_ms": "7764",
+    "request_id": "01a265e0-a892-7abf-bb7e-b7be5940fd49",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:31.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "8147",
+    "upstream_ms": "7976",
+    "request_id": "01a265e0-a7cb-74e7-8919-1cce1c0925ba",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:31.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "8424",
+    "upstream_ms": "8300",
+    "request_id": "01a265e0-a703-794d-b058-44e0305ecb05",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:30.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "8763",
+    "upstream_ms": "8241",
+    "request_id": "01a265e0-a572-797c-b998-d1bc74fc816b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:30.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "7874",
+    "upstream_ms": "7384",
+    "request_id": "01a265e0-a4ab-7532-bd96-d4591f346a6d",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:30.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "8286",
+    "upstream_ms": "7822",
+    "request_id": "01a265e0-a3e3-763a-ac79-592fde6a462b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:30.364000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "8401",
+    "upstream_ms": "8094",
+    "request_id": "01a265e0-a31c-7e00-a6ee-86d23183d40c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:29.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "6107",
+    "upstream_ms": "5857",
+    "request_id": "01a265e0-a18a-7c02-93b9-96a7cb2c4709",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:29.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "6698",
+    "upstream_ms": "6251",
+    "request_id": "01a265e0-a0c2-76ad-b5c5-de8416042815",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:29.564000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "9807",
+    "upstream_ms": "8950",
+    "request_id": "01a265e0-9ffc-747a-a478-1521182700bb",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:29.364000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "7538",
+    "upstream_ms": "7122",
+    "request_id": "01a265e0-9f34-77e0-a6ec-67168525a7a5",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:28.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "7860",
+    "upstream_ms": "7742",
+    "request_id": "01a265e0-9da2-7e59-a991-19a537b810a3",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:28.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "7652",
+    "upstream_ms": "6093",
+    "request_id": "01a265e0-9cda-7529-8892-9e55055886fa",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:28.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "7946",
+    "upstream_ms": "6295",
+    "request_id": "01a265e0-9c12-7fed-95ce-e9c4352fc701",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:28.378000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "8346",
+    "upstream_ms": "8154",
+    "request_id": "01a265e0-9b5a-7043-a93e-944a84960859",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:27.974000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "8868",
+    "upstream_ms": "8455",
+    "request_id": "01a265e0-99c6-799d-99ba-24475775003f",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:27.771000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "9751",
+    "upstream_ms": "9616",
+    "request_id": "01a265e0-98fb-708a-841b-4640a080e19a",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:27.571000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "9435",
+    "upstream_ms": "9322",
+    "request_id": "01a265e0-9833-793a-98ac-948e79e95981",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:27.371000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "8324",
+    "upstream_ms": "8277",
+    "request_id": "01a265e0-976b-7932-add3-3188296cd5bc",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:26.966000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "8695",
+    "upstream_ms": "8493",
+    "request_id": "01a265e0-95d6-7853-831a-22ce8c90427c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:26.761000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "824",
+    "upstream_ms": "354",
+    "request_id": "01a265e0-9509-7747-80e4-ac60918eb878",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:26.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "799",
+    "upstream_ms": "793",
+    "request_id": "01a265e0-9443-77d0-86f5-059068ba4a59",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:26.361000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "9879",
+    "upstream_ms": "9428",
+    "request_id": "01a265e0-9379-764d-ae82-ef5a92d15a9b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:25.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "222",
+    "upstream_ms": "187",
+    "request_id": "01a265e0-91eb-7fa7-8b26-bad0ed8f8e67",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:25.767000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "9735",
+    "upstream_ms": "9165",
+    "request_id": "01a265e0-9127-79b4-9e56-c881f286bb57",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:25.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "721",
+    "upstream_ms": "706",
+    "request_id": "01a265e0-8f92-76e3-b2ae-5cbf5a8b863c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:24.764000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "336",
+    "upstream_ms": "321",
+    "request_id": "01a265e0-8d3c-7839-a504-2cf197b226d9",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:23.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "970",
+    "upstream_ms": "683",
+    "request_id": "01a265e0-8953-7a48-af93-a514048dfec3",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:23.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "718",
+    "upstream_ms": "703",
+    "request_id": "01a265e0-87c2-7635-a552-118cb3c36d02",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:22.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "58",
+    "upstream_ms": "52",
+    "request_id": "01a265e0-8633-7928-8274-ab61a21679bb",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:22.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "50",
+    "upstream_ms": "44",
+    "request_id": "01a265e0-856b-749f-9154-b39e5b83631c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:22.565000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "40",
+    "upstream_ms": "32",
+    "request_id": "01a265e0-84a5-7bc5-81b8-68afdff9e25b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:22.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "45",
+    "upstream_ms": "39",
+    "request_id": "01a265e0-83da-70a3-93f1-5ab40b267940",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:21.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "76",
+    "upstream_ms": "70",
+    "request_id": "01a265e0-824b-73be-8dfe-6797a7c6f13d",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:21.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "14",
+    "upstream_ms": "8",
+    "request_id": "01a265e0-8183-7c47-b678-ad30b0f89583",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:21.564000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "12",
+    "upstream_ms": "8",
+    "request_id": "01a265e0-80bc-7e21-9961-83698a00dcd4",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:21.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "46",
+    "upstream_ms": "40",
+    "request_id": "01a265e0-7ff2-7ab5-b82a-d7d4ae15fb8e",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:20.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "13",
+    "upstream_ms": "8",
+    "request_id": "01a265e0-7e63-717a-9c09-c3fd4b999a29",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:20.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "41",
+    "upstream_ms": "34",
+    "request_id": "01a265e0-7d9a-72df-83c8-8c0767c4466c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:20.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "13",
+    "upstream_ms": "9",
+    "request_id": "01a265e0-7cd2-769b-8265-dfe767f8ac63",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:20.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "43",
+    "upstream_ms": "37",
+    "request_id": "01a265e0-7c0a-7ee3-baa7-1d8d4e040c30",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:19.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "12",
+    "upstream_ms": "7",
+    "request_id": "01a265e0-7a7b-7b51-8617-187bc8ace65d",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:19.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "39",
+    "upstream_ms": "27",
+    "request_id": "01a265e0-79b3-7f94-abf7-3c4c0f304876",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:19.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "41",
+    "upstream_ms": "35",
+    "request_id": "01a265e0-78eb-7261-a07d-613d83cae98a",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:19.361000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "26",
+    "upstream_ms": "12",
+    "request_id": "01a265e0-7821-73de-8c87-118b9fcd64ec",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:18.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "13",
+    "upstream_ms": "7",
+    "request_id": "01a265e0-7692-7b32-ae44-5e0f18a1794c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:18.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "22",
+    "upstream_ms": "17",
+    "request_id": "01a265e0-75ca-7278-938a-fa47bf3ab21c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:18.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "11",
+    "upstream_ms": "4",
+    "request_id": "01a265e0-7502-736a-88da-0fd520ddac3b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:18.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "20",
+    "upstream_ms": "13",
+    "request_id": "01a265e0-743b-72e2-a0df-8b2e2446bf5e",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:17.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "13",
+    "upstream_ms": "7",
+    "request_id": "01a265e0-72aa-77cc-bb15-300a850ee2ed",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:17.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "4",
+    "request_id": "01a265e0-71e2-7f6e-84d7-97e8cdeae69f",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:17.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-711b-71d4-b769-6c19d1d77676",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:17.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "20",
+    "upstream_ms": "10",
+    "request_id": "01a265e0-7053-7625-9098-e7ec4617bf83",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:16.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "11",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-6ec3-7d7a-bbf9-25ea50091a6f",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:16.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "4",
+    "request_id": "01a265e0-6dfb-7e31-bb12-5a88ebc5b543",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:16.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "12",
+    "upstream_ms": "6",
+    "request_id": "01a265e0-6d33-7e6a-b50a-cdd143304abd",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:16.379000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "17",
+    "upstream_ms": "11",
+    "request_id": "01a265e0-6c7b-7071-82ae-62775789261e",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:15.964000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "12",
+    "upstream_ms": "6",
+    "request_id": "01a265e0-6adc-7c70-8598-d836552c7087",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:15.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "13",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-6a12-7827-a7b5-8d33bd06d22c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:15.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-694a-7901-8869-732586267097",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:15.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "21",
+    "upstream_ms": "16",
+    "request_id": "01a265e0-6883-7926-ab82-489a0e4fd685",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:14.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-66f2-77d1-9c3c-83836492986c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:14.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "4",
+    "request_id": "01a265e0-662a-71c3-81c8-d108efba86f3",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:14.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "8",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-6562-7c28-a656-bd9916085b0b",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:14.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "15",
+    "upstream_ms": "9",
+    "request_id": "01a265e0-649b-736d-ac61-48f9e5987b23",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:13.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-630b-7126-a553-1cc17ec0668f",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:13.804000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "8",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-626c-78a5-9788-b2d1dc9326f0",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:13.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "8",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-617b-7abe-87c8-bb03f0755eca",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:12.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "11",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-5f22-7e06-8df7-368fd7e65fce",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:12.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "12",
+    "upstream_ms": "4",
+    "request_id": "01a265e0-5e5a-76ce-93ab-75c8b3e00c72",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:12.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "9",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-5d92-740a-a910-0c5119dffe2c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:12.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "15",
+    "upstream_ms": "10",
+    "request_id": "01a265e0-5cca-7858-8b23-32a52b565525",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:12.243000",
+    "path": "/rest/v1/products_public",
+    "status": "200",
+    "origin_ms": "19",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-5c53-7160-8b58-d808baa3603f",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:12.217000",
+    "path": "/rest/v1/products_public",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-5c39-798f-a2b2-ddc09473aba2",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:11.981000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "12",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-5b4d-7340-86fb-615ece495d91",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:11.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "4",
+    "request_id": "01a265e0-5a72-7f1c-98a6-9eb27d33fb0c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:11.564000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "13",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-59ac-7225-81aa-962a67d03f24",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:11.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "14",
+    "upstream_ms": "9",
+    "request_id": "01a265e0-58e3-7b74-8ac8-b74d2bc1e053",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:10.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "9",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-5752-794e-a18e-f9ecbf261532",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:10.765000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "25",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-568d-7816-b344-3ac3ec7f905e",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:10.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "8",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-55c3-71b5-b910-2c95a5e10048",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:10.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "15",
+    "upstream_ms": "10",
+    "request_id": "01a265e0-54fb-7513-aa64-7a425b928573",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:09.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "12",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-536b-7ff0-8402-162ab2c79078",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:09.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "4",
+    "request_id": "01a265e0-52a2-755a-85c2-6ce10222c963",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:09.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "11",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-51da-79d6-b83d-217b574a58bf",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:09.364000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "15",
+    "upstream_ms": "9",
+    "request_id": "01a265e0-5114-7de5-bc85-fb8132f7044e",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:08.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "11",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-4f82-75b2-823f-6ccc16402a0c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:08.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "11",
+    "upstream_ms": "4",
+    "request_id": "01a265e0-4eba-777e-b71f-0d58c6f334d7",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:08.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "8",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-4df3-77c4-a551-736f957cec94",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:08.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "16",
+    "upstream_ms": "9",
+    "request_id": "01a265e0-4d2a-7534-be38-b29b8cd374dc",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:07.964000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-4b9c-7e39-bfe8-090fa533a887",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:07.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "4",
+    "request_id": "01a265e0-4ad3-7254-a17f-c0032ae4613a",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:07.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-4a0b-7ced-81a3-b9c39c4b4370",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:07.361000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "16",
+    "upstream_ms": "10",
+    "request_id": "01a265e0-4941-7615-a385-993c78d9cdfc",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:06.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-47b3-7ce6-ac7f-9a596c0d9c43",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:06.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "11",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-46eb-7f1c-bab9-fdaafe90b400",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:06.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "8",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-4623-71d2-970c-055414ffecc4",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:06.364000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "17",
+    "upstream_ms": "9",
+    "request_id": "01a265e0-455c-7f92-80be-eaa3c1be75bd",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:05.962000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "11",
+    "upstream_ms": "6",
+    "request_id": "01a265e0-43ca-739b-a529-4588d62e493a",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:05.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "9",
+    "upstream_ms": "4",
+    "request_id": "01a265e0-4302-7cb4-81e3-5e5e1ed9ec52",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:05.562000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "9",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-423a-78a9-a71c-6819bae52dc2",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:05.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "15",
+    "upstream_ms": "9",
+    "request_id": "01a265e0-4173-7f72-bb2a-7ab723d4be9d",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:04.964000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "9",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-3fe4-76fd-9b1c-1a0deba862a7",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:04.798000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "40",
+    "upstream_ms": "4",
+    "request_id": "01a265e0-3f3e-706a-961b-ff988d73ea7f",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:04.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-3e53-7218-8d33-f8d2daeb4906",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:04.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "15",
+    "upstream_ms": "9",
+    "request_id": "01a265e0-3d8a-760c-86fa-29306fe1450e",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:03.961000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "11",
+    "upstream_ms": "6",
+    "request_id": "01a265e0-3bf9-70a3-8ed7-78fbce625d42",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:03.762000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "9",
+    "upstream_ms": "4",
+    "request_id": "01a265e0-3b32-7a94-ba03-df059ed88c4c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:03.565000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "7",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-3a6d-71df-b213-27fa4092b561",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:03.362000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "20",
+    "upstream_ms": "11",
+    "request_id": "01a265e0-39a2-74cf-8f35-2ba8e92a609a",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:02.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "12",
+    "upstream_ms": "6",
+    "request_id": "01a265e0-3813-7d62-8c53-8645fa5347a8",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:02.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "4",
+    "request_id": "01a265e0-374b-7694-8e17-ab706e9580d4",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:02.564000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "8",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-3684-7e73-8351-a9bde6b40b35",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:02.364000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "15",
+    "upstream_ms": "10",
+    "request_id": "01a265e0-35bc-744d-89b3-23f3a057edaa",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:01.964000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "11",
+    "upstream_ms": "6",
+    "request_id": "01a265e0-342c-7258-94ad-6394411c7892",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:01.767000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "4",
+    "request_id": "01a265e0-3367-7af1-95f3-d87202e89f21",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:01.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "10",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-329b-75b7-8366-56c8b35e1b14",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:01.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "15",
+    "upstream_ms": "9",
+    "request_id": "01a265e0-31d3-7e47-9be8-8c3f0adc9eff",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:00.963000",
+    "path": "/rest/v1/rpc/affiliate_settlement_balance",
+    "status": "200",
+    "origin_ms": "11",
+    "upstream_ms": "5",
+    "request_id": "01a265e0-3043-717b-a5bf-8ca377bd088d",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:00.763000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_admin_report",
+    "status": "200",
+    "origin_ms": "11",
+    "upstream_ms": "6",
+    "request_id": "01a265e0-2f7b-7cbf-a45d-f8c6b7de250c",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:00.563000",
+    "path": "/rest/v1/rpc/affiliate_lifetime_metrics",
+    "status": "200",
+    "origin_ms": "8",
+    "upstream_ms": "3",
+    "request_id": "01a265e0-2eb3-780e-a7ad-e7bcc3f14464",
+    "region": "NRT"
+  },
+  {
+    "at": "2026-12-11T16:12:00.363000",
+    "path": "/rest/v1/rpc/affiliate_partner_report",
+    "status": "200",
+    "origin_ms": "15",
+    "upstream_ms": "10",
+    "request_id": "01a265e0-2deb-7e84-b0ab-46776c736ee4",
+    "region": "NRT"
+  }
+]

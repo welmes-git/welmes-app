@@ -1,0 +1,2125 @@
+{
+  "failures": [
+    {
+      "at": "2026-12-11T16:12:33.558Z",
+      "route": "lifetime_metrics",
+      "error": "TimeoutError",
+      "code": null,
+      "elapsed_ms": 10002.591708999942
+    },
+    {
+      "at": "2026-12-11T16:12:33.957Z",
+      "route": "settlement_balance_read",
+      "error": "TimeoutError",
+      "code": null,
+      "elapsed_ms": 10001.985791999963
+    },
+    {
+      "at": "2026-12-11T16:12:34.357Z",
+      "route": "partner_report",
+      "error": "TimeoutError",
+      "code": null,
+      "elapsed_ms": 10001.718250000034
+    },
+    {
+      "at": "2026-12-11T16:12:34.556Z",
+      "route": "lifetime_metrics",
+      "error": "TimeoutError",
+      "code": null,
+      "elapsed_ms": 10002.029542000033
+    },
+    {
+      "at": "2026-12-11T16:12:34.957Z",
+      "route": "settlement_balance_read",
+      "error": "TimeoutError",
+      "code": null,
+      "elapsed_ms": 10001.031207999913
+    },
+    {
+      "at": "2026-12-11T16:12:35.557Z",
+      "route": "lifetime_metrics",
+      "error": "TimeoutError",
+      "code": null,
+      "elapsed_ms": 10001.116458000033
+    },
+    {
+      "at": "2026-12-11T16:12:41.957Z",
+      "route": "settlement_balance_read",
+      "error": "TimeoutError",
+      "code": null,
+      "elapsed_ms": 10001.49762499996
+    },
+    {
+      "at": "2026-12-11T16:12:42.355Z",
+      "route": "partner_report",
+      "error": "TimeoutError",
+      "code": null,
+      "elapsed_ms": 10000.617833000026
+    },
+    {
+      "at": "2026-12-11T16:12:42.557Z",
+      "route": "lifetime_metrics",
+      "error": "TimeoutError",
+      "code": null,
+      "elapsed_ms": 10001.6594169999
+    },
+    {
+      "at": "2026-12-11T16:12:42.956Z",
+      "route": "settlement_balance_read",
+      "error": "TimeoutError",
+      "code": null,
+      "elapsed_ms": 10000.704750000034
+    }
+  ],
+  "started_at": "2026-12-11T15:59:08.147Z",
+  "environment": "Isolated Hosted Staging; no Production load/customer/money mutations",
+  "project_ref": "zkzxrpfmoskwhitkaudu",
+  "website": "https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app",
+  "source": "Minimal product SSR outage/deadline fix; frozen features retained",
+  "schedule": [
+    {
+      "seconds": 900,
+      "rps": 5,
+      "sessions": 50
+    },
+    {
+      "seconds": 300,
+      "rps": 15,
+      "sessions": 150
+    },
+    {
+      "seconds": 600,
+      "rps": 5,
+      "sessions": 50
+    }
+  ],
+  "session_model": "Staggered virtual sessions: each session makes one read every10seconds; sessions are not an assertion of50/150 simultaneously in-flight HTTP requests; initial instantaneous burst already covered by earlier evidence",
+  "completed": false,
+  "phases": [
+    {
+      "seconds": 900,
+      "rps": 5,
+      "sessions": 50,
+      "started_at": "2026-12-11T15:59:08.150Z",
+      "requests": 4500,
+      "errors": 10,
+      "missed": 0,
+      "max_inflight": 37,
+      "statuses": {
+        "200": 4490
+      },
+      "route": {
+        "product_ssr": {
+          "count": 900,
+          "errors": 0,
+          "ttfb_ms": {
+            "p50": 54.00958300000639,
+            "p95": 250.67962500000067,
+            "p99": 3010.1987090000184
+          },
+          "total_ms": {
+            "p50": 56.867582999999286,
+            "p95": 252.21208299999125,
+            "p99": 3012.9735419999924
+          }
+        },
+        "partner_report": {
+          "count": 900,
+          "errors": 2,
+          "ttfb_ms": {
+            "p50": 30.839875000005122,
+            "p95": 1437.4767920000013,
+            "p99": 8269.418333999929
+          },
+          "total_ms": {
+            "p50": 33.05516699992586,
+            "p95": 1476.595417000004,
+            "p99": 8346.396000000066
+          }
+        },
+        "lifetime_metrics": {
+          "count": 900,
+          "errors": 4,
+          "ttfb_ms": {
+            "p50": 24.81216599995969,
+            "p95": 905.6905839999672,
+            "p99": 6720.011290999944
+          },
+          "total_ms": {
+            "p50": 25.85316599998623,
+            "p95": 1046.404125000001,
+            "p99": 8159.494042000035
+          }
+        },
+        "admin_report": {
+          "count": 900,
+          "errors": 0,
+          "ttfb_ms": {
+            "p50": 26.0971669999999,
+            "p95": 1032.1497499999823,
+            "p99": 6710.158834000002
+          },
+          "total_ms": {
+            "p50": 26.884457999956794,
+            "p95": 1032.706833000062,
+            "p99": 6710.616500000004
+          }
+        },
+        "settlement_balance_read": {
+          "count": 900,
+          "errors": 4,
+          "ttfb_ms": {
+            "p50": 27.620458999997936,
+            "p95": 1163.8424159999704,
+            "p99": 5261.749165999994
+          },
+          "total_ms": {
+            "p50": 28.837791999976616,
+            "p95": 1346.6627500000177,
+            "p99": 6118.69379099994
+          }
+        }
+      },
+      "network_errors": 10,
+      "elapsed_s": 901.571726583,
+      "finished_at": "2026-12-11T16:14:09.727Z",
+      "error_rate": 0.0022222222222222222,
+      "throughput_rps": 4.991283407982652
+    }
+  ],
+  "db_samples": [
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T15:59:08.895365+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T15:55:01.846397+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 16,
+      "observed_at": "2026-12-11T15:59:08.895365+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T15:59:24.809318+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T15:55:01.846397+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 16,
+      "observed_at": "2026-12-11T15:59:24.809318+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T15:59:40.610482+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T15:55:01.846397+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 17,
+      "observed_at": "2026-12-11T15:59:40.610482+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T15:59:56.461353+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T15:55:01.846397+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 17,
+      "observed_at": "2026-12-11T15:59:56.461353+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:00:12.602722+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 16,
+      "observed_at": "2026-12-11T16:00:12.602722+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:00:28.511009+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 16,
+      "observed_at": "2026-12-11T16:00:28.511009+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:00:44.417636+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 16,
+      "observed_at": "2026-12-11T16:00:44.417636+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:01:00.334786+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 16,
+      "observed_at": "2026-12-11T16:01:00.334786+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:01:16.284212+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:01:16.284212+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:01:32.179035+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:01:32.179035+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:01:48.235345+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:01:48.235345+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:02:04.128996+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 16,
+      "observed_at": "2026-12-11T16:02:04.128996+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:02:20.040275+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 16,
+      "observed_at": "2026-12-11T16:02:20.040275+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:02:35.862067+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:02:35.862067+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:02:51.744779+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:02:51.744779+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:03:07.652997+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:03:07.652997+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:03:23.605491+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:03:23.605491+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:03:39.68634+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 17,
+      "observed_at": "2026-12-11T16:03:39.68634+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 2,
+      "oldest_active_seconds": -0.442944
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:03:59.37582+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 24,
+      "observed_at": "2026-12-11T16:03:59.37582+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 2,
+      "oldest_active_seconds": -0.091455
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:04:16.751253+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 20,
+      "observed_at": "2026-12-11T16:04:16.751253+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:04:32.694918+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 16,
+      "observed_at": "2026-12-11T16:04:32.694918+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:04:48.716196+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:00:01.669723+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 16,
+      "observed_at": "2026-12-11T16:04:48.716196+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:05:04.533856+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:05:04.533856+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:05:20.52373+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:05:20.52373+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:05:36.440145+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:05:36.440145+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:05:52.290027+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:05:52.290027+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:06:08.195434+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:06:08.195434+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:06:24.093411+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:06:24.093411+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:06:39.965267+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:06:39.965267+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:06:55.845816+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:06:55.845816+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:07:11.740749+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:07:11.740749+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:07:28.087743+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:07:28.087743+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:07:44.111823+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:07:44.111823+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:07:59.988685+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:07:59.988685+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:08:15.891155+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:08:15.891155+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:08:31.826874+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:08:31.826874+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:08:47.774996+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:08:47.774996+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:09:03.765453+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:09:03.765453+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:09:19.7228+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:09:19.7228+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:09:35.705681+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:09:35.705681+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:09:51.537914+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:05:01.626078+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:09:51.537914+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:10:07.421495+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:10:01.982702+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 16,
+      "observed_at": "2026-12-11T16:10:07.421495+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:10:23.286377+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:10:01.982702+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 16,
+      "observed_at": "2026-12-11T16:10:23.286377+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:10:39.195928+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:10:01.982702+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:10:39.195928+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:10:55.097236+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:10:01.982702+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:10:55.097236+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:11:10.92536+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:10:01.982702+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:11:10.92536+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:11:26.835947+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:10:01.982702+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:11:26.835947+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:11:42.740111+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:10:01.982702+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:11:42.740111+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:11:58.615763+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:10:01.982702+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:11:58.615763+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:12:14.488752+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:10:01.982702+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 15,
+      "observed_at": "2026-12-11T16:12:14.488752+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:12:30.821915+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:10:01.982702+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 24,
+      "observed_at": "2026-12-11T16:12:30.821915+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:12:48.685138+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:10:01.982702+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 24,
+      "observed_at": "2026-12-11T16:12:48.685138+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:13:06.18006+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:10:01.982702+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 24,
+      "observed_at": "2026-12-11T16:13:06.18006+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:13:32.276841+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:10:01.982702+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 24,
+      "observed_at": "2026-12-11T16:13:32.276841+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 7,
+      "oldest_active_seconds": 2.265131
+    },
+    {
+      "ledger": {
+        "net": 5780,
+        "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+        "rows": 22
+      },
+      "worker": {
+        "due_count": 0,
+        "observed_at": "2026-12-11T16:13:50.394023+00:00",
+        "oldest_due_at": null,
+        "exhausted_count": 0,
+        "last_success_at": "2026-12-11T16:10:01.982702+00:00",
+        "batch_mismatch_count": 0,
+        "consecutive_failures": 0
+      },
+      "deadlocks": 0,
+      "integrity": {
+        "failed_payouts": 0,
+        "stalled_payouts": 0,
+        "missing_accruals": 0,
+        "duplicate_accruals": 0,
+        "unprocessed_webhooks": 0,
+        "refund_net_mismatches": 0,
+        "paid_ledger_mismatches": 0,
+        "pending_verified_referrals": 0
+      },
+      "referrals": 4,
+      "connections": 24,
+      "observed_at": "2026-12-11T16:13:50.394023+00:00",
+      "lock_waiters": 0,
+      "database_bytes": 25687731,
+      "max_connections": "60",
+      "active_connections": 1,
+      "oldest_active_seconds": 0
+    }
+  ],
+  "limits": [
+    "Small existing Staging dataset,14members/4partners/22ledger rows; not100activepartners or10korders.",
+    "Read capacity only; no Auth signup/checkout/payment/refund/settlement mutations.",
+    "No direct platform memory/connection-pool telemetry; pg_stat_activity/deadlocks/lock waits only.",
+    "30minute sustained read workload, not24hour availability or2hoursoak/fieldCWV."
+  ],
+  "accepted_read_envelope": false,
+  "stop_reason": "Zero-error sustained gate failed; process stopped after phase1; no accepted Peak run."
+}

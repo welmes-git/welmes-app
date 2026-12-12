@@ -1,0 +1,34 @@
+{
+  "deployment": "dpl_87DrFyieR8k755CPxfo6VAuRK8d5",
+  "scope": "Provider observations during current staged capacity run; before complete phase3, best-effort paged logs.",
+  "records": 1920,
+  "statuses": {
+    "200": 1920
+  },
+  "starts": {
+    "hot": 1918,
+    "prewarmed": 1,
+    "cold": 1
+  },
+  "function_regions": {
+    "hnd1": 1920
+  },
+  "max_memory_mb": 391,
+  "provisioned_memory_mb": [
+    2048
+  ],
+  "duration_ms": {
+    "p95": 19,
+    "p99": 150
+  },
+  "cold_invocations": [
+    {
+      "timestamp": "2026-12-11T16:25:55.033Z",
+      "httpStatus": 200,
+      "functionRegion": "hnd1",
+      "functionDurationMs": 631,
+      "coldStartDurationMs": 427,
+      "peakMemoryMb": 235
+    }
+  ]
+}

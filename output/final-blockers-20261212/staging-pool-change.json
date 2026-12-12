@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-11T16:25:26.230Z",
+  "project_ref": "zkzxrpfmoskwhitkaudu",
+  "change": {
+    "db_pool": {
+      "before": null,
+      "after": 3
+    }
+  },
+  "unchanged": [
+    "db_pool_acquisition_timeout=10s",
+    "authenticated statement_timeout=8s",
+    "anon statement_timeout=3s",
+    "capacity zero errors/p95 gates",
+    "Production"
+  ],
+  "reason": "400MiB Staging instance with increasing major faults and swap in/out; bounded PostgREST backends reduce memory pressure while preserving request rate and max_connections.",
+  "response": {
+    "db_schema": "public,graphql_public",
+    "max_rows": 1000,
+    "db_extra_search_path": "public, extensions",
+    "db_pool": 3,
+    "db_pool_acquisition_timeout": 10,
+    "db_pool_max_lifetime": 1800,
+    "db_pool_max_idletime": 30
+  }
+}

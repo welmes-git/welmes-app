@@ -1,0 +1,179 @@
+{
+  "at": "2026-12-11T16:00:03.709394+00:00",
+  "sources": [
+    {
+      "name": "supabase-dpa",
+      "url": "https://supabase.com/legal/dpa",
+      "status": "200",
+      "sha256": "3cc63a658eadd3e545c3d7ad846e9642466cef61d389b9d396feeee7cee399b9",
+      "bytes": 207043,
+      "error": ""
+    },
+    {
+      "name": "supabase-subprocessors",
+      "url": "https://supabase.com/legal/subprocessors",
+      "status": "200",
+      "sha256": "6c5eec2269220d0c4ef4cd45f7c2a2a5888d06de97a18bb7fcbf60bcc0cc726e",
+      "bytes": 81094,
+      "error": ""
+    },
+    {
+      "name": "supabase-backups",
+      "url": "https://supabase.com/docs/guides/platform/backups",
+      "status": "200",
+      "sha256": "896254fd40e40a04c43bc05dc4a1343bc9a9ff9b7f883ba93c40e4b1adfb7098",
+      "bytes": 261645,
+      "error": ""
+    },
+    {
+      "name": "supabase-security",
+      "url": "https://supabase.com/security",
+      "status": "200",
+      "sha256": "6580ba7c7229ebce67e584d92591dfd424d6aaf63814d154a6bc9727797cca1f",
+      "bytes": 113626,
+      "error": ""
+    },
+    {
+      "name": "vercel-dpa",
+      "url": "https://vercel.com/legal/dpa",
+      "status": "200",
+      "sha256": "12b1c25e0a9e06c0a4fac9df44dc6387c999b4bf3838058bc49989db0cfe2eac",
+      "bytes": 617712,
+      "error": ""
+    },
+    {
+      "name": "vercel-subprocessors",
+      "url": "https://vercel.com/legal/sub-processors",
+      "status": "200",
+      "sha256": "273f05effbbb16db91885d417bc455a95d3284d94a609426fcc499bffcc5158a",
+      "bytes": 578830,
+      "error": ""
+    },
+    {
+      "name": "resend-dpa",
+      "url": "https://resend.com/legal/dpa",
+      "status": "200",
+      "sha256": "be3478402844e81fd620f1ede75adaa18da8d607683e312293a2d9be57503488",
+      "bytes": 251879,
+      "error": ""
+    },
+    {
+      "name": "resend-subprocessors",
+      "url": "https://resend.com/legal/subprocessors",
+      "status": "200",
+      "sha256": "64c0f3913dbdccd7bacd369db87ea8ea4a174abf6df400a5e39cd046c75e465f",
+      "bytes": 124189,
+      "error": ""
+    },
+    {
+      "name": "resend-regions",
+      "url": "https://resend.com/docs/dashboard/domains/regions",
+      "status": "200",
+      "sha256": "bae201f93218210ff22eb34e68b17c657ae06175fbe7896eb8dde209a270526e",
+      "bytes": 160316,
+      "error": ""
+    },
+    {
+      "name": "google-oauth-policy",
+      "url": "https://developers.google.com/terms/api-services-user-data-policy",
+      "status": "200",
+      "sha256": "5bebffd35b1c4c7517a8541de107fccecb103413fb7ddf4f2c4ae4eb39cbc025",
+      "bytes": 60245,
+      "error": ""
+    },
+    {
+      "name": "google-privacy",
+      "url": "https://policies.google.com/privacy",
+      "status": "200",
+      "sha256": "4f15c429cf1d913a2faae60ea6b3c2b4b9217517f3150d4a25dee3e326347df9",
+      "bytes": 636967,
+      "error": ""
+    },
+    {
+      "name": "icloud-privacy",
+      "url": "https://www.apple.com/legal/privacy/data/en/icloud/",
+      "status": "404",
+      "sha256": "d442589f3a48d4d222d1b224a5798724c04c28b296077faf5f328bd6ead49d4d",
+      "bytes": 105305,
+      "error": ""
+    },
+    {
+      "name": "cronjob-privacy",
+      "url": "https://cron-job.org/en/privacy/",
+      "status": "200",
+      "sha256": "246db33f64b20f8db988eb77c942d382398a4683d651b5c7fe5151e693bbf0e5",
+      "bytes": 45933,
+      "error": ""
+    },
+    {
+      "name": "github-subprocessors",
+      "url": "https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors",
+      "status": "200",
+      "sha256": "e0798daed85dc3511175c9eecdf4f1f298b85da5e0a97069ee653b36afbb15da",
+      "bytes": 148099,
+      "error": ""
+    },
+    {
+      "name": "paypal-privacy",
+      "url": "https://www.paypal.com/jp/legalhub/paypal/privacy-full",
+      "status": "403",
+      "sha256": "7f12b91cb73ad03b1894fa42eabf9f8e76616e96e8504e2ae9d3bb01c6aadceb",
+      "bytes": 3420,
+      "error": ""
+    },
+    {
+      "name": "nta-books",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5930.htm",
+      "status": "503",
+      "sha256": "30284a058bc6abeb613e66ab5900c77327d9bad9a30197fbf346de0091dcdaf1",
+      "bytes": 2653,
+      "error": ""
+    },
+    {
+      "name": "vercel-trust-subprocessors",
+      "file": "vercel-trust-subprocessors.html",
+      "bytes": 578830,
+      "sha256": "ed12649062dc1b1c48105a94eb88c9f64ca0e2c9164aff4aed1eff08e0f2cbc4"
+    },
+    {
+      "name": "icloud-security",
+      "file": "icloud-security.txt",
+      "bytes": 14907,
+      "sha256": "5733425e9c45448cdb672cf836cb1bb34ab0c31aeb8d5bf33e1269d136f83edb"
+    },
+    {
+      "name": "nta-invoice",
+      "file": "nta-invoice.txt",
+      "bytes": 1948,
+      "sha256": "5ef86adbaf1cad5f892506f34aa252907d9ec3c679ec45db7e6b9607065f9cbd"
+    },
+    {
+      "name": "supabase-terms",
+      "file": "supabase-terms.html",
+      "bytes": 241895,
+      "sha256": "52dd956c59627d9a417090655c6f72e99184048c2bd2656bba8f55731a041317"
+    },
+    {
+      "name": "supabase-subprocessor-list",
+      "file": "supabase-subprocessor-list.txt",
+      "bytes": 2022,
+      "sha256": "0d4433cb377ed0718941d2d94eb607ff5e2cabaf9433d10c39662a9a77f477a3"
+    },
+    {
+      "name": "vercel-subprocessor-list",
+      "file": "vercel-subprocessor-list.json",
+      "bytes": 3549,
+      "sha256": "c9aee5cab41216d9cf94a3fe63ca1fcaa2599ad4159741cd103aa9349183f8cb"
+    }
+  ],
+  "excluded_sources": [
+    {
+      "file": "icloud-privacy.html",
+      "reason": "Apple Page Not Found; replaced with official support article102651."
+    },
+    {
+      "file": "nta-books.html",
+      "reason": "Maintenance notice, not the statutory retention source."
+    }
+  ]
+}

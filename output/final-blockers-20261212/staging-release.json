@@ -1,0 +1,11 @@
+{
+  "deployment_id": "dpl_87DrFyieR8k755CPxfo6VAuRK8d5",
+  "url": "https://welmes-kzhcnsu8a-welmes0001-8815s-projects.vercel.app",
+  "alias": "https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app",
+  "custom_environment": "staging",
+  "project_ref": "zkzxrpfmoskwhitkaudu",
+  "app_patch": "product-fix.patch",
+  "app_file_sha256": "dc5e60cf4a4dfdbb4952d2c2b01f50c2a2ebaefa0000da52aa95f07ea9169f3b",
+  "built_before_legal_fact_draft_updates": true,
+  "no_production_deployment": true
+}

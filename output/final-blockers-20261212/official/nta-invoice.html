@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="ja">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="/css/style.wysiwyg.css">
+<link rel="stylesheet" href="/css/style.tableconverter.css">
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/style_print.css">
+<script src="/js/jquery-3.3.1.min.js"></script>
+<script src="/js/jquery_cookie.js"></script>
+<script src="/js/jquery.swView.js"></script>
+<script src="/js/jquery.zoomsigh-launch.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/common.js"></script>
+<style type="text/css">
+.regno-search-detail_textbox {
+	margin-top: 10px;
+	display: flex;
+}
+
+.regno-search-detail_textline_text {
+	font-size: 1rem;
+}
+
+.top_printBtn_wrapper {
+	margin-right: 30px;
+	margin-left: auto;
+}
+
+.regno-search-detail_container {
+	margin-bottom: 20px;
+}
+
+.containerItem {
+	border-bottom: dotted 4px #EAEAEA;
+}
+
+.regno-search-detail_container .containerItem:last-child {
+	border: none;
+}
+
+.itemlabel {
+	padding: 10px 0;
+	color: #0078c0;
+	font-size: 1rem;
+	font-weight: bold;
+}
+
+.itemdata {
+	display: block;
+	padding: 5px 0;
+	font-size: 1.75rem;
+	font-weight: bold;
+	word-break: break-all;
+	word-wrap: break-word;
+}
+
+.itemdata span {
+	display: inline-block;
+	font-size: 1.75rem;
+	font-weight: bold;
+	word-break: break-all;
+	word-wrap: break-word;
+}
+
+.title_itemdata {
+	word-break: break-all;
+	word-wrap: break-word;
+}
+
+.torokubango_container {
+	border-bottom: none;
+}
+
+.houjinsite_container {
+	border: none;
+	margin-bottom: 10px;
+}
+
+.houjinsite {
+	padding: 10px;
+	border: solid 2px #F5F5F5;
+}
+
+.houjinBtn {
+	margin: 10px 20px;
+}
+
+.nmTsuushou_label {
+	border-top: dotted 4px #EAEAEA;
+}
+
+.latestdate {
+	padding-bottom: 10px;
+	font-size: 1.125rem;
+	font-weight: normal;
+	border-bottom: none;
+}
+
+.historyInfo {
+	display: flex;
+}
+
+.historyInfo span {
+	display: block;
+	font-size: 1.5rem;
+	flex: 1;
+}
+
+.historyInfo span:last-child {
+	font-size: 1rem;
+	text-align: right;
+	font-weight: normal;
+	padding-top: 5px;
+}
+
+.historyInfo_dl {
+	display: table;
+	width: 100%;
+	padding: 3px 3px;
+	border-bottom: solid 1px #0078c0;
+}
+
+.historyInfo_dl dt {
+	display: table-cell;
+	vertical-align: middle;
+	padding: 10px 20px 10px 0;
+	width: 10rem;
+}
+
+.historyInfo_dl dd {
+	display: table-cell;
+	vertical-align: middle;
+	padding: 15px 10px;
+}
+
+.historyInfo_dl dt span {
+	display: block;
+	font-weight: bold;
+}
+
+.historyNumber {
+	padding-left: 25px;
+	color: #666666;
+	font-size: 1.5rem;
+}
+
+.new {
+	padding-left: 40px;
+	font-size: 1.125rem;
+}
+
+.historyInfo_dl dd span {
+	display: inline-block;
+	font-size: 1.125rem;
+}
+
+.historyInfo_separator {
+	display: inline-block;
+	width: 1.125rem;
+	height: 15px;
+	position: relative;
+}
+
+.historyInfo_separator img {
+	width: 3px;
+	height: 3px;
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	-webkit-transform: translate(-50%, -50%);
+	-ms-transform: translate(-50%, -50%);
+}
+
+.historyInfo_label {
+	padding-right: 20px;
+}
+
+.HisMoreBtn_wrapper {
+	width: 100%;
+	padding-top: 20px;
+	text-align: center;
+}
+
+.HisMoreBtn_wrapper button {
+	font-weight: normal;
+	width: 21rem;
+	height: 3rem;
+}
+
+.SendMailBtn_wrapper, .SendMailBtn {
+	display: none;
+}
+
+.regno-search-detail_wrapper {
+	width: 100%;
+	position: relative;
+	padding-bottom: 20px;
+	margin-bottom: 20px;
+}
+
+.bottom_printBtn {
+	position: absolute;
+	right: 0;
+	bottom: -60px;
+}
+
+.pdl20 {
+	padding-left: 20px;
+}
+
+.sp_external_notice_label {
+	display: none;
+}
+
+.pc_external_notice_label {
+	display: block;
+	padding: 5px 12px;
+}
+
+@media only screen and ( max-width : 768px) {
+	.regno-search-detail_textbox {
+		display: block;
+	}
+	.top_printBtn_wrapper, .bottom_printBtn {
+		display: none;
+	}
+	.regno-search-detail_container {
+		display: flex;
+		flex-direction: row;
+		-ms-flex-direction: row;
+		flex-flow: row wrap;
+		-webkit-flex-flow: row wrap;
+	}
+	.containerItem {
+		width: 100%;
+		border: none;
+		order: 100;
+	}
+	.itemlabel {
+		padding-bottom: 0;
+	}
+	.itemdata {
+		font-size: 1rem;
+		font-weight: normal;
+		padding-top:0;
+	}
+	.itemdata span {
+		display: inline-block;
+		font-size: 1rem;
+		font-weight: normal;
+		padding-top:0;
+	}
+	.torokubango_container .itemlabel {
+		width: auto;
+	}
+	.nmTsuushou_label {
+		border-top: none;
+	}
+	.sp_torokubango_data {
+		font-size: 1.375rem;
+	}
+	.sp_torokubango_data span {
+		font-size: 1.375rem;
+	}
+	.sp_nmTsuushou_data {
+		font-size: 1.5rem;
+	}
+	.sp_nmKana_data {
+		font-size: 1.125rem;
+	}
+	.historyInfo span:last-child {
+		display: none;
+	}
+	.historyInfo_dl {
+		display: block;
+		padding: 3px 3px 10px 3px;
+		border-top: 2px solid #005FAE;
+		border-bottom: none;
+		position: relative;
+	}
+	.historyInfo_dl dt {
+		display: block;
+		width: 100%;
+		padding-top: 0;
+	}
+	.historyInfo_dl .historyInfo_last_dt {
+		padding: 0;
+	}
+	.historyNumber {
+		position: absolute;
+		background-color: #FFFFFF;
+		top: -1rem;
+		left: 0;
+		width: 70px;
+		color: #005FAE;
+		text-align: left;
+		padding-left: 0;
+	}
+	.new {
+		padding: 10px 0px 0px 0px;
+	}
+	.new span {
+		position: absolute;
+		top: 1.1rem;
+		left: 0;
+	}
+	.historyInfo_dl dd {
+		flex-direction: row;
+		-ms-flex-direction: row;
+		padding-left: 0;
+		padding-top: 0;
+	}
+	.historyInfo_dl dd .historyInfo_separator {
+		display: none;
+	}
+	.historyInfo_dl dd span {
+		display: block;
+	}
+	.HisMoreBtn_wrapper {
+		padding-top: 10px;
+	}
+	.HisMoreBtn_wrapper button {
+		width: 100%;
+	}
+	.SendMailBtn_wrapper {
+		display: block;
+		padding: 10px 0;
+	}
+	.SendMailBtn {
+		display: inline-block;
+		width: 100%;
+	}
+	.regno-search-detail_wrapper {
+		border-bottom: none;
+	}
+	
+	.sp_external_notice_label {
+		display: block;
+		padding: 5px 12px;
+	}
+	.pc_external_notice_label {
+		display: none;
+	}
+	
+	h1 {
+		font-size: 1.5rem;
+	}
+	h2, .historyInfo span {
+		font-size: 1.25rem;
+	}
+	.houjinsite p span, .sp_external_notice_label p span,
+	.historyNumber, .historyInfo_dl dd span, .new span {
+		font-size: 1rem;
+	}
+}
+
+@media print {
+	body {
+		width: 100% !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		font-size: 100% !important;
+		overflow: visible;
+		line-height: 1.6;
+	}
+	header {
+		position: relative;
+	}
+	header .logo {
+		margin-top: 0;
+	}
+	.dispDateTime {
+		display: block !important;
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		margin-left: 400px;
+		line-height: 1.4;
+	}
+	.historyInfo_separator img {
+		display: none;
+	}
+	.dispDateTime span {
+		font-size: 0.90rem;
+	}
+	.regno-search-detail_textbox, .item2, .bottom_printBtn,
+		.regno-search-detail_link_wrapper, .HisMoreBtn_wrapper {
+		display: none !important;
+	}
+	.regno-search-detail_wrapper {
+		padding-bottom: 0;
+		margin-bottom: 0;
+	}
+	.historyInfo_print {
+		display: block !important;
+	}
+}
+</style>
+
+
+<script type="text/javascript">
+	const SEARCH_EVENT_NAME = 'regno-search';
+	window.addEventListener('load', function() {
+		var ref = document.referrer;
+
+		if (ref.length === 0 || (ref.indexOf(SEARCH_EVENT_NAME) === -1)) {
+			document.getElementById('historybacklink').style.display = 'none';
+		}
+
+		var defaultTitle = document.title;
+		var titleNm = 'エラー情報';
+		document.title = titleNm + '｜' + defaultTitle;
+
+		var btnShowHisMore = document.getElementById('showHisMore');
+		var btnSendMail = document.getElementById('sendMail');
+		if (btnShowHisMore !== null) {
+			btnShowHisMore.addEventListener('click', function() {
+				setDispHistoryRow(this);
+			}, false);
+		}
+		if (btnSendMail !== null) {
+			btnSendMail.addEventListener('click', function() {
+				doActionLink('mailto:?body=', location.href);
+			}, false);
+		}
+
+		var dateTime = '';
+		editLabel(dateTime, 'dateTimeLbl');
+	}, false);
+
+	var showHistryRowNo = 5;
+	function setDispHistoryRow(btnElem) {
+		var endRowNo = document.getElementById('historyEndRowNo').value;
+		var rowElem = null;
+		for (var i = 0; i < 5; i++) {
+			showHistryRowNo++;
+			rowElem = document.getElementById('historyRowNo' + showHistryRowNo);
+			rowElem.style.display = '';
+			if (parseInt(endRowNo) <= showHistryRowNo) {
+				btnElem.style.display = 'none';
+				break;
+			}
+		}
+	}
+</script>
+<title>国税庁インボイス制度適格請求書発行事業者公表サイト</title>
+</head>
+<body id="body">
+	<div id="basebg">
+		<div id="baseall">
+			        <noscript>            <p class="jsmessage">                このサイトではJavascript機能をOnにしてご利用ください。            </p>        </noscript>        <div id="blockskip">            <a href="#contents">このページの本文へ移動</a>        </div>        <header role="banner">            <div class="header_wrapper">                <div class="logo">                    <a href="/index.html"><img class="sp-none" src="/images/pc_sitelogo.png" alt="国税庁 インボイス制度適格請求書発行事業者公表サイト" width="420" height="47">                    <img class="pc-none" src="/images/sp_sitelogo.png" alt="国税庁 インボイス制度適格請求書発行事業者公表サイト スマートフォン版" width="266" height="62"></a>                </div>                <div class="head_menu">                    <ul class="head_link">                        <li><a href="#contents">本文へ</a></li>                        <li><a href="/sitemap.html">サイトマップ</a></li>                    </ul>                    <dl class="head_fontSize_menu">                        <dt>文字サイズ</dt>                        <dd>                            <ul class="head_fontsize_list">                                <li id="font_l"><a href="#" class="icon_fontsize_plus">大きく</a></li>                                <li id="font_m"><a href="#">元に戻す</a></li>                                <li id="font_s"><a href="#" class="icon_fontsize_minus">小さく</a></li>                            </ul>                        </dd>                    </dl>                </div>                <div class="hamburger-menu">                    <button class="button-container hamburgerBtn" type="button">                        <span class="menu-trigger">                            <span></span>                            <span></span>                            <span></span>                        </span>                        <span class="button_text">メニュー</span>                    </button>                </div>                <div id="dateTimeLbl" class="dispDateTime" style="display:none;"></div>            </div>        </header>        <nav class="global_nav" role="navigation">            <ul class="nav_menu pc_show">                <li class="nav_item">                    <a href="/index.html" id="gNav_home_btn" class="gNav_btn current_always"><span>ホーム<br>(登録番号を検索)</span></a>                </li>                <li class="nav_item">                    <a href="/news/index.html" role="button" class="gNav_btn icon_gNav" tabindex="0" id="gNav_oshirase_btn" aria-controls="gNav_oshirase_region" aria-expanded="false"><span>お知らせ</span></a>                    <div role="region" class="sub_nav" id="gNav_oshirase_region" aria-hidden="true" aria-labelledby="gNav_oshirase_btn">                        <ul class="sub_nav_group">                            <li class="sub_nav_link icon_arrowrright_subNav sub_nav_group_link"><a href="/news/index.html"><span>お知らせ</span></a></li>                        </ul>                    </div>                </li>                <li class="nav_item">                    <a href="/aboutweb/index.html" role="button" class="gNav_btn icon_gNav" tabindex="0" id="gNav_torokubango_btn" aria-controls="gNav_torokubango_region" aria-expanded="false"><span>ご利用ガイド</span></a>                    <div role="region" class="sub_nav" id="gNav_torokubango_region" aria-hidden="true" aria-labelledby="gNav_torokubango_btn">                        <ul class="sub_nav_group">                            <li class="sub_nav_link icon_arrowrright_subNav sub_nav_group_link"><a href="/aboutweb/index.html"><span>ご利用ガイド</span></a></li>                        </ul>                    </div>                </li>                <li class="nav_item">                    <a href="/download/index.html" role="button" class="gNav_btn icon_gNav" tabindex="0" id="gNav_download_btn" aria-controls="gNav_download_region" aria-expanded="false"><span>ダウンロード<br>Web-API</span></a>                    <div role="region" class="sub_nav" id="gNav_download_region" aria-hidden="true" aria-labelledby="gNav_download_btn">                        <ul class="sub_nav_group">                            <li class="sub_nav_link icon_arrowrright_subNav sub_nav_group_link"><a href="/download/index.html"><span>公表情報ダウンロード</span></a></li>                            <li class="sub_nav_link icon_arrowrright_subNav"><a href="/web-api/index.html"><span>適格請求書発行事業者<br>公表システムWeb-API<br>機能</span></a></li>                        </ul>                    </div>                </li>                <li class="nav_item"><a href="/about-toroku/index.html" role="button" class="gNav_btn icon_gNav" tabindex="0" id="gNav_tetsuduki_btn" aria-controls="gNav_tetsuduki_region" aria-expanded="false"><span>登録番号とは</span></a>                    <div role="region" class="sub_nav" id="gNav_tetsuduki_region" aria-hidden="true" aria-labelledby="gNav_tetsuduki_btn">                        <ul class="sub_nav_group">                            <li class="sub_nav_link icon_arrowrright_subNav sub_nav_group_link"><a href="/about-toroku/index.html"><span>登録番号とは</span></a></li>                            <li class="sub_nav_link icon_arrowrright_subNav"><a href="/about-toroku/touroku_no_info.html"><span>登録番号に関する情報</span></a></li>                        </ul>                    </div>                </li>                <li class="nav_item">                    <a href="/faq/index.html" role="button" class="gNav_btn icon_gNav" tabindex="0" id="gNav_FAQ_btn" aria-controls="gNav_FAQ_region" aria-expanded="false"><span>よくある質問</span></a>                    <div role="region" class="sub_nav" id="gNav_FAQ_region" aria-hidden="true" aria-labelledby="gNav_FAQ_btn">                        <ul class="sub_nav_group">                            <li class="sub_nav_link icon_arrowrright_subNav sub_nav_group_link"><a href="/faq/index.html"><span>よくある質問</span></a></li>                        </ul>                    </div>                </li>            </ul>            <ul class="nav_menu sp_show">                <li class="nav_item">                    <a href="/index.html" id="gNav_home_btn_sp" class="gNav_btn current_always"><span>ホーム<br>(登録番号を検索)</span></a>                </li>                <li class="nav_item">                    <a href="/about-toroku/index.html" role="button" class="gNav_btn icon_gNav" tabindex="0" id="gNav_tetsuduki_btn_sp"><span>登録番号とは</span></a>                </li>                <li class="nav_item">                    <a href="/faq/index.html" role="button" class="gNav_btn icon_gNav" tabindex="0" id="gNav_FAQ_btn_sp"><span>よくある質問</span></a>                </li>                <li class="nav_item">                    <a href="/aboutweb/index.html" role="button" class="gNav_btn icon_gNav" tabindex="0" id="gNav_torokubango_btn_sp"><span>ご利用ガイド</span></a>                </li>                <li class="nav_item">                    <a href="/news/index.html" role="button" class="gNav_btn icon_gNav" tabindex="0" id="gNav_oshirase_btn_sp"><span>お知らせ</span></a>                </li>            </ul>        </nav>
+			
+			
+				
+			
+			<nav aria-label="現在位置" class="pankuzu-bg">
+				<div class="pankuzu">
+					<ol class="clearfix">
+						<li><a href="/index.html">ホーム</a></li>
+						<li class="pk-thispage">エラー情報</li>
+					</ol>
+				</div>
+			</nav>
+			<div class="wrap" id="contents">
+				<main role="main" class="main_breadcrumb_none">
+					<div class="main_inner">
+						
+						
+							<h1>
+								エラー情報
+							</h1>
+							<div class="err_box">
+								<div class="err_msg text_big">
+									<p>メッセージ</p>
+								</div>
+								<ul>
+									
+										<li>検索対象の登録番号は存在しません。内容をお確かめのうえ、入力してください。</li>
+									
+								</ul>
+							</div>
+						
+						<div class="regno-search-detail_wrapper">
+							
+							
+						</div>
+						<div class="regno-search-detail_link_wrapper">
+							<div>
+								<a class="pageBackLink" href="/index.html">ホームに戻る</a>
+							</div>
+							<div id="historybacklink">
+								<a class="pageBackLink" href="#"
+									onclick="history.back();return false;">検索結果一覧に戻る</a>
+							</div>
+						</div>
+					</div>
+				</main>
+			</div>
+			            <div class="pageTop_fixed">                <a href="#basebg" class="icon_thispagetop2">ページの先頭へ戻る</a>            </div>            <div class="foot_menu_all">                <div class="foot_menu_wp">                    <div class="foot_menu_in">                        <p><a href="/index.html">ホーム</a></p>                        <div class="open_menu">                        </div>                    </div>                    <div class="foot_menu_in">                        <p><a href="/about-toroku/index.html">登録番号とは</a></p>                        <div class="open_menu">                            <ul>                                <li><a href="/about-toroku/touroku_no_info.html">登録番号に関する情報</a></li>                            </ul>                        </div>                    </div>                    <div class="foot_menu_in">                        <p><a href="/download/index.html">公表情報ダウンロード</a></p>                        <div class="open_menu">                            <ul>                                <li><a href="/download/zenken">全件ダウンロード</a></li>                                <li><a href="/download/sabun">差分ダウンロード</a></li>                            </ul>                        </div>                    </div>                    <div class="foot_menu_in">                        <p><a href="/web-api/index.html">Web-API</a></p>                        <div class="open_menu">                            <ul>                                <li><a href="/web-api/riyou_kiyaku.html">Web-API利用規約</a></li>                                <li><a href="/web-api/pre-reg">アプリケーションID発行届出</a></li>                                <li><a href="/web-api/pre-change">アプリケーションID登録情報変更届出</a></li>                                <li><a href="/web-api/pre-stop">アプリケーションID停止届出</a></li>                                <li><a href="/web-api/web-api-download.html">Web-API仕様書ダウンロード</a></li>                                <li><a href="/web-api/contact">Web-APIお問い合わせ</a></li>                            </ul>                        </div>                    </div>                    <div class="foot_menu_in">                        <p><a href="/aboutweb/index.html">ご利用ガイド</a></p>                        <p><a href="/faq/index.html">よくある質問</a></p>                        <p><a href="/news/index.html">お知らせ</a></p>                        <div class="open_menu">                        </div>                    </div>                </div>            </div>            <div class="foot_link">                <div class="foot_link_wrapper">                    <ul class="foot_link_menu pc_show">                        <li><a href="/aboutweb/index.html">ご利用ガイド</a></li>                        <li><a href="/contact">ご意見・ご要望</a></li>                        <li><a href="/terms-of-use.html">利用規約</a></li>                        <li><a href="/link.html">関連リンク</a></li>                        <li><a href="/privacy-policy.html">個人情報保護方針</a></li>                        <li><a href="/aboutweb/disclosure.html">情報公開</a></li>                        <li><a href="/aboutweb/privacy.html">個人情報保護</a></li>                        <li><a href="/accessibility/index.html">ウェブアクセシビリティ</a></li>                        <li><a href="https://www.nta.go.jp/">国税庁（法人番号7000012050002）</a></li>                        <li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice.htm">インボイス制度</a></li>                    </ul>                    <ul class="foot_link_menu sp_show">                        <li><a href="/aboutweb/index.html">ご利用ガイド</a></li>                        <li><a href="/terms-of-use.html">利用規約</a></li>                        <li><a href="/link.html">関連リンク</a></li>                        <li><a href="/privacy-policy.html">個人情報保護方針</a></li>                        <li><a href="/aboutweb/disclosure.html">情報公開</a></li>                        <li><a href="/aboutweb/privacy.html">個人情報保護</a></li>                        <li><a href="/accessibility/index.html">ウェブアクセシビリティ</a></li>                        <li><a href="/sitemap.html">サイトマップ</a></li>                    </ul>                </div>            </div>            <div class="top_requestLink_sp">                <div class="top_requestLink_sp_wrapper">                    <ul class="top_requestLink_list">                        <li><a href="/contact">ご意見・ご要望</a></li>                    </ul>                </div>            </div>            <div class="switch_display">                <div class="switch_display_wrapper">                    <p>表示：</p>                    <ul class="switch_display_links">                        <li><a href="javascript:void(0)" id="swSp">スマートフォン版</a></li>                        <li><a href="javascript:void(0)" id="swPc" class="btnAcv">PC版</a></li>                    </ul>                </div>            </div>            <footer class="copyright">                <div class="copyright_wrapper">                    <p class="copyright_text pc_show">                        <small>(c)2021国税庁（法人番号7000012050002）インボイス制度</small>                    </p>                    <p class="copyright_text sp_show">                        <small><a href="https://www.nta.go.jp/">(c)2021国税庁（法人番号7000012050002）</a><br>                        <a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice.htm">インボイス制度</a></small>                    </p>                </div>            </footer>
+		</div>
+	</div>
+</body>
+</html>

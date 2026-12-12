@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-12T00:00:36.368Z",
+  "preflight": "publishable Auth/REST and secret Auth admin passed",
+  "vercel": [
+    {
+      "id": "8lu5v9rsMoMP4gEs",
+      "key": "VITE_SUPABASE_ANON_KEY",
+      "customEnvironment": "staging"
+    },
+    {
+      "id": "AUZqahL2nmVJ4pqd",
+      "key": "SUPABASE_SERVICE_ROLE_KEY",
+      "customEnvironment": "staging"
+    }
+  ],
+  "github_secret": "WELMES_STAGING_ANON_KEY replaced only",
+  "local_envs": [
+    "/private/tmp/welmes-security-production-private/staging-before.env",
+    "/private/tmp/welmes-lifetime-rc-private/staging.env"
+  ],
+  "vault": "affiliate_staging_anon_key updated",
+  "new_api_keys_created": false,
+  "production_mutated": false
+}

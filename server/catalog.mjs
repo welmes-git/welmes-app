@@ -246,10 +246,19 @@ export function loadPublicCatalogPage(query, options = {}) {
 
 async function loadPublicProductFromSource(id, options = {}) {
   if (!Number.isSafeInteger(Number(id)) || Number(id) <= 0) return null;
+  // Both projections share one deadline. A missing fallback row does not prove
+  // that the live product is missing (in particular for newer/Staging products).
+  options = {...options, signal: options.signal || AbortSignal.timeout(3000)};
+  const fallback = async error => {
+    if (!canUsePublicSnapshot(error)) throw error;
+    const saved = await loadCachedPublicProduct(id);
+    if (!saved) throw error;
+    return saved;
+  };
   const light=PUBLIC_CATALOG_FIELDS.filter(key=>!['name_i18n','description','description_i18n'].includes(key)).join(',')+',seo_content_hash';
   const params = new URLSearchParams({ select: light, id: `eq.${Number(id)}`, limit: '1' });
   let rows;
-  try{rows=await queryPublic(params.toString(), options);}catch(error){if(canUsePublicSnapshot(error))return loadCachedPublicProduct(id);throw error;}
+  try{rows=await queryPublic(params.toString(), options);}catch(error){return fallback(error);}
   if(!rows[0])return null;
   if(rows[0].seo_content_hash){
     const saved=await cachedPublicContent(id).catch(()=>null);
@@ -257,7 +266,7 @@ async function loadPublicProductFromSource(id, options = {}) {
   }
   if(Object.hasOwn(rows[0],'description_i18n')||Object.hasOwn(rows[0],'description'))return publicRowToProduct(rows[0]);
   const full = new URLSearchParams({ select: PUBLIC_COLUMNS, id: `eq.${Number(id)}`, limit: '1' });
-  try{rows=await queryPublic(full.toString(),options);}catch(error){if(canUsePublicSnapshot(error))return loadCachedPublicProduct(id);throw error;}
+  try{rows=await queryPublic(full.toString(),options);}catch(error){return fallback(error);}
   return rows[0] ? publicRowToProduct(rows[0]) : null;
 }
 

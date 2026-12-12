@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-12T00:05:51.210Z",
+  "probes": [
+    {
+      "name": "public_health",
+      "status": 200,
+      "healthy": true
+    },
+    {
+      "name": "worker_no_secret",
+      "status": 401,
+      "code": "UNAUTHORIZED"
+    },
+    {
+      "name": "worker_apikey",
+      "status": 200,
+      "healthy": true
+    },
+    {
+      "name": "worker_existing_watchdog_header",
+      "status": 200,
+      "healthy": true
+    },
+    {
+      "name": "unsigned_paypal_rejected",
+      "status": 401,
+      "code": "INVALID_SIGNATURE"
+    },
+    {
+      "name": "new_user_session",
+      "status": 200
+    },
+    {
+      "name": "new_user_rpc",
+      "status": 200
+    }
+  ],
+  "new_session_alg": "ES256",
+  "kid": "fce59c82-1fce-4190-bf1a-af128ea27b69"
+}

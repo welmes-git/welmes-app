@@ -1,0 +1,40 @@
+PAGE 1
+Supabase Subprocessors  
+As of October 12, 2026 
+ 
+Company Country Description of Processing 
+Supabase, Inc.  United States  Provision of support services 
+Supabase Pte. Ltd. Singapore Provision of support services in marketplace related 
+activities 
+ActiveCampaign, LLC (d/b/a Postmark)  United States  Communication with Authorized Users in connection 
+with provision of the Services and support 
+Amazon Web Services, Inc  United States  Provision of hosting services 
+Braintrust Data, Inc  United States Provision of monitoring and tracing 
+Clay Labs, Inc  United States  Provision of customer insight services 
+Clazar, Inc  United States  Provision of marketplace services 
+Cloudflare, Inc  United States  Provision of hosting services and CDN 
+ConfigCat Korlátolt Felelősségű 
+Társaság 
+Hungary  Feature flagging and configuration management 
+FrontApp, Inc  United States  Communication with Authorized Users in connection 
+with provision of the Services and support 
+Functional Software, Inc (d/b/a Sentry)  United States  Error monitoring and tracing 
+GitHub, Inc  United States  Authorized User account authentication 
+Google, LLC  United States  Provision of hosting services 
+Hex Technologies, Inc  United States  Provision of data analytics services 
+HubSpot, Inc  United States  Communication with Authorized Users in connection 
+with provision of the Services and support 
+PAGE 2
+Latacora, LLC  United States  Managed security service provider 
+Notion Labs, Inc  United States  Communication with Authorized Users in connection 
+with provision of the Services and support 
+OpenAI, LLC  United States  Provision of natural language processing and 
+generation services 
+Slack Technologies, LLC  United States  Communication with Authorized Users in connection 
+with provision of the Services and support 
+Sublime Security Inc  United States  Email security 
+Upstash, Inc  United States  Provision of serverless data hosting services 
+Vercel, Inc  United States  Provision of hosting services 
+ 
+ 
+ 

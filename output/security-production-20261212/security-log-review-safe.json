@@ -1,0 +1,116 @@
+{
+  "at": "2026-12-12T00:13:14.083Z",
+  "scope": "Available 24-hour window on Free plan; aggregate34,695 gateway requests, latest1000 per source detailed sample. Platform org Audit Logs not included in Free plan. Does not prove absence of misuse outside logs.",
+  "gateway_requests": 34695,
+  "statuses": {
+    "200": 34285,
+    "204": 303,
+    "206": 5,
+    "302": 10,
+    "303": 1,
+    "400": 2,
+    "401": 81,
+    "403": 4,
+    "500": 4
+  },
+  "auth_error_groups": [
+    {
+      "count": 1,
+      "path": "/admin/users",
+      "status": 403,
+      "error_code": "bad_jwt",
+      "time": "2026-12-12T00:05:20Z",
+      "error": "token signature is invalid: signing method HS256 is invalid"
+    },
+    {
+      "count": 1,
+      "path": "/admin/users",
+      "status": 403,
+      "error_code": "bad_jwt",
+      "time": "2026-12-12T00:05:20Z",
+      "error": "token signature is invalid: signing method HS256 is invalid"
+    },
+    {
+      "count": 1,
+      "path": "/admin/generate_link",
+      "status": 500,
+      "error_code": "unexpected_failure",
+      "time": "2026-12-11T15:17:48Z",
+      "error": "error finding user: sql: Scan error on column index 3, name \"confirmation_token\": converting NULL to string is unsupported"
+    },
+    {
+      "count": 1,
+      "path": "/user",
+      "status": 403,
+      "error_code": "bad_jwt",
+      "time": "2026-12-12T00:05:20Z",
+      "error": "token signature is invalid: signing method HS256 is invalid"
+    },
+    {
+      "count": 1,
+      "path": "/admin/users",
+      "status": 401,
+      "error_code": "no_authorization",
+      "time": "2026-12-12T00:04:32Z",
+      "error": "401: This endpoint requires a valid Bearer token"
+    },
+    {
+      "count": 1,
+      "path": "/callback",
+      "time": "2026-12-11T03:27:56Z",
+      "error": "access_denied: "
+    },
+    {
+      "count": 1,
+      "path": "/admin/generate_link",
+      "status": 500,
+      "error_code": "unexpected_failure",
+      "time": "2026-12-12T00:02:41Z",
+      "error": "failed to close prepared statement: ERROR: current transaction is aborted, commands ignored until end of transaction block (SQLSTATE 25P02): ERROR: duplicate key value violates unique constraint \"users_email_partial_key\" (SQLSTATE 23505)"
+    },
+    {
+      "count": 1,
+      "path": "/admin/generate_link",
+      "status": 500,
+      "error_code": "unexpected_failure",
+      "time": "2026-12-11T15:16:52Z",
+      "error": "error finding user: sql: Scan error on column index 3, name \"confirmation_token\": converting NULL to string is unsupported"
+    },
+    {
+      "count": 1,
+      "path": "/admin/generate_link",
+      "status": 500,
+      "error_code": "unexpected_failure",
+      "time": "2026-12-12T00:03:09Z",
+      "error": "failed to close prepared statement: ERROR: current transaction is aborted, commands ignored until end of transaction block (SQLSTATE 25P02): ERROR: duplicate key value violates unique constraint \"users_email_partial_key\" (SQLSTATE 23505)"
+    },
+    {
+      "count": 1,
+      "path": "/callback",
+      "time": "2026-12-11T03:02:17Z",
+      "error": "access_denied: "
+    },
+    {
+      "count": 1,
+      "path": "/user",
+      "status": 403,
+      "error_code": "bad_jwt",
+      "time": "2026-12-12T00:05:20Z",
+      "error": "token signature is invalid: signing method HS256 is invalid"
+    }
+  ],
+  "observed_sources": [
+    "operator network Japan",
+    "Supabase AWS Japan/France/UK",
+    "Vercel Japan/USA",
+    "Supabase internal metrics Singapore"
+  ],
+  "findings": "No confirmed malicious access found; latest sampled non-operator requests match worker/health/catalog/fx/internal metrics paths. IP country is network geolocation, not a staff employment/access-country attestation.",
+  "sensitive_logging": {
+    "gateway": "IP,location,user agent,JWT subjects/session ids,20-character API key prefixes and hashes exist. No complete secret/API key/JWT found in four1000-row detailed samples.",
+    "local": "Exposed retired Staging HS256 value found twice in one local Codex transcript; redacted, original sealed AES-256-GCM. No exact secret in release docs/evidence.",
+    "hosted": "No supported history redaction API; token cryptographically rejected at Auth/Data/Storage. Provider log retention left unchanged."
+  },
+  "data_integrity": "22ledger/JPY5780/hash458b7e6a62f2b988731d5b936a6a67d9/4referrals preserved",
+  "policy": "Do not publish raw provider logs or IP/identity/session data; summaries only"
+}

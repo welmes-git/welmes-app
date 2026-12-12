@@ -1,0 +1,234 @@
+{
+  "at": "2026-12-12T00:09:54.397Z",
+  "zkzxrpfmoskwhitkaudu": {
+    "cron": [
+      {
+        "jobid": 4,
+        "status": "succeeded",
+        "end_time": "2026-12-12T00:07:00.106724+00:00",
+        "start_time": "2026-12-12T00:07:00.085256+00:00"
+      },
+      {
+        "jobid": 3,
+        "status": "succeeded",
+        "end_time": "2026-12-12T00:05:00.218597+00:00",
+        "start_time": "2026-12-12T00:05:00.194079+00:00"
+      },
+      {
+        "jobid": 4,
+        "status": "succeeded",
+        "end_time": "2026-12-12T00:02:00.141726+00:00",
+        "start_time": "2026-12-12T00:02:00.11085+00:00"
+      },
+      {
+        "jobid": 3,
+        "status": "succeeded",
+        "end_time": "2026-12-12T00:00:00.151495+00:00",
+        "start_time": "2026-12-12T00:00:00.125613+00:00"
+      },
+      {
+        "jobid": 4,
+        "status": "succeeded",
+        "end_time": "2026-12-11T23:57:00.10676+00:00",
+        "start_time": "2026-12-11T23:57:00.087431+00:00"
+      },
+      {
+        "jobid": 3,
+        "status": "succeeded",
+        "end_time": "2026-12-11T23:55:00.108823+00:00",
+        "start_time": "2026-12-11T23:55:00.089299+00:00"
+      },
+      {
+        "jobid": 4,
+        "status": "succeeded",
+        "end_time": "2026-12-11T23:52:00.267435+00:00",
+        "start_time": "2026-12-11T23:52:00.192957+00:00"
+      },
+      {
+        "jobid": 3,
+        "status": "succeeded",
+        "end_time": "2026-12-11T23:50:00.10293+00:00",
+        "start_time": "2026-12-11T23:50:00.089434+00:00"
+      }
+    ],
+    "flags": {
+      "id": true,
+      "updated_at": "2026-12-11T17:10:34.09805+00:00",
+      "policy_version": "pilot-1",
+      "program_public": false,
+      "applications_open": false,
+      "campaigns_enabled": false,
+      "attribution_enabled": false,
+      "settlement_currency": "JPY",
+      "settlement_timezone": "Asia/Tokyo",
+      "cross_device_enabled": false,
+      "minimum_payout_minor": 1000,
+      "link_creation_enabled": false,
+      "default_direct_rate_bps": 100,
+      "payout_requests_enabled": false,
+      "attribution_window_hours": 24,
+      "invitation_links_enabled": false,
+      "default_indirect_rate_bps": 100,
+      "direct_commission_enabled": false,
+      "lifetime_policy_started_at": "2026-12-10T15:49:13.443705+00:00",
+      "commission_return_hold_days": null,
+      "indirect_commission_enabled": false,
+      "lifetime_acquisition_enabled": false,
+      "b2b_quote_attribution_enabled": false,
+      "international_payouts_enabled": false
+    },
+    "ledger": {
+      "net": 5780,
+      "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+      "rows": 22
+    },
+    "worker": {
+      "due_count": 0,
+      "observed_at": "2026-12-12T00:09:55.298742+00:00",
+      "oldest_due_at": null,
+      "exhausted_count": 0,
+      "last_success_at": "2026-12-12T00:05:03.705042+00:00",
+      "batch_mismatch_count": 0,
+      "consecutive_failures": 0
+    },
+    "integrity": {
+      "failed_payouts": 0,
+      "stalled_payouts": 0,
+      "missing_accruals": 0,
+      "duplicate_accruals": 0,
+      "unprocessed_webhooks": 0,
+      "refund_net_mismatches": 0,
+      "paid_ledger_mismatches": 0,
+      "pending_verified_referrals": 0
+    },
+    "referrals": 4,
+    "postgrest_pool": 3
+  },
+  "thookpcnwjbtjoiyzesh": {
+    "cron": [
+      {
+        "jobid": 5,
+        "status": "succeeded",
+        "end_time": "2026-12-12T00:09:00.216832+00:00",
+        "start_time": "2026-12-12T00:09:00.155491+00:00"
+      },
+      {
+        "jobid": 1,
+        "status": "succeeded",
+        "end_time": "2026-12-12T00:09:00.208377+00:00",
+        "start_time": "2026-12-12T00:09:00.15145+00:00"
+      },
+      {
+        "jobid": 5,
+        "status": "succeeded",
+        "end_time": "2026-12-12T00:08:00.252032+00:00",
+        "start_time": "2026-12-12T00:08:00.194913+00:00"
+      },
+      {
+        "jobid": 1,
+        "status": "succeeded",
+        "end_time": "2026-12-12T00:08:00.257967+00:00",
+        "start_time": "2026-12-12T00:08:00.193236+00:00"
+      },
+      {
+        "jobid": 1,
+        "status": "succeeded",
+        "end_time": "2026-12-12T00:07:00.448416+00:00",
+        "start_time": "2026-12-12T00:07:00.400422+00:00"
+      },
+      {
+        "jobid": 8,
+        "status": "succeeded",
+        "end_time": "2026-12-12T00:07:00.441952+00:00",
+        "start_time": "2026-12-12T00:07:00.398968+00:00"
+      },
+      {
+        "jobid": 5,
+        "status": "succeeded",
+        "end_time": "2026-12-12T00:07:00.445887+00:00",
+        "start_time": "2026-12-12T00:07:00.395425+00:00"
+      },
+      {
+        "jobid": 5,
+        "status": "succeeded",
+        "end_time": "2026-12-12T00:06:00.340374+00:00",
+        "start_time": "2026-12-12T00:06:00.297343+00:00"
+      }
+    ],
+    "flags": {
+      "id": true,
+      "updated_at": "2026-12-09T16:16:55.928786+00:00",
+      "policy_version": "pilot-1",
+      "program_public": false,
+      "applications_open": false,
+      "campaigns_enabled": false,
+      "attribution_enabled": false,
+      "settlement_currency": "JPY",
+      "settlement_timezone": "Asia/Tokyo",
+      "cross_device_enabled": false,
+      "minimum_payout_minor": 1000,
+      "link_creation_enabled": false,
+      "default_direct_rate_bps": 200,
+      "payout_requests_enabled": false,
+      "attribution_window_hours": 24,
+      "invitation_links_enabled": false,
+      "default_indirect_rate_bps": 100,
+      "direct_commission_enabled": false,
+      "lifetime_policy_started_at": null,
+      "commission_return_hold_days": null,
+      "indirect_commission_enabled": false,
+      "lifetime_acquisition_enabled": false,
+      "b2b_quote_attribution_enabled": false,
+      "international_payouts_enabled": false
+    },
+    "ledger": {
+      "net": null,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e",
+      "rows": 0
+    },
+    "worker": {
+      "due_count": 0,
+      "observed_at": "2026-12-12T00:09:56.209599+00:00",
+      "oldest_due_at": null,
+      "exhausted_count": 0,
+      "last_success_at": "2026-12-12T00:05:02.06454+00:00",
+      "batch_mismatch_count": 0,
+      "consecutive_failures": 0
+    },
+    "integrity": {
+      "failed_payouts": 0,
+      "stalled_payouts": 0,
+      "missing_accruals": 0,
+      "duplicate_accruals": 0,
+      "unprocessed_webhooks": 0,
+      "refund_net_mismatches": 0,
+      "paid_ledger_mismatches": 0,
+      "pending_verified_referrals": 0
+    },
+    "referrals": 0,
+    "postgrest_pool": null
+  },
+  "github_watchdog": [
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-11T11:59:19Z",
+      "databaseId": 48778123011,
+      "headSha": "6209b220c5db796ff3777634d15d5d2813dce353",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-11T11:56:50Z",
+      "databaseId": 48777756907,
+      "headSha": "6209b220c5db796ff3777634d15d5d2813dce353",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-11T11:55:30Z",
+      "databaseId": 48777559009,
+      "headSha": "6209b220c5db796ff3777634d15d5d2813dce353",
+      "status": "completed"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "observed_at": "2026-12-12T00:15:30.514413+00:00",
+  "browser": {
+    "initial_extension_error": "The browser access host is unavailable",
+    "fallback": "Chrome DevTools explicitly requested by user; existing signed-in profile reused"
+  },
+  "supabase": {
+    "organization": "WELMES",
+    "account": "welmes0001@gmail.com",
+    "plan": "Free",
+    "billing_partner": null,
+    "payment_method_type": "none",
+    "usage_billing_enabled": false,
+    "supplier_on_actual_invoice": "Supabase Pte. Ltd.",
+    "invoice": {
+      "number": "GXLXDP-00004",
+      "date": "2026-09-16",
+      "amount_usd": 0,
+      "bill_to": "WELMES / welmes0001@gmail.com",
+      "corporate_number_and_address_present": false,
+      "sha256": "91dd4953224af77f704b9a11ff422560d67d2d21af7f158ef77ad6baf63497f7"
+    },
+    "dpa_dashboard": "DPA incorporated in ToS automatically for all organizations; no separate signed DPA needed. Previously signed DPAs remain binding.",
+    "dpa_url": "https://supabase.com/legal/customer-resources/data-processing-addendum",
+    "corporate_assignment": "Current public ToS14(g) requires prior written Supabase consent. Changing org/billing display is not evidence of assignment.",
+    "billing_edit": "Official billing FAQ allows future-invoice billing details changes; past invoices cannot be regenerated. Current Free dashboard billing address controls did not load usable inputs.",
+    "members": [
+      {
+        "email": "welmes0001@gmail.com",
+        "role": "Owner"
+      }
+    ],
+    "assistant_data_sharing": "Disabled",
+    "audit_logs": "Not available on Free/Pro; no upgrade purchased",
+    "quota": {
+      "cycle": "2026-11-16 to 2026-12-16",
+      "status": "grace_period_over since2026-10-11; current service probes healthy",
+      "egress_gb": 3.853,
+      "egress_limit_gb": 5,
+      "database_gb": 0.393,
+      "database_limit_gb": 0.5,
+      "log_ingestion_gb": 1.506,
+      "log_ingestion_limit_gb": 1,
+      "log_note": "UI says log-ingestion billing starts after separate grace period in early2027; do not infer current402 from151%log usage."
+    }
+  },
+  "resend": {
+    "team": "welmes0001",
+    "member": "welmes0001@gmail.com",
+    "role": "Admin",
+    "joined": "2026-06-18",
+    "transactional_plan": "Free",
+    "monthly_limit": 3000,
+    "daily_limit": 100,
+    "billing_email": "welmes0001@gmail.com",
+    "billing_name": "welmes0001",
+    "saved_billing_country": "not set; address widget defaults USA",
+    "billing_address": "empty",
+    "tax_id": "empty",
+    "payment_methods": 0,
+    "invoices": 0,
+    "mfa": "one member has not enabled MFA; unchanged",
+    "documents_dpa": "Supplier-signed DPA; dashboard states fully executed once you sign up.",
+    "signed_dpa_url": "https://resend.com/static/documents/resend-dpa-signed.pdf",
+    "signed_dpa_sha256": "f028a0d8c49850dca8ca2959ecd6e853095c55017bf72395567b787dd44c42ef",
+    "supplier": "Plus Five Five, Inc.",
+    "supplier_signature": {
+      "name": "Zeno Rocha Bueno Netto",
+      "title": "CEO",
+      "date": "2026-01-14",
+      "customer_signature": "blank reference block; legal effect described as agreement acceptance"
+    },
+    "soc2": "Dashboard provides2025-02-01 to2026-02-01SOC2 report and bridge letter through2026-11-17; report describes US headquarters and additional worldwide team members. Does not enumerate all support access countries.",
+    "corporate_change": "Team name and billing name/address/TaxID editable separately; no evidence these legally novate pre-incorporation Customer. Supplier confirmation/legal agreement required for Customer identity. No agreement accepted."
+  },
+  "apple": {
+    "local_backup_path": "iCloud Drive/Welmes/Backups/2026-12-11/lifetime-predeployment",
+    "metadata": "Welmes folder, Backups folder, dated subfolder, DB and Storage encrypted files uploaded=true, shared=false",
+    "web": "Not signed in; Apple ID/password/passkey required. No session reset.",
+    "retention": "Existing dated2026-12-05/09/11archives observed; no automatic deletion/retention rule verified. iCloud Drive sync is not a timed backup-retention policy.",
+    "adp_country_support": "ADP, physical storage/support country and account-sharing access not confirmed"
+  },
+  "accounting": {
+    "service": "Money Forward Cloud Accounting",
+    "business": "Welmes株式会社",
+    "business_id": "7038-4598",
+    "administrator": "金居大太郎",
+    "user": "welmes0001@gmail.com",
+    "mail_date": "2026-11-22",
+    "mail_id": "1a2019e8abfd9fb5",
+    "evidence": "Actual registration/invitation email, not a marketing inference. Existing Chrome MoneyForward account selector successfully signs in.",
+    "blocker": "Cloud portal requires explicit acceptance of terms, privacy handling and electronic settlement agency disclosures. Stopped before上記に同意して利用を開始.",
+    "actual_documents_and_access": "Actual attachments/CloudBox records, user roles, retention, external accountant access countries not yet visible; cannot certify affiliate tax/payout original repository from invitation alone."
+  },
+  "legal_or_cost_changes": {
+    "new_paid_contract": false,
+    "account_cancellation": false,
+    "data_transfer": false,
+    "legal_acceptance": false,
+    "corporate_assignment": false
+  }
+}

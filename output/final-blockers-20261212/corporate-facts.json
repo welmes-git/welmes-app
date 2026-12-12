@@ -1,0 +1,49 @@
+{
+  "verified_at": "2026-12-11T16:07:34.738782+00:00",
+  "official_name": "Ｗｅｌｍｅｓ株式会社",
+  "normalized_name": "Welmes株式会社",
+  "corporate_number": "4010401202702",
+  "company_registry_number": "0104-01-202702",
+  "registered_address": "東京都港区西新橋３丁目４－４オープンレジデンシア虎ノ門５０２",
+  "nta_last_updated": "2026-10-20",
+  "nta_designated_at": "2026-10-20",
+  "incorporated_at_registry": "2026-10-02",
+  "registry_certificate_issued": "2026-10-19",
+  "capital_jpy_registry": 500000,
+  "representative_directors_registry": [
+    "金居大太郎",
+    "金旻奎"
+  ],
+  "registry_source": "/Users/kimmingyu/Downloads/Welmes株式会社/Welmes株式会社_履歴事項全部証明書.pdf",
+  "registry_sha256": "608cf0775e4a7ac9c7428af4fe6786341f4dc1167a4dddaac43b26b8097ad94d",
+  "registry_pages_visually_reviewed": [
+    1,
+    2
+  ],
+  "nta_url": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=4010401202702",
+  "nta_invoice_query": {
+    "number_tested": "T4010401202702",
+    "url": "https://www.invoice-kohyo.nta.go.jp/regno-search/detail?selRegNo=4010401202702",
+    "result": "検索対象の登録番号は存在しません。内容をお確かめのうえ、入力してください。",
+    "conclusion": "No matching public record returned; do not assert qualified invoice registration or determine tax liability from this result."
+  },
+  "billing_cross_check": {
+    "supplier": "Vercel Inc.",
+    "invoice": "SJWZ8FEE-0003",
+    "issued": "2026-12-05",
+    "service_period": "2026-12-05..2027-01-04",
+    "plan": "Pro",
+    "invoice_total_usd": 22,
+    "billed_customer": "welmes0001-8815's projects",
+    "billed_corporate_number": "4010401202702",
+    "billed_address_matches": true,
+    "evidence": "Gmail message1a248aa891e3a717; Invoice-SJWZ8FEE-0003.pdf",
+    "limits": "Supplier invoice confirms current account billing match, not a separately executed customer-named DPA."
+  },
+  "limits": [
+    "Registry copy is October19, matched to latest NTA record retrieved now.",
+    "No separate Korean business registration is asserted.",
+    "Registry purposes do not establish licenses for regulated business.",
+    "No personal residential addresses copied into public evidence."
+  ]
+}

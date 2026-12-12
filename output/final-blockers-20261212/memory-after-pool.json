@@ -1,0 +1,11 @@
+{
+  "node_load1": 0.14,
+  "node_memory_MemAvailable_bytes": 168517632.0,
+  "node_memory_SwapFree_bytes": 728219648.0,
+  "node_load5": 0.18,
+  "node_load15": 0.27,
+  "node_vmstat_pswpin": 27018828.0,
+  "node_vmstat_pswpout": 18262908.0,
+  "node_memory_MemTotal_bytes": 426192896.0,
+  "node_vmstat_pgmajfault": 48801673.0
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "evidence": {
+      "clearances": {
+        "rows": 0,
+        "tax_ref_nonempty": 0,
+        "payout_ref_nonempty": 0
+      },
+      "payout_evidence": {
+        "rows": 0,
+        "reference_nonempty": 0
+      },
+      "unused_touch_rows": 0,
+      "retention_function": "CREATE OR REPLACE FUNCTION public.purge_traffic_analytics()\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nbegin delete from public.traffic_sessions where started_at<now()-interval '90 days';delete from public.search_console_imports where created_at<now()-interval '180 days';delete from public.traffic_ingest_limits where minute<now()-interval '2 days';end $function$\n",
+      "unused_intent_rows": 0,
+      "retention_last_runs": [
+        {
+          "end": "2026-12-10T17:15:00.259329+00:00",
+          "start": "2026-12-10T17:15:00.168912+00:00",
+          "status": "succeeded"
+        },
+        {
+          "end": "2026-12-09T17:15:00.332832+00:00",
+          "start": "2026-12-09T17:15:00.241013+00:00",
+          "status": "succeeded"
+        },
+        {
+          "end": "2026-12-08T17:15:00.3071+00:00",
+          "start": "2026-12-08T17:15:00.253068+00:00",
+          "status": "succeeded"
+        }
+      ]
+    }
+  }
+]

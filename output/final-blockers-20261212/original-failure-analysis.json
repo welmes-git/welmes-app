@@ -1,0 +1,31 @@
+{
+  "original_run": "../lifetime-rc-20261210/final-business-hosted-capacity.json",
+  "requests": 3497,
+  "errors": 35,
+  "statuses": {
+    "200": 3462,
+    "404": 33
+  },
+  "network_errors": 2,
+  "error_rate": 0.010008578781812983,
+  "old_db_max_connections_observed": 24,
+  "old_db_connection_limit": 60,
+  "old_max_active": 4,
+  "old_max_lock_waiters": 0,
+  "root_causes": {
+    "false_404": "An eligible upstream timeout/gateway failure falls back to a public snapshot; a newer/synthetic product absent there becomes null. runtime treats null as live absence and emits cacheable404. Coalesced refresh makes concurrent requests share the false negative; CDN amplifies it for60s.",
+    "request_timeout": "Source reads each allowed10s, equal to capacity client10s deadline; sequential light/full projections can exceed one request budget. Separate Supabase RPC tail latency observed on actual gateway, not removed as test noise.",
+    "coldstart": "All11logged original404invocations hot; memory563/2048MiB; no OOM or function error code.",
+    "database": "Primary-key query actual0.7ms. No max_connections exhaustion/lock waits/deadlocks; resource pressure/REST queue investigated separately."
+  },
+  "fixture_verdict": "Valid live Staging product990992; missing from shipped snapshot is representative of newer products. No fixture/request exclusion or status acceptance change.",
+  "changes": [
+    "One3sbudget across product light/full requests",
+    "Missing snapshot fallback rethrows upstream error; bounded L1 stale fallback or no-store503 instead of cacheable404",
+    "Staging PostgREST pool capped3 after measured free-instance memory/swap pressure"
+  ],
+  "limits": [
+    "Original per-request provider DB trace was not retained in old report; exact upstream infrastructure trigger cannot be retrospectively proved.",
+    "A successful response on Supabase does not cancel a client10stimeout; counted errors are preserved."
+  ]
+}

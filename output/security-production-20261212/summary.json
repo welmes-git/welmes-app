@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-12-12T00:15:30.514413+00:00",
+  "production_commit": "6e5e1da589df7c545e81a00eeaab7af87149de5a",
+  "production_deployment": "dpl_9vhCpqVE9AQQYTU1PLmNJ82c6o1w",
+  "production_diff": [
+    "server/catalog.mjs",
+    "tests/ssr-catalog-performance.test.mjs"
+  ],
+  "staging_deployment": "dpl_2pXL4v2LGqUsETWSEaMZa6fhfuxE",
+  "staging_security_contained": true,
+  "permanent_key_deletion_not_before": "2027-01-11T00:04:32.494Z",
+  "regression_reused": 713,
+  "focused_reused": 29,
+  "load_reused": 12000,
+  "production_smoke_pass": true,
+  "feature_flags_off": true,
+  "launch": "NO GO: independent approval, expert review, actual Customer identity/retention and financial evidence controls outstanding"
+}

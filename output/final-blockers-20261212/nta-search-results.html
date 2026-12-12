@@ -1,0 +1,872 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- ヘッダー -->
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, initial-scale=0.5">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>検索結果一覧｜国税庁法人番号公表サイト</title>
+<meta name="description" content="法人の商号及び所在地などから検索した結果の一覧です。法人の商号又は名称、本店又は主たる事務所の所在地及び法人番号が確認できます。">
+<meta name="keywords" content="検索結果一覧,国税庁法人番号公表サイト">
+<link rel="shortcut icon" href="/favicon.ico">
+<!-- CSS -->
+<link rel="stylesheet" href="/pc/common/css/reset.css" media="screen, print">
+<link rel="stylesheet" href="/pc/common/css/style.css" media="screen, print">
+<link rel="stylesheet" href="/pc/common/css/jquery-ui.min.css" media="screen, print">
+<link rel="stylesheet" href="/pc/common/css/overwrite_PC.css" media="screen, print">
+<link rel="stylesheet" href="/pc/common/css/print.css" media="print">
+<link href="https://www.houjin-bangou.nta.go.jp/kensaku-kekka.html" rel="canonical" />
+<!-- JS -->
+<script src="/pc/common/js/jquery-3.6.0.min.js"></script>
+<script src="/pc/common/js/jquery-ui.min.js"></script>
+<script src="/pc/common/js/jquery.cookie.js"></script>
+<script src="/pc/common/js/jquery-accessibleMegaMenu.js"></script>
+<!--[if lt IE 9]>
+<script src="/pc/common/js/html5shiv-printshiv.min.js"></script>
+<script src="/pc/common/js/selectivizr-min.js"></script>
+<![endif]-->
+<script src="/pc/common/js/common.js"></script>
+<script src="/pc/common/js/jquery.json.min.js"></script>
+<script type="text/javascript">
+	window.rsConf = { general: { syncContainer: 'font' , usePost: true },
+	settings: { textselection: 'border-bottom: none; background-color: #eee;' } };
+</script>
+<script src="//cdn1.readspeaker.com/script/14033/webReader/webReader.js?pids=wr&amp;forceAdapter=ioshtml5&amp;disable=translation,lookup" type="text/javascript"></script>
+
+</head>
+ <!--/*/**/*/-->
+<body>
+<div id="pageTop" class="wrapper">
+<noscript><p class="jsAlrt">このサイトではJavascript機能をOnにしてご利用ください。</p></noscript>
+<div id="blockskip"><a href="#contents">ページの本文へ</a></div>
+
+<header role="banner">
+	<p class="logo">
+
+<a href="/"><img src="/pc/images/head-logo.gif" alt="社会保障・税番号制度 国税庁法人番号公表サイト" width="330" height="50"></a>
+
+	</p>
+	<div class="headMenu">
+		<ul class="headLink">
+			<li>
+				<div id="readspeaker_button1" class="rs_skip rsbtn rs_preserve">
+					<a href="//app-as.readspeaker.com/cgi-bin/rsent?customerid=14033&amp;lang=ja_jp&amp;readid=contents&amp;url=" title="音声で読み上げる" rel="nofollow" class="rsbtn_play" accesskey="L">
+						<span class="rsbtn_left rsimg rspart">
+							<span class="rsbtn_text">
+								<span>読み上げる</span>
+							</span>
+						</span>
+						<span class="rsbtn_right rsimg rsplay rspart"></span>
+					</a>
+				</div>
+			</li>
+			<li lang="en"><a href="#" onclick="return changeLang();">English</a></li>
+			<li><a href="/sitemap/">サイトマップ(Site Map)</a></li>
+		</ul>
+		<dl class="fontSize">
+			<dt><img src="/pc/images/head-font-title.gif" width="62" height="22" alt="文字サイズ"></dt>
+			<dd>
+				<ul id="fontsize">
+					<li id="font_l"><a href="javascript:void(0);"><img src="/pc/images/head-font-large.gif" width="76" height="22" alt="大きく"></a></li>
+					<li id="font_m"><a href="javascript:void(0);"><img src="/pc/images/head-font-basis.gif" width="76" height="22" alt="元に戻す"></a></li>
+					<li id="font_s"><a href="javascript:void(0);"><img src="/pc/images/head-font-small.gif" width="76" height="22" alt="小さく"></a></li>
+				</ul>
+			</dd>
+		</dl>
+	</div>
+	<p class="dateTime"></p>
+</header>
+<nav class="gNav" role="navigation">
+	<ul class="nav-menu">
+		<li class="nav-item">
+			<a href="/" class="current"><img src="/pc/images/gnav-home2.gif" width="140" height="70" alt="ホーム(法人番号を検索)"></a>
+		</li>
+		<li class="nav-item">
+			<a href="/oshirase/"><img src="/pc/images/gnav-news2.gif" width="136" height="70" alt="お知らせ"></a>
+			<div class="sub-nav">
+				<ul class="sub-nav-group">
+					<li><a href="/oshirase/">お知らせ一覧</a></li>
+				</ul>
+			</div>
+		</li>
+		<li class="nav-item">
+			<a href="/setsumei/"><img src="/pc/images/gnav-about2.gif" width="136" height="70" alt="法人番号とは"></a>
+			<div class="sub-nav">
+				<ul class="sub-nav-group">
+					<li><a href="/setsumei/">法人番号とは</a></li>
+					<li><a href="/setsumei/rikatsuyoshokai/">法人番号の利活用</a></li>
+					<li><a href="/setsumei/eigoshokai/">英語版webページのご紹介</a></li>
+					<li><a href="/setsumei/pamphlet/">各種資料のご紹介</a></li>
+					<li><a href="/setsumei/houjin-bangou_joho/">法人番号に関する情報</a></li>
+				</ul>
+			</div>
+		</li>
+		<li class="nav-item">
+			<a href="/download/"><img src="/pc/images/gnav-download2.gif" width="136" height="70" alt="ダウンロード/Web-API"></a>
+			<div class="sub-nav">
+				<ul class="sub-nav-group">
+					<li><a href="/download/">基本３情報ダウンロード</a></li>
+					<li><a href="/webapi/">法人番号システム Web-API</a></li>
+				</ul>
+			</div>
+		</li>
+		<li class="nav-item">
+			<a href="/eigotouroku/"><img src="/pc/images/gnav-eigotouroku2.gif" width="152" height="70" alt="英語表記の登録"></a>
+			<div class="sub-nav">
+				<ul class="sub-nav-group">
+					<li><a href="/eigotouroku/">英語表記の登録</a></li>
+				</ul>
+		  </div>
+		</li>
+		<li class="nav-item">
+			<a href="/tetsuzuki/"><img src="/pc/images/gnav-procedure2.gif" width="136" height="70" alt="各種手続"></a>
+			<div class="sub-nav">
+				<ul class="sub-nav-group">
+					<li><a href="/tetsuzuki/">各種手続</a></li>
+					<li><a href="/tetsuzuki/sitei/">法人番号の指定を受けるための届出</a></li>
+					<li><a href="/tetsuzuki/henko/">名称・所在地等の変更の届出</a></li>
+					<li><a href="/tetsuzuki/doi-kakunin/">法人番号等の公表同意</a></li>
+					<li><a href="/tetsuzuki/doi-tekkai/">公表同意の撤回</a></li>
+				</ul>
+			</div>
+		</li>
+		<li class="nav-item">
+			<a href="/shitsumon/"><img src="/pc/images/gnav-faq2.gif" width="136" height="70" alt="よくある質問"></a>
+			<div class="sub-nav">
+				<ul class="sub-nav-group">
+					<li><a href="/shitsumon/">よくある質問</a></li>
+					<li><a href="/shitsumon/category.html?selCategoryId=00000">法人番号の指定</a></li>
+					<li><a href="/shitsumon/category.html?selCategoryId=00002">法人番号の通知</a></li>
+					<li><a href="/shitsumon/category.html?selCategoryId=00003">法人番号の公表</a></li>
+					<li><a href="/shitsumon/category.html?selCategoryId=00004">フリガナの公表</a></li>
+					<li><a href="/shitsumon/category.html?selCategoryId=00005">Web-API</a></li>
+				</ul>
+			</div>
+		</li>
+	</ul>
+</nav>
+
+
+
+
+    <script type="text/javascript">
+
+        
+        var FLG_ON = "1";
+
+        
+        var FLG_OFF = "0";
+
+        
+        var DEFAULT_PAGE_NO = 1;
+
+        
+        function clickViewNumAnc(num) {
+            $("#viewNumAnc").val(num);
+            $("#viewPageNo").val(DEFAULT_PAGE_NO);
+            $("#searchFlg").val(FLG_OFF);
+            $("#appForm")[0].reset();
+            return doAction("/kensaku-kekka.html");
+        }
+
+        
+        function clickPageLink() {
+            $("#viewPageNo").val($("#specifiedPageNumber_kjscr0201010m1Table").val());
+            $("#searchFlg").val(FLG_OFF);
+            $("#appForm")[0].reset();
+            return doAction("/kensaku-kekka.html");
+        }
+
+        
+        function clickShBtn() {
+            var DEFAULT_VIEW_NUM = 10;
+            $("#viewNumAnc").val(DEFAULT_VIEW_NUM);
+            $("#viewPageNo").val(DEFAULT_PAGE_NO);
+            $("#searchFlg").val(FLG_ON);
+            return doAction("/kensaku-kekka.html");
+        }
+
+        
+        function doAjaxAction(path, jsonData, event) {
+
+            
+            var xhr = $.ajax({
+                type : "POST",
+                url : path + "?event=" + event,
+                contentType : "application/json",
+                data : jsonData,
+                dataType : "json",
+            });
+            return xhr;
+        }
+
+        
+        function convertFormToJson(formId) {
+            var form = $("#" + formId);
+            var param = {};
+            var houzinKd = new Array();
+
+            
+            $(form.serializeArray()).each(function(i, v) {
+                if ("houzinKdCkbx" == v.name) {
+                    houzinKd.push(this.value);
+                } else {
+                    param[v.name] = v.value;
+                }
+            });
+            param["houzinKdCkbx"] = houzinKd;
+
+            
+            var data = $.toJSON(param);
+            return data;
+        }
+
+        
+        function executeSelectChangeAjaxAction(formId, path, targetId, targetData, event) {
+            if (!lockAjax()) {
+                return;
+            }
+            var selectedValue = $("#addr_pref").val();
+
+            
+            var data = convertFormToJson(formId);
+
+            var selecter = "#" + targetId;
+
+            
+            var jqXHR = doAjaxAction(path, data, event);
+
+            
+            jqXHR.done(function(data, textStatus, jqXHR) {
+
+                
+                $(selecter).children().remove();
+                $(selecter).trigger("focus");
+                $("#addr_pref").trigger("focus");
+
+                if (data[targetData].length != 0) {
+                    $.each(data[targetData], function(key, kkcode) {
+
+                        
+                        $(selecter).append($("<option>",{
+                            value : kkcode.code,
+                            text  : kkcode.name
+                        }));
+                    });
+                }
+            }).always(function(data, textStatus, returnedObject) {
+                $("#addr_pref").val(selectedValue);
+                unlockAjax();
+            });
+        }
+
+        
+        function clickMInfAnc(houzinNo) {
+            return doAction("/henkorireki-johoto.html?selHouzinNo=" + houzinNo);
+        }
+
+        
+        function clickGaiziImg(id, alt) {
+            $("#dialog_image").attr("src", "/image?imageid=" + id);
+            $("#dialog_image").attr("alt", alt);
+            return false;
+        }
+
+        
+        $(function() {
+            if (0 != $("input[name=\"zipCdTxtf\"]").val().length) {
+                $('#houzinAddrShTypeRbtn2').prop('checked', true);
+                $('#tabBoxAddr').hide();
+                $('#tabBoxAddr').attr('aria-hidden', 'true');
+                $('#tabBoxZip').show();
+                $('#tabBoxZip').attr('aria-hidden', 'false');
+                $('#zip_num').attr('disabled', false).removeClass('formDisable')
+                $('.toggleBox01 dt a').removeClass('opened');
+                $('.toggleBox01 dt a').parent().next().hide();
+                $('.toggleBox01 dt a').text('丁目番地等の入力欄を開く');
+                $('#tyoumeSts').val(stsOff);
+            }
+        });
+
+    </script>
+    <form id="appForm" action="/kensaku-kekka.html" method="post"><div><input type="hidden" name="jp.go.nta.houjin_bangou.framework.web.common.CNSFWTokenProcessor.request.token" value="62a449b6-a507-4968-b764-c0b07ff4c67b"/></div>
+        <div class="breadcrumbs">
+            <p><a href="/">ホーム</a>&nbsp;&gt;&nbsp;検索結果一覧</p>
+        </div>
+        <div id="contents">
+            <main role="main">
+                <div class="box01 print01">
+                    <h1 class="head">検索結果一覧</h1>
+                    <div class="inBox09">
+                        
+                            <div class="inBox10">
+                                <dl class="srhCondition">
+                                    <dt><strong>検索条件：</strong></dt>
+                                    <dd>部分一致検索/Welmes/商号等五十音順（昇順）</dd>
+                                </dl>
+                            </div>
+                        
+                        
+                            <div class="inBox11">
+                                <p class="srhResult"><strong>1</strong>件&nbsp;見つかりました。</p>
+                                        <input id="viewNumAnc" name="viewNumAnc" type="hidden" value="10"/>
+                                <p class="srhNavi">表示件数<strong>10件</strong><a
+                                        href="#" onclick="return clickViewNumAnc(50);">50件</a><a
+                                        href="#" onclick="return clickViewNumAnc(100);">100件</a></p>
+                            </div>
+
+                            
+                                <div class="tbl01">
+                                    <table class="fixed normal">
+                                        <thead>
+                                            <tr>
+                                                <th class="w18" scope="col">法人番号</th>
+                                                <th class="w30" scope="col">商号又は名称</th>
+                                                <th class="w37" scope="col">所在地</th>
+                                                <th class="w16" scope="col">変更履歴情報等</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            
+                                                <tr>
+                                                    <th scope="row">
+                                                        4010401202702
+                                                        
+                                                    </th>
+                                                    <td>
+                                                        
+                                                        
+                                                            <div class="furigana">ウェルメス</div>
+                                                        
+                                                        Ｗｅｌｍｅｓ株式会社
+                                                        
+                                                    </td>
+                                                    <td>
+                                                        
+                                                            東京都港区西新橋３丁目４－４オープンレジデンシア虎ノ門５０２
+                                                        
+                                                        
+                                                        
+                                                    </td>
+                                                    <td>
+                                                        <div class="tblInfo">
+                                                            <div class="infolink">
+                                                                <a id="mInfAnc4010401202702" href="#"
+                                                                onclick="return clickMInfAnc('4010401202702');">履歴等</a>
+                                                            </div>
+                                                            <div class="infoicon">
+                                                                
+                                                                
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            
+                                        </tbody>
+                                    </table>
+                                </div>
+                            <div class="paginate"><ul><li><strong>1</strong></li></ul><p><strong>1</strong>件 ～ <strong>1</strong>件 (全<strong>1</strong>件)</p><input type="hidden" id="specifiedPageNumber_kjscr0201010m1Table" name="kjscr0201010m1Table.specifiedPageNumber" value="1"/><script type="text/javascript">function setSpecifiedPageNumber_kjscr0201010m1Table(num) { $('#specifiedPageNumber_kjscr0201010m1Table').val(num);}</script></div>
+                        
+                        
+                            
+                        
+                        <hr class="hr01 printNone">
+                        <p class="mb20 printNone">
+                            うまく検索できない場合は、<a href="/website/riyo-hoho/">ご利用方法について</a>又は、<a href="/shitsumon/">よくある質問</a>をご確認ください。
+                        </p>
+                        
+                    </div>
+                </div>
+
+                <div class="box01 printNone">
+                    <h2 class="head01">
+                        <img src="/common/images/head-ttl-alteration.jpg" width="324" height="44" alt="条件を変更して検索" />
+                    </h2>
+
+                    <div class="inBox08">
+                        <h3>
+                            <label for="corp_name">
+                                <img src="/common/images/ttl-other-name.gif" width="135" height="21" alt="商号又は名称" />
+                            </label>
+                        </h3>
+                        <div class="inputBox03">
+                            <p class="formStyle03">
+                                
+                                    <label for="houzinNmShTypeRbtn1" class="mr20 rs_preserve"><input type="radio" id="houzinNmShTypeRbtn1" name="houzinNmShTypeRbtn" value="2" checked="checked"/>部分一致検索</label>
+                                
+                                    <label for="houzinNmShTypeRbtn2" class="mr20 rs_preserve"><input type="radio" id="houzinNmShTypeRbtn2" name="houzinNmShTypeRbtn" value="1"/>前方一致検索</label>
+                                
+                            </p>
+                            <p class="formStyle03 mb10">
+                                <span>
+                                    <input id="corp_name" name="houzinNmTxtf" class="formStyle02" type="text" value="Welmes" placeholder="例：「株式会社○○」の場合は「○○」のみで検索してください。"/>
+                                </span>
+                                <span>
+                                    <label><input type="checkbox" id="corp_opt_kana" name="kanaCkbx" value="3" class="rs_preserve"/><input type="hidden" name="_kanaCkbx" value="on"/>読み仮名で検索（カタカナ）</label>
+                                    <label><input type="checkbox" id="corp_opt_fit" name="noconvCkbx" value="2" class="rs_preserve"/><input type="hidden" name="_noconvCkbx" value="on"/>入力した文字そのままで検索</label>
+                                </span>
+                            </p>
+                            <ol class="listBracket02 txtS mb00">
+    <li>
+        <span>（注）</span>条件を変更して英語表記で検索する場合は、お手数ですが、ホーム画面に戻り、「英語表記で検索」を選択して再検索をお願いします。
+    </li>
+</ol>
+
+                        </div>
+                    </div>
+
+                    <div class="inBox08">
+                        <h3>
+                            <img src="/common/images/ttl-other-addr.gif" width="68" height="21" alt="所在地" />
+                        </h3>
+                        <div class="inputBox03">
+                            <p>
+                                都道府県又は郵便番号を検索条件として指定することができます。
+                            </p>
+                            <div class="selectTab">
+                                <p class="tabMenu">
+                                    
+                                        <label for="houzinAddrShTypeRbtn1" class="mr20 rs_preserve"><input type="radio" id="houzinAddrShTypeRbtn1" name="houzinAddrShTypeRbtn" value="1" checked="checked"/>都道府県で検索</label>
+                                    
+                                        <label for="houzinAddrShTypeRbtn2" class="mr20 rs_preserve"><input type="radio" id="houzinAddrShTypeRbtn2" name="houzinAddrShTypeRbtn" value="2"/>郵便番号で検索</label>
+                                    
+                                </p>
+                                <div id="tabBoxAddr" class="inBox02 w100">
+                                    <div class="mb10 clearfix">
+                                        <div class="formAddr01 rs_preserve">
+                                            <h4>
+                                                <label for="addr_pref">
+                                                    都道府県
+                                                </label>
+                                            </h4>
+                                            <select id="addr_pref" name="prefectureLst" class="formStyle06" onchange="executeSelectChangeAjaxAction(this.form.id, &#39;/kensaku-kekka.html&#39;,
+                                                    &#39;addr_city&#39;, &#39;cityInfLst&#39;, &#39;select&#39;);">
+                                                <option value="" selected="selected">選択してください</option><option value="01">北海道</option><option value="02">青森県</option><option value="03">岩手県</option><option value="04">宮城県</option><option value="05">秋田県</option><option value="06">山形県</option><option value="07">福島県</option><option value="08">茨城県</option><option value="09">栃木県</option><option value="10">群馬県</option><option value="11">埼玉県</option><option value="12">千葉県</option><option value="13">東京都</option><option value="14">神奈川県</option><option value="15">新潟県</option><option value="16">富山県</option><option value="17">石川県</option><option value="18">福井県</option><option value="19">山梨県</option><option value="20">長野県</option><option value="21">岐阜県</option><option value="22">静岡県</option><option value="23">愛知県</option><option value="24">三重県</option><option value="25">滋賀県</option><option value="26">京都府</option><option value="27">大阪府</option><option value="28">兵庫県</option><option value="29">奈良県</option><option value="30">和歌山県</option><option value="31">鳥取県</option><option value="32">島根県</option><option value="33">岡山県</option><option value="34">広島県</option><option value="35">山口県</option><option value="36">徳島県</option><option value="37">香川県</option><option value="38">愛媛県</option><option value="39">高知県</option><option value="40">福岡県</option><option value="41">佐賀県</option><option value="42">長崎県</option><option value="43">熊本県</option><option value="44">大分県</option><option value="45">宮崎県</option><option value="46">鹿児島県</option><option value="47">沖縄県</option><option value="99">国外</option>
+                                            </select>
+                                        </div>
+                                        <div class="formAddr02 rs_preserve">
+                                            <h4>
+                                                <label for="addr_city">
+                                                    市区町村
+                                                </label>
+                                            </h4>
+                                            <select id="addr_city" name="cityLst" class="formStyle06">
+                                                <option value="" selected="selected">選択してください</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <dl class="toggleBox01">
+                                        <input id="tyoumeSts" name="houzinNoShTyoumeSts" type="hidden" value="0"/>
+                                        <dt>
+                                            <a href="javascript:void(0);" class="rs_preserve">
+                                                丁目番地等の入力欄を開く
+                                            </a>
+                                        </dt>
+                                        <dd>
+                                            <div class="formAddr03">
+                                                <h4>
+                                                    <label for="addr_town">
+                                                        丁目番地等
+                                                    </label>
+                                                </h4>
+                                                <div class="formAddr04">
+                                                    <input id="addr_town" name="tyoumeTxtf" class="formStyle02 w100 mb05" type="text" value="" placeholder="（注）さらに絞り込みたい場合に入力してください。"/>
+                                                    <p class="cap">
+                                                        入力例：霞が関３丁目１－１
+                                                    </p>
+                                                </div>
+                                                <ol class="listBracket02 txtS mb00">
+                                                    <li>
+                                                        <span>（注）</span>丁目番地等の検索に当たって、例えば「三丁目」を検索する場合には「三」を算用数字の「３」に、「１番１号」を検索する場合には「１番１号」を「１－１」に置き換えて入力してください。
+                                                    </li>
+                                                </ol>
+                                            </div>
+                                        </dd>
+                                    </dl>
+                                    <div class="formAddr05 mb00">
+                                        <ol class="listBracket02 txtS mb10">
+                                            <li>
+                                                <span>（注）</span>国外所在地で検索を行う場合は、「都道府県」の選択肢から「国外」を選択し、表示された「国外所在地」に入力してください。
+                                            </li>
+                                        </ol>
+                                        <div class="disabledBox01">
+                                            <h4>
+                                                <label for="addr_global">
+                                                    国外所在地
+                                                </label>
+                                            </h4>
+                                            <div class="formAddr04">
+                                                <input id="addr_global" name="kokugaiTxtf" class="formStyle02 w100 mb05" type="text" value=""/>
+                                                <p class="cap  mb00">
+                                                    入力例：アメリカ合衆国ワシントン州、中華人民共和国北京市
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="tabBoxZip">
+                                    <div class="inBox02">
+                                        <div class="formZip01">
+                                            <h4>
+                                                <label for="zip_num">
+                                                    郵便番号
+                                                </label>
+                                            </h4>
+                                            <p class="txtS mb00">
+                                                7桁 半角数字<br>ハイフン無し
+                                            </p>
+                                        </div>
+                                        <div class="formZip02">
+                                            <input id="zip_num" name="zipCdTxtf" class="formStyle02 w100 mb05" type="text" value="" maxlength="7"/>
+                                            <p class="cap">
+                                                入力例：1234567
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inBox08">
+                        <h3>
+                            <img src="/common/images/ttl-other-more.gif" width="130" height="18" alt="検索条件の設定" />
+                        </h3>
+                        <div class="inputBox03">
+                            <dl class="toggleBox02">
+                                <input id="otherSts" name="houzinNoShSonotaZyoukenSts" type="hidden" value=""/>
+                                <dt>
+                                    <a href="javascript:void(0);" class="rs_preserve">
+                                        法人種別などその他の条件を開く
+                                    </a>
+                                </dt>
+                                <dd>
+                                    <div class="inBox03">
+                                        <div class="formAddr08">
+                                            <h4>
+                                                法人種別
+                                                <br>
+                                                （複数選択可）
+                                            </h4>
+                                            <div class="formStyle05">
+                                                
+                                                    
+                                                    <label><input type="checkbox" id="corp_type01" name="houzinKdCkbx" value="1"/><input type="hidden" name="_houzinKdCkbx" value="on"/>国の機関</label>
+                                                
+                                                    
+                                                    <label><input type="checkbox" id="corp_type02" name="houzinKdCkbx" value="2"/><input type="hidden" name="_houzinKdCkbx" value="on"/>地方公共団体</label>
+                                                
+                                                    
+                                                    <label><input type="checkbox" id="corp_type03" name="houzinKdCkbx" value="3"/><input type="hidden" name="_houzinKdCkbx" value="on"/>株式会社</label>
+                                                
+                                                    
+                                                    <label><input type="checkbox" id="corp_type04" name="houzinKdCkbx" value="4"/><input type="hidden" name="_houzinKdCkbx" value="on"/>有限会社</label>
+                                                
+                                                    
+                                                    <label><input type="checkbox" id="corp_type05" name="houzinKdCkbx" value="5"/><input type="hidden" name="_houzinKdCkbx" value="on"/>合名・合資・合同会社</label>
+                                                
+                                                    
+                                                    <label><input type="checkbox" id="corp_type06" name="houzinKdCkbx" value="6"/><input type="hidden" name="_houzinKdCkbx" value="on"/>その他の設立登記法人</label>
+                                                
+                                                    
+                                                    <label><input type="checkbox" id="corp_type07" name="houzinKdCkbx" value="7"/><input type="hidden" name="_houzinKdCkbx" value="on"/>外国会社等</label>
+                                                
+                                                    
+                                                    <label><input type="checkbox" id="corp_type08" name="houzinKdCkbx" value="8"/><input type="hidden" name="_houzinKdCkbx" value="on"/>その他</label>
+                                                
+                                                <ol class="listBracket02 mb00">
+                                                    <li>
+                                                        <span>（注）</span>株式会社・有限会社のみの検索はできません。
+                                                    </li>
+                                                </ol>
+                                            </div>
+                                            <h4>
+                                                変更履歴
+                                            </h4>
+                                            <p class="formStyle05">
+                                                <label>
+                                                    <input type="checkbox" id="corp_changelog" name="historyCkbx" value="1"/><input type="hidden" name="_historyCkbx" value="on"/>公表以後の変更履歴を検索対象に含める
+                                                </label>
+                                            </p>
+                                            <h4>
+                                                検索対象除外
+                                            </h4>
+                                            <p class="formStyle05">
+                                                <label>
+                                                    <input type="checkbox" id="corp_invisible" name="hideCkbx" value="1"/><input type="hidden" name="_hideCkbx" value="on"/><span class="mr10">検索対象除外法人を検索対象に含める</span>（<a href="/website/riyo-hoho/hihyoji.html">検索対象除外法人とは</a>）
+                                                </label>
+                                            </p>
+                                            <h4>
+                                                登記の閉鎖等
+                                            </h4>
+                                            <p class="formStyle05">
+                                                <label>
+                                                    <input type="checkbox" id="corp_closing" name="closeCkbx" value="1"/><input type="hidden" name="_closeCkbx" value="on"/>登記記録の閉鎖等が生じた法人を検索対象に含める
+                                                </label>
+                                            </p>
+                                            <h4>
+                                                変更年月日
+                                            </h4>
+                                            <p class="formStyle05">
+                                                <label>
+                                                    <input type="checkbox" id="corp_changeTarget" name="chgYmdShTargetCkbx" value="2"/><input type="hidden" name="_chgYmdShTargetCkbx" value="on"/>法人番号指定年月日で検索する
+                                                </label>
+                                            </p>
+                                            <p class="formStyle05 mb05">
+                                                <select id="chgYmdEyFromLst" name="chgYmdEyFromLst" title="年を選択" class="formStyle06">
+                                                    <option value="000">年を選択</option><option value="R8">令和8年</option><option value="R7">令和7年</option><option value="R6">令和6年</option><option value="R5">令和5年</option><option value="R4">令和4年</option><option value="R3">令和3年</option><option value="R2">令和2年</option><option value="R1">令和元年</option><option value="H31">平成31年</option><option value="H30">平成30年</option><option value="H29">平成29年</option><option value="H28">平成28年</option><option value="H27">平成27年</option>
+                                                </select>
+                                                <select id="chgYmdMFromLst" name="chgYmdMFromLst" class="formStyle06" title="月を選択">
+                                                    <option value="00">月を選択</option>
+                                                    <option value="1">1月</option>
+                                                    <option value="2">2月</option>
+                                                    <option value="3">3月</option>
+                                                    <option value="4">4月</option>
+                                                    <option value="5">5月</option>
+                                                    <option value="6">6月</option>
+                                                    <option value="7">7月</option>
+                                                    <option value="8">8月</option>
+                                                    <option value="9">9月</option>
+                                                    <option value="10">10月</option>
+                                                    <option value="11">11月</option>
+                                                    <option value="12">12月</option>
+                                                </select>
+                                                <select id="chgYmdDFromLst" name="chgYmdDFromLst" class="formStyle06" title="日を選択">
+                                                    <option value="00">日を選択</option>
+                                                    <option value="1">1日</option>
+                                                    <option value="2">2日</option>
+                                                    <option value="3">3日</option>
+                                                    <option value="4">4日</option>
+                                                    <option value="5">5日</option>
+                                                    <option value="6">6日</option>
+                                                    <option value="7">7日</option>
+                                                    <option value="8">8日</option>
+                                                    <option value="9">9日</option>
+                                                    <option value="10">10日</option>
+                                                    <option value="11">11日</option>
+                                                    <option value="12">12日</option>
+                                                    <option value="13">13日</option>
+                                                    <option value="14">14日</option>
+                                                    <option value="15">15日</option>
+                                                    <option value="16">16日</option>
+                                                    <option value="17">17日</option>
+                                                    <option value="18">18日</option>
+                                                    <option value="19">19日</option>
+                                                    <option value="20">20日</option>
+                                                    <option value="21">21日</option>
+                                                    <option value="22">22日</option>
+                                                    <option value="23">23日</option>
+                                                    <option value="24">24日</option>
+                                                    <option value="25">25日</option>
+                                                    <option value="26">26日</option>
+                                                    <option value="27">27日</option>
+                                                    <option value="28">28日</option>
+                                                    <option value="29">29日</option>
+                                                    <option value="30">30日</option>
+                                                    <option value="31">31日</option>
+                                                </select>
+                                                から
+                                            </p>
+                                            <p class="formStyle05 mb00">
+                                                <select id="chgYmdEyToLst" name="chgYmdEyToLst" class="formStyle06" title="年を選択">
+                                                    <option value="000">年を選択</option><option value="R8">令和8年</option><option value="R7">令和7年</option><option value="R6">令和6年</option><option value="R5">令和5年</option><option value="R4">令和4年</option><option value="R3">令和3年</option><option value="R2">令和2年</option><option value="R1">令和元年</option><option value="H31">平成31年</option><option value="H30">平成30年</option><option value="H29">平成29年</option><option value="H28">平成28年</option><option value="H27">平成27年</option>
+                                                </select>
+                                                <select id="chgYmdMToLst" name="chgYmdMToLst" class="formStyle06" title="月を選択">
+                                                    <option value="00">月を選択</option>
+                                                    <option value="1">1月</option>
+                                                    <option value="2">2月</option>
+                                                    <option value="3">3月</option>
+                                                    <option value="4">4月</option>
+                                                    <option value="5">5月</option>
+                                                    <option value="6">6月</option>
+                                                    <option value="7">7月</option>
+                                                    <option value="8">8月</option>
+                                                    <option value="9">9月</option>
+                                                    <option value="10">10月</option>
+                                                    <option value="11">11月</option>
+                                                    <option value="12">12月</option>
+                                                </select>
+                                                <select id="chgYmdDToLst" name="chgYmdDToLst" class="formStyle06" title="日を選択">
+                                                    <option value="00">日を選択</option>
+                                                    <option value="1">1日</option>
+                                                    <option value="2">2日</option>
+                                                    <option value="3">3日</option>
+                                                    <option value="4">4日</option>
+                                                    <option value="5">5日</option>
+                                                    <option value="6">6日</option>
+                                                    <option value="7">7日</option>
+                                                    <option value="8">8日</option>
+                                                    <option value="9">9日</option>
+                                                    <option value="10">10日</option>
+                                                    <option value="11">11日</option>
+                                                    <option value="12">12日</option>
+                                                    <option value="13">13日</option>
+                                                    <option value="14">14日</option>
+                                                    <option value="15">15日</option>
+                                                    <option value="16">16日</option>
+                                                    <option value="17">17日</option>
+                                                    <option value="18">18日</option>
+                                                    <option value="19">19日</option>
+                                                    <option value="20">20日</option>
+                                                    <option value="21">21日</option>
+                                                    <option value="22">22日</option>
+                                                    <option value="23">23日</option>
+                                                    <option value="24">24日</option>
+                                                    <option value="25">25日</option>
+                                                    <option value="26">26日</option>
+                                                    <option value="27">27日</option>
+                                                    <option value="28">28日</option>
+                                                    <option value="29">29日</option>
+                                                    <option value="30">30日</option>
+                                                    <option value="31">31日</option>
+                                                </select>
+                                                まで
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="inBox04">
+                                        <div class="formAddr06">
+                                            <h4>
+                                                表示順序
+                                            </h4>
+                                            <p class="formStyle05 mb00">
+                                                
+                                                    <label><input type="radio" id="orderRbtn1" name="orderRbtn" value="1" checked="checked" class="order"/>商号等五十音順（昇順）</label>
+                                                
+                                                    <label><input type="radio" id="orderRbtn2" name="orderRbtn" value="2" class="order"/>商号等五十音順（降順）</label>
+                                                
+                                                    <label><input type="radio" id="orderRbtn3" name="orderRbtn" value="3" class="order"/>所在地順</label>
+                                                
+                                                    <label><input type="radio" id="orderRbtn4" name="orderRbtn" value="4" class="order"/>法人番号順</label>
+                                                
+                                            </p>
+                                        </div>
+                                    </div>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <div class="inBox07">
+                        <div class="formAddr07">
+                            <button type="submit" class="submitBtn01" onclick="return clickShBtn();">
+                                <img src="/common/images/btn-search01.png" width="90" height="50" alt="検索" />
+                            </button>
+                            <button type="button" class="clearBtn01 rs_preserve" id="clear_all">
+                                <img src="/common/images/btn-clear01.png" width="90" height="50" alt="クリア" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="dialog_gaiji">
+                    <div class="box06">
+                        <h1 class="mb00">
+                            <img src="" id="dialog_image" alt="外字イメージ" />
+                        </h1>
+                    </div>
+                </div>
+                <input id="viewPageNo" name="viewPageNo" type="hidden" value="0"/>
+                <input id="preSyousaiScreenId" name="preSyousaiScreenId" type="hidden" value="KJSCR0201010"/>
+                <input id="searchFlg" name="searchFlg" type="hidden" value="1"/>
+            </main>
+        </div>
+    </form>
+
+
+<div class="pageTop"><a href="#pageTop"><img src="/pc/images/foot-pagetop.png" alt="ページの先頭へ戻る" width="180" height="33"></a></div>
+
+<div class="footLink">
+	<div class="footNavi">
+		<div class="inner">
+			<ul>
+				<li><a href="/">ホーム</a>
+					<ul>
+						<li><a href="/matomete.html">まとめて検索</a></li>
+					</ul>
+				</li>
+			</ul>
+			<ul>
+				<li><a href="/setsumei/">法人番号とは</a>
+					<ul>
+						<li><a href="/setsumei/kuninokikanichiran.html">国の機関等一覧</a></li>
+						<li><a href="/setsumei/rikatsuyoshokai/">法人番号の利活用</a></li>
+						<li><a href="/setsumei/eigoshokai/">英語版webページのご紹介</a></li>
+						<li><a href="/setsumei/pamphlet/">各種資料のご紹介</a></li>
+						<li><a href="/setsumei/houjin-bangou_joho/">法人番号に関する情報</a></li>
+					</ul>
+				</li>
+			</ul>
+			<ul>
+				<li><a href="/download/">基本３情報ダウンロード</a>
+					<ul>
+						<li><a href="/download/zenken/">全件ダウンロード</a></li>
+						<li><a href="/download/sabun/">差分ダウンロード</a></li>
+					</ul>
+				</li>
+			</ul>
+			<ul>
+				<li><a href="/webapi/">Web-API</a>
+					<ul>
+						<li><a href="/webapi/riyokiyaku.html">Web-API利用規約</a></li>
+						<li><a href="/webapi/toiawase/">Web-APIお問い合わせ</a></li>
+					</ul>
+				</li>
+			</ul>
+			<ul>
+				<li><a href="/eigotouroku/">英語表記の登録</a>
+					<ul>
+						<li><a href="/eigotouroku/riyokiyaku.html">英語表記登録の利用規約</a></li>
+					</ul>
+				</li>
+				<li><a href="/tetsuzuki/">各種手続</a></li>
+				<li><a href="/shitsumon/">よくある質問</a></li>
+				<li class="mb30"><a href="/oshirase/">お知らせ</a></li>
+			</ul>
+		</div>
+	<!-- /footNavi --></div>
+	<ul class="footMenu">
+		<li><a href="/website/">このサイトについて</a></li>
+		<li><a href="/iken/">ご意見・ご要望</a></li>
+		<li><a href="/riyokiyaku/">サイト利用規約</a></li>
+		<li><a href="/link/">関連リンク</a></li>
+		<li><a href="/hogohoshin/">個人情報保護方針</a></li>
+		<li><a href="/johokokai/">情報公開</a></li>
+		<li><a href="/kojinjoho/">個人情報保護</a></li>
+		<li><a href="/enquete/">利用者アンケート</a></li>
+	<!-- /footMenu --></ul>
+<!-- /footLink --></div>
+
+<footer role="contentinfo">
+	<div class="inBox06">
+		<p> (C) 2015 <a href="https://www.nta.go.jp/">国税庁（法人番号7000012050002）</a><a href="https://www.nta.go.jp/taxes/tetsuzuki/mynumberinfo/index.htm">社会保障・税番号制度</a></p>
+		<small>〒113-8582&nbsp;東京都文京区湯島４丁目６－15　湯島地方合同庁舎</small>
+		<small>国税庁　長官官房企画課　法人番号管理室　　<a href="/shozaichi/">所在地情報</a></small>
+		<div class="isms" style="text-align: right; margin-top: -50px; margin-right: -5px;"><img width="120" height="60" alt="ISMS認証ロゴマーク" src="/pc/images/ismslogo.jpg"></div>
+	</div>
+<!-- /footer --></footer>
+
+<!-- /wrapper --></div>
+
+</body>
+</html>

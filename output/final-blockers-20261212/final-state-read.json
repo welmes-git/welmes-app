@@ -1,0 +1,79 @@
+{
+  "captured_at": "2026-12-11T17:09:35.290Z",
+  "production": {
+    "postgrest_pool": null,
+    "settings": {
+      "id": true,
+      "updated_at": "2026-12-09T16:16:55.928786+00:00",
+      "policy_version": "pilot-1",
+      "program_public": false,
+      "applications_open": false,
+      "campaigns_enabled": false,
+      "attribution_enabled": false,
+      "settlement_currency": "JPY",
+      "settlement_timezone": "Asia/Tokyo",
+      "cross_device_enabled": false,
+      "minimum_payout_minor": 1000,
+      "link_creation_enabled": false,
+      "default_direct_rate_bps": 200,
+      "payout_requests_enabled": false,
+      "attribution_window_hours": 24,
+      "invitation_links_enabled": false,
+      "default_indirect_rate_bps": 100,
+      "direct_commission_enabled": false,
+      "lifetime_policy_started_at": null,
+      "commission_return_hold_days": null,
+      "indirect_commission_enabled": false,
+      "lifetime_acquisition_enabled": false,
+      "b2b_quote_attribution_enabled": false,
+      "international_payouts_enabled": false
+    },
+    "approved_policies": 0,
+    "clearances": 0,
+    "eligible_products": 0,
+    "ledger": {
+      "net": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e",
+      "rows": 0
+    },
+    "referrals": 0
+  },
+  "staging": {
+    "postgrest_pool": 3,
+    "settings": {
+      "id": true,
+      "updated_at": "2026-12-11T14:11:00.709163+00:00",
+      "policy_version": "pilot-1",
+      "program_public": true,
+      "applications_open": true,
+      "campaigns_enabled": false,
+      "attribution_enabled": true,
+      "settlement_currency": "JPY",
+      "settlement_timezone": "Asia/Tokyo",
+      "cross_device_enabled": false,
+      "minimum_payout_minor": 1000,
+      "link_creation_enabled": true,
+      "default_direct_rate_bps": 100,
+      "payout_requests_enabled": false,
+      "attribution_window_hours": 24,
+      "invitation_links_enabled": false,
+      "default_indirect_rate_bps": 100,
+      "direct_commission_enabled": true,
+      "lifetime_policy_started_at": "2026-12-10T15:49:13.443705+00:00",
+      "commission_return_hold_days": null,
+      "indirect_commission_enabled": false,
+      "lifetime_acquisition_enabled": false,
+      "b2b_quote_attribution_enabled": false,
+      "international_payouts_enabled": false
+    },
+    "approved_policies": 0,
+    "clearances": 2,
+    "eligible_products": 4,
+    "ledger": {
+      "net": 5780,
+      "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+      "rows": 22
+    },
+    "referrals": 4
+  }
+}

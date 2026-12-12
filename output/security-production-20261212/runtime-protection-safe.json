@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-12T00:13:14.387Z",
+  "production_secret_fingerprint_unchanged": true,
+  "production_functions_unchanged": true,
+  "production_pool": null,
+  "staging_signing_keys": [
+    {
+      "id": "fce59c82-1fce-4190-bf1a-af128ea27b69",
+      "algorithm": "ES256",
+      "status": "in_use",
+      "created_at": "2026-12-06T11:09:14.858437+00:00",
+      "updated_at": "2026-12-06T11:09:14.858437+00:00"
+    },
+    {
+      "id": "9e7aeef2-32ce-4d18-aee0-2177cdcd7d1a",
+      "algorithm": "HS256",
+      "status": "revoked",
+      "created_at": "2026-12-06T11:09:14.858437+00:00",
+      "updated_at": "2026-12-12T00:04:32.494+00:00"
+    }
+  ],
+  "staging_functions": [
+    {
+      "slug": "paypal-sandbox-webhook",
+      "verify_jwt": false,
+      "status": "ACTIVE",
+      "version": 14
+    },
+    {
+      "slug": "affiliate-public-health",
+      "verify_jwt": false,
+      "status": "ACTIVE",
+      "version": 7
+    },
+    {
+      "slug": "affiliate-worker",
+      "verify_jwt": false,
+      "status": "ACTIVE",
+      "version": 12
+    }
+  ],
+  "staging_legacy": {
+    "enabled": false
+  }
+}

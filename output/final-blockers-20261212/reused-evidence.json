@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-11T16:31:40.278120+00:00",
+  "artifacts": [
+    {
+      "file": "output/lifetime-rc-20261210/final-business-hosted-capacity.json",
+      "sha256": "b2e6c0ef99317621404d19d64423aae46d8dfac8a4a1614a4928407f27dfbdc3"
+    },
+    {
+      "file": "output/lifetime-rc-20261210/final-business-capacity-platform-observation.json",
+      "sha256": "0b011d2a481a2b391f3e82e88b9b4d50cf8554467fcd1716729216945d533c40"
+    },
+    {
+      "file": "output/lifetime-rc-20261210/commercial-final-integrated-hosted-ssr.json",
+      "sha256": "b4ead37eeaf17b0238ef98b785b642c8f2ba9f5ced213a09dd45254d898b9445"
+    },
+    {
+      "file": "output/lifetime-rc-20261210/production-release-execution.json",
+      "sha256": "6d7f11533b95571c0ff175ccb2698745ece1d0746401607c05baaa3d4c505a3f"
+    }
+  ],
+  "regression": "Existing713pass/SSR14pass preserved; only affected29tests rerun onNode24.",
+  "cost": "ExistingFreeSupabase/ProVercel; no purchasedupgrade/addon or newserviceagreement."
+}

@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-11T16:28:19.667406+00:00",
+  "team_id": "team_I8wcbXQ5UpWfsWf8MOREjCRA",
+  "plan": "pro",
+  "status": "active",
+  "name": "welmes0001-8815's projects",
+  "address": {
+    "country": "JP",
+    "line1": "1050003",
+    "line2": "港区西新橋３丁目４－４オープンレジデンシア虎ノ門５０２",
+    "city": "",
+    "state": "東京都",
+    "postalCode": "1050003"
+  },
+  "tax": {
+    "type": "jp_cn",
+    "id": "4010401202702"
+  },
+  "period": {
+    "start": 1796457600000,
+    "end": 1799136000000
+  },
+  "data_sharing_consent": {
+    "consent": "refused",
+    "updatedAt": 1793946477312,
+    "via": "explicit"
+  },
+  "limitations": "Read-only billing metadata; no DPA signature/acceptance version returned."
+}

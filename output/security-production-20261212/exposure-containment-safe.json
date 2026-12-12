@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-12T00:11:40.016412+00:00",
+  "local_transcript_redaction": [
+    {
+      "path": "/Users/kimmingyu/.codex/sessions/2026/12/12/rollout-2026-12-12T00-49-41-01a265cb-c005-7ea2-8ff3-389996afc0e4.jsonl",
+      "occurrences_redacted": 2,
+      "jsonl_valid": true
+    }
+  ],
+  "encrypted_originals": "/private/tmp/welmes-security-production-private/incident-originals.aes256gcm",
+  "encryption": "AES-256-GCM; authenticated restore checked",
+  "keychain_service": "WELMES encrypted incident evidence",
+  "plaintext_old_secret_removed_from_private_capture": true,
+  "hosted_conversation_history": "No supported tool to redact hosted conversation history; compromised key revoked"
+}

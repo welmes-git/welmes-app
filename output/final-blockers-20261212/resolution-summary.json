@@ -1,0 +1,56 @@
+{
+  "created_at": "2026-12-11T16:25:56.456Z",
+  "completed_at": "2026-12-11T16:56:06.920Z",
+  "environment": "Dedicated isolated Supabase/Vercel Staging",
+  "phases": [
+    {
+      "seconds": 900,
+      "rps": 5,
+      "sessions": 50,
+      "requests": 4500,
+      "errors": 0,
+      "missed": 0,
+      "product_ssr_total_p95_ms": 147.259
+    },
+    {
+      "seconds": 300,
+      "rps": 15,
+      "sessions": 150,
+      "requests": 4500,
+      "errors": 0,
+      "missed": 0,
+      "product_ssr_total_p95_ms": 81.178
+    },
+    {
+      "seconds": 600,
+      "rps": 5,
+      "sessions": 50,
+      "requests": 3000,
+      "errors": 0,
+      "missed": 0,
+      "product_ssr_total_p95_ms": 157.299
+    }
+  ],
+  "total_requests": 12000,
+  "total_errors": 0,
+  "error_rate": 0,
+  "accepted_read_envelope": true,
+  "post_test_staging_affiliate_flags_closed": true,
+  "staging_financial_history_preserved_after_close": true,
+  "financial_history_preserved": true,
+  "production_deployment": false,
+  "focused_tests": {
+    "ran": 29,
+    "passed": 29,
+    "failed": 0,
+    "runtime": "Node 24"
+  },
+  "existing_regression_evidence_reused": "713 tests PASS",
+  "limitations": [
+    "Staging business records were 14 members, 4 affiliates, 22 ledger rows; row scale was not multiplied 3x.",
+    "Capacity check exercised the configured virtual-session/request-rate profile, not 150 continuously in-flight requests.",
+    "Historical 1,968ms p95 had 30 samples/concurrency 2; final p95 values use 900 samples at 5rps and 900 at 15rps, mostly warm cache."
+  ],
+  "production_deployment_sha_unchanged": "1d4dcb14368adeb97746eca711cbd03256341348",
+  "staging_post_test_flags_closed": true
+}

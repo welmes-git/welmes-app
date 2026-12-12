@@ -1,0 +1,99 @@
+[
+  {
+    "evidence": {
+      "jit": "off",
+      "roles": [
+        {
+          "role": "authenticated",
+          "settings": [
+            "statement_timeout=8s"
+          ]
+        },
+        {
+          "role": "anon",
+          "settings": [
+            "statement_timeout=3s"
+          ]
+        },
+        {
+          "role": "authenticator",
+          "settings": [
+            "session_preload_libraries=supautils, safeupdate",
+            "statement_timeout=8s",
+            "lock_timeout=8s"
+          ]
+        }
+      ],
+      "activity": [
+        {
+          "n": 1,
+          "wait": "Activity",
+          "state": null,
+          "backend_type": "autovacuum launcher"
+        },
+        {
+          "n": 1,
+          "wait": "Activity",
+          "state": null,
+          "backend_type": "background writer"
+        },
+        {
+          "n": 1,
+          "wait": null,
+          "state": "active",
+          "backend_type": "client backend"
+        },
+        {
+          "n": 1,
+          "wait": "Extension",
+          "state": "idle",
+          "backend_type": "pg_net 0.20.4 worker"
+        },
+        {
+          "n": 1,
+          "wait": "Activity",
+          "state": null,
+          "backend_type": "checkpointer"
+        },
+        {
+          "n": 1,
+          "wait": "Activity",
+          "state": null,
+          "backend_type": "walsummarizer"
+        },
+        {
+          "n": 1,
+          "wait": "Activity",
+          "state": null,
+          "backend_type": "archiver"
+        },
+        {
+          "n": 1,
+          "wait": "Activity",
+          "state": null,
+          "backend_type": "walwriter"
+        },
+        {
+          "n": 1,
+          "wait": "Extension",
+          "state": null,
+          "backend_type": "pg_cron launcher"
+        },
+        {
+          "n": 1,
+          "wait": "Activity",
+          "state": null,
+          "backend_type": "logical replication launcher"
+        },
+        {
+          "n": 6,
+          "wait": "Client",
+          "state": "idle",
+          "backend_type": "client backend"
+        }
+      ],
+      "jit_above_cost": "100000",
+      "statement_timeout": "2min"
+    }
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-11T16:28:47.408449+00:00",
+  "organization": {
+    "id": "oazewrqhrasmsflamvsc",
+    "name": "WELMES",
+    "plan": "free",
+    "opt_in_tags": [],
+    "allowed_release_channels": [
+      "ga",
+      "preview"
+    ]
+  },
+  "relevant_entitlements": [
+    {
+      "feature": {
+        "key": "log.retention_days",
+        "type": "numeric"
+      },
+      "hasAccess": true,
+      "type": "numeric",
+      "config": {
+        "enabled": true,
+        "value": 1,
+        "unlimited": false,
+        "unit": "days"
+      }
+    },
+    {
+      "feature": {
+        "key": "pitr.available_variants",
+        "type": "set"
+      },
+      "hasAccess": false,
+      "type": "set",
+      "config": {
+        "enabled": false,
+        "set": []
+      }
+    },
+    {
+      "feature": {
+        "key": "backup.retention_days",
+        "type": "numeric"
+      },
+      "hasAccess": false,
+      "type": "numeric",
+      "config": {
+        "enabled": false,
+        "value": 0,
+        "unlimited": false,
+        "unit": "days"
+      }
+    },
+    {
+      "feature": {
+        "key": "backup.schedule",
+        "type": "boolean"
+      },
+      "hasAccess": false,
+      "type": "boolean",
+      "config": {
+        "enabled": false
+      }
+    }
+  ]
+}

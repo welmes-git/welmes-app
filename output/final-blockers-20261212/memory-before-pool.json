@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-11T16:25:26.262790+00:00",
+  "metrics": {
+    "node_memory_SwapTotal_bytes": 1073737728.0,
+    "node_vmstat_pswpout": 18045763.0,
+    "node_vmstat_pswpin": 26667333.0,
+    "node_vmstat_pgmajfault": 48129953.0,
+    "node_memory_MemAvailable_bytes": 172343296.0,
+    "node_memory_SwapFree_bytes": 718700544.0,
+    "node_load1": 0.05,
+    "node_load15": 0.68,
+    "node_memory_MemTotal_bytes": 426192896.0
+  }
+}

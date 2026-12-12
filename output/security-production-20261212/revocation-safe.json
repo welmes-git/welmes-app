@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-12T00:04:33.681Z",
+  "old_forged_auth_before": 200,
+  "legacy_api_keys": {
+    "enabled": false
+  },
+  "old_signing_key": {
+    "id": "9e7aeef2-32ce-4d18-aee0-2177cdcd7d1a",
+    "algorithm": "HS256",
+    "status": "revoked"
+  },
+  "checks": [
+    {
+      "name": "forged_old_hs256_auth",
+      "status": 200
+    },
+    {
+      "name": "forged_old_hs256_rest",
+      "status": 401
+    },
+    {
+      "name": "old_anon_key",
+      "status": 200
+    },
+    {
+      "name": "old_service_role_key",
+      "status": 401
+    },
+    {
+      "name": "current_es256_session",
+      "status": 200
+    },
+    {
+      "name": "new_publishable_key",
+      "status": 200
+    }
+  ],
+  "signing": [
+    {
+      "id": "fce59c82-1fce-4190-bf1a-af128ea27b69",
+      "algorithm": "ES256",
+      "status": "in_use",
+      "created_at": "2026-12-06T11:09:14.858437+00:00",
+      "updated_at": "2026-12-06T11:09:14.858437+00:00"
+    },
+    {
+      "id": "9e7aeef2-32ce-4d18-aee0-2177cdcd7d1a",
+      "algorithm": "HS256",
+      "status": "revoked",
+      "created_at": "2026-12-06T11:09:14.858437+00:00",
+      "updated_at": "2026-12-12T00:04:32.494+00:00"
+    }
+  ],
+  "production_signing_unchanged": true,
+  "production_legacy_keys_still_enabled": true,
+  "accepted": false
+}

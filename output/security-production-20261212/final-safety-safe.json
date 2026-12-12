@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-12T00:19:40.710Z",
+  "checked": [
+    {
+      "name": "legacy_anon",
+      "status": 401
+    },
+    {
+      "name": "legacy_service",
+      "status": 401
+    },
+    {
+      "name": "new_es256",
+      "status": 200
+    },
+    {
+      "name": "new_secret",
+      "status": 200
+    }
+  ],
+  "production": {
+    "sha": "6e5e1da589df7c545e81a00eeaab7af87149de5a",
+    "ready": "READY",
+    "legacy_api_keys_unchanged_enabled": true,
+    "signing_unchanged": true,
+    "jwt_secret_unchanged": true,
+    "pool": null
+  },
+  "github_staging_secret_metadata": {
+    "name": "WELMES_STAGING_ANON_KEY",
+    "created_at": "2026-12-08T17:07:42Z",
+    "updated_at": "2026-12-12T00:00:35Z"
+  },
+  "scheduler_access": {
+    "anon_execute": false,
+    "authenticated_execute": false
+  },
+  "permanent_old_key_deletion_not_before": "2027-01-11T00:04:32.494Z"
+}

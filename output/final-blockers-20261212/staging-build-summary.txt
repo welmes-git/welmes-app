@@ -1,0 +1,6 @@
+Vercel isolated staging deployment dpl_87DrFyieR8k755CPxfo6VAuRK8d
+Environment: staging custom environment
+Build: TypeScript + Vite client/server/catalog completed successfully
+Elapsed build: 42 seconds
+Runtime: Node 24
+Production deployment: not run

@@ -1,0 +1,127 @@
+{
+  "source_url": "https://security.vercel.com/?itemUid=e3fae2ca-94a9-416b-b577-5c90e382df57",
+  "source_list_updated": "2026-08-21",
+  "scope": "Public list; not evidence each provider receives WELMES customer data. One company name was unresolved in public embedded record and is not guessed.",
+  "entries": [
+    {
+      "company": "Provider companyId94d24f7e-1ccc-4a6f-9cfe-147113297ed3 (public embedded record has no resolved name)",
+      "purpose": "Hosting,  storage  and generative AI services",
+      "location": "United States"
+    },
+    {
+      "company": "Google",
+      "purpose": "Cloud computing, storage  and generative AI services",
+      "location": "United States"
+    },
+    {
+      "company": "Microsoft",
+      "purpose": "Hosting, storage and generative AI services",
+      "location": "United States"
+    },
+    {
+      "company": "Datadog",
+      "purpose": "Cloud monitoring and security services",
+      "location": "United States"
+    },
+    {
+      "company": "Honeycomb",
+      "purpose": "Real-time monitoring and debugging service",
+      "location": "United States"
+    },
+    {
+      "company": "Redis",
+      "purpose": "Real-time logging and security services",
+      "location": "United States"
+    },
+    {
+      "company": "WorkOS",
+      "purpose": "Audit log services",
+      "location": "United States"
+    },
+    {
+      "company": "Knock Labs",
+      "purpose": "Customer notification services",
+      "location": "United States"
+    },
+    {
+      "company": "Stripe",
+      "purpose": "Payment processing services",
+      "location": "United States"
+    },
+    {
+      "company": "Tinybird",
+      "purpose": "Analytics services",
+      "location": "Spain"
+    },
+    {
+      "company": "Twilio",
+      "purpose": "Customer communication services",
+      "location": "United States"
+    },
+    {
+      "company": "Upstash",
+      "purpose": "Serverless storage services",
+      "location": "United States"
+    },
+    {
+      "company": "Neon",
+      "purpose": "Serverless storage services",
+      "location": "United States"
+    },
+    {
+      "company": "Kasada",
+      "purpose": "Fraud prevention services",
+      "location": "United States"
+    },
+    {
+      "company": "ClickHouse",
+      "purpose": "Analytics services",
+      "location": "United States"
+    },
+    {
+      "company": "OpenAI",
+      "purpose": "Generative AI services",
+      "location": "United States"
+    },
+    {
+      "company": "Fireworks AI",
+      "purpose": "Generative AI services and AI model inference services",
+      "location": "United States"
+    },
+    {
+      "company": "Anthropic",
+      "purpose": "Generative AI services",
+      "location": "United States"
+    },
+    {
+      "company": "Exa.ai",
+      "purpose": "AI search services",
+      "location": "United States"
+    },
+    {
+      "company": "Plain",
+      "purpose": "Customer support services",
+      "location": "United Kingdom"
+    },
+    {
+      "company": "Cerebras Systems Inc",
+      "purpose": "Generative AI services and AI model inference services",
+      "location": "United States"
+    },
+    {
+      "company": "Baseten Labs Inc",
+      "purpose": "Generative AI services and AI model inference services",
+      "location": "United States"
+    },
+    {
+      "company": "Invisible Tools Inc (dba Raindrop.ai)",
+      "purpose": "AI monitoring and analytics services",
+      "location": "United States"
+    },
+    {
+      "company": "SpaceX",
+      "purpose": "Generative AI services",
+      "location": "United States"
+    }
+  ]
+}

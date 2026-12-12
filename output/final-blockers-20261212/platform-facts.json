@@ -1,0 +1,127 @@
+{
+  "at": "2026-12-11T15:59:30.884Z",
+  "projects": [
+    {
+      "id": "thookpcnwjbtjoiyzesh",
+      "name": "welmes's Project",
+      "region": "ap-northeast-1",
+      "organization_id": "oazewrqhrasmsflamvsc",
+      "status": "ACTIVE_HEALTHY",
+      "created_at": "2026-06-16T04:50:58.782257Z"
+    },
+    {
+      "id": "zkzxrpfmoskwhitkaudu",
+      "name": "welmes-staging",
+      "region": "ap-northeast-1",
+      "organization_id": "oazewrqhrasmsflamvsc",
+      "status": "ACTIVE_HEALTHY",
+      "created_at": "2026-12-06T11:09:14.824183Z"
+    }
+  ],
+  "details": {
+    "thookpcnwjbtjoiyzesh": {
+      "backups": {
+        "status": 200,
+        "body": {
+          "region": "ap-northeast-1",
+          "walg_enabled": true,
+          "pitr_enabled": false,
+          "backups": [],
+          "physical_backup_data": {}
+        }
+      },
+      "auth": {
+        "status": 200,
+        "settings": {
+          "external_google_client_id": null,
+          "external_google_enabled": false,
+          "jwt_exp": 3600,
+          "mailer_autoconfirm": false,
+          "refresh_token_rotation_enabled": true,
+          "security_refresh_token_reuse_interval": 10,
+          "site_url": "https://www.welmes.business",
+          "smtp_admin_email": "noreply@welmes.business",
+          "smtp_host": "smtp.resend.com",
+          "smtp_port": "465"
+        }
+      },
+      "functions": {
+        "status": 200,
+        "items": [
+          {
+            "slug": "buyer-support-mail",
+            "status": "ACTIVE",
+            "version": 4
+          },
+          {
+            "slug": "send-email",
+            "status": "ACTIVE",
+            "version": 7
+          },
+          {
+            "slug": "affiliate-public-health",
+            "status": "ACTIVE",
+            "version": 2
+          },
+          {
+            "slug": "member-mail-worker",
+            "status": "ACTIVE",
+            "version": 6
+          },
+          {
+            "slug": "affiliate-worker",
+            "status": "ACTIVE",
+            "version": 1
+          }
+        ]
+      }
+    },
+    "zkzxrpfmoskwhitkaudu": {
+      "backups": {
+        "status": 200,
+        "body": {
+          "region": "ap-northeast-1",
+          "walg_enabled": true,
+          "pitr_enabled": false,
+          "backups": [],
+          "physical_backup_data": {}
+        }
+      },
+      "auth": {
+        "status": 200,
+        "settings": {
+          "external_google_client_id": "399622187034-ajfk77h7bkjq1nk9npl7jpv1jd8no881.apps.googleusercontent.com",
+          "external_google_enabled": true,
+          "jwt_exp": 3600,
+          "mailer_autoconfirm": false,
+          "refresh_token_rotation_enabled": true,
+          "security_refresh_token_reuse_interval": 10,
+          "site_url": "https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app",
+          "smtp_admin_email": null,
+          "smtp_host": null,
+          "smtp_port": null
+        }
+      },
+      "functions": {
+        "status": 200,
+        "items": [
+          {
+            "slug": "affiliate-worker",
+            "status": "ACTIVE",
+            "version": 10
+          },
+          {
+            "slug": "paypal-sandbox-webhook",
+            "status": "ACTIVE",
+            "version": 12
+          },
+          {
+            "slug": "affiliate-public-health",
+            "status": "ACTIVE",
+            "version": 5
+          }
+        ]
+      }
+    }
+  }
+}

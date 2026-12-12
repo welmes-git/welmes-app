@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-12T00:19:59.212Z",
+  "signedIn": true,
+  "algorithm": "ES256",
+  "productVisible": true,
+  "bundle": "https://welmes-app-env-staging-welmes0001-8815s-projects.vercel.app/assets/index-jZyZxXS_.js",
+  "legacyJwtCount": 0,
+  "publishableKeyCount": 2
+}

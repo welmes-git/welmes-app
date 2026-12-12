@@ -1,0 +1,56 @@
+[
+  {
+    "evidence": {
+      "database": {
+        "backends": 7,
+        "deadlocks": 0,
+        "temp_files": 11093,
+        "stats_reset": "2026-11-19T16:32:01.457779+00:00",
+        "blk_read_time": 0,
+        "blk_write_time": 0
+      },
+      "statements": [
+        {
+          "rpc": "balance",
+          "calls": 1959,
+          "max_ms": 2606.054215,
+          "mean_ms": 18.6907180127616,
+          "total_ms": 36615.116587,
+          "temp_reads": 0,
+          "shared_reads": 0,
+          "block_read_ms": 0
+        },
+        {
+          "rpc": "lifetime_metrics",
+          "calls": 1961,
+          "max_ms": 4003.38718,
+          "mean_ms": 25.7042073992861,
+          "total_ms": 50405.95071,
+          "temp_reads": 0,
+          "shared_reads": 0,
+          "block_read_ms": 0
+        },
+        {
+          "rpc": "admin_report",
+          "calls": 1966,
+          "max_ms": 4265.29177,
+          "mean_ms": 26.2833724771109,
+          "total_ms": 51673.11029,
+          "temp_reads": 0,
+          "shared_reads": 0,
+          "block_read_ms": 0
+        },
+        {
+          "rpc": "partner_report",
+          "calls": 1905,
+          "max_ms": 5503.965135,
+          "mean_ms": 57.6992707412073,
+          "total_ms": 109917.110762,
+          "temp_reads": 0,
+          "shared_reads": 7,
+          "block_read_ms": 0
+        }
+      ]
+    }
+  }
+]

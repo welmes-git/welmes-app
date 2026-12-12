@@ -1,0 +1,93 @@
+[
+  {
+    "evidence": {
+      "at": "2026-12-11T16:02:43.116954+00:00",
+      "admins": 2,
+      "ledger": {
+        "net": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e",
+        "rows": 0
+      },
+      "buckets": [
+        {
+          "id": "product-images",
+          "public": true,
+          "file_size_limit": null
+        },
+        {
+          "id": "business-certificates",
+          "public": false,
+          "file_size_limit": 5242880
+        },
+        {
+          "id": "buyer-support",
+          "public": false,
+          "file_size_limit": 10485760
+        }
+      ],
+      "settings": {
+        "id": true,
+        "updated_at": "2026-12-09T16:16:55.928786+00:00",
+        "updated_by": null,
+        "policy_version": "pilot-1",
+        "program_public": false,
+        "applications_open": false,
+        "campaigns_enabled": false,
+        "attribution_enabled": false,
+        "settlement_currency": "JPY",
+        "settlement_timezone": "Asia/Tokyo",
+        "cross_device_enabled": false,
+        "minimum_payout_minor": 1000,
+        "link_creation_enabled": false,
+        "default_direct_rate_bps": 200,
+        "payout_requests_enabled": false,
+        "attribution_window_hours": 24,
+        "invitation_links_enabled": false,
+        "default_indirect_rate_bps": 100,
+        "direct_commission_enabled": false,
+        "lifetime_policy_started_at": null,
+        "commission_return_hold_days": null,
+        "indirect_commission_enabled": false,
+        "lifetime_acquisition_enabled": false,
+        "b2b_quote_attribution_enabled": false,
+        "international_payouts_enabled": false
+      },
+      "referrals": 0,
+      "retention_jobs": [
+        {
+          "name": "welmes-traffic-retention",
+          "active": true,
+          "schedule": "15 17 * * *"
+        }
+      ],
+      "pending_policies": 3,
+      "approved_policies": 0,
+      "finance_reference_columns": [
+        {
+          "table": "affiliate_refund_reviews",
+          "column": "evidence_reference"
+        },
+        {
+          "table": "affiliate_partner_clearances",
+          "column": "tax_reference"
+        },
+        {
+          "table": "affiliate_partner_clearances",
+          "column": "payout_profile_reference"
+        },
+        {
+          "table": "affiliate_release_policies",
+          "column": "evidence_reference"
+        },
+        {
+          "table": "affiliate_payout_requests",
+          "column": "evidence_reference"
+        },
+        {
+          "table": "affiliate_payout_batches",
+          "column": "evidence_reference"
+        }
+      ]
+    }
+  }
+]

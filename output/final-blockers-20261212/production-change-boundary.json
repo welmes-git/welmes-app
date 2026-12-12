@@ -1,0 +1,14 @@
+{
+  "existing_authorization_source": "output/lifetime-rc-20261210/production-release-execution.json",
+  "approved_rc": "c5c6ec354689867726f7b0e85151581e30af031d",
+  "current_production_source": "1d4dcb14368adeb97746eca711cbd03256341348",
+  "current_production_deployment": "dpl_3KddnQWXSkncHLkgzQr9yhkWUTV9",
+  "followup_authorization_scope_in_record": "Watchdog/configuration and same-source secret redeploy; no new api/server/src application code",
+  "new_minimal_application_file": "server/catalog.mjs",
+  "new_application_diff": "11 added/2 replaced lines; shared3slookupdeadline, upstream errors preserved when snapshot lacks product",
+  "database_migrations": 0,
+  "staging_only_setting": "PostgREST db_pool=3; Production not copied",
+  "legal_drafts": "Updated facts in local review drafts only; effective publication is still blocked",
+  "production_action": "Not deployed: new SSR source is outside existing hash-pinned deployment scope. Prepare exact reviewed patch for separate approval after Staging acceptance.",
+  "conditional_activation": "Delegated authority persists; no additional generic permission requested. Prerequisites not met, all relevant flagsOFF."
+}

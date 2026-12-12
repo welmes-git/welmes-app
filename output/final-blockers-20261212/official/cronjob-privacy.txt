@@ -1,0 +1,18 @@
+Privacy Policy - cron-job.orgFAQLoginSign upPrivacy Policy
+In order to operate the service, cron-job.org stores personal data like your first and last name,
+your email address and a password chosen by you.
+User passwords are stored using state-of-the-art encryption mechanisms (salted hashes).
+For every cronjob you create, we store the fetched URL, execution times and login data, if applicable.
+In case your cronjob requires HTTP authentication, we store the username and password in an unencrypted way
+because it needs to be known in plaintext when performing the actual authentication for technical reasons.
+For every execution of your cronjobs, we store the server reply (including headers) in order to make it viewable by
+you in the members area.
+To optimize our service, we may collect statistical information about your visits, e.g. access logs including visitor IP addresses and
+visited URLs.
+At no time cron-job.org will pass user data or other personal information to third parties, except if required by law or as mentioned in this policy. All
+collected data is solely used to run, operate, maintain and improve our services.
+cron-job.org integrates Paddle for subscription services: Paddle.com Market Ltd, Judd House, 18-29 Mora Street, London EC1V 8BT, UK; Web site: https://www.paddle.com; Privacy policy: https://paddle.com/legal/privacy/.
+cron-job.org uses Cloudflare Turnstile to protect against automated actions by bots. Turnstile is operated by Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. Privacy policy: https://www.cloudflare.com/privacypolicy/.
+cron-job.org uses Google reCAPTCHA to protect against automated actions by bots. reCAPTCHA is operated by Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA. Privacy policy: https://policies.google.com/privacy?hl=en, opt out: https://adssettings.google.com/authenticated
+cron-job.org integrates Paddle for payment services: Paddle.com Inc., 3811 Ditmars Blvd, 1071, Astoria, NY 11105-1803, USA; Web site: https://paddle.com; Privacy policy: https://www.paddle.com/legal/privacy.
+© 2026 cron-job.orgBlogAPIStatusPrivacy PolicyTerms of ServiceReport AbuseContact

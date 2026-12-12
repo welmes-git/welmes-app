@@ -1,0 +1,6 @@
+{
+  "at": "2026-12-12T00:00:50.093Z",
+  "function": "invoke_affiliate_staging_job",
+  "header": "apikey replaces Authorization legacy bearer",
+  "production_mutated": false
+}
