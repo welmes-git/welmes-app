@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-12T01:35:53.241Z",
+  "ref": "thookpcnwjbtjoiyzesh",
+  "changes": [
+    {
+      "name": "20270121_affiliate_application_intake.sql",
+      "sha256": "bbdc7191968ec528fef1a5d94014a920c7e0e8228e3026b6a851e6f361839de0",
+      "applied": true
+    },
+    {
+      "name": "20270122_affiliate_operating_authorization.sql",
+      "sha256": "079472980099918431475880224ec0388e5bc1afebbf7da2e96adc8365b805fd",
+      "applied": true
+    }
+  ],
+  "before": {
+    "ledger": {
+      "net": null,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e",
+      "rows": 0
+    },
+    "orders": 13,
+    "members": 32,
+    "accounts": 0,
+    "policies": [
+      {
+        "id": "97d338d4-949e-4644-b507-dca0c664d14a",
+        "status": "pending",
+        "reviewed_by": null
+      },
+      {
+        "id": "b0238286-cb3a-45ff-b063-2dfaea785c32",
+        "status": "pending",
+        "reviewed_by": null
+      },
+      {
+        "id": "dcbcbf56-f625-4519-8f28-aa074fe8c9ca",
+        "status": "pending",
+        "reviewed_by": null
+      }
+    ],
+    "products": 5991,
+    "referrals": 0,
+    "applications": 0
+  },
+  "after": {
+    "ledger": {
+      "net": null,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e",
+      "rows": 0
+    },
+    "orders": 13,
+    "members": 32,
+    "accounts": 0,
+    "policies": [
+      {
+        "id": "97d338d4-949e-4644-b507-dca0c664d14a",
+        "status": "pending",
+        "reviewed_by": null
+      },
+      {
+        "id": "b0238286-cb3a-45ff-b063-2dfaea785c32",
+        "status": "pending",
+        "reviewed_by": null
+      },
+      {
+        "id": "dcbcbf56-f625-4519-8f28-aa074fe8c9ca",
+        "status": "pending",
+        "reviewed_by": null
+      }
+    ],
+    "products": 5991,
+    "referrals": 0,
+    "applications": 0
+  },
+  "preserved": true,
+  "details": {
+    "retention_job": {
+      "name": "welmes-affiliate-intake-retention",
+      "active": true,
+      "schedule": "30 17 * * *"
+    },
+    "approval_modes": [
+      {
+        "id": "97d338d4-949e-4644-b507-dca0c664d14a",
+        "mode": "independent",
+        "status": "pending"
+      },
+      {
+        "id": "dcbcbf56-f625-4519-8f28-aa074fe8c9ca",
+        "mode": "independent",
+        "status": "pending"
+      },
+      {
+        "id": "b0238286-cb3a-45ff-b063-2dfaea785c32",
+        "mode": "independent",
+        "status": "pending"
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "at": "2026-12-12T01:40:29.320Z",
+  "deployment": {
+    "id": "dpl_94JRiudJ1MD1oBvDVQQe784U5e7i",
+    "sha": "3a122842a2994d6995791f786df5633392de4aec",
+    "status": "READY"
+  },
+  "checks": [
+    {
+      "path": "/partners",
+      "status": 200,
+      "page_marker": true,
+      "cache": "HIT"
+    },
+    {
+      "path": "/partners/apply",
+      "status": 200,
+      "page_marker": false,
+      "cache": "MISS"
+    },
+    {
+      "path": "/partners/dashboard",
+      "status": 200,
+      "page_marker": false,
+      "cache": "MISS"
+    },
+    {
+      "path": "/partners/resources",
+      "status": 200,
+      "page_marker": false,
+      "cache": "MISS"
+    }
+  ],
+  "health": {
+    "status": 200,
+    "healthy": true
+  },
+  "state": {
+    "counts": {
+      "ledger": 0,
+      "orders": 13,
+      "members": 32,
+      "accounts": 0,
+      "products": 5991,
+      "referrals": 0,
+      "applications": 0
+    },
+    "settings": {
+      "id": true,
+      "updated_at": "2026-12-12T01:39:59.29863+00:00",
+      "policy_version": "pilot-1",
+      "program_public": true,
+      "applications_open": true,
+      "campaigns_enabled": false,
+      "attribution_enabled": false,
+      "settlement_currency": "JPY",
+      "settlement_timezone": "Asia/Tokyo",
+      "cross_device_enabled": false,
+      "minimum_payout_minor": 1000,
+      "link_creation_enabled": false,
+      "default_direct_rate_bps": 200,
+      "payout_requests_enabled": false,
+      "attribution_window_hours": 24,
+      "invitation_links_enabled": false,
+      "default_indirect_rate_bps": 100,
+      "direct_commission_enabled": false,
+      "lifetime_policy_started_at": null,
+      "commission_return_hold_days": null,
+      "indirect_commission_enabled": false,
+      "lifetime_acquisition_enabled": false,
+      "b2b_quote_attribution_enabled": false,
+      "international_payouts_enabled": false
+    },
+    "old_policies": [
+      {
+        "id": "97d338d4-949e-4644-b507-dca0c664d14a",
+        "status": "pending",
+        "reviewed_by": null,
+        "approval_mode": "independent"
+      },
+      {
+        "id": "b0238286-cb3a-45ff-b063-2dfaea785c32",
+        "status": "pending",
+        "reviewed_by": null,
+        "approval_mode": "independent"
+      },
+      {
+        "id": "dcbcbf56-f625-4519-8f28-aa074fe8c9ca",
+        "status": "pending",
+        "reviewed_by": null,
+        "approval_mode": "independent"
+      }
+    ],
+    "retention_job": {
+      "active": true,
+      "schedule": "30 17 * * *"
+    }
+  },
+  "pass": true
+}

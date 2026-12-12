@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-12T01:40:00.189Z",
+  "deployment": {
+    "id": "dpl_94JRiudJ1MD1oBvDVQQe784U5e7i",
+    "sha": "3a122842a2994d6995791f786df5633392de4aec",
+    "ready": "READY"
+  },
+  "apps": 0,
+  "audit": {
+    "at": "2026-12-12T01:39:59.29863+00:00",
+    "actor": "285dd21b-4385-43cf-83aa-a8c858f7b707",
+    "action": "affiliate_feature_flags_updated",
+    "reason": "OPERATOR-GOVERNANCE-20261212: explicit user-delegated operating authorization; publish JP business application intake and guidance only under application-2026-12-12. No earning/referral/payment rights; no independent or expert approval asserted. See docs/AFFILIATE_LAUNCH_GOVERNANCE_2026-12-12.md"
+  },
+  "ledger": 0,
+  "accounts": 0,
+  "settings": {
+    "id": true,
+    "updated_at": "2026-12-12T01:39:59.29863+00:00",
+    "policy_version": "pilot-1",
+    "program_public": true,
+    "applications_open": true,
+    "campaigns_enabled": false,
+    "attribution_enabled": false,
+    "settlement_currency": "JPY",
+    "settlement_timezone": "Asia/Tokyo",
+    "cross_device_enabled": false,
+    "minimum_payout_minor": 1000,
+    "link_creation_enabled": false,
+    "default_direct_rate_bps": 200,
+    "payout_requests_enabled": false,
+    "attribution_window_hours": 24,
+    "invitation_links_enabled": false,
+    "default_indirect_rate_bps": 100,
+    "direct_commission_enabled": false,
+    "lifetime_policy_started_at": null,
+    "commission_return_hold_days": null,
+    "indirect_commission_enabled": false,
+    "lifetime_acquisition_enabled": false,
+    "b2b_quote_attribution_enabled": false,
+    "international_payouts_enabled": false
+  },
+  "referrals": 0
+}

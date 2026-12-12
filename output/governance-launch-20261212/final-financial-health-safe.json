@@ -1,0 +1,51 @@
+{
+  "jobs": [
+    {
+      "jobid": 8,
+      "status": "succeeded",
+      "end_time": "2026-12-12T01:42:00.48254+00:00",
+      "start_time": "2026-12-12T01:42:00.399449+00:00"
+    },
+    {
+      "jobid": 7,
+      "status": "succeeded",
+      "end_time": "2026-12-12T01:40:00.105537+00:00",
+      "start_time": "2026-12-12T01:40:00.090471+00:00"
+    },
+    {
+      "jobid": 8,
+      "status": "succeeded",
+      "end_time": "2026-12-12T01:37:00.14609+00:00",
+      "start_time": "2026-12-12T01:37:00.132885+00:00"
+    },
+    {
+      "jobid": 7,
+      "status": "succeeded",
+      "end_time": "2026-12-12T01:35:00.122826+00:00",
+      "start_time": "2026-12-12T01:35:00.100503+00:00"
+    }
+  ],
+  "ledger": 0,
+  "worker": {
+    "due_count": 0,
+    "observed_at": "2026-12-12T01:43:01.64262+00:00",
+    "oldest_due_at": null,
+    "exhausted_count": 0,
+    "last_success_at": "2026-12-12T01:40:01.471786+00:00",
+    "batch_mismatch_count": 0,
+    "consecutive_failures": 0
+  },
+  "accounts": 0,
+  "integrity": {
+    "failed_payouts": 0,
+    "stalled_payouts": 0,
+    "missing_accruals": 0,
+    "duplicate_accruals": 0,
+    "unprocessed_webhooks": 0,
+    "refund_net_mismatches": 0,
+    "paid_ledger_mismatches": 0,
+    "pending_verified_referrals": 0
+  },
+  "referrals": 0,
+  "applications": 0
+}

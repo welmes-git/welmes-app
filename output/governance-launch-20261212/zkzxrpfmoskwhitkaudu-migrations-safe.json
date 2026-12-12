@@ -1,0 +1,146 @@
+{
+  "at": "2026-12-12T01:34:23.307Z",
+  "ref": "zkzxrpfmoskwhitkaudu",
+  "changes": [
+    {
+      "name": "20270121_affiliate_application_intake.sql",
+      "sha256": "bbdc7191968ec528fef1a5d94014a920c7e0e8228e3026b6a851e6f361839de0",
+      "applied": true
+    },
+    {
+      "name": "20270122_affiliate_operating_authorization.sql",
+      "sha256": "079472980099918431475880224ec0388e5bc1afebbf7da2e96adc8365b805fd",
+      "applied": true
+    }
+  ],
+  "before": {
+    "ledger": {
+      "net": 5780,
+      "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+      "rows": 22
+    },
+    "orders": 13,
+    "members": 14,
+    "accounts": 4,
+    "policies": [
+      {
+        "id": "29b95589-7e66-42fb-869c-c6f9feeb9f9d",
+        "status": "suspended",
+        "reviewed_by": "b8ccd4b7-44ba-4d25-9c49-9cb86fc7086e"
+      },
+      {
+        "id": "3dbae878-7c0f-4a73-841e-1aa2647600f6",
+        "status": "suspended",
+        "reviewed_by": "b8ccd4b7-44ba-4d25-9c49-9cb86fc7086e"
+      },
+      {
+        "id": "566993e6-040b-479a-aed8-73d090ddd902",
+        "status": "suspended",
+        "reviewed_by": "b8ccd4b7-44ba-4d25-9c49-9cb86fc7086e"
+      },
+      {
+        "id": "a7848544-c4ce-4ad9-a2eb-c6880ed6a3a6",
+        "status": "suspended",
+        "reviewed_by": "b8ccd4b7-44ba-4d25-9c49-9cb86fc7086e"
+      },
+      {
+        "id": "b070c19d-5333-48f9-8816-b19b07333ade",
+        "status": "suspended",
+        "reviewed_by": "b8ccd4b7-44ba-4d25-9c49-9cb86fc7086e"
+      },
+      {
+        "id": "e7c1ef01-f4c3-4300-8c8a-39d18d767e37",
+        "status": "suspended",
+        "reviewed_by": "b8ccd4b7-44ba-4d25-9c49-9cb86fc7086e"
+      }
+    ],
+    "products": 25,
+    "referrals": 4,
+    "applications": 4
+  },
+  "after": {
+    "ledger": {
+      "net": 5780,
+      "hash": "458b7e6a62f2b988731d5b936a6a67d9",
+      "rows": 22
+    },
+    "orders": 13,
+    "members": 14,
+    "accounts": 4,
+    "policies": [
+      {
+        "id": "29b95589-7e66-42fb-869c-c6f9feeb9f9d",
+        "status": "suspended",
+        "reviewed_by": "b8ccd4b7-44ba-4d25-9c49-9cb86fc7086e"
+      },
+      {
+        "id": "3dbae878-7c0f-4a73-841e-1aa2647600f6",
+        "status": "suspended",
+        "reviewed_by": "b8ccd4b7-44ba-4d25-9c49-9cb86fc7086e"
+      },
+      {
+        "id": "566993e6-040b-479a-aed8-73d090ddd902",
+        "status": "suspended",
+        "reviewed_by": "b8ccd4b7-44ba-4d25-9c49-9cb86fc7086e"
+      },
+      {
+        "id": "a7848544-c4ce-4ad9-a2eb-c6880ed6a3a6",
+        "status": "suspended",
+        "reviewed_by": "b8ccd4b7-44ba-4d25-9c49-9cb86fc7086e"
+      },
+      {
+        "id": "b070c19d-5333-48f9-8816-b19b07333ade",
+        "status": "suspended",
+        "reviewed_by": "b8ccd4b7-44ba-4d25-9c49-9cb86fc7086e"
+      },
+      {
+        "id": "e7c1ef01-f4c3-4300-8c8a-39d18d767e37",
+        "status": "suspended",
+        "reviewed_by": "b8ccd4b7-44ba-4d25-9c49-9cb86fc7086e"
+      }
+    ],
+    "products": 25,
+    "referrals": 4,
+    "applications": 4
+  },
+  "preserved": true,
+  "details": {
+    "retention_job": {
+      "name": "welmes-affiliate-intake-retention",
+      "active": true,
+      "schedule": "30 17 * * *"
+    },
+    "approval_modes": [
+      {
+        "id": "29b95589-7e66-42fb-869c-c6f9feeb9f9d",
+        "mode": "independent",
+        "status": "suspended"
+      },
+      {
+        "id": "3dbae878-7c0f-4a73-841e-1aa2647600f6",
+        "mode": "independent",
+        "status": "suspended"
+      },
+      {
+        "id": "b070c19d-5333-48f9-8816-b19b07333ade",
+        "mode": "independent",
+        "status": "suspended"
+      },
+      {
+        "id": "a7848544-c4ce-4ad9-a2eb-c6880ed6a3a6",
+        "mode": "independent",
+        "status": "suspended"
+      },
+      {
+        "id": "e7c1ef01-f4c3-4300-8c8a-39d18d767e37",
+        "mode": "independent",
+        "status": "suspended"
+      },
+      {
+        "id": "566993e6-040b-479a-aed8-73d090ddd902",
+        "mode": "independent",
+        "status": "suspended"
+      }
+    ]
+  }
+}

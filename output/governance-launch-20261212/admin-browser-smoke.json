@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-12T01:42:06.444Z",
+  "authorizationOptions": [
+    "authorized_operator",
+    "independent"
+  ],
+  "versionPattern": "OPERATOR-.+",
+  "oldPendingRows": 3,
+  "hasCompanyAuthorityExplanation": true
+}

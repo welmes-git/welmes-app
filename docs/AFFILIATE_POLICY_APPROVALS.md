@@ -1,3 +1,5 @@
+> 2026-12-12 운영 정책 변경: 안내·신청 접수 및 일반 운영 정책의 승인 방식은 [최신 운영 승인 정책](AFFILIATE_LAUNCH_GOVERNANCE_2026-12-12.md)을 따릅니다. 아래 독립 승인·전문가 검토 요구를 모든 공개 기능의 법적 필수 요건으로 적용하지 않습니다. 과거 기록은 보존하며 실제 지급 통제는 별도 유지합니다.
+
 # Affiliate launch policy approval register
 
 Status: **DRAFT / NOT APPROVED**. These proposals are implementation inputs for company review, not legal or tax conclusions. No country, recipient or operational return policy is approved by this document.

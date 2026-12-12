@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-12T01:36:40.611Z",
+  "environment": "isolated staging",
+  "checks": [
+    {
+      "path": "/partners",
+      "status": 200,
+      "has_html": true,
+      "intake_notice": false,
+      "old_hero": false
+    },
+    {
+      "path": "/partners/apply",
+      "status": 200,
+      "has_html": true,
+      "intake_notice": false,
+      "old_hero": false
+    },
+    {
+      "path": "/partners/dashboard",
+      "status": 200,
+      "has_html": true,
+      "intake_notice": false,
+      "old_hero": false
+    },
+    {
+      "path": "/partners/resources",
+      "status": 200,
+      "has_html": true,
+      "intake_notice": false,
+      "old_hero": false
+    }
+  ],
+  "pass": true
+}

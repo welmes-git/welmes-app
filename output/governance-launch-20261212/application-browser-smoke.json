@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-12T01:42:06.821Z",
+  "status": 400,
+  "rejected": true,
+  "notice": true,
+  "submitDisabled": false,
+  "consentRequired": true,
+  "noticeLanguage": "en",
+  "scopeProbeCreatesRecord": false
+}

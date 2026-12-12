@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-12T01:43:02.065620+00:00",
+  "status": "GO — public information and JP business application intake",
+  "production_commit": "3a122842a2994d6995791f786df5633392de4aec",
+  "production_deployment": "dpl_94JRiudJ1MD1oBvDVQQe784U5e7i",
+  "public_urls": [
+    "https://www.welmes.business/partners",
+    "https://www.welmes.business/partners/apply",
+    "https://www.welmes.business/partners/dashboard",
+    "https://www.welmes.business/partners/resources"
+  ],
+  "flags_on": [
+    "program_public",
+    "applications_open"
+  ],
+  "flags_off": [
+    "link_creation_enabled",
+    "invitation_links_enabled",
+    "lifetime_acquisition_enabled",
+    "attribution_enabled",
+    "direct_commission_enabled",
+    "indirect_commission_enabled",
+    "payout_requests_enabled",
+    "international_payouts_enabled",
+    "campaigns_enabled",
+    "cross_device_enabled",
+    "b2b_quote_attribution_enabled"
+  ],
+  "governance": "New company-authorized operating-policy records use approval_mode=authorized_operator and the real administrator; existing pending independent policies unchanged. No expert opinion fabricated. Payout/payee/refund controls retained.",
+  "application_notice": "application-2026-12-12; English/Japanese/Korean; new unconverted applications expire after90days without update; minimum immutable notice receipt retained with account.",
+  "validation": {
+    "focused_intake_governance": 2,
+    "changed_watchdog_marker_unit_checks": 2,
+    "build": true,
+    "full713_suite_repeated": false,
+    "load12000_repeated": false,
+    "pilot_or_watchdog_acceptance_repeated": false,
+    "production_fake_signup_referral_or_payment": false
+  },
+  "preservation": {
+    "production_members": 32,
+    "production_orders": 13,
+    "production_products": 5991,
+    "production_referrals": 0,
+    "production_ledger": 0,
+    "staging_ledger_rows": 22,
+    "staging_ledger_net_jpy": 5780,
+    "staging_ledger_hash": "458b7e6a62f2b988731d5b936a6a67d9",
+    "staging_referrals": 4
+  },
+  "remaining_operator_decisions": [
+    "Actual earning agreement/partner-product scope and truthful data handling for permanent referrals",
+    "Practical route to meet mandatory/contractual payment deadlines despite first payout gate; exclude incompatible participants"
+  ],
+  "maintenance": "Revoked Staging JWT physical deletion after2027-01-11; separate from publication.",
+  "incident": "Production database/Auth/REST were unhealthy during the preceding read preflight. Official project restart restored service; exact infrastructure cause not established. No rate/pool/key/plan changes.",
+  "staging_deployment": "dpl_AJKhYkqn2vkHQLy9GLV6DaQ5WXZz"
+}
