@@ -42,7 +42,7 @@ export function buildPublicPageSeo(
     description = aboutSeoCopy[language].description;
   } else if (pathname === '/partners') {
     title = 'WELMES Partners | Affiliate program';
-    description = 'Apply to promote eligible WELMES products and earn commission on qualifying orders.';
+    description = 'WELMES Partners for businesses in Japan. Review application requirements, current availability and advertising guidance.';
   } else if (wholesale) {
     title = wholesale.seoTitle;
     description = wholesale.description;

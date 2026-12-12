@@ -1,3 +1,4 @@
+import PublicBuyerInvite from '../components/PublicBuyerInvite';
 import { useTranslation } from 'react-i18next';
 import { affiliateIntakeCopy, intakeVersion } from '../content/affiliateIntake';
 import { LifetimeShare, LifetimeSummary, type LifetimeMetrics } from '../components/LifetimeAffiliate';
@@ -11,6 +12,7 @@ import { serializeAffiliateCsv } from '../lib/affiliateCsv';
 type Application = {
   id: string;
   status: string;
+  terms_version: string;
   review_reason: string | null;
   created_at: string;
 };
@@ -68,6 +70,11 @@ type PartnerReport = {
 };
 
 export default function Partners() {
+  const owner = useStore(state => state.currentUser?.authId);
+  return <PartnerWorkspace key={owner ?? 'guest'} />;
+}
+
+function PartnerWorkspace() {
   const location = useLocation();
   const { i18n } = useTranslation();
   const intake = affiliateIntakeCopy(i18n.language);
@@ -97,14 +104,14 @@ export default function Partners() {
   const [commissionType, setCommissionType] = useState('all');
   const [reportDays, setReportDays] = useState(30);
   const [payoutSubmitting, setPayoutSubmitting] = useState(false);
-  const [programStatus,setProgramStatus] = useState<{lifetime_acquisition_enabled?:boolean;invitation_links_enabled?:boolean;applications_open:boolean;link_creation_enabled:boolean;payout_requests_enabled:boolean;direct_commission_enabled?:boolean;attribution_enabled?:boolean;minimum_payout_minor:number}|null>(null);
+  const [programStatus,setProgramStatus] = useState<{program_public:boolean;lifetime_acquisition_enabled?:boolean;invitation_links_enabled?:boolean;applications_open:boolean;link_creation_enabled:boolean;payout_requests_enabled:boolean;direct_commission_enabled?:boolean;attribution_enabled?:boolean;minimum_payout_minor:number}|null>(null);
   const [form, setForm] = useState({
-    partnerType: 'business', country: 'JP', language: 'en', contactName: '', email: '', businessName: '',
+    partnerType: 'business', country: 'JP', language: intake.language as string, contactName: '', email: '', businessName: '',
     channelType: 'website', channelUrl: '', accepted: false,
   });
   const isApply = location.pathname === '/partners/apply';
   const activeNav = navigation.find(item => location.pathname.startsWith(item.path));
-  const enabled=programStatus?.applications_open ?? false;
+  const enabled=Boolean(programStatus?.program_public && programStatus.applications_open);
   const linkCreationEnabled=programStatus?.link_creation_enabled ?? false;
   const earningActive=Boolean(programStatus?.lifetime_acquisition_enabled && programStatus?.direct_commission_enabled && programStatus?.attribution_enabled);
   const intakeOnly=!earningActive;
@@ -149,7 +156,7 @@ export default function Partners() {
       }
       const [accountResult, applicationResult] = await Promise.all([
         supabase.from('affiliate_accounts').select('id,status').eq('auth_user_id', authId).maybeSingle(),
-        supabase.from('affiliate_applications').select('id,status,review_reason,created_at').eq('auth_user_id', authId).order('created_at', { ascending: false }).limit(1).maybeSingle(),
+        supabase.from('affiliate_applications').select('id,status,review_reason,created_at,terms_version').eq('auth_user_id', authId).order('created_at', { ascending: false }).limit(1).maybeSingle(),
       ]);
       if (!live) return;
       if (accountResult.error || applicationResult.error) {
@@ -286,15 +293,26 @@ export default function Partners() {
       p_contact_email: form.email.trim(),
       p_business_name: form.businessName.trim() || null,
       p_channels: [{ type: form.channelType, url: form.channelUrl.trim() }],
-      p_terms_version: intakeOnly ? intakeVersion : 'lifetime-1',
+      p_terms_version: intakeVersion,
     });
     setSubmitting(false);
     if (error) {
       setMessage(error.message.includes('CLOSED') ? 'Applications are currently closed.' : 'We could not submit your application. Review the details and try again.');
       return;
     }
-    setApplication({ id: String(data), status: 'submitted', review_reason: null, created_at: new Date().toISOString() });
-    setMessage('Application submitted for review.');
+    setApplication({ id: String(data), terms_version: intakeVersion, status: 'submitted', review_reason: null, created_at: new Date().toISOString() });
+    setMessage('');
+    setForm({...form, contactName:'', email:'', businessName:'', channelUrl:'', accepted:false});
+  }
+
+  async function withdraw() {
+    if (!application || submitting || !window.confirm(intake.confirmWithdraw)) return;
+    setSubmitting(true);
+    const {data,error} = await supabase.rpc('withdraw_affiliate_intake', {p_application_id:application.id});
+    setSubmitting(false);
+    if (error || data !== true) { setMessage(intake.refresh); return; }
+    setApplication(null);
+    setMessage(intake.withdrawn);
   }
 
   async function requestPayout() {
@@ -320,6 +338,16 @@ export default function Partners() {
     const anchor = document.createElement('a'); anchor.href=url; anchor.download='welmes-partner-analytics.csv'; anchor.click(); URL.revokeObjectURL(url);
   }
 
+  const canApply = accountStatus === 'none' && (!application || ['changes_requested','rejected'].includes(application.status));
+  const visibleNav = accountStatus === 'active' ? navigation : navigation.filter(item =>
+    ['/partners/dashboard','/partners/resources'].includes(item.path));
+  const applicationStatus = application && <div className="my-5 border border-line bg-sunken p-4" role="status">
+    <p className="font-medium text-ink-900">{intake.status} · {['submitted','under_review','changes_requested'].includes(application.status)
+      ? intake[application.status as 'submitted'|'under_review'|'changes_requested'] : application.status.replaceAll('_', ' ')}</p>
+    {application.review_reason && <p className="mt-2 break-words text-sm text-ink-700">{application.review_reason}</p>}
+    {application.terms_version === intakeVersion && ['submitted','under_review','changes_requested'].includes(application.status) &&
+      <button type="button" className="mt-3 min-h-10 text-sm underline" disabled={submitting} onClick={() => void withdraw()}>{intake.withdraw}</button>}
+  </div>;
   const title = activeNav?.label || (isApply ? 'Apply to WELMES Partners' : 'WELMES Partners');
 
   return <div data-welmes-partners="true" className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-8 lg:py-12">
@@ -328,12 +356,12 @@ export default function Partners() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[.12em] text-ink-500">WELMES BUSINESS</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight text-ink-900 sm:text-5xl">{earningActive ? 'Refer Once. Earn for a Lifetime.' : intake.title}</h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-ink-700">{earningActive ? 'Share products or invite new members. Earn 1% on eligible repeat purchases under the active program agreement.' : intake.summary}</p>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-ink-700">{!enabled && intakeOnly ? intake.waiting : earningActive ? 'Share products or invite new members. Earn 1% on eligible repeat purchases under the active program agreement.' : intake.summary}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link to="/partners/apply" className="inline-flex min-h-11 items-center gap-2 bg-ink-900 px-5 text-sm font-medium text-white hover:bg-ink-700">Apply to WELMES Partners <ArrowRight size={16} aria-hidden="true" /></Link>
-            <Link to="/login?returnTo=%2Fpartners%2Fdashboard" className="inline-flex min-h-11 items-center border border-line-strong px-5 text-sm font-medium text-ink-900">Partner login</Link>
+            <Link to="/partners/apply" className="inline-flex min-h-11 items-center gap-2 bg-ink-900 px-5 text-sm font-medium text-white hover:bg-ink-700">{intake.apply} <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link to={isAuthenticated ? '/partners/dashboard' : '/login?returnTo=%2Fpartners%2Fdashboard'} className="inline-flex min-h-11 items-center border border-line-strong px-5 text-sm font-medium text-ink-900">{isAuthenticated ? intake.workspace : intake.login}</Link>
           </div>
-          {!enabled && <p className="mt-3 text-sm text-ink-500" role="status">Applications are not open yet.</p>}
+          {programStatus && !enabled && <p className="mt-3 text-sm text-ink-500" role="status">{intake.closed}</p>}
         </div>
         <div className="grid grid-cols-3 border-y border-line py-5">
           <div className="pr-3"><p className="text-2xl font-semibold tabular-nums text-ink-900">1%</p><p className="mt-1 text-xs text-ink-500">{earningActive ? 'Eligible purchase commission' : 'Planned eligible purchase rate · not earning yet'}</p></div>
@@ -377,12 +405,12 @@ export default function Partners() {
       <aside className="lg:border-r lg:border-line lg:pr-6">
         <Link to="/partners" className="text-sm font-medium text-ink-900">WELMES Partners</Link>
         <nav aria-label="Partner navigation" className="mt-5 grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
-          {navigation.map(({ path, label, icon: Icon }) => <Link key={path} to={path} aria-current={location.pathname.startsWith(path) ? 'page' : undefined} className={`flex min-h-10 items-center gap-2 px-3 text-sm ${location.pathname.startsWith(path) ? 'bg-sunken font-medium text-ink-900' : 'text-ink-700 hover:bg-sunken'}`}><Icon size={16} aria-hidden="true" />{label}</Link>)}
+          {visibleNav.map(({ path, label, icon: Icon }) => <Link key={path} to={path} aria-current={location.pathname.startsWith(path) ? 'page' : undefined} className={`flex min-h-10 items-center gap-2 px-3 text-sm ${location.pathname.startsWith(path) ? 'bg-sunken font-medium text-ink-900' : 'text-ink-700 hover:bg-sunken'}`}><Icon size={16} aria-hidden="true" />{label}</Link>)}
         </nav>
       </aside>
       <section className="min-w-0">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
-          <div><p className="text-xs uppercase tracking-[.1em] text-ink-500">Partner workspace</p><h1 className="mt-2 text-2xl font-semibold text-ink-900">{isApply ? 'Apply to WELMES Partners' : title}</h1></div>
+          <div><p className="text-xs uppercase tracking-[.1em] text-ink-500">Partner workspace</p><h1 className="mt-2 text-2xl font-semibold text-ink-900">{isApply ? intake.apply : title}</h1></div>
           {accountStatus === 'active' && <span className="border border-[#9ac6ad] px-2.5 py-1 text-xs font-medium text-[#17603b]">Approved partner</span>}
         </div>
         {isApply ? <div className="max-w-3xl py-6">
@@ -392,23 +420,26 @@ export default function Partners() {
             <p>{intake.terms}</p><p>{intake.data}</p><p>{intake.providers}</p><p>{intake.retention}</p>
             <p><a href="mailto:welmes0001@gmail.com" className="underline">welmes0001@gmail.com</a> · <a href="https://supabase.com/legal/dpa" className="underline">Supabase DPA</a> · <a href="https://vercel.com/legal/dpa" className="underline">Vercel DPA</a></p>
           </section>
-          {application && <div className="mb-6 border border-line bg-sunken p-4" role="status"><p className="font-medium text-ink-900">Application status: {application.status.replaceAll('_', ' ')}</p>{application.review_reason && <p className="mt-2 text-sm text-ink-700">{application.review_reason}</p>}</div>}
-          {!isAuthenticated ? <div className="py-8"><p className="text-sm text-ink-700">Sign in or create a WELMES account to apply.</p><div className="mt-4 flex gap-3"><Link className="bg-ink-900 px-4 py-2.5 text-sm text-white" to="/login?returnTo=%2Fpartners%2Fapply">Sign in</Link><Link className="border border-line-strong px-4 py-2.5 text-sm" to="/register">Create account</Link></div></div> : <form onSubmit={submitApplication} className="grid gap-5 py-6 sm:grid-cols-2">
+          {applicationStatus}
+          {message && <p role="status" className="my-3 text-sm">{message}</p>}
+          {accountStatus === 'error' && <p role="alert">{intake.refresh}</p>}
+          {!isAuthenticated ? <div className="py-8"><p className="text-sm text-ink-700">{intake.signInHelp}</p><div className="mt-4 flex gap-3"><Link className="bg-ink-900 px-4 py-2.5 text-sm text-white" to="/login?returnTo=%2Fpartners%2Fapply">{intake.login}</Link><Link className="border border-line-strong px-4 py-2.5 text-sm" to="/register?partner=1">{intake.create}</Link></div></div> : canApply && <form onSubmit={submitApplication} className="grid gap-5 py-6 sm:grid-cols-2">
             <label className="grid gap-2 text-sm font-medium text-ink-700">Partner type<select className="h-11 border border-line-strong bg-white px-3" value={form.partnerType} onChange={e => setForm({ ...form, partnerType: e.target.value })}><option value="business">Business partner</option></select></label>
             <label className="grid gap-2 text-sm font-medium text-ink-700">Country or region<input required readOnly maxLength={5} className="h-11 border border-line-strong px-3" value={form.country} onChange={e => setForm({ ...form, country: e.target.value.toUpperCase() })} /></label>
-            <label className="grid gap-2 text-sm font-medium text-ink-700">Preferred language<select className="h-11 border border-line-strong bg-white px-3" value={form.language} onChange={e => setForm({ ...form, language: e.target.value })}><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option></select></label>
-            <label className="grid gap-2 text-sm font-medium text-ink-700">Contact name<input required maxLength={120} className="h-11 border border-line-strong px-3" value={form.contactName} onChange={e => setForm({ ...form, contactName: e.target.value })} /></label>
-            <label className="grid gap-2 text-sm font-medium text-ink-700">Contact email<input required type="email" maxLength={254} className="h-11 border border-line-strong px-3" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></label>
-            <label className="grid gap-2 text-sm font-medium text-ink-700">Business name<input required maxLength={160} className="h-11 border border-line-strong px-3" value={form.businessName} onChange={e => setForm({ ...form, businessName: e.target.value })} /></label>
-            <label className="grid gap-2 text-sm font-medium text-ink-700">Primary channel<select className="h-11 border border-line-strong bg-white px-3" value={form.channelType} onChange={e => setForm({ ...form, channelType: e.target.value })}><option value="website">Website</option><option value="social">Social media</option><option value="video">Video channel</option><option value="newsletter">Newsletter</option><option value="other">Other</option></select></label>
-            <label className="grid gap-2 text-sm font-medium text-ink-700">Channel URL<input required type="url" pattern="https://.*" maxLength={2048} placeholder="https://" className="h-11 border border-line-strong px-3" value={form.channelUrl} onChange={e => setForm({ ...form, channelUrl: e.target.value })} /></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.preferred}<select className="h-11 border border-line-strong bg-white px-3" value={form.language} onChange={e => setForm({ ...form, language: e.target.value })}><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option></select></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.contact}<input required maxLength={120} className="h-11 border border-line-strong px-3" value={form.contactName} onChange={e => setForm({ ...form, contactName: e.target.value })} /></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.email}<input required type="email" maxLength={254} className="h-11 border border-line-strong px-3" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.business}<input required maxLength={160} className="h-11 border border-line-strong px-3" value={form.businessName} onChange={e => setForm({ ...form, businessName: e.target.value })} /></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.channel}<select className="h-11 border border-line-strong bg-white px-3" value={form.channelType} onChange={e => setForm({ ...form, channelType: e.target.value })}><option value="website">Website</option><option value="social">Social media</option><option value="video">Video channel</option><option value="newsletter">Newsletter</option><option value="other">Other</option></select></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.url}<input required type="url" pattern="https://.*" maxLength={2048} placeholder="https://" className="h-11 border border-line-strong px-3" value={form.channelUrl} onChange={e => setForm({ ...form, channelUrl: e.target.value })} /></label>
             <label className="flex items-start gap-3 text-sm leading-6 text-ink-700 sm:col-span-2"><input type="checkbox" required checked={form.accepted} onChange={e => setForm({ ...form, accepted: e.target.checked })} className="mt-1 size-4 accent-black" /><span>{intake.consent}</span></label>
-            <div className="sm:col-span-2"><button disabled={!enabled || submitting} className="inline-flex min-h-11 items-center gap-2 bg-ink-900 px-5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50">{submitting ? 'Submitting…' : 'Submit application'} <ArrowRight size={16} aria-hidden="true" /></button>{!enabled && <p className="mt-3 text-sm text-ink-500">Applications are currently closed.</p>}{message && <p className="mt-3 text-sm text-ink-700" role="status">{message}</p>}</div>
+            <div className="sm:col-span-2"><button disabled={!enabled || submitting} className="inline-flex min-h-11 items-center gap-2 bg-ink-900 px-5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50">{submitting ? '…' : intake.submit} <ArrowRight size={16} aria-hidden="true" /></button>{!enabled && <p className="mt-3 text-sm text-ink-500">{intake.closed}</p>}</div>
           </form>}
         </div> : <div className="py-8">
           {accountStatus === 'loading' && <p className="text-sm text-ink-500" aria-live="polite">Loading partner status…</p>}
           {accountStatus === 'error' && <div role="alert" className="border border-red-300 p-4 text-sm text-ink-700">Partner information is temporarily unavailable. Refresh to try again.</div>}
-          {accountStatus === 'none' && location.pathname !== '/partners/resources' && <div className="max-w-2xl border border-line p-5" lang={intake.language}><h2 className="text-lg font-semibold text-ink-900">{intake.workspace}</h2><p className="mt-2 text-sm leading-6 text-ink-700">{intake.workspaceHelp}</p><Link to="/partners/apply" className="mt-4 inline-flex min-h-10 items-center gap-2 bg-ink-900 px-4 text-sm text-white">View application <ArrowRight size={15} aria-hidden="true" /></Link>{application && <p className="mt-4 text-xs text-ink-500">Latest application: {application.status.replaceAll('_', ' ')}</p>}</div>}
+          {accountStatus === 'none' && location.pathname !== '/partners/resources' && <div className="max-w-2xl border border-line p-5" lang={intake.language}><h2 className="text-lg font-semibold text-ink-900">{intake.workspace}</h2><p className="mt-2 text-sm leading-6 text-ink-700">{intake.workspaceHelp}</p><Link to="/partners/apply" className="mt-4 inline-flex min-h-10 items-center gap-2 bg-ink-900 px-4 text-sm text-white">{intake.continueApplication} <ArrowRight size={15} aria-hidden="true" /></Link>{applicationStatus}{message && <p role="status">{message}</p>}</div>}
+          {isAuthenticated && location.pathname === '/partners/dashboard' && <PublicBuyerInvite />}
           {accountStatus === 'active' && !['/partners/products','/partners/links','/partners/resources'].includes(location.pathname) && <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
             <label className="grid gap-1 text-xs text-ink-600">Reporting period<select className="h-10 border border-line-strong bg-white px-3 text-sm" value={reportDays} onChange={event => setReportDays(Number(event.target.value))}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option><option value={365}>Last 365 days</option></select></label>
             {report?.generated_at && <p className="text-xs text-ink-500">Updated {new Date(report.generated_at).toLocaleString()} · JPY · Asia/Tokyo</p>}
@@ -456,7 +487,7 @@ export default function Partners() {
             <div><h2 className="text-base font-semibold">Accepted terms</h2><div className="mt-3 divide-y divide-line border-y border-line">{report.terms.map((term,index) => <p key={`${term.version}-${index}`} className="py-3 text-sm">{term.version} · {term.source} · {new Date(term.accepted_at).toLocaleString()}</p>)}{report.terms.length===0 && <p className="py-4 text-sm text-ink-500">No terms acceptance history is available.</p>}</div></div>
           </section>}
           {accountStatus === 'active' && location.pathname === '/partners/products' && <div className="space-y-6">
-            <LifetimeShare enabled={Boolean(programStatus?.lifetime_acquisition_enabled && programStatus?.invitation_links_enabled)} />
+            {earningActive ? <LifetimeShare enabled={Boolean(programStatus?.invitation_links_enabled)} /> : <p>{intake.waiting}</p>}
             <form onSubmit={submitProductSearch} className="grid gap-3 border-b border-line pb-5 md:grid-cols-[minmax(220px,1fr)_minmax(140px,.6fr)_150px_160px_auto]">
               <label className="grid gap-1.5 text-xs font-medium text-ink-700">Product, brand, JAN or SKU
                 <span className="flex h-11 items-center gap-2 border border-line-strong px-3"><Search size={16} aria-hidden="true" /><input className="min-w-0 flex-1 outline-none" value={productSearch} onChange={event => { setProductSearch(event.target.value); setProductPage(0); }} /></span>
@@ -484,7 +515,7 @@ export default function Partners() {
             {productTotal > 24 && <nav aria-label="Product pages" className="flex items-center justify-between border-t border-line pt-4"><button type="button" disabled={productPage === 0} onClick={() => setProductPage(page => Math.max(0,page-1))} className="min-h-10 border border-line px-3 text-sm disabled:opacity-40">Previous</button><span className="text-sm tabular-nums text-ink-600">Page {productPage + 1} of {Math.ceil(productTotal / 24)}</span><button type="button" disabled={(productPage + 1) * 24 >= productTotal} onClick={() => setProductPage(page => page+1)} className="min-h-10 border border-line px-3 text-sm disabled:opacity-40">Next</button></nav>}
           </div>}
           {accountStatus === 'active' && location.pathname === '/partners/links' && <div className="py-2">
-            <LifetimeShare enabled={Boolean(programStatus?.lifetime_acquisition_enabled && programStatus?.invitation_links_enabled)} />
+            {earningActive ? <LifetimeShare enabled={Boolean(programStatus?.invitation_links_enabled)} /> : <p>{intake.waiting}</p>}
             {message && <p role="status" className="mb-4 text-sm text-ink-700">{message}</p>}
             {linksError && <div role="alert" className="border border-line p-4 text-sm text-ink-700">{linksError}</div>}
             {linksLoading && <p className="text-sm text-ink-500" aria-live="polite">Loading links…</p>}

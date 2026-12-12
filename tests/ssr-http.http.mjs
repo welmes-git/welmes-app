@@ -92,8 +92,9 @@ test('home, brand directory, brand shop and buying guide expose useful content w
     assert.doesNotMatch(html, /1544-1234|Teheran-ro|WELMES Tower/);
     if (path === '/') assert.match(html, /Biore UV Aqua Rich Watery Essence/);
     if (path === '/partners') {
-      assert.match(html, /<h1[^>]*>Refer Once\. Earn for a Lifetime\.<\/h1>/);
-      assert.match(html, /Earn 1% lifetime commission on eligible repeat purchases/);
+      assert.match(html, /<h1[^>]*>WELMES Partners — applications and information<\/h1>/);
+      assert.match(html, /Planned eligible purchase rate · not earning yet/);
+      assert.doesNotMatch(html, /Earn 1% lifetime commission|Apply to promote eligible WELMES products/);
     }
     if (path === '/brands') assert.ok(html.includes(`href="${bioreBrandPath}"`));
     if (path === '/buying-guide') assert.match(html, /FAQPage/);

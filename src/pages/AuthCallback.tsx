@@ -21,6 +21,7 @@ export default function AuthCallback() {
         if (!member || member.authId !== userId) throw new Error('PROFILE_UNAVAILABLE');
         clearGoogleSignInAttempt();
         if (member.isAdmin) navigate('/admin', { replace: true });
+        else if (member.status === 'pending' && (destination === '/partners/apply' || destination === '/partners/dashboard')) navigate(destination, { replace: true });
         else if (member.status === 'pending' && member.applicationState !== 'submitted') navigate('/register', { replace: true });
         else if (member.status !== 'approved') navigate('/pending', { replace: true });
         else navigate(destination, { replace: true });

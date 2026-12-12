@@ -119,8 +119,8 @@ test('baseline, fresh-install foundation and every migration install in order wi
     values(900001,true,200,'pilot-1','Synthetic eligible catalog fixture','00000000-0000-0000-0000-000000000001');`);
   await as(pending);
   const affiliateApplication=(await db.query(`select submit_affiliate_application(
-    'creator','JP','en','Pending Buyer','pending@example.test',null,
-    '[{"type":"website","url":"https://example.test/creator"}]'::jsonb,'pilot-1') as id`)).rows[0].id;
+    'business','JP','en','Pending Buyer','pending@example.test','Local Business',
+    '[{"type":"website","url":"https://example.test/creator"}]'::jsonb,'application-2026-12-12') as id`)).rows[0].id;
   await as(admin);
   const releasePolicies=await approveSyntheticAffiliatePolicies(db,as,admin,other);
   await as(admin);
@@ -131,6 +131,11 @@ test('baseline, fresh-install foundation and every migration install in order wi
   await clearSyntheticPartner(db,as,affiliateApproval.partner_id,releasePolicies.country,admin,other);
   await db.exec('reset role');
   await db.exec("alter table affiliate_commission_ledger alter column created_at set default (date_trunc('month',now() at time zone 'Asia/Tokyo') at time zone 'Asia/Tokyo' - interval '1 second')");
+  await as(pending);
+  await assert.rejects(db.query("select affiliate_search_products(null,null,null,null,'newest',24,0)"),/CURRENT_TERMS_REQUIRED/);
+  // Historical product-only fixture has its own pilot agreement.
+  await db.exec('reset role');
+  await db.query("insert into affiliate_terms_acceptances(auth_user_id,terms_version,source) values($1,'pilot-1','renewal')",[pending]);
   await as(pending);
   const marketplace=(await db.query("select affiliate_search_products(null,null,null,null,'newest',24,0) as result")).rows[0].result;
   assert.equal(marketplace.total,1);

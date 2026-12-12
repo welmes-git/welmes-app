@@ -18,7 +18,7 @@ test('local affiliate path preserves policy gates, replay safety, 30-day hold an
     await db.query("insert into auth.users(id,email,raw_user_meta_data,email_confirmed_at) values($1,'operational-partner@example.test','{}',now())",[partnerUser]);
     await db.query('update members set is_admin=true where auth_id=$1',[ids.other]);
     await as(partnerUser);
-    const applicationArgs=['creator','JP','ko','Local operations partner','operational-partner@example.test',null,JSON.stringify([{type:'website',url:'https://creator.example.test/local'}]),'pilot-1'];
+    const applicationArgs=['business','JP','ko','Local operations partner','operational-partner@example.test','Local Business',JSON.stringify([{type:'website',url:'https://creator.example.test/local'}]),'application-2026-12-12'];
     const submit='select submit_affiliate_application($1,$2,$3,$4,$5,$6,$7::jsonb,$8) id';
     await assert.rejects(db.query(submit,applicationArgs),/AFFILIATE_APPLICATIONS_CLOSED/);
     await as(ids.admin);
@@ -31,7 +31,7 @@ test('local affiliate path preserves policy gates, replay safety, 30-day hold an
     stage('application_intake_and_authorization',{closed_flag_rejected:true,non_admin_rejected:true,country_policy_missing_rejected:true});
 
     const policies={};
-    for(const [kind,country,decision] of [['country','JP',{partner_types:['creator'],payout_currency:'JPY'}],['privacy','',{}],['disclosure','',{}],['tax','',{}],['settlement','',{basis:'confirmed_before_month_end'}],['return_hold','',{days:30}]]){
+    for(const [kind,country,decision] of [['country','JP',{partner_types:['business'],payout_currency:'JPY'}],['privacy','',{}],['disclosure','',{}],['tax','',{}],['settlement','',{basis:'confirmed_before_month_end'}],['return_hold','',{days:30}]]){
       await as(ids.admin);
       const id=(await db.query("select admin_submit_affiliate_release_policy($1,$2,'local-operations-qa',now()-interval '1 year',null,'Synthetic local evidence; no human policy approval',$3::jsonb) id",[kind,country,JSON.stringify(decision)])).rows[0].id;
       await assert.rejects(db.query("select admin_review_affiliate_release_policy($1,'approved','Self approval forbidden')",[id]),/POLICY_SECOND_ADMIN_REQUIRED/);
@@ -44,6 +44,9 @@ test('local affiliate path preserves policy gates, replay safety, 30-day hold an
     const approval=await result("select review_affiliate_application($1,'approved','Local channel and country review') result",[application]);
     const partner=approval.partner_id;
     await db.query("select admin_set_affiliate_product_rule(900002,true,200,'Local designated test product')");
+    await db.exec('reset role');
+    // Synthetic historical product-only contract, separate from intake.
+    await db.query("insert into affiliate_terms_acceptances(auth_user_id,terms_version,source) values($1,'pilot-1','renewal')",[partnerUser]);
     await as(partnerUser);
     await assert.rejects(db.query("select create_affiliate_product_link(900002,'website',null,'local-operations-link-0001')"),/AFFILIATE_POLICY_APPROVAL_REQUIRED/);
     await as(ids.admin);

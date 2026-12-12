@@ -1,17 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs/promises';
-import {PGlite} from '@electric-sql/pglite';
-import {pgcrypto} from '@electric-sql/pglite/contrib/pgcrypto';
-const read=p=>fs.readFile(new URL(p,import.meta.url),'utf8');
+import {fulfilmentDatabase} from './helpers/fulfilment-database.mjs';
 
 test('public intake records an application without earning rights and limits data retention to new unconverted intake',async()=>{
- const db=new PGlite({extensions:{pgcrypto}});
+ const {db}=await fulfilmentDatabase();
  try{
-  await db.exec(await read('./helpers/supabase-local-platform.sql'));
-  await db.exec(await read('../supabase_schema.sql'));
-  await db.exec(await read('../supabase/migrations/20261213_affiliate_foundation.sql'));
-  await db.exec(await read('../supabase/migrations/20270121_affiliate_application_intake.sql'));
   const users=['00000000-0000-0000-0000-000000000201','00000000-0000-0000-0000-000000000202','00000000-0000-0000-0000-000000000203'];
   for(const id of users)await db.query('insert into auth.users(id,email) values($1,$2)',[id,id+'@example.test']);
   await db.exec('update affiliate_program_settings set program_public=true,applications_open=true');
@@ -21,6 +14,23 @@ test('public intake records an application without earning rights and limits dat
   await assert.rejects(db.query(q,['business','JP','Example','pilot-1']),/APPLICATION_NOTICE_REQUIRED/);
   await assert.rejects(db.query(q,['individual','JP','Example','application-2026-12-12']),/INTAKE_JP_BUSINESS_ONLY/);
   await assert.rejects(db.query(q,['business','US','Example','application-2026-12-12']),/INTAKE_JP_BUSINESS_ONLY/);
+  await db.exec('reset role; update affiliate_program_settings set direct_commission_enabled=true');
+  await as(users[0]);
+  await assert.rejects(db.query(q,['business','JP','Example','lifetime-1']),/APPLICATION_NOTICE_REQUIRED/);
+  const args=['business','JP','Example','application-2026-12-12'];
+  const first=(await db.query(q,args)).rows[0].id;
+  const withdraw=async id=>(await db.query('select withdraw_affiliate_intake($1) ok',[id])).rows[0].ok;
+  await assert.rejects(db.query(q,args),/APPLICATION_ALREADY_ACTIVE/);
+  await as(users[1]);
+  assert.equal(await withdraw(first),false);
+  await db.exec('reset role;set role anon');
+  await assert.rejects(withdraw(first),/permission denied/);
+  await as(users[0]);
+  assert.equal(await withdraw(first),true);
+  assert.equal(await withdraw(first),false);
+  await db.exec('reset role; update affiliate_program_settings set direct_commission_enabled=false');
+  assert.equal((await db.query("select count(*)::int n from affiliate_audit_log where action='application_withdrawn'")).rows[0].n,1);
+  await as(users[0]);
   const id=(await db.query(q,['business','JP','Example','application-2026-12-12'])).rows[0].id;
   assert.equal((await db.query('select count(*)::int n from affiliate_accounts')).rows[0].n,0);
   assert.equal((await db.query('select count(*)::int n from affiliate_commission_ledger')).rows[0].n,0);
@@ -29,8 +39,11 @@ test('public intake records an application without earning rights and limits dat
   await db.query("update affiliate_applications set updated_at=now()-interval '91days' where id=$1",[id]);
   const insert="insert into affiliate_applications(auth_user_id,partner_type,country_code,preferred_language,contact_name,contact_email,channels,terms_version,updated_at) values($1,'business','JP','en','Contact','contact@example.test','[{\"type\":\"website\",\"url\":\"https://example.test\"}]',$2,now()-interval '91days') returning id";
   const linked=(await db.query(insert,[users[1],'application-2026-12-12'])).rows[0].id;
-  await db.query("insert into affiliate_accounts(auth_user_id,application_id,partner_type,approved_by) values($1,$2,'business',$1)",[users[1],linked]);
+  await db.query("insert into affiliate_accounts(auth_user_id,application_id,partner_type,approved_by,status) values($1,$2,'business',$1,'suspended')",[users[1],linked]);
   const legacy=(await db.query(insert,[users[2],'pilot-1'])).rows[0].id;
+  await as(users[1]);assert.equal(await withdraw(linked),false);
+  await as(users[2]);assert.equal(await withdraw(legacy),false);
+  await db.exec('reset role');
   assert.equal((await db.query('select purge_affiliate_intake() n')).rows[0].n,1);
   assert.deepEqual((await db.query('select id from affiliate_applications order by id')).rows.map(r=>r.id).sort(),[linked,legacy].sort());
   assert.equal((await db.query('select count(*)::int n from affiliate_terms_acceptances')).rows[0].n,1);

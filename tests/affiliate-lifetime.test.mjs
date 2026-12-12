@@ -165,7 +165,7 @@ test('real SQL: direct-only referral chain, no signup cash, forged receipt, self
   await click(links[0].invitation.code,'9'.repeat(64));const receipt=await prepare('9'.repeat(64));await as(null,'service_role');await rpc('complete_affiliate_signup',[ids.partnerA,receipt]);
   await db.exec('reset role');assert.equal((await db.query('select count(*)::int n from affiliate_member_referrals')).rows[0].n,0,'existing self account cannot acquire referral');
   const b=customer(92);await signup(b,receipt);await approveBuyer(b);
-  await as(b);const app=await rpc('submit_affiliate_application',['creator','JP','en','Synthetic direct partner','direct@example.test',null,JSON.stringify([{type:'website',url:'https://example.test'}]),'pilot-1']);
+  await as(b);const app=await rpc('submit_affiliate_application',['business','JP','en','Synthetic direct partner','direct@example.test','Local Business',JSON.stringify([{type:'website',url:'https://example.test'}]),'application-2026-12-12']);
   await as(ids.admin);const approved=await rpc('review_affiliate_application',[app,'approved','Synthetic direct affiliate approval']);
   const {clearSyntheticPartner}=await import('./helpers/affiliate-release-policy.mjs');await clearSyntheticPartner(db,as,approved.partner_id,policies.country,ids.admin,ids.buyer);
   await as(b);await rpc('accept_affiliate_lifetime_terms',['lifetime-1']);const invitation=await rpc('create_affiliate_invitation_link');

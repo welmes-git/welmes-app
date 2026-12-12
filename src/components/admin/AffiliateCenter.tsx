@@ -99,13 +99,13 @@ const statusKeys: Record<string, string> = {
   sent: '발송됨', received: '수신 확인', confirmed: '확정', accrued: '적립',
 };
 const columnLabels: Record<string, string> = {
-  id: '기록 ID', contact_name: '신청자', contact_email: '이메일', country_code: '국가',
+  id: '기록 ID', business_name:'사업자명', channels:'공개 채널', contact_name: '신청자', contact_email: '이메일', country_code: '국가',
   partner_type: '파트너 유형', status: '상태', review_reason: '심사 사유', created_at: '생성 시각',
   period_start: '기간 시작', period_end: '기간 종료', currency: '통화', total_minor: '금액',
   amount_minor: '금액', requested_at: '요청 시각', reason: '보류 사유', transfer_reference: '송금 참조',
   evidence_reference: '증빙 참조', approved_by: '승인자', approved_at: '승인 시각',
 };
-const applicationColumns = ['contact_name', 'contact_email', 'country_code', 'partner_type', 'status', 'created_at', 'review_reason'];
+const applicationColumns = ['business_name','channels','contact_name', 'contact_email', 'country_code', 'partner_type', 'status', 'created_at', 'review_reason'];
 const requestColumns = ['period_start', 'period_end', 'amount_minor', 'currency', 'status', 'requested_at', 'reason'];
 const batchColumns = ['period_start', 'period_end', 'currency', 'status', 'total_minor', 'created_at', 'reason', 'transfer_reference', 'evidence_reference'];
 
@@ -330,8 +330,8 @@ export default function AffiliateCenter() {
     }
   }
 
-  async function applicationReview(row: Row, decision: 'approved' | 'rejected' | 'changes_requested') {
-    const decisionLabel = a(decision === 'approved' ? '신청 승인' : decision === 'rejected' ? '신청 반려' : '보완 요청');
+  async function applicationReview(row: Row, decision: 'approved' | 'rejected' | 'changes_requested' | 'under_review') {
+    const decisionLabel = a(decision === 'under_review' ? '심사 시작' : decision === 'approved' ? '신청 승인' : decision === 'rejected' ? '신청 반려' : '보완 요청');
     const why = window.prompt(`${a('신청 심사 사유')} · ${decisionLabel}`);
     if (!why?.trim()) return;
     await act('review_affiliate_application', { p_application_id: row.id, p_decision: decision, p_reason: why });
@@ -412,6 +412,7 @@ export default function AffiliateCenter() {
       };
       return a(known[value] || value);
     }
+    if (key === 'channels' && Array.isArray(value)) return value.map(c => c?.url).join(' · ');
     if (key === 'partner_type') return a(String(value) === 'creator' ? '크리에이터' : String(value) === 'business' ? '사업자' : String(value) === 'agency' ? '대행사' : String(value) === 'invited' ? '초대' : '개인');
     if (typeof value === 'object' && value !== null) return JSON.stringify(value);
     return String(value ?? '—');
@@ -501,7 +502,7 @@ export default function AffiliateCenter() {
         const hold=approvalHold(row);
         return <div className="flex min-w-40 flex-col items-start gap-2">
           {hold&&['submitted','under_review'].includes(String(row.status))&&<span className="max-w-64 text-xs leading-5 text-amber-900">{a(hold==='COUNTRY_POLICY_BLOCK'?'정책 승인 보류: 해당 국가의 유효 정책이 없어 계정 승인이 거부됐습니다. 출시 정책에서 승인 근거와 적용 기간을 확인하세요.':'운영 요약을 불러오지 못했습니다. 관리자 권한과 데이터 마이그레이션 상태를 확인하세요.')}</span>}
-          {['submitted','under_review'].includes(String(row.status))&&<div className="flex flex-wrap gap-3">{!hold&&<button type="button" onClick={()=>void applicationReview(row,'approved')} className="font-medium text-ink-900 underline">{a('신청 승인')}</button>}<button type="button" onClick={()=>void applicationReview(row,'changes_requested')} className="text-ink-700 underline">{a('보완 요청')}</button><button type="button" onClick={()=>void applicationReview(row,'rejected')} className="text-red-800 underline">{a('신청 반려')}</button></div>}
+          {['submitted','under_review'].includes(String(row.status))&&<div className="flex flex-wrap gap-3">{row.status==='submitted'&&<button type="button" className="underline" onClick={()=>void applicationReview(row,'under_review')}>{a('심사 시작')}</button>}{!hold&&<button type="button" onClick={()=>void applicationReview(row,'approved')} className="font-medium text-ink-900 underline">{a('신청 승인')}</button>}<button type="button" onClick={()=>void applicationReview(row,'changes_requested')} className="text-ink-700 underline">{a('보완 요청')}</button><button type="button" onClick={()=>void applicationReview(row,'rejected')} className="text-red-800 underline">{a('신청 반려')}</button></div>}
         </div>;
       })}
     </section>}

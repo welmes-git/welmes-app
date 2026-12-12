@@ -10,7 +10,8 @@ import type { ReactNode } from 'react';
 import type { Product, SetOption } from '../store/useStore';
 import { useCatalogPage, useProduct } from '../hooks/useCatalog';
 import { useIsMobile } from '../hooks/use-mobile';
-import { productSlug } from '../lib/productUrl';
+import { affiliateIntakeCopy } from '../content/affiliateIntake';
+import { productSlug, productPath } from '../lib/productUrl';
 import { displaySections, sectionLabelKey } from '../lib/productDescription';
 import { useCurrency } from '../context/CurrencyContext';
 import { useTranslation } from 'react-i18next';
@@ -585,7 +586,19 @@ export default function ProductDetail({ previewProduct, previewControls, catalog
                 <Heart size={18} className={wishlisted ? 'fill-ink-900' : ''} />
               </button>
               <button
-                onClick={() => showToast(t('productDetail.shareLink'), 'success')}
+                type="button"
+                disabled={!!previewProduct}
+                aria-label={affiliateIntakeCopy(i18n.language).productCopy}
+                title={affiliateIntakeCopy(i18n.language).productCopy}
+                onClick={async () => {
+                  const url = new URL(productPath(product), window.location.origin).href;
+                  try {
+                    await navigator.clipboard.writeText(url);
+                    showToast(t('productDetail.shareLink'), 'success');
+                  } catch {
+                    window.prompt(affiliateIntakeCopy(i18n.language).productCopy, url);
+                  }
+                }}
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line-strong text-ink-500 transition-colors hover:border-ink-900 hover:text-ink-900"
               >
                 <Share2 size={18} />

@@ -55,6 +55,7 @@ export function SignInForm({ inModal = false, onDone }: { inModal?: boolean; onD
       const user = useStore.getState().currentUser;
       const returnTo = safeReturnTo(new URLSearchParams(location.search).get('returnTo'));
       if (user?.isAdmin) navigate('/admin');
+      else if (user?.status === 'pending' && (returnTo === '/partners/apply' || returnTo === '/partners/dashboard')) navigate(returnTo, { replace: true });
       else if(buyerSupportEnabled && returnTo?.split(/[?#]/)[0]==='/support')navigate(returnTo,{replace:true});
       else if (user && user.status === 'pending' && user.applicationState !== 'submitted') navigate('/register');
       else if (user && user.status !== 'approved') navigate('/pending');
@@ -157,7 +158,7 @@ export function SignInForm({ inModal = false, onDone }: { inModal?: boolean; onD
         <hr className="w-full border-line-control" />
       </div>
       <Link
-        to="/register"
+        to={new URLSearchParams(location.search).get('returnTo') === '/partners/apply' ? '/register?partner=1' : '/register'}
         onClick={onDone}
         className="mt-4 flex h-12 w-full items-center justify-center rounded-sm border border-line-control bg-white px-5 text-[14px] leading-5 text-ink-700 transition-colors hover:border-ink-700"
       >

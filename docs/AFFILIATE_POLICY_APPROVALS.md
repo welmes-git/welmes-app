@@ -1,5 +1,7 @@
 # Affiliate launch policy approval register
 
+For current scope see [Japan recruitment release](AFFILIATE_LAUNCH_GOVERNANCE_2026-12-12.md#japan-recruitment-release-jp-intake-20261212). Older blanket review requirements below are historical. Existing pending decisions remain pending.
+
 Status: **DRAFT / NOT APPROVED**. These proposals are implementation inputs for company review, not legal or tax conclusions. No country, recipient or operational return policy is approved by this document.
 
 ## Launch choices already supplied

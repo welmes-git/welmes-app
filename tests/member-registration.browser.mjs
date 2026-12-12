@@ -117,9 +117,59 @@ test('product options hidden by membership approval never appear as genuinely mi
     await page.getByText(locale.productDetail.approvalToViewOptions,{exact:true}).waitFor();assert.equal(await missing.count(),0);
     await page.getByRole('button',{name:locale.productDetail.viewApplicationStatus,exact:true}).click();await page.waitForURL('**/pending');
    }else if(status==='guest'){
+    await page.context().grantPermissions(['clipboard-read','clipboard-write']);
+    await page.evaluate(()=>history.replaceState(null,'',location.pathname+'?private=excluded#secret'));
+    await page.getByRole('button',{name:'Copy public product link'}).click();
+    await page.getByText(locale.productDetail.shareLink).waitFor();
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),new URL(page.url()).origin+new URL(page.url()).pathname);
     await page.getByText(locale.productDetail.loginToOrder,{exact:true}).waitFor();assert.equal(await missing.count(),0);
    }else if(!hasOptions)await missing.waitFor();
    else {await page.getByText('S1',{exact:true}).waitFor();assert.equal(await missing.count(),0);assert.equal(await page.getByText(locale.productDetail.approvalToViewOptions,{exact:true}).count(),0);}
   }finally{await page.close();}
  }
+});
+
+test('a verified pending buyer can apply and withdraw without wholesale review or attribution',async()=>{
+ const page=await browser.newPage({permissions:['clipboard-read','clipboard-write'],viewport:{width:390,height:850}});
+ page.setDefaultTimeout(8000);
+ const token=`${Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('base64url')}.${Buffer.from(JSON.stringify({sub:userId,exp:Math.floor(Date.now()/1000)+3600,aud:'authenticated',role:'authenticated'})).toString('base64url')}.test`;
+ const key=`sb-${new URL(env.VITE_SUPABASE_URL).hostname.split('.')[0]}-auth-token`;
+ await page.addInitScript(({key,user,token})=>{
+  localStorage.setItem('welmes-lang','en');
+  localStorage.setItem(key,JSON.stringify({access_token:token,refresh_token:'test-refresh',expires_at:Math.floor(Date.now()/1000)+3600,token_type:'bearer',user}));
+ },{key,user,token});
+ const calls=[];
+ try{
+  await page.route('**/*.supabase.co/**',async route=>{
+   const req=route.request(),path=new URL(req.url()).pathname;
+   let body=[];
+   if(path==='/auth/v1/user')body=user;
+   if(path==='/rest/v1/members')body=member;
+   if(path.endsWith('/affiliate_public_status'))body={program_public:true,applications_open:true};
+   if(path.endsWith('/submit_affiliate_application')){calls.push(req.postDataJSON());body='fixture-id';}
+   if(path.endsWith('/withdraw_affiliate_intake')){calls.push(req.postDataJSON());body=true;}
+   if(/save_member_application|create_affiliate_.*link|accept_affiliate_lifetime_terms/.test(path))calls.push(path);
+   return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
+  });
+  await page.goto(base+'/register');
+  await page.getByRole('link',{name:/WELMES Partners/}).click();
+  await page.getByLabel('Contact name').fill('Local partner');
+  await page.getByLabel('Contact email').fill('local@example.test');
+  await page.getByLabel('Business name').fill('Local Business');
+  await page.getByLabel('Public channel URL').fill('https://example.test');
+  await page.getByLabel(/I have read the application/).check();
+  await page.getByRole('button',{name:'Submit application'}).click();
+  await page.getByText('Application status · Submitted').waitFor();
+  assert.equal(await page.getByRole('button',{name:'Submit application'}).count(),0);
+  page.once('dialog',dialog=>dialog.accept());
+  await page.getByRole('button',{name:'Withdraw application'}).click();
+  await page.getByText('Application withdrawn.').waitFor();
+  await page.goto(base+'/partners/dashboard');
+  await page.getByRole('button',{name:'Copy registration link'}).click();
+  await page.getByText(locale.productDetail.shareLink).waitFor();
+  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),base+'/register');
+  assert.equal(calls.length,2);
+  assert.equal(calls[0].p_terms_version,'application-2026-12-12');
+  assert.deepEqual(calls[1],{p_application_id:'fixture-id'});
+ }finally{await page.close();}
 });

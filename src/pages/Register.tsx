@@ -1,3 +1,4 @@
+import { affiliateIntakeCopy } from '../content/affiliateIntake';
 import {localePath} from '../lib/localeRouting';
 import { MIN_PASSWORD_LENGTH } from '../lib/authFlow';
 import { useState, useRef, useEffect } from 'react';
@@ -50,6 +51,9 @@ function RegistrationForm() {
   const [resendAt, setResendAt] = useState(0);
   const { t,i18n } = useTranslation();
   const location = useLocation();
+  const partner = new URLSearchParams(location.search).get('partner') === '1';
+  const intake = affiliateIntakeCopy(i18n.language);
+  const loginPath = partner ? '/login?returnTo=%2Fpartners%2Fapply' : '/login';
   const [step, setStep] = useState<Step>(currentUser ? currentUser.applicationState === 'submitted' || currentUser.status === 'approved' ? 4 : 2 : 1);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -139,6 +143,7 @@ function RegistrationForm() {
   };
 
   if (currentUser?.isAdmin) return <Navigate to="/admin" replace />;
+  if (partner && currentUser && ['pending','approved'].includes(currentUser.status)) return <Navigate to="/partners/apply" replace />;
   if (currentUser?.status === 'approved') return <Navigate to="/account" replace />;
   if (currentUser?.status === 'rejected'||currentUser?.status === 'suspended') return <Navigate to="/pending" replace />;
 
@@ -172,13 +177,14 @@ function RegistrationForm() {
       {waitingForEmail && !isAuthenticated ? (
         <div className="m-auto flex w-full max-w-lg flex-col gap-4 px-6 py-12">
           <h1 className="font-serif text-3xl">{t('signup.verifyEmailTitle')}</h1>
+          {partner && <p lang={intake.language}>{intake.signupHelp}</p>}
           <p>{t('signup.verifyEmailDesc', { email })}</p>
           <button type="button" disabled={submitting} className="h-12 rounded-sm bg-ink-700 text-white" onClick={async () => {
             if (Date.now() < resendAt) { showToast(t('signup.resendWait'), 'info'); return; }
             setSubmitting(true);
             try { const { error } = await db.resendSignupEmail(email.trim()); if (error) showToast(error.message, 'error'); else { setResendAt(Date.now() + 60000); showToast(t('signup.emailResent'), 'success'); } } finally { setSubmitting(false); }
           }}>{t('signup.resendEmail')}</button>
-          <Link to="/login" className="underline">{t('signup.verifiedSignIn')}</Link>
+          <Link to={loginPath} className="underline">{t('signup.verifiedSignIn')}</Link>
         </div>
       ) : <form onSubmit={handleSubmit} noValidate>
         <div key={step} className="signup-slide m-auto flex w-full flex-col gap-8 px-6 py-8 md:max-w-[720px] md:px-[120px] md:py-16">
@@ -187,10 +193,12 @@ function RegistrationForm() {
             <p className="text-[14px] leading-5 text-ink-700">{titles[step][1]}</p>
           </div>
 
+          {partner && step === 1 && <p className="text-sm leading-6" lang={intake.language}>{intake.signupHelp}</p>}
+          {step === 2 && <Link to="/partners/apply" className="text-sm underline">WELMES Partners · {intake.continueApplication}</Link>}
           {currentUser?.reviewReason && step < 4 && <div role="status" className="rounded-sm border border-amber-300 bg-amber-50 p-4"><strong>{t('signup.changesRequested')}</strong><p>{currentUser.reviewReason}</p></div>}
           {step === 1 && (
             <>
-              {!isAuthenticated && <GoogleSignIn />}
+              {!isAuthenticated && <GoogleSignIn returnTo={partner ? "/partners/apply" : null} />}
               <div className="flex flex-col">
                 <label htmlFor="signup-name" className={labelCls}>{t('auth.representative')}</label>
                 <input id="signup-name" autoComplete="name" value={representative} onChange={(e) => setRepresentative(e.target.value)} className={fieldCls} />
@@ -355,7 +363,7 @@ function RegistrationForm() {
             {step === 1 && (
               <p className="text-center text-[12px] leading-4 text-ink-700">
                 {t('auth.alreadyHaveAccount')}{' '}
-                <Link to="/login" className="underline underline-offset-[0.25em]">{t('common.login')}</Link>
+                <Link to={loginPath} className="underline underline-offset-[0.25em]">{t('common.login')}</Link>
               </p>
             )}
           </div>

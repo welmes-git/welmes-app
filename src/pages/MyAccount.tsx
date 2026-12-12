@@ -1,3 +1,4 @@
+import PublicBuyerInvite from '../components/PublicBuyerInvite';
 import { buyerSupportEnabled, useBuyerSupport } from '../lib/buyerSupport';
 import { supportCopy } from '../content/supportCopy';
 import { brandDisplayName } from '../lib/brandDisplay';
@@ -347,6 +348,7 @@ export default function MyAccount() {
               {currentUser.reviewReason && <p className="mt-3 text-sm">{currentUser.reviewReason}</p>}
               <Link to="/products" className="inline-flex items-center gap-2 mt-5 px-5 py-3 bg-ink-900 text-white text-sm rounded-sm">{t('account.startShopping')}<ArrowUpRight size={16} /></Link>
             </section>
+            {approvalStatus === 'approved' && <PublicBuyerInvite />}
             <div className="grid grid-cols-3 gap-2 sm:gap-4">{[{label:t('account.myOrders'),value:counts.all,status:'all'},{label:t('accountHub.active'),value:counts.active,status:'active'},{label:t('accountHub.unpaid'),value:counts.unpaid,status:'unpaid'}].map(item => <button key={item.label} onClick={() => {setOrderStatus(item.status);setTab('orders');}} className="bg-white border border-line p-4 sm:p-5 text-left hover:border-ink-500"><p className="text-xs text-ink-500">{item.label}</p><p className="text-3xl mt-3 tabular-nums">{orderLoading || orderError ? '—' : item.value}</p></button>)}</div>
             <section className="bg-white border border-line p-5 sm:p-6"><div className="flex justify-between gap-3"><h2 className="font-serif text-xl">{t('accountHub.recent')}</h2><button onClick={() => setTab('orders')} className="text-sm underline">{t('accountHub.viewOrders')}</button></div>
               {orderLoading ? <p role="status" className="py-8 text-sm">{t('common.loading')}</p> : orderError ? <button onClick={() => void refreshOrders()} className="mt-5 text-sm underline">{t('accountHub.loadError')}</button> : !myOrders.length ? <p className="mt-5 text-sm text-ink-500">{t('account.noOrdersDesc')}</p> : myOrders.slice(0,3).map(order => <button key={order.id} onClick={() => {setExpandedOrder(order.id);setSearch('');setOrderStatus('all');setFrom('');setTo('');setPages({query:'',history:[]});setTab('orders');}} className="w-full text-left py-4 border-b border-line last:border-0 flex justify-between gap-3"><div className="min-w-0"><p className="text-sm font-medium break-all">{order.id}</p><p className="text-xs text-ink-500 mt-1">{order.date} · {t(`status.${order.status}`)}</p></div><span className="text-sm shrink-0">{formatRecordedAmount(order.chargeAmount ?? order.total,i18n.language,order.chargeCurrency || 'JPY')}</span></button>)}

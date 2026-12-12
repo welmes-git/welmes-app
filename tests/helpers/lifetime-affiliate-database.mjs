@@ -13,7 +13,7 @@ export async function lifetimeDatabase({ productRateBps = 100, database } = {}) 
   const partners = [];
   for (const uid of [lifetimeIds.partnerA, lifetimeIds.partnerB]) {
     await as(uid);
-    const app = (await db.query("select submit_affiliate_application('creator','JP','en','Synthetic partner','fixture@example.test',null,'[{\"type\":\"website\",\"url\":\"https://example.test\"}]'::jsonb,'pilot-1') id")).rows[0].id;
+    const app = (await db.query("select submit_affiliate_application('business','JP','en','Synthetic partner','fixture@example.test','Local Business','[{\"type\":\"website\",\"url\":\"https://example.test\"}]'::jsonb,'application-2026-12-12') id")).rows[0].id;
     await as(ids.admin);
     const account = (await db.query("select review_affiliate_application($1,'approved','Synthetic test approval') result", [app])).rows[0].result;
     await clearSyntheticPartner(db, as, account.partner_id, policies.country, ids.admin, ids.buyer);
