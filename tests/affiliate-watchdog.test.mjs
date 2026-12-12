@@ -152,3 +152,11 @@ test('watchdog production configuration is explicitly target-bound to Production
   await assert.rejects(checkAffiliateWatchdog({env:{...prodEnv,WELMES_AFFILIATE_WORKER_URL:target},fetchImpl:async()=>{throw Error('must not request')}}),e=>e.code==='WATCHDOG_TARGET_REJECTED');
   await assert.rejects(checkAffiliateSurfaces({env:{...prodEnv,WELMES_AFFILIATE_WATCHDOG_ENVIRONMENT:'staging'},fetchImpl:async()=>{throw Error('must not request')}}),e=>e.code==='WATCHDOG_SITE_TARGET_REJECTED');
 });
+
+test('watchdog recognizes the intake page marker and still rejects a generic success page',async()=>{
+ const prodEnv={WELMES_AFFILIATE_WATCHDOG_ENVIRONMENT:'production',WELMES_AFFILIATE_WORKER_URL:'https://thookpcnwjbtjoiyzesh.supabase.co/functions/v1/affiliate-worker',WELMES_AFFILIATE_WORKER_SECRET:'fixture-secret',WELMES_PRODUCTION_ANON_KEY:'fixture-anon',WELMES_AFFILIATE_SITE_URL:'https://www.welmes.business'};
+ for(const [html,expected]of [['<div data-welmes-partners="true"><h1>Applications and information</h1></div>',true],['<h1>Generic fallback</h1>',false]]){
+  const results=await checkAffiliateSurfaces({env:prodEnv,now:()=>Date.parse('2026-12-09T06:00:00Z'),fetchImpl:async url=>url===prodEnv.WELMES_AFFILIATE_WORKER_URL?response(healthyBody):url.endsWith('/auth/v1/settings')?response({disable_signup:false}):{ok:true,status:200,text:async()=>html}});
+  assert.equal(results.find(x=>x.name==='website').healthy,expected);
+ }
+});

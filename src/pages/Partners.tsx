@@ -322,7 +322,7 @@ export default function Partners() {
 
   const title = activeNav?.label || (isApply ? 'Apply to WELMES Partners' : 'WELMES Partners');
 
-  return <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-8 lg:py-12">
+  return <div data-welmes-partners="true" className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-8 lg:py-12">
     {location.pathname === '/partners' ? <>
       <section className="grid gap-10 border-b border-line pb-12 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
         <div>

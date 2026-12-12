@@ -98,7 +98,8 @@ export async function checkAffiliateSurfaces({env = process.env, fetchImpl = fet
     probe('website', async () => {
       const response = await fetchImpl(site + '/partners', {redirect: 'error', signal: AbortSignal.timeout(timeoutMs),
         headers: env.WELMES_STAGING_PROTECTION_BYPASS ? {'x-vercel-protection-bypass': env.WELMES_STAGING_PROTECTION_BYPASS} : {}});
-      if (!response.ok || !(await response.text()).includes('Refer Once. Earn for a Lifetime.')) throw new AffiliateWatchdogError('WATCHDOG_WEBSITE_UNAVAILABLE');
+      const html = await response.text();
+      if (!response.ok || (!html.includes('data-welmes-partners=\"true\"') && !html.includes('Refer Once. Earn for a Lifetime.'))) throw new AffiliateWatchdogError('WATCHDOG_WEBSITE_UNAVAILABLE');
     }),
     probe('auth_configuration', async () => {
       const response = await fetchImpl(`https://${config.projectRef}.supabase.co/auth/v1/settings`, {redirect: 'error', signal: AbortSignal.timeout(timeoutMs),
