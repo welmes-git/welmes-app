@@ -1,3 +1,4 @@
+import {syntheticFirstPayout} from './helpers/affiliate-release-policy.mjs';
 import { verifyCatalogNormalization } from './helpers/catalog-normalization.mjs';
 import { verifyProcurementPilot } from './helpers/procurement-pilot.mjs';
 import { verifyHybridOrders } from './helpers/hybrid-order-scenarios.mjs';
@@ -656,6 +657,7 @@ test('baseline, fresh-install foundation and every migration install in order wi
    await as(other);
    assert.equal((await db.query("select admin_approve_affiliate_payout_batch($1,'Second-admin settlement approval') as result",[payoutBatch.batch_id])).rows[0].result.status,'approved');
   }
+  await as(admin);await syntheticFirstPayout(db);
   if(isolatedUrl){
    const riskSql=postgresClient;
    const holder=await riskSql.reserve();

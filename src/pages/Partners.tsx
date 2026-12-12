@@ -3,7 +3,7 @@ import { LANGUAGE_NAMES, LOCALES } from '../lib/localeRouting';
 import PublicBuyerInvite from '../components/PublicBuyerInvite';
 import { useTranslation } from 'react-i18next';
 import { affiliateIntakeCopy, intakeVersion } from '../content/affiliateIntake';
-import { LifetimeShare, LifetimeSummary, type LifetimeMetrics } from '../components/LifetimeAffiliate';
+import { PaidAgreement, type PaidOffer, LifetimeShare, LifetimeSummary, type LifetimeMetrics } from '../components/LifetimeAffiliate';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, BarChart3, ChartNoAxesCombined, CircleHelp, Copy, Link2, PackageSearch, Search, Wallet, Download } from 'lucide-react';
@@ -120,6 +120,19 @@ function PartnerWorkspace() {
   const linkCreationEnabled=programStatus?.link_creation_enabled ?? false;
   const earningActive=Boolean(programStatus?.lifetime_acquisition_enabled && programStatus?.direct_commission_enabled && programStatus?.attribution_enabled);
   const intakeOnly=!earningActive;
+  const [offer,setOffer]=useState<PaidOffer|null>(null);
+  const [offerError,setOfferError]=useState(false);
+  const partnerReady=earningActive && Boolean(offer?.ready && offer.accepted_at);
+  useEffect(()=>{
+    if(accountStatus!=='active')return;
+    let live=true;
+    void supabase.rpc('affiliate_my_offer').then(({data,error})=>{
+      if(!live)return;
+      setOfferError(Boolean(error));
+      setOffer(error?null:data as PaidOffer|null);
+    });
+    return ()=>{live=false;};
+  },[accountStatus,acceptedRevision,location.pathname]);
 
   useEffect(()=>{
     let live=true;
@@ -176,7 +189,7 @@ function PartnerWorkspace() {
   }, [isAuthenticated]);
 
   useEffect(() => {
-    if (accountStatus !== 'active' || location.pathname !== '/partners/products') return;
+    if (!partnerReady || !linkCreationEnabled || location.pathname !== '/partners/products') return;
     let live = true;
     const [minRate, maxRate] = rateFilter === 'all' ? [null, null] : [100, 100];
     const request = window.setTimeout(() => {
@@ -208,7 +221,7 @@ function PartnerWorkspace() {
       });
     }, 0);
     return () => { live = false; window.clearTimeout(request); };
-  }, [accountStatus, location.pathname, productSearch, productCategory, rateFilter, productSort, productPage, acceptedRevision]);
+  }, [accountStatus, location.pathname, productSearch, productCategory, rateFilter, productSort, productPage, partnerReady, linkCreationEnabled]);
 
   useEffect(() => {
     if (accountStatus !== 'active' || location.pathname !== '/partners/links') return;
@@ -361,7 +374,7 @@ function PartnerWorkspace() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[.12em] text-ink-500">WELMES BUSINESS</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight text-ink-900 sm:text-5xl">{earningActive ? 'Refer Once. Earn for a Lifetime.' : intake.title}</h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-ink-700">{!enabled && intakeOnly ? intake.waiting : earningActive ? 'Share products or invite new members. Earn 1% on eligible repeat purchases under the active program agreement.' : intake.summary}</p>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-ink-700">{!enabled && intakeOnly ? intake.waiting : earningActive ? 'Approved partners can earn 1% on eligible repeat purchases under their active program agreement.' : intake.summary}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link to="/partners/apply" className="inline-flex min-h-11 items-center gap-2 bg-ink-900 px-5 text-sm font-medium text-white hover:bg-ink-700">{intake.apply} <ArrowRight size={16} aria-hidden="true" /></Link>
             <Link to={isAuthenticated ? '/partners/dashboard' : '/login?returnTo=%2Fpartners%2Fdashboard'} className="inline-flex min-h-11 items-center border border-line-strong px-5 text-sm font-medium text-ink-900">{isAuthenticated ? intake.workspace : intake.login}</Link>
@@ -371,13 +384,13 @@ function PartnerWorkspace() {
         <div className="grid grid-cols-3 border-y border-line py-5">
           <div className="pr-3"><p className="text-2xl font-semibold tabular-nums text-ink-900">1%</p><p className="mt-1 text-xs text-ink-500">{earningActive ? 'Eligible purchase commission' : 'Planned eligible purchase rate · not earning yet'}</p></div>
           <div className="border-l border-line px-4"><p className="text-2xl font-semibold tabular-nums text-ink-900">Lifetime</p><p className="mt-1 text-xs text-ink-500">{earningActive ? 'Member referral duration' : 'Planned referral duration · not active'}</p></div>
-          <div className="border-l border-line pl-4"><p className="text-2xl font-semibold tabular-nums text-ink-900">JPY</p><p className="mt-1 text-xs text-ink-500">Payouts closed</p></div>
+          <div className="border-l border-line pl-4"><p className="text-2xl font-semibold tabular-nums text-ink-900">JPY</p><p className="mt-1 text-xs text-ink-500">{programStatus?.payout_requests_enabled ? 'Payout requests open' : 'Payouts closed'}</p></div>
         </div>
       </section>
       <section className="grid gap-10 border-b border-line py-10 md:grid-cols-3">
         {[
           ['01', 'Apply', 'Choose your applicant type and location. Members can apply without a website. Applications are reviewed before access is granted.'],
-          ['02', intakeOnly ? 'Track your application' : 'Share', intakeOnly ? 'Sign in to your workspace to check your application status. No partner account or earning rights are created by applying.' : 'Create approved product links and clearly disclose affiliate relationships.'],
+          ['02', intakeOnly ? 'Track your application' : 'Share', intakeOnly ? 'Sign in to your workspace to check your application status. No partner account or earning rights are created by applying.' : 'Use the links enabled in your dashboard and clearly disclose affiliate relationships.'],
           ['03', intakeOnly ? 'Wait for activation' : 'Earn', intakeOnly ? 'Referral links, permanent referrals, commissions and payouts are not available yet. We will provide the applicable agreement before compensated activity starts.' : 'Eligible JPY orders are reviewed for payment, delivery and returns before settlement.'],
         ].map(([n, heading, body]) => <article key={n}><p className="text-xs font-medium text-ink-500">{n}</p><h2 className="mt-3 text-lg font-semibold text-ink-900">{heading}</h2><p className="mt-2 max-w-sm text-sm leading-6 text-ink-700">{body}</p></article>)}
       </section>
@@ -396,7 +409,7 @@ function PartnerWorkspace() {
             ['How is an order attributed?', intakeOnly ? 'Referral attribution is not active. No permanent referrer or commission is assigned through this application.' : 'Product attribution takes priority for matching items. An eligible purchase earns one commission only; existing members are not reassigned.'],
             ['Which orders qualify?', intakeOnly ? 'No new orders earn affiliate commission during application intake. The existing store and wholesale ordering service continue separately.' : 'Only approved products in eligible JPY orders qualify; self-purchases, cancelled orders and excluded products do not.'],
             ['When are commissions confirmed?', intakeOnly ? 'Commission earning has not started. The applicable delivery, return and payment conditions will be provided before activation.' : 'Payment, eligible amounts, delivery and the return period must be verified. Refunds can reverse commission.'],
-            ['How are payouts handled?', 'Payouts are closed. Applying does not create a payment obligation. Compensated activity will open only where WELMES can meet the applicable contract and legal payment deadlines.'],
+            ['How are payouts handled?', programStatus?.payout_requests_enabled ? 'Eligible partners may request review of confirmed JPY balances after JST month end. Payment is reviewed separately. Earlier mandatory deadlines take priority.' : 'Payouts are closed. Applying does not create a payment obligation. Compensated activity will open only where WELMES can meet the applicable contract and legal payment deadlines.'],
           ].map(([question, answer]) => <details key={question} className="group py-4"><summary className="cursor-pointer list-none pr-6 text-sm font-medium text-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{question}</summary><p className="mt-3 max-w-3xl text-sm leading-6 text-ink-700">{answer}</p></details>)}
         </div>
       </section>
@@ -444,7 +457,13 @@ function PartnerWorkspace() {
           {accountStatus === 'loading' && <p className="text-sm text-ink-500" aria-live="polite">Loading partner status…</p>}
           {accountStatus === 'error' && <div role="alert" className="border border-red-300 p-4 text-sm text-ink-700">Partner information is temporarily unavailable. Refresh to try again.</div>}
           {accountStatus === 'none' && location.pathname !== '/partners/resources' && <div className="max-w-2xl border border-line p-5" lang={intake.language}><h2 className="text-lg font-semibold text-ink-900">{intake.workspace}</h2><p className="mt-2 text-sm leading-6 text-ink-700">{intake.workspaceHelp}</p><Link to="/partners/apply" className="mt-4 inline-flex min-h-10 items-center gap-2 bg-ink-900 px-4 text-sm text-white">{intake.continueApplication} <ArrowRight size={15} aria-hidden="true" /></Link>{applicationStatus}{message && <p role="status">{message}</p>}</div>}
-          {isAuthenticated && location.pathname === '/partners/dashboard' && <PublicBuyerInvite />}
+          {accountStatus==='active' && ['/partners/dashboard','/partners/links','/partners/products','/partners/settings'].includes(location.pathname) && <>
+            {offerError && <p role="alert">{intake.refresh}</p>}
+            {offer && <PaidAgreement key={offer.id} offer={offer} reload={()=>setAcceptedRevision(r=>r+1)} />}
+            {partnerReady && location.pathname!=='/partners/settings' && <LifetimeShare enabled={Boolean(programStatus?.invitation_links_enabled)} productsEnabled={linkCreationEnabled} />}
+            {!partnerReady && !offer && !offerError && <p className="mb-4 text-sm">{intake.workspaceHelp}</p>}
+          </>}
+          {isAuthenticated && !partnerReady && location.pathname === '/partners/dashboard' && <PublicBuyerInvite />}
           {accountStatus === 'active' && !['/partners/products','/partners/links','/partners/resources'].includes(location.pathname) && <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
             <label className="grid gap-1 text-xs text-ink-600">Reporting period<select className="h-10 border border-line-strong bg-white px-3 text-sm" value={reportDays} onChange={event => setReportDays(Number(event.target.value))}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option><option value={365}>Last 365 days</option></select></label>
             {report?.generated_at && <p className="text-xs text-ink-500">Updated {new Date(report.generated_at).toLocaleString()} · JPY · Asia/Tokyo</p>}
@@ -488,11 +507,10 @@ function PartnerWorkspace() {
             <div className="divide-y divide-line border-y border-line">{report.payouts.map(item => <article key={item.id} className="grid gap-2 py-4 sm:grid-cols-[1fr_auto]"><div><p className="text-sm font-medium">{item.period_start} · {item.status.replaceAll('_',' ')}</p><p className="mt-1 text-xs text-ink-500">Requested {new Date(item.requested_at).toLocaleDateString()}{item.reason ? ` · ${item.reason}` : ''}</p>{item.transfer_reference && <p className="mt-1 text-xs text-ink-500">Transfer reference {item.transfer_reference}</p>}</div><p className="text-sm font-semibold tabular-nums">¥{item.amount_minor.toLocaleString('ja-JP')}</p></article>)}{report.payouts.length===0 && <p className="py-6 text-sm text-ink-500">No payout requests have been recorded.</p>}</div>
           </section>}
           {accountStatus === 'active' && report && location.pathname === '/partners/settings' && <section className="max-w-3xl space-y-8">
-            <div><h2 className="text-base font-semibold">Partner account</h2><dl className="mt-3 grid gap-3 border-y border-line py-4 text-sm sm:grid-cols-2"><dt className="text-ink-500">Status</dt><dd>{report.profile.account_status}</dd><dt className="text-ink-500">Partner type</dt><dd>{report.profile.partner_type}</dd><dt className="text-ink-500">Contact</dt><dd>{report.profile.contact_name} · {report.profile.contact_email}</dd><dt className="text-ink-500">Country and language</dt><dd>{report.profile.country} · {report.profile.language}</dd><dt className="text-ink-500">Channels</dt><dd>{report.profile.channels.map(channel=>!channel.url ? channel.type : `${channel.type}: ${channel.url}`).join(', ') || '—'}</dd><dt className="text-ink-500">Settlement currency</dt><dd>JPY</dd><dt className="text-ink-500">Payout details</dt><dd>Not collected in this pilot</dd></dl><p className="mt-3 text-xs text-ink-500">To update contact details or channels, submit a profile change request through support. Payout account data is collected only after country and tax review.</p></div>
+            <div><h2 className="text-base font-semibold">Partner account</h2><dl className="mt-3 grid gap-3 border-y border-line py-4 text-sm sm:grid-cols-2"><dt className="text-ink-500">Status</dt><dd>{report.profile.account_status}</dd><dt className="text-ink-500">Partner type</dt><dd>{report.profile.partner_type}</dd><dt className="text-ink-500">Contact</dt><dd>{report.profile.contact_name} · {report.profile.contact_email}</dd><dt className="text-ink-500">Country and language</dt><dd>{report.profile.country} · {report.profile.language}</dd><dt className="text-ink-500">Channels</dt><dd>{report.profile.channels.map(channel=>!channel.url ? channel.type : `${channel.type}: ${channel.url}`).join(', ') || '—'}</dd><dt className="text-ink-500">Settlement currency</dt><dd>JPY</dd><dt className="text-ink-500">Payout details</dt><dd>Managed separately through verified support</dd></dl><p className="mt-3 text-xs text-ink-500">To update contact details or channels, submit a profile change request through support. Payout account data is collected only after country and tax review.</p></div>
             <div><h2 className="text-base font-semibold">Accepted terms</h2><div className="mt-3 divide-y divide-line border-y border-line">{report.terms.map((term,index) => <p key={`${term.version}-${index}`} className="py-3 text-sm">{term.version} · {term.source} · {new Date(term.accepted_at).toLocaleString()}</p>)}{report.terms.length===0 && <p className="py-4 text-sm text-ink-500">No terms acceptance history is available.</p>}</div></div>
           </section>}
-          {accountStatus === 'active' && location.pathname === '/partners/products' && <div className="space-y-6">
-            {earningActive ? <LifetimeShare enabled={Boolean(programStatus?.invitation_links_enabled)} productsEnabled={linkCreationEnabled} onProductAcceptance={()=>setAcceptedRevision(r=>r+1)} /> : <p>{intake.waiting}</p>}
+          {partnerReady && linkCreationEnabled && location.pathname === '/partners/products' && <div className="space-y-6">
             <form onSubmit={submitProductSearch} className="grid gap-3 border-b border-line pb-5 md:grid-cols-[minmax(220px,1fr)_minmax(140px,.6fr)_150px_160px_auto]">
               <label className="grid gap-1.5 text-xs font-medium text-ink-700">Product, brand, JAN or SKU
                 <span className="flex h-11 items-center gap-2 border border-line-strong px-3"><Search size={16} aria-hidden="true" /><input className="min-w-0 flex-1 outline-none" value={productSearch} onChange={event => { setProductSearch(event.target.value); setProductPage(0); }} /></span>
@@ -520,16 +538,15 @@ function PartnerWorkspace() {
             {productTotal > 24 && <nav aria-label="Product pages" className="flex items-center justify-between border-t border-line pt-4"><button type="button" disabled={productPage === 0} onClick={() => setProductPage(page => Math.max(0,page-1))} className="min-h-10 border border-line px-3 text-sm disabled:opacity-40">Previous</button><span className="text-sm tabular-nums text-ink-600">Page {productPage + 1} of {Math.ceil(productTotal / 24)}</span><button type="button" disabled={(productPage + 1) * 24 >= productTotal} onClick={() => setProductPage(page => page+1)} className="min-h-10 border border-line px-3 text-sm disabled:opacity-40">Next</button></nav>}
           </div>}
           {accountStatus === 'active' && location.pathname === '/partners/links' && <div className="py-2">
-            {earningActive ? <LifetimeShare enabled={Boolean(programStatus?.invitation_links_enabled)} /> : <p>{intake.waiting}</p>}
             {message && <p role="status" className="mb-4 text-sm text-ink-700">{message}</p>}
             {linksError && <div role="alert" className="border border-line p-4 text-sm text-ink-700">{linksError}</div>}
             {linksLoading && <p className="text-sm text-ink-500" aria-live="polite">Loading links…</p>}
-            {!linksLoading && !linksError && links.length === 0 && <div className="border border-line p-6"><h2 className="font-medium text-ink-900">No links yet</h2><p className="mt-2 text-sm text-ink-600">Create a link from an eligible product when the pilot link service is open.</p><Link to="/partners/products" className="mt-4 inline-flex min-h-10 items-center gap-2 bg-ink-900 px-4 text-sm text-white">Browse products <ArrowRight size={15} aria-hidden="true" /></Link></div>}
+            {!linksLoading && !linksError && links.length === 0 && <div className="border border-line p-6"><h2 className="font-medium text-ink-900">No links yet</h2><p className="mt-2 text-sm text-ink-600">Create a link from an eligible product when your link tools are enabled.</p><Link to="/partners/products" className="mt-4 inline-flex min-h-10 items-center gap-2 bg-ink-900 px-4 text-sm text-white">Browse products <ArrowRight size={15} aria-hidden="true" /></Link></div>}
             <div className="divide-y divide-line border-y border-line">
               {links.map(link => <article key={link.id} className="flex flex-wrap items-center justify-between gap-4 py-4">
                 <div className="min-w-0"><p className="text-sm font-medium text-ink-900">{link.link_type === 'invitation' ? 'WELMES invitation' : `Product ${link.product_id}`}{link.channel_label ? ` · ${link.channel_label}` : ''}</p><p className="mt-1 break-all text-sm text-ink-600">/r/{link.code}</p><p className="mt-1 text-xs text-ink-500">{[link.campaign_label,link.status,new Date(link.created_at).toLocaleDateString()].filter(Boolean).join(' · ')}</p>{report?.links.find(item=>item.id===link.id) && <p className="mt-1 text-xs tabular-nums text-ink-600">{report.links.find(item=>item.id===link.id)?.qualified_clicks} qualified clicks · {report.links.find(item=>item.id===link.id)?.orders} orders · ¥{report.links.find(item=>item.id===link.id)?.sales_minor.toLocaleString('ja-JP')} sales</p>}</div>
                 <div className="flex flex-wrap gap-2">
-                  {link.status === 'active' && <><button type="button" onClick={() => void copyLink(link.code).catch(() => setMessage('Clipboard access is unavailable in this browser.'))} className="inline-flex min-h-10 items-center gap-2 border border-line-strong px-3 text-sm"><Copy size={15} aria-hidden="true" />Copy</button><button type="button" onClick={() => void setLinkStatus(link,'disabled')} className="min-h-10 px-3 text-sm underline">Deactivate</button></>}
+                  {link.status === 'active' && <><button type="button" disabled={!partnerReady || !(link.link_type==='invitation'?programStatus?.invitation_links_enabled:linkCreationEnabled)} onClick={() => void copyLink(link.code).catch(() => setMessage('Clipboard access is unavailable in this browser.'))} className="inline-flex min-h-10 items-center gap-2 border border-line-strong px-3 text-sm"><Copy size={15} aria-hidden="true" />Copy</button><button type="button" onClick={() => void setLinkStatus(link,'disabled')} className="min-h-10 px-3 text-sm underline">Deactivate</button></>}
                   {link.status === 'disabled' && <button type="button" onClick={() => void setLinkStatus(link,'active')} className="min-h-10 border border-line-strong px-3 text-sm">Reactivate</button>}
                 </div>
               </article>)}

@@ -1,3 +1,4 @@
+import {syntheticFirstPayout} from './helpers/affiliate-release-policy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lifetimeDatabase, lifetimeIds as ids } from './helpers/lifetime-affiliate-database.mjs';
@@ -154,6 +155,8 @@ test('real SQL: lifetime delivery, Tokyo close, uncertain payout reconciliation 
   await assert.rejects(rpc('admin_approve_affiliate_payout_batch',[batch.batch_id,'Self approval rejected']),/SECOND_ADMIN/);
   await db.exec('reset role');await db.query('update members set is_admin=true where auth_id=$1',[ids.buyer]);await as(ids.buyer);
   await rpc('admin_approve_affiliate_payout_batch',[batch.batch_id,'Synthetic independent approval']);await as(ids.admin);
+  await assert.rejects(rpc('admin_start_affiliate_payout_batch',[batch.batch_id,'Blocked before first release']),/FIRST_PAYOUT_GATE/);
+  await syntheticFirstPayout(db);
   await rpc('admin_start_affiliate_payout_batch',[batch.batch_id,'Synthetic no-transfer payout fixture']);
   await rpc('admin_record_affiliate_payout_result',[batch.batch_id,'reconciliation_required',null,null,'Synthetic ambiguous result; no funds moved']);
   await db.exec('reset role');await db.query('update members set is_admin=true where auth_id=$1',[ids.partnerB]);await as(ids.partnerB);await rpc('admin_reconcile_affiliate_payout_batch',[batch.batch_id,'paid','SYNTHETIC-LIFETIME-NO-TRANSFER','affiliate-payout-evidence/synthetic-lifetime.txt','Synthetic independent evidence reconciliation; no funds moved']);
@@ -178,7 +181,8 @@ test('real SQL: direct-only referral chain, no signup cash, forged receipt, self
   await as(b);const app=await rpc('submit_affiliate_application',['business','JP','en','Synthetic direct partner','direct@example.test','Local Business',JSON.stringify([{type:'website',url:'https://example.test'}]),'application-2026-12-12']);
   await as(ids.admin);const approved=await rpc('review_affiliate_application',[app,'approved','Synthetic direct affiliate approval']);
   const {clearSyntheticPartner}=await import('./helpers/affiliate-release-policy.mjs');await clearSyntheticPartner(db,as,approved.partner_id,policies.country,ids.admin,ids.buyer);
-  await as(b);await rpc('accept_affiliate_lifetime_terms',['lifetime-1']);const invitation=await rpc('create_affiliate_invitation_link');
+  await as(ids.admin);const offer=await rpc('admin_issue_affiliate_offer',[approved.partner_id,'local-v1','Local disposable terms only for the referral chain']);
+  await as(b);await rpc('accept_affiliate_lifetime_terms',['offer-'+offer]);const invitation=await rpc('create_affiliate_invitation_link');
   await click(invitation.code,'8'.repeat(64));const c=customer(93);await signup(c,await prepare('8'.repeat(64)));await approveBuyer(c);
   await db.exec('reset role');assert.equal((await db.query('select count(*)::int n from affiliate_commission_ledger')).rows[0].n,0,'signup alone creates no cash');
   const placed=await order(c,[900003]);await as(ids.admin);await rpc('record_wire_payment',[placed.order_id,'SYNTHETIC-DIRECT-CHAIN',20000,'JPY',new Date().toISOString(),0,0]);
@@ -236,7 +240,7 @@ test('real SQL: deadline exception shortens only the named hold and settles belo
   await as(ids.admin);
   await assert.rejects(rpc('admin_start_affiliate_payout_batch',[batch,'Synthetic gated']),/PAYOUT_REQUESTS_CLOSED/);
   await db.exec('reset role;update affiliate_program_settings set payout_requests_enabled=true');
-  await as(ids.admin);await rpc('admin_start_affiliate_payout_batch',[batch,'Synthetic local only']);
+  await as(ids.admin);await syntheticFirstPayout(db);await rpc('admin_start_affiliate_payout_batch',[batch,'Synthetic local only']);
   await db.exec('reset role');
   assert.equal((await db.query('select count(*)::int n from affiliate_payout_allocations where order_line_id=$1',[line])).rows[0].n,1);
   assert.equal((await db.query('select minimum_payout_minor from affiliate_program_settings')).rows[0].minimum_payout_minor,1000);

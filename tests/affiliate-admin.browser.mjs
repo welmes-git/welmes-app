@@ -41,7 +41,7 @@ async function setup(page,{language='ko',policies=true,id=uid,errorTable='',empt
   else if(table==='members')body={id:state.id,auth_id:state.id,email:session(state.id).user.email,company_name:'WELMES Finance',representative:'Local Finance Admin',status:'approved',is_admin:true,application_state:'approved'};
   else if(table==='affiliate_accounts')body=[{id:'partner-fixture',auth_user_id:state.id,status:'active'}];
   else if(table==='affiliate_applications'){body=state.empty?[]:[application];const filter=url.searchParams.get('status');if(filter?.startsWith('eq.')&&filter!=='eq.submitted')body=[];}
-  else if(table==='affiliate_program_settings')body={id:true,program_public:true,applications_open:true,link_creation_enabled:true,attribution_enabled:true,direct_commission_enabled:true,indirect_commission_enabled:false,payout_requests_enabled:true,minimum_payout_minor:1000,commission_return_hold_days:state.policies?30:null,settlement_currency:'JPY',settlement_timezone:'Asia/Tokyo'};
+  else if(table==='affiliate_program_settings')body=[{id:true,program_public:true,applications_open:true,link_creation_enabled:true,attribution_enabled:true,direct_commission_enabled:true,indirect_commission_enabled:false,payout_requests_enabled:true,minimum_payout_minor:1000,commission_return_hold_days:state.policies?30:null,settlement_currency:'JPY',settlement_timezone:'Asia/Tokyo'}];
   else if(table==='affiliate_release_policies')body=state.policies?['country','privacy','disclosure','tax','settlement','return_hold'].map(kind=>({id:'policy-'+kind,status:'approved',created_at:'2026-01-01T00:00:00Z',kind,country_code:kind==='country'?'JP':'',decision:kind==='country'?{partner_types:['creator'],payout_currency:'JPY'}:kind==='return_hold'?{days:30}:{},effective_at:'2026-01-01T00:00:00Z',expires_at:null})):[];
   else if(table==='affiliate_partner_clearances')body=state.policies?[{partner_id:'partner-fixture',status:'approved'}]:[];
   else if(table==='affiliate_payout_requests'){body=state.empty?[]:[request];const filter=url.searchParams.get('status');if(filter?.startsWith('eq.')&&filter!=='eq.under_review')body=[];}
@@ -51,6 +51,9 @@ async function setup(page,{language='ko',policies=true,id=uid,errorTable='',empt
   else if(table==='affiliate_lifetime_admin_report'){calls.push({name:table,args:route.request().postDataJSON()});body={referrals:1,product_signups:1,invitation_signups:0,purchasing_members:1,repeat_purchasing_members:0,eligible_sales_minor:10000,product_commission_minor:0,lifetime_commission_minor:100,product_referral_touches:1,invitation_referral_touches:0,affiliate_eligible_sales_minor:10000,referral_cohort_commission_minor:100,total_earned_minor:100,current_month_earned_minor:100,by_source_link:[],monthly:[],monthly_sales:[],members:[],affiliates:1,deduplicated_order_retries:0,attribution_conflicts:0,fraud_reviews:0,qualified_referral_touches:1};}
   else if(table==='affiliate_lifetime_admin_partners'){calls.push({name:table,args:route.request().postDataJSON()});body={total:1,rows:[{partner_id:'00000000-0000-0000-0000-000000000101'}]};}
   else if(table==='affiliate_lifetime_metrics'){calls.push({name:table,args:route.request().postDataJSON()});body={referrals:1,product_signups:1,invitation_signups:0,purchasing_members:1,repeat_purchasing_members:0,eligible_sales_minor:10000,product_commission_minor:0,lifetime_commission_minor:100,product_referral_touches:1,invitation_referral_touches:0,affiliate_eligible_sales_minor:10000,referral_cohort_commission_minor:100,total_earned_minor:100,current_month_earned_minor:100,by_source_link:[],monthly:[],monthly_sales:[],members:[]};}
+  else if(table==='admin_affiliate_launch_status')body={products:32,lifetime:52,missing:state.ready?[]:['partner','evidence'],checks:null,partners:[],policies:[],released:false,hold:null};
+  else if(table==='admin_affiliate_catalog')body={total:1,matched:1,counts:{candidate:1},categories:['Oral Care'],rows:[{product_id:900002,rule_id:null,title:'Test brush',margin:20,stock:50,reason:'candidate',qualified:true}]};
+  else if(['admin_set_affiliate_flags','admin_apply_affiliate_catalog','admin_authorize_affiliate_operating_policy','admin_record_affiliate_checks'].includes(table)){calls.push({name:table,args:route.request().postDataJSON()});body=1;}
   else if(table==='review_affiliate_application'){calls.push({name:table,args:route.request().postDataJSON()});body={status:'approved',partner_id:'partner-fixture'};}
   else if(path.startsWith('/rest/v1/rpc/')){if(table==='admin_approve_affiliate_payout_batch'){calls.push({name:table,args:route.request().postDataJSON()});return route.fulfill({status:400,contentType:'application/json',body:'{"message":"PAYOUT_APPROVAL_REQUIRES_SECOND_ADMIN"}'});}body={generated_at:fixed,queues:{},catalogue:{},members:{},sections:{},daily:[],customers:[]};}
   count=Array.isArray(body)?body.length:body?1:0;
@@ -111,5 +114,47 @@ test('production admin overview retains Lifetime reporting with bounded lazy par
   await detailResponse;
   await page.getByText('¥100',{exact:true}).first().waitFor();
   assert.deepEqual(calls.filter(c=>c.name==='affiliate_lifetime_metrics').map(c=>c.args),[{p_partner:'00000000-0000-0000-0000-000000000101'}]);
+ }finally{await page.close();}
+});
+
+test('admin launch controls report missing evidence, keep payout separate and send scoped changes',async()=>{
+ const page=await browser.newPage({viewport:{width:390,height:880}});
+ const {state,calls,errors}=await setup(page);
+ page.setDefaultTimeout(10000);
+ page.on('dialog',d=>void d.accept());
+ try{
+  await page.goto(base+'/admin?tab=affiliates&affiliateView=settings');
+  await page.getByText(/활성화에 필요한 항목/).waitFor();
+  const start=page.getByRole('button',{name:'평생 1% 정식 활성화'});
+  assert.equal(await start.isDisabled(),true);
+  await page.getByText(/FIRST PAYOUT GATE · 차단/).waitFor();
+  await page.getByText('2. 국가·유형 및 운영 정책 설정').click();
+  await page.locator('select[name=country]').selectOption('KR');
+  await page.locator('input[name=type][value=individual]').check();
+  const policy=page.locator('form').filter({hasText:'새 운영 정책 적용'});
+  await policy.locator('[name=version]').fill('synthetic');
+  await policy.locator('[name=evidence]').fill('synthetic test');
+  await policy.locator('[name=reason]').fill('Local fixture');
+  await policy.getByRole('button').click();
+  await page.getByText('운영 정책을 기록했습니다.').waitFor();
+  assert.deepEqual(calls.find(c=>c.name==='admin_authorize_affiliate_operating_policy').args.p_decision,{partner_types:['individual'],payout_currency:'JPY'});
+  state.ready=true;
+  await page.getByText('조건 새로고침').click();
+  await page.getByText('선택한 조건으로 활성화 가능').waitFor();
+  await page.getByLabel('지급 요청 접수').uncheck();
+  await page.locator('form').filter({hasText:'평생 1% 정식 활성화'}).locator('input[name=reason]').fill('Local fixture');
+  await start.click();
+  await page.getByText('수익형 설정을 적용했습니다.').waitFor();
+  const {p_flags}=calls.find(c=>c.name==='admin_set_affiliate_flags').args;
+  assert.equal(p_flags.payout_requests_enabled,false);
+  assert.ok(p_flags.lifetime_acquisition_enabled&&p_flags.direct_commission_enabled&&p_flags.attribution_enabled);
+  await page.goto(base+'/admin?tab=affiliates&affiliateView=products');
+  await page.getByText(/Test brush/).click();
+  const apply=page.locator('form').filter({hasText:'선택 1종 일괄 적용'});
+  await apply.locator('[name=reason]').fill('Local scope');
+  await apply.getByRole('button').click();
+  await page.getByText('1종에 적용했습니다.').waitFor();
+  assert.equal(calls.find(c=>c.name==='admin_apply_affiliate_catalog').args.p_scope,'lifetime');
+  assert.deepEqual(errors,[]);
  }finally{await page.close();}
 });

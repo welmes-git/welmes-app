@@ -35,3 +35,7 @@ export async function clearSyntheticPartner(db, as, partnerId, countryPolicy, ad
   await db.query("select admin_review_affiliate_partner_clearance($1,'approved','Independent synthetic QA partner clearance')",[partnerId]);
   await db.exec('reset role');await db.query('update members set is_admin=false where auth_id=$1',[reviewer]);
 }
+
+export async function syntheticFirstPayout(db) {
+  await db.query(`select admin_affiliate_first_payout('{"monthly":"fixture","simulation":"fixture","refund":"fixture","reconciliation":"fixture","approval":"synthetic"}',true,'Local isolated simulation only, no money')`);
+}

@@ -20,7 +20,9 @@ export async function lifetimeDatabase({ productRateBps = 100, globalMember = fa
     const account = (await db.query("select review_affiliate_application($1,'approved','Synthetic test approval') result", [app])).rows[0].result;
     await clearSyntheticPartner(db, as, account.partner_id, policies.country, ids.admin, ids.buyer);
     partners.push(account.partner_id);
-    await as(uid); await db.query("select accept_affiliate_lifetime_terms('lifetime-1')");
+    await as(ids.admin);
+    const offer=(await db.query("select admin_issue_affiliate_offer($1,'synthetic-v1','Local synthetic terms only. Lifetime 1% of eligible pretax goods.') id",[account.partner_id])).rows[0].id;
+    await as(uid); await db.query("select accept_affiliate_lifetime_terms($1)",['offer-'+offer]);
   }
   await as(ids.admin);
   const policy = (await db.query(`select admin_submit_affiliate_release_policy('lifetime_referral','','lifetime-1',now()-interval '1 day',null,'Synthetic local policy; NOT legal approval',
@@ -35,7 +37,11 @@ export async function lifetimeDatabase({ productRateBps = 100, globalMember = fa
    insert into affiliate_product_rules(product_id,eligible,direct_rate_bps,policy_version,reason,actor_id)
    select p,true,${productRateBps},'one-percent-fixture','Synthetic local rule','00000000-0000-0000-0000-000000000001' from unnest(array[900002,900003]) p;`);
   await as(ids.admin);
+  await db.query("select affiliate_set_return_hold_days(30,'Synthetic policy for activation')");
+  await db.query(`select admin_record_affiliate_checks('{"supabase":"local","resend":"local","privacy":"local","payment":"local"}',true,'Synthetic disposable readiness only')`);
   await db.query("select admin_set_affiliate_flags('{\"lifetime_acquisition_enabled\":true,\"invitation_links_enabled\":true}'::jsonb,'Synthetic local feature activation')");
+  // Restore the original hold fixture after the production activation checks.
+  await db.exec('reset role; update affiliate_program_settings set commission_return_hold_days=null where id');
   const links = [];
   for (const uid of [lifetimeIds.partnerA,lifetimeIds.partnerB]) {
     await as(uid);

@@ -39,30 +39,49 @@ export function LifetimeSummary({ metrics, details = false }: { metrics: Lifetim
   </section>;
 }
 
-export function LifetimeShare({ enabled, productsEnabled, onProductAcceptance }: {
-  enabled: boolean;
-  productsEnabled?: boolean;
-  onProductAcceptance?: () => void;
-}) {
-  const { t, i18n } = useTranslation();
-  const [agreement, confirm, done] = i18n.language.startsWith('ja')
-    ? ['別途交付された契約書を確認した場合のみ同意してください。申請時の案内は報酬契約ではありません。', '同意して対象商品を表示', '同意を記録しました。']
-    : i18n.language.startsWith('ko')
-      ? ['별도로 받은 제휴 계약서를 확인한 경우에만 동의하세요. 신청 안내는 수익 계약이 아닙니다.', '동의하고 대상 상품 보기', '동의가 기록되었습니다.']
-      : ['Only accept after reviewing the separate agreement supplied to you. The application notice does not cover paid activity.', 'Accept and view eligible products', 'Agreement recorded.'];
-  const [accepted, setAccepted] = useState(false);
+export type PaidOffer = {id:string; version:string; terms:string; accepted_at:string|null; ready:boolean};
+
+export function PaidAgreement({offer, reload}:{offer:PaidOffer;reload:()=>void}) {
+  const {i18n}=useTranslation();
+  const labels=i18n.language.startsWith('ko')
+    ? ['유상 제휴 약관','위 계약서 원문을 읽고 해당 버전에 동의합니다.','전자 동의 기록','다시 불러와 최신 계약서를 확인하세요.','동의 완료','수익 활동은 프로그램과 파트너 자격이 모두 활성화된 후 가능합니다.']
+    : i18n.language.startsWith('ja')
+    ? ['有償提携契約','上記の契約全文を読み、この版に同意します。','電子同意を記録','再読み込みして最新の契約を確認してください。','同意済み','報酬対象の活動にはプログラム開始と参加資格が必要です。']
+    : ['Paid affiliate agreement','I have read and agree to this version of the agreement.','Record electronic acceptance','Reload to review the latest agreement.','Accepted','Earning requires both program activation and partner eligibility.'];
+  const [confirmed,setConfirmed]=useState(false);
+  const [busy,setBusy]=useState(false);
+  const [failed,setFailed]=useState(false);
+  async function accept(){
+    if(!confirmed || busy) return;
+    setBusy(true);
+    try {
+      const {data,error}=await supabase.rpc('accept_affiliate_lifetime_terms',{p_version:'offer-'+offer.id});
+      if(error || data!==true) throw new Error();
+      reload();
+    } catch {setFailed(true);}
+    finally {setBusy(false);}
+  }
+  return <section className="mb-6 space-y-3 border border-line p-5 text-sm">
+    <details open={!offer.accepted_at}>
+      <summary className="cursor-pointer font-semibold">{labels[0]} · {offer.version}</summary>
+      <div className="my-4 max-h-96 overflow-auto whitespace-pre-wrap break-words leading-6" tabIndex={0}>{offer.terms}</div>
+    </details>
+    {offer.accepted_at ? <p>{labels[4]} · {new Date(offer.accepted_at).toLocaleString()}</p> : <>
+      <label className="flex gap-2"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/>{labels[1]}</label>
+      <button disabled={!confirmed || busy} onClick={()=>void accept()} className="min-h-11 bg-ink-900 px-4 text-white disabled:opacity-50">{labels[2]}</button>
+    </>}
+    {!offer.ready && <p>{labels[5]}</p>}
+    {failed && <p role="alert">{labels[3]}</p>}
+  </section>;
+}
+
+export function LifetimeShare({ enabled, productsEnabled }: { enabled: boolean; productsEnabled:boolean }) {
+  const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  async function accept(forProduct = false) {
+  async function invite() {
     setBusy(true); setMessage('');
     try {
-      const acceptance = await supabase.rpc('accept_affiliate_lifetime_terms', { p_version: 'lifetime-1' });
-      if (acceptance.error || acceptance.data !== true) throw new Error();
-      if (forProduct) {
-        onProductAcceptance?.();
-        setMessage(done);
-        return;
-      }
       const { data, error } = await supabase.rpc('create_affiliate_invitation_link');
       if (error || !data?.code || data.status !== 'active') throw new Error();
       await navigator.clipboard.writeText(new URL(`/r/${encodeURIComponent(data.code)}`, window.location.origin).toString());
@@ -73,10 +92,9 @@ export function LifetimeShare({ enabled, productsEnabled, onProductAcceptance }:
   return <section className="mb-8 space-y-4 border-y border-line py-6">
     <h2 className="text-xl font-semibold">{t('lifetimeAffiliate.share')}</h2>
     <p className="max-w-3xl text-sm leading-6">{t('lifetimeAffiliate.promise')}</p>
-    <p className="text-sm">{agreement}</p>
-    <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1" checked={accepted} onChange={event => setAccepted(event.target.checked)} /><span>{t('lifetimeAffiliate.accept')} · lifetime-1</span></label>
-    <div className="grid gap-6 md:grid-cols-2"><div><h3 className="font-semibold">{t('lifetimeAffiliate.products')}</h3><p className="mt-2 text-sm leading-6">{t('lifetimeAffiliate.productHelp')}</p> {onProductAcceptance ? <button disabled={!productsEnabled || !accepted || busy} className="mt-3 min-h-10 border border-line-strong px-4 text-sm disabled:opacity-50" onClick={()=>void accept(true)}>{confirm}</button> : <Link to="/partners/products" className="mt-3 inline-flex min-h-10 items-center border border-line-strong px-4 text-sm">{t('lifetimeAffiliate.browse')}</Link>}</div>
-      <div><h3 className="font-semibold">{t('lifetimeAffiliate.invite')}</h3><p className="mt-2 text-sm leading-6">{t('lifetimeAffiliate.inviteHelp')}</p><button disabled={!enabled || !accepted || busy} onClick={() => void accept()} className="mt-3 min-h-10 bg-ink-900 px-4 text-sm text-white disabled:opacity-50">{t('lifetimeAffiliate.copy')}</button></div></div>
+    <div className="grid gap-6 md:grid-cols-2">
+      {productsEnabled && <div><h3 className="font-semibold">{t('lifetimeAffiliate.products')}</h3><p className="mt-2 text-sm leading-6">{t('lifetimeAffiliate.productHelp')}</p><Link to="/partners/products" className="mt-3 inline-flex min-h-10 items-center border border-line-strong px-4 text-sm">{t('lifetimeAffiliate.browse')}</Link></div>}
+      <div><h3 className="font-semibold">{t('lifetimeAffiliate.invite')}</h3><p className="mt-2 text-sm leading-6">{t('lifetimeAffiliate.inviteHelp')}</p><button disabled={!enabled || busy} onClick={() => void invite()} className="mt-3 min-h-10 bg-ink-900 px-4 text-sm text-white disabled:opacity-50">{t('lifetimeAffiliate.copy')}</button></div></div>
     {!enabled && <p className="text-sm text-ink-500">{t('lifetimeAffiliate.closed')}</p>}
     {message && <p role="status" className="text-sm">{message}</p>}
   </section>;

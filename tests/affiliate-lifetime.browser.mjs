@@ -18,16 +18,20 @@ test('local browser + real SQL: product and invitation signup, page navigation, 
  try{
   await fs.mkdir('output/lifetime-affiliate-20261210/browser',{recursive:true});
   const partner=await context(ids.partnerA);const p=await partner.newPage();p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(base+'/partners/links');await p.getByRole('heading',{name:'Share & Earn'}).waitFor();
-  await p.getByRole('checkbox').check();await p.getByRole('button',{name:'Copy WELMES invitation link'}).click();await p.getByText('WELMES invitation link copied.',{exact:true}).waitFor();
+  await run(async()=>{await as(ids.admin);await rpc('admin_issue_affiliate_offer',[f.partners[0],'browser-v2','Updated local terms for a disposable browser partner only.']);});
+  await p.goto(base+'/partners/dashboard');
+  await p.getByText('Updated local terms for a disposable browser partner only.').waitFor();
+  const accept=p.getByRole('button',{name:'Record electronic acceptance'});
+  assert.equal(await accept.isDisabled(),true);
+  await p.getByRole('checkbox').first().check();
+  await accept.click();
+  await p.getByRole('heading',{name:'Share & Earn'}).waitFor();
+  await p.goto(base+'/partners/links');
+  await p.getByRole('button',{name:'Copy WELMES invitation link'}).click();await p.getByText('WELMES invitation link copied.',{exact:true}).waitFor();
   const productsPage=await partner.newPage();
   await productsPage.goto(base+'/partners/products');
-  const acceptProducts=productsPage.getByRole('button',{name:'Accept and view eligible products'});
-  await acceptProducts.waitFor();
-  assert.equal(await acceptProducts.isDisabled(),true);
-  await productsPage.getByRole('checkbox').first().check();
-  await acceptProducts.click();
-  await productsPage.getByText('Agreement recorded.').waitFor();
+  await productsPage.getByRole('heading',{name:'Share & Earn'}).waitFor();
+  assert.equal(await productsPage.getByRole('button',{name:'Record electronic acceptance'}).count(),0);
   await productsPage.close();
   const invitation=await p.evaluate(()=>navigator.clipboard.readText());assert.match(invitation,/\/r\//);
   await p.screenshot({path:'output/lifetime-affiliate-20261210/browser/share-desktop.png',fullPage:true});

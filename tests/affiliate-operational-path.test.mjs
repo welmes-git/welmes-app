@@ -1,3 +1,4 @@
+import {syntheticFirstPayout} from './helpers/affiliate-release-policy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -22,7 +23,7 @@ test('local affiliate path preserves policy gates, replay safety, 30-day hold an
     const submit='select submit_affiliate_application($1,$2,$3,$4,$5,$6,$7::jsonb,$8) id';
     await assert.rejects(db.query(submit,applicationArgs),/AFFILIATE_APPLICATIONS_CLOSED/);
     await as(ids.admin);
-    await db.query("select admin_set_affiliate_flags($1::jsonb,'Local synthetic intake only')",[JSON.stringify({program_public:true,applications_open:true,link_creation_enabled:true,attribution_enabled:true,direct_commission_enabled:true,payout_requests_enabled:true})]);
+    await db.query("select admin_set_affiliate_flags($1::jsonb,'Local synthetic intake only')",[JSON.stringify({program_public:true,applications_open:true,payout_requests_enabled:true})]);
     await as(partnerUser);
     const application=(await db.query(submit,applicationArgs)).rows[0].id;
     await assert.rejects(db.query("select review_affiliate_application($1,'approved','Not an admin')",[application]),/ADMIN_REQUIRED/);
@@ -45,6 +46,8 @@ test('local affiliate path preserves policy gates, replay safety, 30-day hold an
     const partner=approval.partner_id;
     await db.query("select admin_set_affiliate_product_rule(900002,true,200,'Local designated test product')");
     await db.exec('reset role');
+    // Simulate a legacy product program already running before the new launch gate.
+    await db.exec("update affiliate_program_settings set link_creation_enabled=true,attribution_enabled=true,direct_commission_enabled=true where id");
     // Synthetic historical product-only contract, separate from intake.
     await db.query("insert into affiliate_terms_acceptances(auth_user_id,terms_version,source) values($1,'pilot-1','renewal')",[partnerUser]);
     await as(partnerUser);
@@ -142,7 +145,7 @@ test('local affiliate path preserves policy gates, replay safety, 30-day hold an
     assert.equal(Number(batch.total_minor),2000);
     await assert.rejects(db.query("select admin_approve_affiliate_payout_batch($1,'Self approval forbidden')",[batch.batch_id]),/SECOND_ADMIN|INDEPENDENT/);
     await as(ids.other);await db.query("select admin_approve_affiliate_payout_batch($1,'Independent local payout review')",[batch.batch_id]);
-    await as(ids.admin);await db.query("select admin_start_affiliate_payout_batch($1,'Local payout simulation; no transfer')",[batch.batch_id]);
+    await as(ids.admin);await syntheticFirstPayout(db);await db.query("select admin_start_affiliate_payout_batch($1,'Local payout simulation; no transfer')",[batch.batch_id]);
     const paidResult=await result("select admin_record_affiliate_payout_result($1,'paid','LOCAL-SIMULATED-TRANSFER','local/synthetic-payout-evidence','Local simulation only; no money moved') result",[batch.batch_id]);
     assert.equal(paidResult.status,'paid');
     assert.equal((await result("select admin_record_affiliate_payout_result($1,'paid','LOCAL-SIMULATED-TRANSFER','local/synthetic-payout-evidence','Repeated local simulation') result",[batch.batch_id])).duplicate,true);
