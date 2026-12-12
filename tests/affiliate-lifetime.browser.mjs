@@ -20,6 +20,15 @@ test('local browser + real SQL: product and invitation signup, page navigation, 
   const partner=await context(ids.partnerA);const p=await partner.newPage();p.on('pageerror',e=>errors.push(e.message));
   await p.goto(base+'/partners/links');await p.getByRole('heading',{name:'Share & Earn'}).waitFor();
   await p.getByRole('checkbox').check();await p.getByRole('button',{name:'Copy WELMES invitation link'}).click();await p.getByText('WELMES invitation link copied.',{exact:true}).waitFor();
+  const productsPage=await partner.newPage();
+  await productsPage.goto(base+'/partners/products');
+  const acceptProducts=productsPage.getByRole('button',{name:'Accept and view eligible products'});
+  await acceptProducts.waitFor();
+  assert.equal(await acceptProducts.isDisabled(),true);
+  await productsPage.getByRole('checkbox').first().check();
+  await acceptProducts.click();
+  await productsPage.getByText('Agreement recorded.').waitFor();
+  await productsPage.close();
   const invitation=await p.evaluate(()=>navigator.clipboard.readText());assert.match(invitation,/\/r\//);
   await p.screenshot({path:'output/lifetime-affiliate-20261210/browser/share-desktop.png',fullPage:true});
   // Link production RPC is also exercised by the existing product-button suite.

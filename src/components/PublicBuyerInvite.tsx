@@ -22,7 +22,7 @@ export default function PublicBuyerInvite() {
     <div className="flex flex-wrap items-center gap-4">
       <button type="button" className="min-h-11 bg-ink-900 px-4 text-white" onClick={share}>{copy.copy}</button>
       <Link to="/products" className="underline">{t('home.browseProducts')}</Link>
-      <Link to="/partners" className="underline">WELMES Partners</Link>
+      <Link to="/partners/apply" className="underline">{copy.apply}</Link>
     </div>
     {result && <p role="status" className="mt-3 select-all break-all">{result}</p>}
   </section>;

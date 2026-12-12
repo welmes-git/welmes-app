@@ -1,3 +1,5 @@
+import { BUSINESS_COUNTRIES } from '../config/businessCountryCodes';
+import { LANGUAGE_NAMES, LOCALES } from '../lib/localeRouting';
 import PublicBuyerInvite from '../components/PublicBuyerInvite';
 import { useTranslation } from 'react-i18next';
 import { affiliateIntakeCopy, intakeVersion } from '../content/affiliateIntake';
@@ -78,11 +80,14 @@ function PartnerWorkspace() {
   const location = useLocation();
   const { i18n } = useTranslation();
   const intake = affiliateIntakeCopy(i18n.language);
-  const { isAuthenticated } = useStore();
+  const regions = new Intl.DisplayNames([intake.language], { type: 'region' });
+  const { isAuthenticated, currentUser } = useStore();
+  const email = currentUser?.email ?? '';
   const [application, setApplication] = useState<Application | null>(null);
   const [accountStatus, setAccountStatus] = useState<'loading' | 'active' | 'none' | 'error'>('loading');
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState('');
+  const [acceptedRevision, setAcceptedRevision] = useState(0);
   const [productSearch, setProductSearch] = useState('');
   const [productCategory, setProductCategory] = useState('');
   const [linkChannelLabel, setLinkChannelLabel] = useState('');
@@ -106,7 +111,7 @@ function PartnerWorkspace() {
   const [payoutSubmitting, setPayoutSubmitting] = useState(false);
   const [programStatus,setProgramStatus] = useState<{program_public:boolean;lifetime_acquisition_enabled?:boolean;invitation_links_enabled?:boolean;applications_open:boolean;link_creation_enabled:boolean;payout_requests_enabled:boolean;direct_commission_enabled?:boolean;attribution_enabled?:boolean;minimum_payout_minor:number}|null>(null);
   const [form, setForm] = useState({
-    partnerType: 'business', country: 'JP', language: intake.language as string, contactName: '', email: '', businessName: '',
+    partnerType: 'individual', country: '', language: intake.language as string, contactName: '', businessName: '',
     channelType: 'website', channelUrl: '', accepted: false,
   });
   const isApply = location.pathname === '/partners/apply';
@@ -203,7 +208,7 @@ function PartnerWorkspace() {
       });
     }, 0);
     return () => { live = false; window.clearTimeout(request); };
-  }, [accountStatus, location.pathname, productSearch, productCategory, rateFilter, productSort, productPage]);
+  }, [accountStatus, location.pathname, productSearch, productCategory, rateFilter, productSort, productPage, acceptedRevision]);
 
   useEffect(() => {
     if (accountStatus !== 'active' || location.pathname !== '/partners/links') return;
@@ -290,9 +295,9 @@ function PartnerWorkspace() {
       p_country_code: form.country,
       p_language: form.language,
       p_contact_name: form.contactName.trim(),
-      p_contact_email: form.email.trim(),
-      p_business_name: form.businessName.trim() || null,
-      p_channels: [{ type: form.channelType, url: form.channelUrl.trim() }],
+      p_contact_email: email,
+      p_business_name: form.partnerType === 'business' ? form.businessName.trim() : null,
+      p_channels: form.partnerType === 'individual' ? [{type:'member'}] : [{ type: form.channelType, url: form.channelUrl.trim() }],
       p_terms_version: intakeVersion,
     });
     setSubmitting(false);
@@ -302,7 +307,7 @@ function PartnerWorkspace() {
     }
     setApplication({ id: String(data), terms_version: intakeVersion, status: 'submitted', review_reason: null, created_at: new Date().toISOString() });
     setMessage('');
-    setForm({...form, contactName:'', email:'', businessName:'', channelUrl:'', accepted:false});
+    setForm({...form, contactName:'', businessName:'', channelUrl:'', accepted:false});
   }
 
   async function withdraw() {
@@ -345,7 +350,7 @@ function PartnerWorkspace() {
     <p className="font-medium text-ink-900">{intake.status} · {['submitted','under_review','changes_requested'].includes(application.status)
       ? intake[application.status as 'submitted'|'under_review'|'changes_requested'] : application.status.replaceAll('_', ' ')}</p>
     {application.review_reason && <p className="mt-2 break-words text-sm text-ink-700">{application.review_reason}</p>}
-    {application.terms_version === intakeVersion && ['submitted','under_review','changes_requested'].includes(application.status) &&
+    {[intakeVersion, 'application-2026-12-12'].includes(application.terms_version) && ['submitted','under_review','changes_requested'].includes(application.status) &&
       <button type="button" className="mt-3 min-h-10 text-sm underline" disabled={submitting} onClick={() => void withdraw()}>{intake.withdraw}</button>}
   </div>;
   const title = activeNav?.label || (isApply ? 'Apply to WELMES Partners' : 'WELMES Partners');
@@ -371,7 +376,7 @@ function PartnerWorkspace() {
       </section>
       <section className="grid gap-10 border-b border-line py-10 md:grid-cols-3">
         {[
-          ['01', 'Apply', 'Tell us about your business or publishing channels. Applications are reviewed before access is granted.'],
+          ['01', 'Apply', 'Choose your applicant type and location. Members can apply without a website. Applications are reviewed before access is granted.'],
           ['02', intakeOnly ? 'Track your application' : 'Share', intakeOnly ? 'Sign in to your workspace to check your application status. No partner account or earning rights are created by applying.' : 'Create approved product links and clearly disclose affiliate relationships.'],
           ['03', intakeOnly ? 'Wait for activation' : 'Earn', intakeOnly ? 'Referral links, permanent referrals, commissions and payouts are not available yet. We will provide the applicable agreement before compensated activity starts.' : 'Eligible JPY orders are reviewed for payment, delivery and returns before settlement.'],
         ].map(([n, heading, body]) => <article key={n}><p className="text-xs font-medium text-ink-500">{n}</p><h2 className="mt-3 text-lg font-semibold text-ink-900">{heading}</h2><p className="mt-2 max-w-sm text-sm leading-6 text-ink-700">{body}</p></article>)}
@@ -424,14 +429,14 @@ function PartnerWorkspace() {
           {message && <p role="status" className="my-3 text-sm">{message}</p>}
           {accountStatus === 'error' && <p role="alert">{intake.refresh}</p>}
           {!isAuthenticated ? <div className="py-8"><p className="text-sm text-ink-700">{intake.signInHelp}</p><div className="mt-4 flex gap-3"><Link className="bg-ink-900 px-4 py-2.5 text-sm text-white" to="/login?returnTo=%2Fpartners%2Fapply">{intake.login}</Link><Link className="border border-line-strong px-4 py-2.5 text-sm" to="/register?partner=1">{intake.create}</Link></div></div> : canApply && <form onSubmit={submitApplication} className="grid gap-5 py-6 sm:grid-cols-2">
-            <label className="grid gap-2 text-sm font-medium text-ink-700">Partner type<select className="h-11 border border-line-strong bg-white px-3" value={form.partnerType} onChange={e => setForm({ ...form, partnerType: e.target.value })}><option value="business">Business partner</option></select></label>
-            <label className="grid gap-2 text-sm font-medium text-ink-700">Country or region<input required readOnly maxLength={5} className="h-11 border border-line-strong px-3" value={form.country} onChange={e => setForm({ ...form, country: e.target.value.toUpperCase() })} /></label>
-            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.preferred}<select className="h-11 border border-line-strong bg-white px-3" value={form.language} onChange={e => setForm({ ...form, language: e.target.value })}><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option></select></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.type}<select className="h-11 border border-line-strong bg-white px-3" value={form.partnerType} onChange={e => setForm({ ...form, partnerType: e.target.value, accepted:false, businessName:'', channelUrl:'' })}><option value="individual">{intake.individual}</option><option value="creator">{intake.creator}</option><option value="business">{intake.company}</option></select></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.country}<select required className="h-11 w-full border border-line-strong bg-white px-3" value={form.country} onChange={e => setForm({ ...form, country: e.target.value })}><option value="">—</option>{BUSINESS_COUNTRIES.filter(c=>c!=='OTHER').map(c=><option key={c} value={c}>{regions.of(c)} ({c})</option>)}</select></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.preferred}<select className="h-11 border border-line-strong bg-white px-3" value={form.language} onChange={e => setForm({ ...form, language: e.target.value })}>{LOCALES.map(c=><option key={c} value={c}>{LANGUAGE_NAMES[c]}</option>)}</select></label>
             <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.contact}<input required maxLength={120} className="h-11 border border-line-strong px-3" value={form.contactName} onChange={e => setForm({ ...form, contactName: e.target.value })} /></label>
-            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.email}<input required type="email" maxLength={254} className="h-11 border border-line-strong px-3" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></label>
-            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.business}<input required maxLength={160} className="h-11 border border-line-strong px-3" value={form.businessName} onChange={e => setForm({ ...form, businessName: e.target.value })} /></label>
-            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.channel}<select className="h-11 border border-line-strong bg-white px-3" value={form.channelType} onChange={e => setForm({ ...form, channelType: e.target.value })}><option value="website">Website</option><option value="social">Social media</option><option value="video">Video channel</option><option value="newsletter">Newsletter</option><option value="other">Other</option></select></label>
-            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.url}<input required type="url" pattern="https://.*" maxLength={2048} placeholder="https://" className="h-11 border border-line-strong px-3" value={form.channelUrl} onChange={e => setForm({ ...form, channelUrl: e.target.value })} /></label>
+            <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.email}<input readOnly type="email" className="h-11 border border-line-strong px-3" value={email} /></label>
+            {form.partnerType === 'business' && <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.business}<input required maxLength={160} className="h-11 border border-line-strong px-3" value={form.businessName} onChange={e => setForm({ ...form, businessName: e.target.value })} /></label>}
+            {form.partnerType !== 'individual' && <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.channel}<select className="h-11 border border-line-strong bg-white px-3" value={form.channelType} onChange={e => setForm({ ...form, channelType: e.target.value })}><option value="website">Website</option><option value="social">Social media</option><option value="video">Video channel</option><option value="newsletter">Newsletter</option><option value="other">Other</option></select></label>}
+            {form.partnerType !== 'individual' && <label className="grid gap-2 text-sm font-medium text-ink-700">{intake.url}<input required type="url" pattern="https://[a-zA-Z0-9.\-]+(/[^\s?#]*)?" maxLength={2048} placeholder="https://" className="h-11 border border-line-strong px-3" value={form.channelUrl} onChange={e => setForm({ ...form, channelUrl: e.target.value })} /></label>}
             <label className="flex items-start gap-3 text-sm leading-6 text-ink-700 sm:col-span-2"><input type="checkbox" required checked={form.accepted} onChange={e => setForm({ ...form, accepted: e.target.checked })} className="mt-1 size-4 accent-black" /><span>{intake.consent}</span></label>
             <div className="sm:col-span-2"><button disabled={!enabled || submitting} className="inline-flex min-h-11 items-center gap-2 bg-ink-900 px-5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50">{submitting ? '…' : intake.submit} <ArrowRight size={16} aria-hidden="true" /></button>{!enabled && <p className="mt-3 text-sm text-ink-500">{intake.closed}</p>}</div>
           </form>}
@@ -483,11 +488,11 @@ function PartnerWorkspace() {
             <div className="divide-y divide-line border-y border-line">{report.payouts.map(item => <article key={item.id} className="grid gap-2 py-4 sm:grid-cols-[1fr_auto]"><div><p className="text-sm font-medium">{item.period_start} · {item.status.replaceAll('_',' ')}</p><p className="mt-1 text-xs text-ink-500">Requested {new Date(item.requested_at).toLocaleDateString()}{item.reason ? ` · ${item.reason}` : ''}</p>{item.transfer_reference && <p className="mt-1 text-xs text-ink-500">Transfer reference {item.transfer_reference}</p>}</div><p className="text-sm font-semibold tabular-nums">¥{item.amount_minor.toLocaleString('ja-JP')}</p></article>)}{report.payouts.length===0 && <p className="py-6 text-sm text-ink-500">No payout requests have been recorded.</p>}</div>
           </section>}
           {accountStatus === 'active' && report && location.pathname === '/partners/settings' && <section className="max-w-3xl space-y-8">
-            <div><h2 className="text-base font-semibold">Partner account</h2><dl className="mt-3 grid gap-3 border-y border-line py-4 text-sm sm:grid-cols-2"><dt className="text-ink-500">Status</dt><dd>{report.profile.account_status}</dd><dt className="text-ink-500">Partner type</dt><dd>{report.profile.partner_type}</dd><dt className="text-ink-500">Contact</dt><dd>{report.profile.contact_name} · {report.profile.contact_email}</dd><dt className="text-ink-500">Country and language</dt><dd>{report.profile.country} · {report.profile.language}</dd><dt className="text-ink-500">Channels</dt><dd>{report.profile.channels.map(channel=>`${channel.type}: ${channel.url}`).join(', ') || '—'}</dd><dt className="text-ink-500">Settlement currency</dt><dd>JPY</dd><dt className="text-ink-500">Payout details</dt><dd>Not collected in this pilot</dd></dl><p className="mt-3 text-xs text-ink-500">To update contact details or channels, submit a profile change request through support. Payout account data is collected only after country and tax review.</p></div>
+            <div><h2 className="text-base font-semibold">Partner account</h2><dl className="mt-3 grid gap-3 border-y border-line py-4 text-sm sm:grid-cols-2"><dt className="text-ink-500">Status</dt><dd>{report.profile.account_status}</dd><dt className="text-ink-500">Partner type</dt><dd>{report.profile.partner_type}</dd><dt className="text-ink-500">Contact</dt><dd>{report.profile.contact_name} · {report.profile.contact_email}</dd><dt className="text-ink-500">Country and language</dt><dd>{report.profile.country} · {report.profile.language}</dd><dt className="text-ink-500">Channels</dt><dd>{report.profile.channels.map(channel=>!channel.url ? channel.type : `${channel.type}: ${channel.url}`).join(', ') || '—'}</dd><dt className="text-ink-500">Settlement currency</dt><dd>JPY</dd><dt className="text-ink-500">Payout details</dt><dd>Not collected in this pilot</dd></dl><p className="mt-3 text-xs text-ink-500">To update contact details or channels, submit a profile change request through support. Payout account data is collected only after country and tax review.</p></div>
             <div><h2 className="text-base font-semibold">Accepted terms</h2><div className="mt-3 divide-y divide-line border-y border-line">{report.terms.map((term,index) => <p key={`${term.version}-${index}`} className="py-3 text-sm">{term.version} · {term.source} · {new Date(term.accepted_at).toLocaleString()}</p>)}{report.terms.length===0 && <p className="py-4 text-sm text-ink-500">No terms acceptance history is available.</p>}</div></div>
           </section>}
           {accountStatus === 'active' && location.pathname === '/partners/products' && <div className="space-y-6">
-            {earningActive ? <LifetimeShare enabled={Boolean(programStatus?.invitation_links_enabled)} /> : <p>{intake.waiting}</p>}
+            {earningActive ? <LifetimeShare enabled={Boolean(programStatus?.invitation_links_enabled)} productsEnabled={linkCreationEnabled} onProductAcceptance={()=>setAcceptedRevision(r=>r+1)} /> : <p>{intake.waiting}</p>}
             <form onSubmit={submitProductSearch} className="grid gap-3 border-b border-line pb-5 md:grid-cols-[minmax(220px,1fr)_minmax(140px,.6fr)_150px_160px_auto]">
               <label className="grid gap-1.5 text-xs font-medium text-ink-700">Product, brand, JAN or SKU
                 <span className="flex h-11 items-center gap-2 border border-line-strong px-3"><Search size={16} aria-hidden="true" /><input className="min-w-0 flex-1 outline-none" value={productSearch} onChange={event => { setProductSearch(event.target.value); setProductPage(0); }} /></span>

@@ -81,7 +81,7 @@ const selections: Record<Exclude<View, 'overview'>, string> = {
   refunds: 'id,refund_id,order_id,order_line_id,refunded_product_minor,evidence_reference,allocation_basis,status,submitted_at,review_reason',
   fulfilment: 'order_id,payment_status,paid_amount,refunded_amount,refund_currency,payment_error,payment_review_required,created_at,paid_at,partner_id,link_id',
   risk: 'id,partner_id,order_id,severity,reason_code,evidence,review_status,created_at',
-  settlements: 'id,period_start,period_end,currency,status,total_minor,idempotency_key,created_by,approved_by,created_at,transfer_reference,evidence_reference,reason',
+  settlements: 'id,deadline_line_id,period_start,period_end,currency,status,total_minor,idempotency_key,created_by,approved_by,created_at,transfer_reference,evidence_reference,reason',
   reconciliation: 'id,event_key,event_type,aggregate_id,status,attempts,available_at,last_error,created_at',
   audit: 'id,actor_id,action,entity_type,entity_id,reason,prior_value,new_value,created_at',
   policies: 'id,kind,country_code,version,status,approval_mode,effective_at,expires_at,evidence_reference,decision,submitted_by,reviewed_by,created_at',
@@ -99,7 +99,7 @@ const statusKeys: Record<string, string> = {
   sent: '발송됨', received: '수신 확인', confirmed: '확정', accrued: '적립',
 };
 const columnLabels: Record<string, string> = {
-  id: '기록 ID', business_name:'사업자명', channels:'공개 채널', contact_name: '신청자', contact_email: '이메일', country_code: '국가',
+  id: '기록 ID', deadline_line_id: '기한 예외 항목 ID', business_name:'사업자명', channels:'공개 채널', contact_name: '신청자', contact_email: '이메일', country_code: '국가',
   partner_type: '파트너 유형', status: '상태', review_reason: '심사 사유', created_at: '생성 시각',
   period_start: '기간 시작', period_end: '기간 종료', currency: '통화', total_minor: '금액',
   amount_minor: '금액', requested_at: '요청 시각', reason: '보류 사유', transfer_reference: '송금 참조',
@@ -107,7 +107,7 @@ const columnLabels: Record<string, string> = {
 };
 const applicationColumns = ['business_name','channels','contact_name', 'contact_email', 'country_code', 'partner_type', 'status', 'created_at', 'review_reason'];
 const requestColumns = ['period_start', 'period_end', 'amount_minor', 'currency', 'status', 'requested_at', 'reason'];
-const batchColumns = ['period_start', 'period_end', 'currency', 'status', 'total_minor', 'created_at', 'reason', 'transfer_reference', 'evidence_reference'];
+const batchColumns = ['deadline_line_id','period_start', 'period_end', 'currency', 'status', 'total_minor', 'created_at', 'reason', 'transfer_reference', 'evidence_reference'];
 
 function asRows(value: unknown): Row[] {
   return Array.isArray(value) ? value as Row[] : [];
@@ -149,6 +149,12 @@ function ReviewCard({
   );
 }
 
+const deadlineLabels = {
+  ko: ['지급기한 예외', '원장 주문 항목 ID', '역무 제공·급부 수령일', '적용 지급기한', '증빙 관리번호', '기한 기록', '정산 초안 작성', '수령일 포함 60일과 입력 기한 중 빠른 날을 기록합니다. 해당 항목에 한해 30일 대기와 최소액을 면제합니다. 지급 검토와 첫 송금 승인은 유지됩니다.', '수정할 수 없는 기한 기록입니다. 항목과 증빙을 확인했습니까?', '기록된 기한 · 지급 상태는 배치에서 확인하세요.'],
+  ja: ['支払期限の例外', '台帳の注文明細ID', '役務提供・給付受領日', '適用支払期日', '証憑管理番号', '期限を記録', '精算案を作成', '受領日を含む60日目と入力期限の早い方を記録します。この明細のみ30日待機と最低額を免除します。支払審査と初回送金承認は必要です。', '変更できない記録です。明細と証憑を確認しましたか？', '記録済みの期限です。支払状況はバッチで確認してください。'],
+  en: ['Payment deadline exception', 'Ledger order line ID', 'Service or receipt date', 'Applicable due date', 'Evidence reference', 'Record deadline', 'Prepare draft', 'The earlier of the supplied date and day 60 including receipt applies. Only this line skips the 30-day wait and minimum. Payment review and first transfer approval remain required.', 'This record is permanent. Have you verified the line and evidence?', 'Recorded deadlines. Check the batch for payment status.'],
+};
+
 export default function AffiliateCenter() {
   const { a, locale } = useAdminLanguage();
   const [params,setParams]=useSearchParams();
@@ -156,6 +162,10 @@ export default function AffiliateCenter() {
   const view:View=views.includes(rawView as View)?rawView as View:'overview';
   const setView=(next:View)=>setParams(previous=>{const updated=new URLSearchParams(previous);updated.set('affiliateView',next);return updated;});
   const [rows, setRows] = useState<Row[]>([]);
+  const deadlineText = deadlineLabels[useAdminLanguage().language];
+  const [deadlines,setDeadlines] = useState<Row[] | null>(null);
+  const [line,setLine] = useState('');
+  const [savingDeadline,setSavingDeadline] = useState(false);
   const [requestRows, setRequestRows] = useState<Row[]>([]);
   const [operationalAlerts, setOperationalAlerts] = useState<Row[]>([]);
   const [settings, setSettings] = useState<Row | null>(null);
@@ -259,7 +269,9 @@ export default function AffiliateCenter() {
       let batchQuery = supabase.from('affiliate_payout_batches').select(selections.settlements).order('created_at', { ascending: false }).limit(100);
       if (requestFilter !== 'all') requestQuery = requestQuery.eq('status', requestFilter);
       if (batchFilter !== 'all') batchQuery = batchQuery.eq('status', batchFilter);
-      const [requests, batches] = await Promise.all([requestQuery, batchQuery]);
+      const [requests, batches, dates] = await Promise.all([requestQuery, batchQuery,
+        supabase.from('affiliate_payment_deadlines').select('line_id,due_on').order('due_on').limit(100)]);
+      setDeadlines(dates.error ? null : asRows(dates.data));
       if (requests.error || batches.error) {
         setDataError('OPERATIONS_LOAD_FAILED');
         setRequestRows([]);
@@ -412,7 +424,7 @@ export default function AffiliateCenter() {
       };
       return a(known[value] || value);
     }
-    if (key === 'channels' && Array.isArray(value)) return value.map(c => c?.url).join(' · ');
+    if (key === 'channels' && Array.isArray(value)) return value.map(c => c?.url || c?.type).join(' · ');
     if (key === 'partner_type') return a(String(value) === 'creator' ? '크리에이터' : String(value) === 'business' ? '사업자' : String(value) === 'agency' ? '대행사' : String(value) === 'invited' ? '초대' : '개인');
     if (typeof value === 'object' && value !== null) return JSON.stringify(value);
     return String(value ?? '—');
@@ -508,6 +520,33 @@ export default function AffiliateCenter() {
     </section>}
 
     {view==='settlements'&&<section className="space-y-6">
+      <details className="border border-line p-4 text-sm">
+        <summary className="cursor-pointer font-semibold">{deadlineText[0]}</summary>
+        <p className="my-3 leading-6">{deadlineText[7]}</p>
+        <form className="grid gap-3 sm:grid-cols-2" onSubmit={async event=>{
+          event.preventDefault();
+          if (savingDeadline || !window.confirm(deadlineText[8])) return;
+          const fields = new FormData(event.currentTarget);
+          setSavingDeadline(true);
+          try {
+            await act('admin_record_affiliate_deadline', {p_line:line,p_received:fields.get('received'),p_due:fields.get('due'),p_evidence:fields.get('reference')});
+          } finally { setSavingDeadline(false); }
+        }}>
+          <label className="grid gap-1">{deadlineText[1]}<input required inputMode="numeric" pattern="[1-9][0-9]*" maxLength={19} value={line} onChange={e=>setLine(e.target.value)} className="min-w-0 border border-line p-2"/></label>
+          <label className="grid gap-1">{deadlineText[4]}<input required name="reference" minLength={3} maxLength={500} className="min-w-0 border border-line p-2"/></label>
+          <label className="grid gap-1">{deadlineText[2]}<input required name="received" type="date" className="min-w-0 border border-line p-2"/></label>
+          <label className="grid gap-1">{deadlineText[3]}<input required name="due" type="date" className="min-w-0 border border-line p-2"/></label>
+          <button disabled={savingDeadline} className="border border-line-strong p-2">{deadlineText[5]}</button>
+          <button type="button" disabled={!payoutFlag || savingDeadline || !/^[1-9][0-9]*$/.test(line)} className="border border-line-strong p-2 disabled:opacity-50" onClick={async()=>{
+            if (!window.confirm(deadlineText[6]+' · #'+line+'?')) return;
+            setSavingDeadline(true);
+            try { await act('admin_prepare_affiliate_deadline_batch',{p_line:line}); }
+            finally { setSavingDeadline(false); }
+          }}>{deadlineText[6]}</button>
+        </form>
+        {!loading && deadlines===null && <p role="alert">{a('조회 실패')}</p>}
+        {!!deadlines?.length && <div className="mt-4"><p>{deadlineText[9]}</p>{deadlines.map(d=><button key={String(d.line_id)} type="button" className="block py-1 underline" onClick={()=>setLine(String(d.line_id))}>#{String(d.line_id)} · {String(d.due_on)} JST</button>)}</div>}
+      </details>
       <div className="space-y-3"><div className="flex flex-wrap items-end justify-between gap-3"><div><h3 className="text-base font-semibold">{a('지급 요청 내역')}</h3><p className="mt-1 text-sm leading-6 text-ink-600">{a('지급은 수동 송금 방식입니다. 화면에서 송금이 실행되지는 않습니다.')}</p></div><label className="grid gap-1 text-xs">{a('정산 요청 상태')}<select aria-label={a('정산 요청 상태')} value={requestFilter} onChange={event=>setRequestFilter(event.target.value)} className="h-10 min-w-44 border border-line-strong bg-white px-2 text-sm"><option value="all">{a('전체 상태')}</option>{['requested','under_review','approved','processing','paid','failed','cancelled'].map(status=><option key={status} value={status}>{statusLabel(status,a)}</option>)}</select></label></div>{!loading&&!dataError&&table(requestRows,requestColumns)}</div>
       <div className="space-y-3 border-t border-line pt-5"><div className="flex flex-wrap items-end justify-between gap-3"><div><h3 className="text-base font-semibold">{a('정산 배치')}</h3><p className="mt-1 text-sm leading-6 text-ink-600">{a('실제 송금은 별도 승인과 수동 절차가 필요합니다. 이 동작은 송금을 실행하지 않습니다.')}</p></div><label className="grid gap-1 text-xs">{a('정산 배치 상태')}<select aria-label={a('정산 배치 상태')} value={batchFilter} onChange={event=>setBatchFilter(event.target.value)} className="h-10 min-w-44 border border-line-strong bg-white px-2 text-sm"><option value="all">{a('전체 상태')}</option>{['draft','under_review','approved','processing','paid','failed','reconciliation_required','cancelled'].map(status=><option key={status} value={status}>{statusLabel(status,a)}</option>)}</select></label></div>
         {!loading&&!dataError&&table(rows,batchColumns,row=><div className="flex min-w-44 flex-wrap gap-3">

@@ -154,9 +154,13 @@ test('a verified pending buyer can apply and withdraw without wholesale review o
   await page.goto(base+'/register');
   await page.getByRole('link',{name:/WELMES Partners/}).click();
   await page.getByLabel('Contact name').fill('Local partner');
-  await page.getByLabel('Contact email').fill('local@example.test');
-  await page.getByLabel('Business name').fill('Local Business');
+  assert.equal(await page.getByLabel('Contact email').isEditable(),false);
+  await page.getByLabel(/Country or region/).selectOption('KR');
+  await page.getByLabel('Partner type').selectOption('business');
+  await page.getByLabel('Business name').fill('Example');
   await page.getByLabel('Public channel URL').fill('https://example.test');
+  await page.getByLabel('Partner type').selectOption('individual');
+  assert.equal(await page.getByLabel('Public channel URL').count(),0);
   await page.getByLabel(/I have read the application/).check();
   await page.getByRole('button',{name:'Submit application'}).click();
   await page.getByText('Application status · Submitted').waitFor();
@@ -169,7 +173,10 @@ test('a verified pending buyer can apply and withdraw without wholesale review o
   await page.getByText(locale.productDetail.shareLink).waitFor();
   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),base+'/register');
   assert.equal(calls.length,2);
-  assert.equal(calls[0].p_terms_version,'application-2026-12-12');
+  assert.equal(calls[0].p_terms_version,'global-intake-2026-12-12');
+  assert.equal(calls[0].p_country_code,'KR');
+  assert.equal(calls[0].p_business_name,null);
+  assert.deepEqual(calls[0].p_channels,[{type:'member'}]);
   assert.deepEqual(calls[1],{p_application_id:'fixture-id'});
  }finally{await page.close();}
 });

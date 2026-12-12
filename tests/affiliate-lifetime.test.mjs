@@ -32,6 +32,16 @@ test('real SQL: first touch, verified signup, immutable lifetime ownership, exis
   const receipt=await prepare(hash(1));assert.match(receipt,/^[a-f0-9]{64}$/);
   const member=await signup(customer(1),receipt,false);
   assert.equal((await db.query('select count(*)::int n from affiliate_member_referrals')).rows[0].n,0);
+  await signup(customer(801),null);
+  await signup(customer(802),null);
+  await db.query("update affiliate_signup_claims set registered_at=now()-interval '31 days' where auth_user_id in ($1,$2)",[customer(1),customer(801)]);
+  await as(ids.partnerA);
+  await assert.rejects(rpc('purge_affiliate_unbound_signups'),/permission denied/);
+  await as(null,'service_role');
+  assert.equal(await rpc('purge_affiliate_unbound_signups'),1);
+  assert.equal(await rpc('purge_affiliate_unbound_signups'),0);
+  await db.exec('reset role');
+  assert.deepEqual((await db.query('select auth_user_id from affiliate_signup_claims order by auth_user_id')).rows.map(x=>x.auth_user_id),[customer(1),customer(802)]);
   // Verification may occur after the pre-signup attribution window. A claim
   // bound at account INSERT remains valid; candidate expiry is not a contract.
   await db.exec('alter table affiliate_referral_touches disable trigger affiliate_referral_touches_immutable');
@@ -180,5 +190,55 @@ test('real SQL: direct-only referral chain, no signup cash, forged receipt, self
   await db.query("update members set business_country='JP',business_number='1234567890123' where auth_id=$1",[b]);
   assert.ok((await db.query("select count(*)::int n from affiliate_risk_flags where reason_code='lifetime_business_identity_review'")).rows[0].n>0);
   assert.equal((await db.query('select status from members where auth_id=$1',[b])).rows[0].status,'approved');
+ }finally{await db.close();}
+});
+
+test('real SQL: deadline exception shortens only the named hold and settles below ¥1,000 without changing regular gates',async()=>{
+ const f=await lifetimeDatabase({globalMember:true});const {db,as,partners,links,click,prepare,signup,approveBuyer,order,rpc}=f;
+ try{
+  await click(links[0].invitation.code,hash(20));await signup(customer(20),await prepare(hash(20)));await approveBuyer(customer(20));
+  await db.exec('reset role');
+  await db.exec("update affiliate_release_policies set decision='{\"days\":30}' where kind='return_hold';update affiliate_program_settings set commission_return_hold_days=30,payout_requests_enabled=false where id");
+  const placed=await order(customer(20),[900003]);await as(ids.admin);
+  const paid=await rpc('record_wire_payment',[placed.order_id,'SYNTHETIC-LIFETIME-PAYOUT-WIRE',20000,'JPY',new Date().toISOString(),0,0]);assert.equal(paid.accepted,true);
+  const item=(await db.query('select id from order_items where order_id=$1',[placed.order_id])).rows[0].id;
+  const evidence=await rpc('supply_evidence_api',[JSON.stringify({action:'save_availability',product_id:900003,set_option_id:'S',source_key:'lifetime-finance-fixture',expected_revision:0,status:'confirmed',key:crypto.randomUUID(),checked_at:new Date(Date.now()-60000).toISOString(),valid_until:new Date(Date.now()+3600000).toISOString(),evidence_reference:'Synthetic physical inventory',data:{basis:'physical',observed_quantity:8,available_quantity:8}})]);
+  const shipment=await rpc('order_fulfilment_api',[JSON.stringify({action:'ship',order_id:placed.order_id,expected_revision:0,request_key:crypto.randomUUID(),carrier:'Synthetic carrier',tracking_number:'SYNTHETIC-LIFETIME-SHIP',transport_mode:'air',shipped_at:new Date().toISOString(),checks:Object.fromEntries(['allocation','export_review','packing'].map(k=>[k,{confirmed:true,reference:'Synthetic review '+k}])),lines:[{order_item_id:item,quantity:1,supply_evidence_id:evidence.record_id,allocation_reference:'Synthetic physical allocation'}]})]);
+  await rpc('order_fulfilment_api',[JSON.stringify({action:'delivery',order_id:placed.order_id,expected_revision:1,request_key:crypto.randomUUID(),shipment_id:shipment.shipment_id,status:'delivered',event_at:new Date().toISOString(),evidence_reference:'Synthetic signed receipt'})]);
+  await as(null,'service_role');
+  async function work(){
+   const rows=(await db.query('select * from claim_affiliate_outbox(100)')).rows;
+   for(const e of rows)assert.equal((await rpc('finish_affiliate_outbox',[e.id])).ok,true);
+  }
+  await work();
+  await db.exec('reset role');
+  const line=(await db.query('select id from affiliate_order_lines where order_item_id=$1',[item])).rows[0].id;
+  const record="select admin_record_affiliate_deadline($1, (now() at time zone 'Asia/Tokyo')::date-45,(now() at time zone 'Asia/Tokyo')::date+30,'Synthetic service record')=(now() at time zone 'Asia/Tokyo')::date+14 ok";
+  await as(ids.partnerA);
+  assert.equal((await rpc('affiliate_partner_balance',[partners[0]])).available_minor,0);
+  await assert.rejects(db.query(record,[line]),/ADMIN_REQUIRED/);
+  await as(ids.admin);
+  assert.equal((await db.query(record,[line])).rows[0].ok,true);
+  const draft=()=>rpc('admin_prepare_affiliate_deadline_batch',[line]);
+  await assert.rejects(draft(),/PAYOUT_REQUESTS_CLOSED/);
+  await as(null,'service_role');await work();
+  await as(ids.partnerA);
+  assert.equal((await rpc('affiliate_partner_balance',[partners[0]])).available_minor,200);
+  await assert.rejects(draft(),/ADMIN_REQUIRED/);
+  await db.exec('reset role;update affiliate_program_settings set payout_requests_enabled=true');
+  await as(ids.admin);
+  const batch=await draft();assert.equal(await draft(),batch);
+  assert.equal((await db.query('select total_minor from affiliate_payout_batches where id=$1',[batch])).rows[0].total_minor,200);
+  await assert.rejects(rpc('admin_approve_affiliate_payout_batch',[batch,'Synthetic independent review']),/SECOND_ADMIN/);
+  await db.exec('reset role');await db.query('update members set is_admin=true where auth_id=$1',[ids.buyer]);
+  await as(ids.buyer);await rpc('admin_approve_affiliate_payout_batch',[batch,'Synthetic independent review']);
+  await db.exec('reset role;update affiliate_program_settings set payout_requests_enabled=false');
+  await as(ids.admin);
+  await assert.rejects(rpc('admin_start_affiliate_payout_batch',[batch,'Synthetic gated']),/PAYOUT_REQUESTS_CLOSED/);
+  await db.exec('reset role;update affiliate_program_settings set payout_requests_enabled=true');
+  await as(ids.admin);await rpc('admin_start_affiliate_payout_batch',[batch,'Synthetic local only']);
+  await db.exec('reset role');
+  assert.equal((await db.query('select count(*)::int n from affiliate_payout_allocations where order_line_id=$1',[line])).rows[0].n,1);
+  assert.equal((await db.query('select minimum_payout_minor from affiliate_program_settings')).rows[0].minimum_payout_minor,1000);
  }finally{await db.close();}
 });

@@ -3,7 +3,7 @@ import { approveSyntheticAffiliatePolicies, clearSyntheticPartner } from './affi
 
 export const lifetimeIds = { ...ids, partnerA: ids.other, partnerB: '00000000-0000-0000-0000-000000000004' };
 export const shipping = { company: 'Fixture importer', recipient: 'Synthetic buyer', phone: '+821000000000', addressLine1: '1 Test Street', city: 'Seoul', zipCode: '12345', countryCode: 'KR', country: 'South Korea' };
-export async function lifetimeDatabase({ productRateBps = 100, database } = {}) {
+export async function lifetimeDatabase({ productRateBps = 100, globalMember = false, database } = {}) {
   const f = await fulfilmentDatabase({database}); const { db, as } = f;
   await db.exec('reset role');
   await db.query("insert into auth.users(id,email,email_confirmed_at) values($1,'partner-b@example.test',now())", [lifetimeIds.partnerB]);
@@ -13,7 +13,9 @@ export async function lifetimeDatabase({ productRateBps = 100, database } = {}) 
   const partners = [];
   for (const uid of [lifetimeIds.partnerA, lifetimeIds.partnerB]) {
     await as(uid);
-    const app = (await db.query("select submit_affiliate_application('business','JP','en','Synthetic partner','fixture@example.test','Local Business','[{\"type\":\"website\",\"url\":\"https://example.test\"}]'::jsonb,'application-2026-12-12') id")).rows[0].id;
+    const app = (await db.query(globalMember && uid===lifetimeIds.partnerA
+      ? `select submit_affiliate_application('individual','JP','en','Synthetic member',null,null,'[{"type":"member"}]'::jsonb,'global-intake-2026-12-12') id`
+      : "select submit_affiliate_application('business','JP','en','Synthetic partner','fixture@example.test','Local Business','[{\"type\":\"website\",\"url\":\"https://example.test\"}]'::jsonb,'application-2026-12-12') id")).rows[0].id;
     await as(ids.admin);
     const account = (await db.query("select review_affiliate_application($1,'approved','Synthetic test approval') result", [app])).rows[0].result;
     await clearSyntheticPartner(db, as, account.partner_id, policies.country, ids.admin, ids.buyer);

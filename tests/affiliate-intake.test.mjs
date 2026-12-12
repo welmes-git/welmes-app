@@ -51,3 +51,32 @@ test('public intake records an application without earning rights and limits dat
   await assert.rejects(db.query("delete from affiliate_terms_acceptances where terms_version='application-2026-12-12'"),/AFFILIATE_RECORD_IMMUTABLE/);
  }finally{await db.close();}
 });
+
+test('global intake uses verified profile, permits members without a site and separates earning consent',async()=>{
+ const {db,as}=await fulfilmentDatabase();
+ try{
+  await db.exec('update affiliate_program_settings set program_public=true,applications_open=true');
+  const uid='00000000-0000-0000-0000-000000000002';
+  await as(uid);
+  const submit=(type,country,business=null,channel={type:'member'})=>db.query(
+   "select submit_affiliate_application($1,$2,'en','Name','other@example.test',$3,$4::jsonb,'global-intake-2026-12-12') id",
+   [type,country,business,JSON.stringify([channel])]);
+  await assert.rejects(submit('individual','ZZ'),/INVALID_AFFILIATE/);
+  await assert.rejects(submit('agency','JP'),/INVALID_AFFILIATE/);
+  await assert.rejects(submit('business','KR'),/INVALID_AFFILIATE/);
+  await assert.rejects(submit('creator','GB',null,{type:'social',url:'https://example.test/?token=bad'}),/INVALID_AFFILIATE_CHANNEL/);
+  for(const [type,country] of [['individual','JP'],['individual','US'],['creator','KR'],['business','TW']]){
+   const id=(await submit(type,country,type==='business'?'Fixture':null,type==='individual'?undefined:{type:'social',url:'https://example.test/channel'})).rows[0].id;
+   const row=(await db.query('select * from affiliate_applications where id=$1',[id])).rows[0];
+   assert.equal(row.contact_email,'buyer@example.test');
+   assert.equal(row.country_code,country);
+   await assert.rejects(submit('individual','JP'),/APPLICATION_ALREADY_ACTIVE/);
+   assert.equal((await db.query('select withdraw_affiliate_intake($1) ok',[id])).rows[0].ok,true);
+  }
+  assert.equal((await db.query('select terms_version from affiliate_terms_acceptances')).rows[0].terms_version,'global-intake-2026-12-12');
+  await assert.rejects(db.query("select accept_affiliate_lifetime_terms('lifetime-1')"),/ACTIVE_PARTNER_REQUIRED/);
+  await db.exec('reset role');
+  assert.equal((await db.query("select count(*)::int n from affiliate_audit_log where action='application_withdrawn' and new_value->>'version'='global-intake-2026-12-12'")).rows[0].n,4);
+  assert.equal((await db.query('select count(*)::int n from affiliate_accounts')).rows[0].n,0);
+ }finally{await db.close();}
+});
